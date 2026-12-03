@@ -345,9 +345,7 @@ footer { margin-top: 24px; text-align: center; }
 .progress-chip .chip-dot { color: var(--muted); font-weight: 400; }
 .app.view-urteil .end-actions { display: grid; gap: 8px; width: 100%; }
 .app.view-urteil .end-actions .btn { width: 100%; }
-.fortschritt-card { cursor: default; }
-.fortschritt-card:hover { border-color: transparent; }
-.fortschritt-card:active { transform: none; }
+.fortschritt-card { cursor: pointer; min-height: 44px; }
 
 /* Übersicht nach Rechtsgebieten */
 .gebiet { margin: 0 0 8px; }
@@ -400,3 +398,30 @@ footer { margin-top: 24px; text-align: center; }
   border-top: 1px solid var(--line, #d6dbe6);
 }
 .sachverhalt .verlauf p { font-size: 1rem; }
+
+
+/* Vorschau: Glossar – antippbare Begriffe und Bottom-Sheet */
+.gloss {
+  display: inline; cursor: pointer;
+  padding: .8em .08em;
+  text-decoration: underline dotted; text-decoration-thickness: 2px; text-underline-offset: .18em;
+  text-decoration-color: #3b5bb5; -webkit-tap-highlight-color: transparent;
+}
+.gloss:focus-visible { outline: 3px solid #1f2430; outline-offset: 1px; border-radius: 4px; box-shadow: 0 0 0 2px #f2b705; }
+.gloss-root { position: fixed; inset: 0; z-index: 1000; }
+.gloss-backdrop { position: absolute; inset: 0; background: rgba(20, 24, 36, .45); }
+.gloss-sheet {
+  position: absolute; left: 0; right: 0; bottom: 0; margin: 0 auto; max-width: 640px;
+  background: #fff; color: #1f2430; border-radius: 18px 18px 0 0;
+  padding: 16px 18px calc(22px + env(safe-area-inset-bottom, 0px));
+  max-height: 70vh; overflow-y: auto; box-shadow: 0 -6px 24px rgba(0, 0, 0, .18);
+  animation: gloss-up .18s ease-out;
+}
+.gloss-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.gloss-head h2 { margin: 4px 0 8px; font-size: 1.2rem; }
+.gloss-close {
+  flex: 0 0 auto; width: 44px; height: 44px; margin: -6px -8px 0 0;
+  border: 0; border-radius: 12px; background: #eef2fb; color: #1f2430; font-size: 1.15rem; cursor: pointer;
+}
+.gloss-text { margin: 0; font-size: 1.06rem; line-height: 1.5; white-space: pre-line; }
+@keyframes gloss-up { from { transform: translateY(24px); opacity: .6; } to { transform: none; opacity: 1; } }

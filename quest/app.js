@@ -35,6 +35,7 @@
   function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); }
   function setAppView() {
     stopFloatWatch();
+    closeGloss(true);
     app.classList.remove("view-urteil", "view-ergebnis", "view-step", "has-step-actions");
     for (var i = 0; i < arguments.length; i++) {
       if (arguments[i]) app.classList.add(arguments[i]);
@@ -105,6 +106,101 @@
   }
   function overflowPx() {
     return document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  }
+
+  /* ---------- Glossar (optional, window.GLOSSAR aus glossar.js) ----------
+     Eintrag: { begriff: "Verordnung", varianten: ["Verordnungen"], erklaerung: "…" }
+     Markiert wird nur in Feedback-, Erklärungs- und Abschlusstexten, nie in Antwortbuttons.
+     Ganze Wörter, ohne Groß-/Kleinschreibung, längste Variante zuerst, je Text nur das erste Vorkommen je Begriff.
+     Ohne glossar.js oder bei leerer Liste: kein Effekt. Kein Netzwerk, kein Tracking. */
+  var glossIndex = null;
+  var glossRe = null;
+  function esc(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+  function buildGlossar() {
+    if (glossIndex) return;
+    glossIndex = { map: {}, entries: [] };
+    try {
+      var list = Array.isArray(window.GLOSSAR) ? window.GLOSSAR : [];
+      var forms = [];
+      list.forEach(function (e, ei) {
+        if (!e || typeof e.begriff !== "string" || !e.begriff.trim() || typeof e.erklaerung !== "string" || !e.erklaerung.trim()) return;
+        var idx = glossIndex.entries.length;
+        glossIndex.entries.push({ begriff: e.begriff.trim(), erklaerung: e.erklaerung.trim() });
+        var vs = [e.begriff].concat(Array.isArray(e.varianten) ? e.varianten : []);
+        vs.forEach(function (v) {
+          if (typeof v !== "string" || !v.trim()) return;
+          var k = v.trim().toLowerCase();
+          if (glossIndex.map[k] === undefined) { glossIndex.map[k] = idx; forms.push(v.trim()); }
+        });
+      });
+      if (forms.length) {
+        forms.sort(function (a, b) { return b.length - a.length; });
+        glossRe = new RegExp("(^|[^\\p{L}\\p{N}])(" + forms.map(esc).join("|") + ")(?![\\p{L}\\p{N}])", "giu");
+      }
+    } catch (err) { glossIndex = { map: {}, entries: [] }; glossRe = null; }
+  }
+  function setRich(node, text) {
+    node.textContent = "";
+    text = String(text == null ? "" : text);
+    buildGlossar();
+    if (!glossRe) { node.textContent = text; return node; }
+    var used = {}, last = 0, m;
+    glossRe.lastIndex = 0;
+    while ((m = glossRe.exec(text)) !== null) {
+      var idx = glossIndex.map[m[2].toLowerCase()];
+      if (idx === undefined || used[idx]) continue;
+      used[idx] = true;
+      var start = m.index + m[1].length;
+      if (start > last) node.appendChild(document.createTextNode(text.slice(last, start)));
+      node.appendChild(glossButton(m[2], idx));
+      last = start + m[2].length;
+    }
+    if (last < text.length) node.appendChild(document.createTextNode(text.slice(last)));
+    return node;
+  }
+  function glossButton(word, idx) {
+    /* span statt button: ein Inline-Element lässt die Zeilenhöhe unverändert, die Tap-Fläche wird per Padding vergrößert */
+    var b = document.createElement("span");
+    b.className = "gloss";
+    b.textContent = word;
+    b.setAttribute("role", "button");
+    b.setAttribute("tabindex", "0");
+    b.setAttribute("aria-haspopup", "dialog");
+    b.setAttribute("aria-label", word + ", Erklärung öffnen");
+    b.addEventListener("click", function () { openGloss(idx, b); });
+    b.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" || ev.key === " " || ev.key === "Spacebar") { ev.preventDefault(); openGloss(idx, b); }
+    });
+    return b;
+  }
+  var glossOpen = null;
+  function closeGloss(noFocus) {
+    if (!glossOpen) return;
+    var g = glossOpen; glossOpen = null;
+    document.removeEventListener("keydown", g.onKey, true);
+    if (g.root.parentNode) g.root.parentNode.removeChild(g.root);
+    if (!noFocus && g.opener && document.body.contains(g.opener)) { try { g.opener.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function openGloss(idx, opener) {
+    closeGloss(true);
+    var e = glossIndex.entries[idx];
+    var close = el("button", { class: "gloss-close", type: "button", "aria-label": "Schließen", text: "✕", onclick: function () { closeGloss(); } });
+    var sheet = el("div", { class: "gloss-sheet", role: "dialog", "aria-modal": "true", "aria-labelledby": "gloss-t" }, [
+      el("div", { class: "gloss-head" }, [el("h2", { id: "gloss-t", text: e.begriff }), close]),
+      el("p", { class: "gloss-text", text: e.erklaerung })
+    ]);
+    var root = el("div", { class: "gloss-root" }, [
+      el("div", { class: "gloss-backdrop", onclick: function () { closeGloss(); } }),
+      sheet
+    ]);
+    function onKey(ev) {
+      if (ev.key === "Escape" || ev.key === "Esc") { ev.preventDefault(); ev.stopPropagation(); closeGloss(); }
+      else if (ev.key === "Tab") { ev.preventDefault(); close.focus(); }
+    }
+    document.addEventListener("keydown", onKey, true);
+    document.body.appendChild(root);
+    glossOpen = { root: root, onKey: onKey, opener: opener };
+    try { close.focus({ preventScroll: true }); } catch (err) { close.focus(); }
   }
 
   var STORE_KEY = "rechtsquest_v1";
@@ -402,7 +498,6 @@
       el("button", { class: "btn ghost", type: "button", text: "← Übersicht", onclick: function () { renderAuswahl(); focusTop(); } })
     ]));
     app.appendChild(el("h1", { text: t.name }));
-    app.appendChild(standardHinweis());
     app.appendChild(el("img", { class: "quest-img", src: t.bild, alt: t.alt, width: "1280", height: "720" }));
     app.appendChild(el("p", { class: "muted", text: "Stufe 1 bis 3 zeigt, wie anspruchsvoll ein Fall ist." }));
     var list = el("div", { class: "list" });
@@ -471,7 +566,9 @@
       var st = itemState(fall.id);
       var done = !!st.done;
       var art = isBaustein(fall) ? "Ergänzung" : "Fall";
-      list.appendChild(el("div", { class: "card fortschritt-card" }, [
+      list.appendChild(el("button", { class: "card fortschritt-card", type: "button",
+        "aria-label": art + ": " + fall.titel + ", " + (done ? "geschafft" : "offen") + ". Öffnen.",
+        onclick: function () { openFall(fall); } }, [
         el("div", { class: "cardhead" }, [
           el("span", { class: "tag recht", text: art }),
           el("span", { class: "status " + (done ? "done" : "neu"), text: done ? "✓ geschafft" : "offen" })
@@ -581,7 +678,7 @@
           (hs.optionen || []).forEach(function (o) {
             if (o.richtig && o.feedback) hf = o.feedback;
           });
-          if (hf) hist.appendChild(el("p", { class: "muted", style: "margin:0 0 8px", text: hf }));
+          if (hf) hist.appendChild(setRich(el("p", { class: "muted", style: "margin:0 0 8px" }), hf));
         }
         svKids.push(hist);
       }
@@ -642,7 +739,7 @@
       if (s.theorie) {
         theoryWrap.appendChild(el("div", { class: "theorie" }, [
           el("h3", { text: "Theorie" }),
-          el("p", { style: "margin:0", text: s.theorie })
+          setRich(el("p", { style: "margin:0" }), s.theorie)
         ]));
       }
       if (s.wiederholung) {
@@ -711,7 +808,7 @@
           if (cnt) cnt.textContent = headerXpLabel();
           setMainDisabled(true);
           feedback.className = "feedback ok";
-          feedback.textContent = "✓ " + (opt.feedback || "Richtig!") + " (+" + gained + " XP)";
+          setRich(feedback, "✓ " + (opt.feedback || "Richtig!") + " (+" + gained + " XP)");
           if (hintBtn) hintBtn.hidden = true;
           revealNext();
         } else {
@@ -719,7 +816,7 @@
           b.disabled = true;
           b.insertBefore(el("span", { class: "mark", "aria-hidden": "true", text: "↺" }), b.firstChild);
           feedback.className = "feedback warn";
-          feedback.textContent = "↺ " + (opt.feedback || "Noch nicht ganz.") + " Versuch es nochmal (dann gibt es die halben XP).";
+          setRich(feedback, "↺ " + (opt.feedback || "Noch nicht ganz.") + " Versuch es nochmal (dann gibt es die halben XP).");
           if (!reviewDone || !s.wiederholung) showTheoryThenReview();
         }
       });
@@ -859,7 +956,7 @@
       badge ? el("p", {}, [el("strong", { text: "Abzeichen: " + badge.name })]) : null,
       el("div", { class: "xpgain", text: "+" + run.xp + " XP" }),
       el("div", { class: "panel" }, [
-        el("p", { text: q.abschluss }),
+        setRich(el("p"), q.abschluss),
         (quellen || stand) ? el("p", { class: "sources", style: "margin:0", text: (quellen + stand).trim() }) : null
       ]),
       kurz ? el("div", { class: "actions finish-nav" }, [

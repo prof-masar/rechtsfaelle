@@ -6,7 +6,30 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; font-src 'none'; form-action 'none'">
 <title>Rechts-Quest</title>
-<link rel="stylesheet" href="style.css?v=2026120309">
+<link rel="stylesheet" href="style.css?v=2026120310">
+<script>
+/* Versionsabgleich: lädt stand.js immer frisch (kein Cache) und lädt die Seite einmal neu, wenn eine neuere Fassung online ist.
+   Greift beim Öffnen und beim Zurückkehren in die App. Nur eine Datei vom eigenen Server, kein Tracking. */
+(function () {
+  var BUILD = "2026120310";
+  function check() {
+    var s = document.createElement("script");
+    s.src = "stand.js?t=" + Date.now();
+    s.onload = function () {
+      var latest = window.QUEST_STAND;
+      if (s.parentNode) s.parentNode.removeChild(s);
+      if (!latest || latest === BUILD) return;
+      try { if (sessionStorage.getItem("quest_reload") === latest) return; sessionStorage.setItem("quest_reload", latest); } catch (e) {}
+      location.replace(location.pathname + "?b=" + encodeURIComponent(latest));
+    };
+    s.onerror = function () { if (s.parentNode) s.parentNode.removeChild(s); };
+    document.head.appendChild(s);
+  }
+  window.addEventListener("pageshow", function (e) { if (e.persisted) check(); });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) check(); });
+  check();
+})();
+</script>
 </head>
 <body>
 <main id="app" class="app" tabindex="-1">
@@ -27,7 +50,8 @@
 <script src="fall13.js"></script>
 <script src="fall14.js"></script>
 <script src="baustein_21.js"></script>
-<script src="kurzfaelle.js?v=2026120309"></script>
-<script src="app.js?v=2026120309"></script>
+<script src="kurzfaelle.js?v=2026120310"></script>
+<script src="glossar.js?v=2026120310"></script>
+<script src="app.js?v=2026120310"></script>
 </body>
 </html>
