@@ -143,12 +143,11 @@ try:
             pg.locator("button.card[aria-label^='Kapitel 8:']").click()
             pg.locator("button.card:has-text('Eine Runde auf dem Moped')").click()
             pg.wait_for_timeout(400)
-            img = pg.locator("#app img.quest-img")
-            assert img.count() >= 1, "rq-8.15 ohne Fallbild"
+            img = pg.locator("#app img.quest-img-step")
+            assert img.count() == 1, "rq-8.15 ohne Fallbild"
             src = img.first.get_attribute("src") or ""
             assert "bilder/faelle/rq-8.15" in src, src
-            box = pg.locator(".quest-img-box").first
-            assert box.count() == 1
+            box = img.first
             assert pg.evaluate("el => el.complete && el.naturalWidth > 0", img.first.element_handle())
             ratio = pg.evaluate("el => el.getBoundingClientRect().width / el.getBoundingClientRect().height", box.element_handle())
             assert 1.6 < ratio < 1.9, ratio
@@ -156,12 +155,15 @@ try:
             print("Fallbild rq-8.15 ok", src)
             pg.goto(URL)
             pg.wait_for_timeout(400)
-            pg.locator("button.card[aria-label^='Kapitel 1:']").click()
-            pg.wait_for_timeout(200)
-            pg.locator("button.card").first.click()
-            pg.wait_for_timeout(300)
-            src1 = pg.locator("#app img.quest-img").first.get_attribute("src") or ""
-            assert "kapitel_01" in src1, src1
+            # Fall ohne eigenes Bild (Kapitel 14 noch nicht bebildert oder Kapitel mit Lücke): Kapitelbild
+            nobild = pg.evaluate("(() => { const f = window.KURZFAELLE.find(f => !f.bild); return f ? [f.thema_nr, f.titel] : null; })()")
+            if nobild:
+                pg.locator("button.card[aria-label^='Kapitel %d:']" % nobild[0]).click()
+                pg.wait_for_timeout(200)
+                pg.locator("button.card:has-text(%s)" % json.dumps(nobild[1], ensure_ascii=False)).first.click()
+                pg.wait_for_timeout(300)
+                src1 = pg.locator("#app img").first.get_attribute("src") or ""
+                assert "kapitel_%02d" % nobild[0] in src1, src1
             print("Kapitelbild-Fallback ok", src1)
             ctx.close()
 

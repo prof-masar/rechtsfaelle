@@ -128,7 +128,7 @@
       list.forEach(function (e, ei) {
         if (!e || typeof e.begriff !== "string" || !e.begriff.trim() || typeof e.erklaerung !== "string" || !e.erklaerung.trim()) return;
         var idx = glossIndex.entries.length;
-        glossIndex.entries.push({ begriff: e.begriff.trim(), erklaerung: e.erklaerung.trim() });
+        glossIndex.entries.push({ begriff: e.begriff.trim(), erklaerung: e.erklaerung.trim(), ausser: Array.isArray(e.ausser_klassen) ? e.ausser_klassen : [] });
         var vs = [e.begriff].concat(Array.isArray(e.varianten) ? e.varianten : []);
         vs.forEach(function (v) {
           if (typeof v !== "string" || !v.trim()) return;
@@ -155,6 +155,8 @@
     while ((m = glossRe.exec(text)) !== null) {
       var idx = glossIndex.map[m[2].toLowerCase()];
       if (idx === undefined || used[idx]) continue;
+      /* Begriff gilt in diesem Rechtsgebiet nicht (ausser_klassen im Glossar): Wort bleibt ohne Markierung. */
+      if (q && q.klasse && glossIndex.entries[idx].ausser.indexOf(q.klasse) >= 0) continue;
       used[idx] = true;
       var start = m.index + m[1].length;
       if (start > last) node.appendChild(document.createTextNode(text.slice(last, start)));

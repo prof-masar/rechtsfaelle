@@ -136,6 +136,9 @@ window.GLOSSAR = [
  {
   "begriff": "Auskunft",
   "varianten": [],
+  "ausser_klassen": [
+   "Soziales, Gesundheit und Behörden"
+  ],
   "erklaerung": "Auskunft heißt hier: Man darf erfahren, welche persönlichen Daten gespeichert sind, und eine Kopie verlangen. Die Stelle muss in einer gesetzlichen Frist antworten."
  },
  {
@@ -378,6 +381,9 @@ window.GLOSSAR = [
  {
   "begriff": "Einwilligung",
   "varianten": [],
+  "ausser_klassen": [
+   "Recht im Internet"
+  ],
   "erklaerung": "Einwilligung heißt: Man stimmt einem sonst unzulässigen Eingriff zu, z. B. einer Behandlung oder einem Tattoo. Sie gilt nur, wenn man die Entscheidung verstehen kann."
  },
  {
@@ -402,6 +408,10 @@ window.GLOSSAR = [
   "varianten": [
    "Entgeltanspruch",
    "angemessenes Entgelt"
+  ],
+  "ausser_klassen": [
+   "Verträge und Haftung",
+   "Recht im Internet"
   ],
   "erklaerung": "Entgelt ist die Bezahlung für Arbeit, also Lohn oder Gehalt. Steht im Vertrag nichts zur Höhe und ist unbezahlt nicht vereinbart, gebührt angemessene Bezahlung."
  },
@@ -586,11 +596,18 @@ window.GLOSSAR = [
   "erklaerung": "Der Gerichtsstand ist der Ort, an dem man klagen darf oder muss. Bei Verbraucherverträgen darf ein Unternehmen diesen Ort nicht einfach einseitig festlegen."
  },
  {
+  "begriff": "geringfügiger Mangel",
+  "varianten": [
+   "geringfügigen Mangel",
+   "nicht nur geringfügig"
+  ],
+  "erklaerung": "Ein geringfügiger Mangel ist ein kleiner Fehler, der die Sache kaum beeinträchtigt. Zuerst kann man Verbesserung oder Austausch verlangen. Klappt das nicht, gibt es bei einem geringfügigen Mangel nur Preisminderung, aber keine Vertragsauflösung (§ 932 Abs 4 ABGB, § 12 Abs 5 VGG). Ist unklar, ob der Mangel geringfügig ist, geht das beim Verbraucherkauf zulasten des Unternehmers."
+ },
+ {
   "begriff": "Geringfügigkeitsgrenze",
   "varianten": [
-   "geringfügig",
-   "geringfügigem",
-   "geringfügiges"
+   "geringfügigem Entgelt",
+   "jobbt nur geringfügig"
   ],
   "erklaerung": "Die Geringfügigkeitsgrenze ist der gesetzliche Verdienst, bis zu dem ein Job als geringfügig gilt. Dann ist man meist unfallversichert, aber nicht voll versichert."
  },
@@ -741,6 +758,9 @@ window.GLOSSAR = [
  {
   "begriff": "Irrtum",
   "varianten": [],
+  "ausser_klassen": [
+   "Strafrecht"
+  ],
   "erklaerung": "Ein beachtlicher Irrtum liegt vor, wenn man sich über den Inhalt eines Geschäfts oder wichtige Umstände täuscht. Unter Bedingungen kann man den Vertrag dann lösen."
  },
  {
@@ -1097,7 +1117,6 @@ window.GLOSSAR = [
   "begriff": "Pflichtteil",
   "varianten": [
    "pflichtteilsberechtigt",
-   "Pflichtteilsberechtigt",
    "Pflichtteilsberechtigter"
   ],
   "erklaerung": "Der Pflichtteil ist der gesetzliche Mindestanteil am Nachlass für enge Angehörige, z. B. Kinder und Ehepartner. Ein Testament kann ihn grundsätzlich nicht streichen."
@@ -1179,6 +1198,9 @@ window.GLOSSAR = [
   "varianten": [
    "Rücktrittsrecht",
    "Rücktrittserklärung"
+  ],
+  "ausser_klassen": [
+   "Familie, Ehe und Kinder"
   ],
   "erklaerung": "Rücktritt heißt, sich von einem schon geschlossenen Vertrag wieder zu lösen. Beim Online-Kauf dürfen Verbraucher das meist ohne Angabe von Gründen."
  },
