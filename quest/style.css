@@ -425,3 +425,16 @@ footer { margin-top: 24px; text-align: center; }
 }
 .gloss-text { margin: 0; font-size: 1.06rem; line-height: 1.5; white-space: pre-line; }
 @keyframes gloss-up { from { transform: translateY(24px); opacity: .6; } to { transform: none; opacity: 1; } }
+
+/* Langfälle: Frage ohne Figur-Blase, gleiche Hierarchie wie die Fallschilderung */
+.frage {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin: 0 0 14px;
+  font-size: 1.06rem;
+  line-height: 1.45;
+  box-shadow: var(--shadow);
+}
+.finish-refl { margin: 0 0 10px; }
+.finish-refl .btn.ghost { min-height: 44px; }

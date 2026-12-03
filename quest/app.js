@@ -393,7 +393,11 @@
   function playHeader() {
     var step = run ? run.step : -1;
     var head = el("div", { class: "playhead" }, [
-      el("button", { class: "btn ghost", type: "button", text: isKurzfall(q) ? "← Kapitel" : "← Übersicht", onclick: function () { if (isKurzfall(q)) renderKapitel(q.thema_nr); else renderAuswahl(); focusTop(); } }),
+      el("button", { class: "btn ghost", type: "button", text: isKurzfall(q) ? "← Kapitel" : "← Übersicht", onclick: function () {
+        if (openedFromFortschritt()) { renderFortschritt(); focusTop(); }
+        else if (isKurzfall(q)) { renderKapitel(q.thema_nr); focusTop(); }
+        else { renderAuswahl(); focusTop(); }
+      } }),
       el("span", { class: "headright" }, [
         el("span", { class: "xpcount", id: "xpcount", "aria-label": isBaustein(q) ? "XP gesamt" : "XP in diesem Fall", text: headerXpLabel() }),
         el("span", { class: "tag recht", text: q.fach })
@@ -568,7 +572,7 @@
       var art = isBaustein(fall) ? "Ergänzung" : "Fall";
       list.appendChild(el("button", { class: "card fortschritt-card", type: "button",
         "aria-label": art + ": " + fall.titel + ", " + (done ? "geschafft" : "offen") + ". Öffnen.",
-        onclick: function () { openFall(fall); } }, [
+        onclick: function () { openFall(fall, "fortschritt"); } }, [
         el("div", { class: "cardhead" }, [
           el("span", { class: "tag recht", text: art }),
           el("span", { class: "status " + (done ? "done" : "neu"), text: done ? "✓ geschafft" : "offen" })
@@ -612,9 +616,31 @@
     ]));
   }
 
-  function openFall(fall) {
+  function openedFromFortschritt() {
+    return !!(run && run.from === "fortschritt");
+  }
+  function goUebersicht() {
+    if (openedFromFortschritt()) renderFortschritt();
+    else renderAuswahl();
+    focusTop();
+  }
+  function langListe() {
+    return faelle.concat(bausteine);
+  }
+  function nextLangfall() {
+    var list = langListe(), pos = -1, i, ni, cand;
+    for (i = 0; i < list.length; i++) if (list[i].id === q.id) { pos = i; break; }
+    if (pos < 0) return null;
+    for (ni = 1; ni <= list.length; ni++) {
+      cand = list[(pos + ni) % list.length];
+      if (cand.id !== q.id && !itemState(cand.id).done) return cand;
+    }
+    return null;
+  }
+
+  function openFall(fall, from) {
     q = fall;
-    run = { step: -1, xp: 0, stepXp: stepXpList(q), view: "start" };
+    run = { step: -1, xp: 0, stepXp: stepXpList(q), view: "start", from: from || null };
     renderStart();
     focusTop();
   }
@@ -633,14 +659,22 @@
         q.hauptnormen && q.hauptnormen.length ? "Hauptnormen: " + q.hauptnormen.join(", ") : null
       ]));
     }
-    if (q.vorab_hinweis && q.vorab_hinweis !== STANDARD_HINWEIS) {
+    if (isKurzfall(q) && q.vorab_hinweis && q.vorab_hinweis !== STANDARD_HINWEIS) {
       app.appendChild(el("div", { class: "notice", role: "note" }, [
         el("p", { style: "margin:0", text: q.vorab_hinweis })
       ]));
     }
-    var startImg = sceneImage("start");
-    if (startImg) app.appendChild(startImg);
-    app.appendChild(figureBlock(q.einleitung));
+    if (isKurzfall(q)) {
+      var startImg = sceneImage("start");
+      if (startImg) app.appendChild(startImg);
+      app.appendChild(figureBlock(q.einleitung));
+    } else if (q.einleitung) {
+      /* Langfälle und Ergänzung: gleiche Fallansicht wie die Kurzfälle, ohne Bild und ohne Figur-Blase */
+      app.appendChild(el("details", { class: "sachverhalt", open: true }, [
+        el("summary", { text: "Fallschilderung" }),
+        el("p", { style: "margin:8px 0 0", text: q.einleitung })
+      ]));
+    }
     app.appendChild(el("button", { class: "btn block", type: "button", text: "Los geht's →", onclick: function () {
       run.step = 0;
       run.view = "step";
@@ -657,7 +691,7 @@
     run.view = "step";
     playHeader().forEach(function (n) { app.appendChild(n); });
     if (s.abschnitt) app.appendChild(el("p", { class: "abschnitt", text: s.abschnitt }));
-    if (isFirstVerhandlung(run.step)) {
+    if (isKurzfall(q) && isFirstVerhandlung(run.step)) {
       var vImg = sceneImage("verfahren") || sceneImage("verhandlung");
       if (vImg) app.appendChild(vImg);
     }
@@ -684,7 +718,9 @@
       }
       app.appendChild(el("details", { class: "sachverhalt", open: true }, svKids));
     }
-    var frageBlock = figureBlock(s.text);
+    var frageBlock = isKurzfall(q)
+      ? figureBlock(s.text)
+      : el("div", { class: "frage fade" }, [el("p", { style: "margin:0", text: s.text })]);
     frageBlock.id = "ausgangsfrage";
     app.appendChild(frageBlock);
 
@@ -883,7 +919,6 @@
 
     app.appendChild(el("section", { class: "fade", "aria-labelledby": "urt-h" }, [
       el("h2", { id: "urt-h", text: "Urteil" }),
-      sceneImage("urteil"),
       el("div", { class: "panel urteil" }, [
         u.spruch ? el("p", { class: "spruch", text: u.spruch }) : null,
         u.strafe ? el("p", { class: "strafe", text: u.strafe }) : null,
@@ -894,7 +929,7 @@
         var buttons = [];
         var b21 = bausteinForFall(q);
         if (b21) {
-          buttons.push(el("button", { class: "btn secondary block", type: "button", text: "Was wäre, wenn …?", onclick: function () { openFall(b21); } }));
+          buttons.push(el("button", { class: "btn secondary block", type: "button", text: "Was wäre, wenn …?", onclick: function () { openFall(b21, run.from); } }));
         }
         buttons.push(el("button", { class: "btn block", type: "button", text: "Weiter zum Abschluss →", onclick: function () { renderAbschluss(); focusTop(); } }));
         return buttons;
@@ -918,7 +953,6 @@
     var titel = "Ergebnis" + (e.art ? ": " + e.art : "");
     app.appendChild(el("section", { class: "fade", "aria-labelledby": "erg-h" }, [
       el("h2", { id: "erg-h", class: "ergebnis-titel", text: titel }),
-      sceneImage("ergebnis") || sceneImage("urteil"),
       el("div", { class: "panel urteil" }, [
         e.inhalt ? el("p", { class: "ergebnis-inhalt", text: e.inhalt }) : null,
         reasons
@@ -937,13 +971,20 @@
     var hasRefl = q.reflexion && q.reflexion.optional;
 
     if (run && q) recordProgress(q, run.xp);
-    var kurz = isKurzfall(q), nextKurz = null;
+    var kurz = isKurzfall(q), nextFall = null;
     if (kurz) {
       var imK = kurzImKapitel(q.thema_nr), pos = imK.indexOf(q);
       for (var ni = 1; ni <= imK.length; ni++) {
         var cand = imK[(pos + ni) % imK.length];
-        if (cand !== q && !itemState(cand.id).done) { nextKurz = cand; break; }
+        if (cand !== q && !itemState(cand.id).done) { nextFall = cand; break; }
       }
+    } else {
+      nextFall = nextLangfall();
+    }
+    var leftLabel = kurz ? "Zum Kapitel" : "← Übersicht";
+    function goLeft() {
+      if (kurz) { renderKapitel(q.thema_nr); focusTop(); }
+      else goUebersicht();
     }
     clear(app);
     setAppView();
@@ -959,12 +1000,12 @@
         setRich(el("p"), q.abschluss),
         (quellen || stand) ? el("p", { class: "sources", style: "margin:0", text: (quellen + stand).trim() }) : null
       ]),
-      kurz ? el("div", { class: "actions finish-nav" }, [
-        el("button", { class: nextKurz ? "btn secondary" : "btn", type: "button", text: "Zum Kapitel", onclick: function () { renderKapitel(q.thema_nr); focusTop(); } }),
-        nextKurz ? el("button", { class: "btn", type: "button", text: "Nächster Fall →", onclick: function () { openFall(nextKurz); } }) : null
-      ]) : el("div", { class: "actions" }, [
-        hasRefl ? el("button", { class: "btn", type: "button", text: "Zur Reflexion →", onclick: function () { renderReflexion(); focusTop(); } }) : null,
-        hasRefl ? el("button", { class: "btn secondary", type: "button", text: "Zur Übersicht", onclick: function () { renderAuswahl(); focusTop(); } }) : el("button", { class: "btn", type: "button", text: "Zur Übersicht", onclick: function () { renderAuswahl(); focusTop(); } })
+      hasRefl ? el("p", { class: "finish-refl" }, [
+        el("button", { class: "btn ghost", type: "button", text: "Zur Reflexion", onclick: function () { renderReflexion(); focusTop(); } })
+      ]) : null,
+      el("div", { class: "actions finish-nav" }, [
+        el("button", { class: nextFall ? "btn secondary" : "btn", type: "button", text: leftLabel, onclick: goLeft }),
+        nextFall ? el("button", { class: "btn", type: "button", text: "Nächster Fall →", onclick: function () { openFall(nextFall, run.from); } }) : null
       ])
     ]));
   }
@@ -982,8 +1023,8 @@
       el("p", { class: "muted", text: "Freiwillig, ohne Bewertung und ohne XP. Zum Diskutieren." }),
       list,
       el("div", { class: "actions" }, [
-        el("button", { class: "btn secondary", type: "button", text: "Überspringen", onclick: function () { renderAuswahl(); focusTop(); } }),
-        el("button", { class: "btn", type: "button", text: "Fertig", onclick: function () { renderAuswahl(); focusTop(); } })
+        el("button", { class: "btn secondary", type: "button", text: "Überspringen", onclick: goUebersicht }),
+        el("button", { class: "btn", type: "button", text: "Fertig", onclick: goUebersicht })
       ])
     ]));
   }
