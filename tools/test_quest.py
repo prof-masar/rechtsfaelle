@@ -192,7 +192,7 @@ try:
                     totst += 1
                     if pg.locator("button:visible:has-text('Zum Abschluss')").count():
                         break
-                    pg.locator("button:visible:has-text('Weiter')").first.click()
+                    pg.locator("button.btn:visible:has-text('Weiter →')").first.click()
                 else:
                     raise AssertionError("mehr als 3 Schritte")
                 pg.locator("button:has-text('Zum Abschluss')").first.click()

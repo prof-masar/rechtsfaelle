@@ -1,1 +1,1 @@
-window.QUEST_STAND = "2026120324";
+window.QUEST_STAND = "2026120325";

@@ -51,6 +51,14 @@ for f in d["faelle"]:
     if o.get("bild"):   # altes Fallbild bleibt als Fallback (Schritt -> Fall -> altes Bild -> Kapitel)
         rec["bild"] = o["bild"]
         if o.get("bild_alt"): rec["bild_alt"] = o["bild_alt"]
+    elif len(f["schritte"]) == 1 and os.path.exists(os.path.join(fdir, "%s.webp" % f["id"])):   # Zusatzbild fuer unveraenderte Kurzfaelle
+        rec["bild"] = "bilder/faelle/%s.webp" % f["id"]
+        _alt = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "zusatzbilder_alt.json")))
+        rec["bild_alt"] = (f["schritte"][0].get("bild_beschreibung") or _alt.get(f["id"], "")).strip()
+        if not rec["bild_alt"]: del rec["bild_alt"]
+    if rec.get("bild") and not rec.get("bild_alt"):
+        _a = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "zusatzbilder_alt.json"))).get(f["id"])
+        if _a: rec["bild_alt"] = _a
     assert rec["belohnung"]["xp"] == o.get("belohnung", {}).get("xp", rec["belohnung"]["xp"]), f["id"]
     out.append(rec); ncase += 1; nstep += len(steps)
 js = head + "window.KURZFAELLE = " + json.dumps(out, ensure_ascii=False, separators=(",", ":")) + ";\n"
