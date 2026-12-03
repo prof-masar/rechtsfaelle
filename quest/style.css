@@ -463,3 +463,14 @@ footer { margin-top: 24px; text-align: center; }
 
 .quest-img.quest-img-step { background: #efe3cf; }
 .notice.zusatz { margin: 0 0 12px; }
+
+/* Eine Justizia-Zeile, eine Blase: Fallschilderung und Frage darin */
+.bubble .sachverhalt.in-bubble {
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+}
+.bubble .step-frage { font-size: 1.06rem; line-height: 1.45; }
+.bubble .step-frage strong { font-weight: 700; }

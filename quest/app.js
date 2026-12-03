@@ -443,18 +443,56 @@
     return !!(q && q.schritte && q.schritte.length === 1);
   }
 
-  function figureBlock(text) {
+  function justiziaWho() {
     var f = q.figur || {};
-    var rolle = (typeof f.rolle === "string" && f.rolle.trim()) ? f.rolle.trim() : "";
-    return el("div", { class: "figure fade" }, [
-      el("div", { class: "figwho" }, [
-        el("div", { class: "avatar", "aria-hidden": "true", style: "background:" + safeColor(f.farbe), text: f.emoji || "⚖️" }),
-        (f.name || rolle) ? el("div", { class: "figtext" }, [
-          f.name ? el("div", { class: "figname", text: f.name }) : null,
-          rolle ? el("div", { class: "figrolle", text: rolle }) : null
-        ]) : null
-      ]),
-      el("div", { class: "bubble" }, [el("p", { style: "margin:0", text: text })])
+    var name = f.name || "Justizia";
+    var rolle = (typeof f.rolle === "string" && f.rolle.trim()) ? f.rolle.trim() : "Rechtsberatung";
+    return el("div", { class: "figwho" }, [
+      el("div", { class: "avatar", "aria-hidden": "true", style: "background:" + safeColor(f.farbe), text: f.emoji || "⚖️" }),
+      el("div", { class: "figtext" }, [
+        el("div", { class: "figname", text: name }),
+        el("div", { class: "figrolle", text: rolle })
+      ])
+    ]);
+  }
+  function caseSpeech() {
+    var s = q.schritte[run.step];
+    var bubbleKids = [];
+    if (!isSingleStep() && q.einleitung) {
+      var svKids = [
+        el("summary", { text: "Fallschilderung" }),
+        setRich(el("p", { style: "margin:8px 0 0" }), q.einleitung)
+      ];
+      if (run.step > 0) {
+        var hist = el("div", { class: "verlauf" }, [
+          el("p", { class: "muted small", style: "margin:10px 0 6px", text: "Bisher im Fall" })
+        ]);
+        for (var hi = 0; hi < run.step; hi++) {
+          var hs = q.schritte[hi];
+          hist.appendChild(el("p", { style: "margin:0 0 4px", text: "Schritt " + (hi + 1) + ": " + (hs.text || "") }));
+          var hf = null;
+          (hs.optionen || []).forEach(function (o) {
+            if (o.richtig && o.feedback) hf = o.feedback;
+          });
+          if (hf) hist.appendChild(setRich(el("p", { class: "muted", style: "margin:0 0 8px" }), hf));
+        }
+        svKids.push(hist);
+      }
+      bubbleKids.push(el("details", { class: "sachverhalt in-bubble", open: run.step === 0 }, svKids));
+    } else if (q.einleitung) {
+      bubbleKids.push(setRich(el("p", { class: "sach-text", style: "margin:0" }), q.einleitung));
+    }
+    if (s.zusatz) {
+      bubbleKids.push(setRich(el("p", { class: "zusatz-text", style: "margin:12px 0 0" }), "Neu im Fall: " + s.zusatz));
+    }
+    var frage = el("p", { class: "step-frage", style: bubbleKids.length ? "margin:1em 0 0" : "margin:0" });
+    var strong = el("strong");
+    setRich(strong, s.text);
+    frage.appendChild(strong);
+    bubbleKids.push(frage);
+    return el("div", { class: "figure fade", id: "ausgangsfrage" }, [
+      justiziaWho(),
+      el("div", { class: "bubble" }, bubbleKids)
     ]);
   }
 
@@ -741,41 +779,7 @@
     if (!isSingleStep()) {
       app.appendChild(el("p", { class: "muted small", style: "margin:0 0 6px", text: "Schritt " + (run.step + 1) + " von " + q.schritte.length }));
     }
-    if (q.einleitung) {
-      if (isSingleStep() && isKurzfall(q)) {
-        app.appendChild(figureBlock(q.einleitung));
-      } else {
-        var svKids = [
-          el("summary", { text: "Fallschilderung" }),
-          el("p", { style: "margin:8px 0 0", text: q.einleitung })
-        ];
-        if (run.step > 0) {
-          var hist = el("div", { class: "verlauf" }, [
-            el("p", { class: "muted small", style: "margin:10px 0 6px", text: "Bisher im Fall" })
-          ]);
-          for (var hi = 0; hi < run.step; hi++) {
-            var hs = q.schritte[hi];
-            hist.appendChild(el("p", { style: "margin:0 0 4px", text: "Schritt " + (hi + 1) + ": " + (hs.text || "") }));
-            var hf = null;
-            (hs.optionen || []).forEach(function (o) {
-              if (o.richtig && o.feedback) hf = o.feedback;
-            });
-            if (hf) hist.appendChild(setRich(el("p", { class: "muted", style: "margin:0 0 8px" }), hf));
-          }
-          svKids.push(hist);
-        }
-        app.appendChild(el("details", { class: "sachverhalt", open: run.step === 0 }, svKids));
-      }
-    }
-    if (s.zusatz) {
-      app.appendChild(el("div", { class: "notice zusatz", role: "note" }, [
-        el("p", { style: "margin:0" }, [el("strong", { text: "Neu im Fall: " }), s.zusatz])
-      ]));
-    }
-    var frageBlock = isKurzfall(q)
-      ? figureBlock(s.text)
-      : el("div", { class: "frage fade" }, [el("p", { style: "margin:0", text: s.text })]);
-    frageBlock.id = "ausgangsfrage";
+    var frageBlock = caseSpeech();
     app.appendChild(frageBlock);
 
     var feedback = el("div", { class: "feedback", role: "status", "aria-live": "polite" });
