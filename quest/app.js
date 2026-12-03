@@ -351,7 +351,7 @@
       el("span", { class: "chip-dot", "aria-hidden": "true", text: "·" }),
       el("span", { text: "🏅 Orden " + ordenGot + "/" + ordenMax })
     ]));
-    app.appendChild(el("p", { class: "muted", text: "Wähle einen Lernfall. Es gilt österreichisches Recht." }));
+    app.appendChild(el("p", { class: "muted", text: "Wähle einen Lernfall." }));
     if (!faelle.length) app.appendChild(el("p", { class: "note", text: "Keine Fälle gefunden." }));
     if (kurzfaelle.length && kurzThemen.length) {
       var kd = 0;
@@ -404,7 +404,7 @@
     app.appendChild(el("h1", { text: t.name }));
     app.appendChild(standardHinweis());
     app.appendChild(el("img", { class: "quest-img", src: t.bild, alt: t.alt, width: "1280", height: "720" }));
-    app.appendChild(el("p", { class: "muted", text: "Stufe 1 bis 3 zeigt, wie anspruchsvoll ein Fall ist. Es gilt österreichisches Recht." }));
+    app.appendChild(el("p", { class: "muted", text: "Stufe 1 bis 3 zeigt, wie anspruchsvoll ein Fall ist." }));
     var list = el("div", { class: "list" });
     kurzImKapitel(nr).forEach(function (f) {
       var st = itemState(f.id);
