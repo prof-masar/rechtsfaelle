@@ -8,6 +8,10 @@
   var bausteine = (Array.isArray(window.BAUSTEINE) ? window.BAUSTEINE : []).filter(function (f) {
     return f && f.id && f.typ === "ergaenzungskarte" && Array.isArray(f.schritte) && f.schritte.length;
   });
+  var kurzThemen = Array.isArray(window.KURZ_THEMEN) ? window.KURZ_THEMEN : [];
+  var kurzfaelle = (Array.isArray(window.KURZFAELLE) ? window.KURZFAELLE : []).filter(function (f) {
+    return f && f.id && f.typ === "kurzfall" && Array.isArray(f.schritte) && f.schritte.length;
+  });
   var q = null;
   var app = document.getElementById("app");
 
@@ -154,6 +158,13 @@
     var title = LEVEL_TITLES[Math.min(level - 1, LEVEL_TITLES.length - 1)];
     return { level: level, title: title, inLevel: xp % XP_PER_LEVEL, xp: xp };
   }
+  function isKurzfall(fall) {
+    fall = fall || q;
+    return !!(fall && fall.typ === "kurzfall");
+  }
+  function kurzImKapitel(nr) {
+    return kurzfaelle.filter(function (f) { return f.thema_nr === nr; });
+  }
   function allOrdenItems() {
     return faelle.concat(bausteine);
   }
@@ -243,8 +254,16 @@
     }
   };
   function caseImages() { return (q && BILDER[q.id]) || {}; }
+  function kapitelBild(nr) {
+    for (var i = 0; i < kurzThemen.length; i++) if (kurzThemen[i].nr === nr) return kurzThemen[i];
+    return null;
+  }
   function sceneImage(key) {
     var b = caseImages()[key];
+    if (!b && isKurzfall(q) && key === "start") {
+      var k = kapitelBild(q.thema_nr);
+      if (k) b = { src: k.bild, alt: k.alt };
+    }
     if (!b) return null;
     return el("img", { class: b.cls || "quest-img", src: b.src, alt: b.alt, loading: "lazy", width: "1280", height: b.cls && b.cls.indexOf("strip") >= 0 ? "427" : "720" });
   }
@@ -272,7 +291,7 @@
   function playHeader() {
     var step = run ? run.step : -1;
     var head = el("div", { class: "playhead" }, [
-      el("button", { class: "btn ghost", type: "button", text: "← Übersicht", onclick: function () { renderAuswahl(); focusTop(); } }),
+      el("button", { class: "btn ghost", type: "button", text: isKurzfall(q) ? "← Kapitel" : "← Übersicht", onclick: function () { if (isKurzfall(q)) renderKapitel(q.thema_nr); else renderAuswahl(); focusTop(); } }),
       el("span", { class: "headright" }, [
         el("span", { class: "xpcount", id: "xpcount", "aria-label": isBaustein(q) ? "XP gesamt" : "XP in diesem Fall", text: headerXpLabel() }),
         el("span", { class: "tag recht", text: q.fach })
@@ -327,6 +346,16 @@
     ]));
     app.appendChild(el("p", { class: "muted", text: "Wähle einen Lernfall. Es gilt österreichisches Recht." }));
     if (!faelle.length) app.appendChild(el("p", { class: "note", text: "Keine Fälle gefunden." }));
+    if (kurzfaelle.length && kurzThemen.length) {
+      var kd = 0;
+      kurzfaelle.forEach(function (f) { if (itemState(f.id).done) kd++; });
+      var kl = el("div", { class: "list" });
+      kurzThemen.forEach(function (t) { kl.appendChild(kapitelKarte(t)); });
+      app.appendChild(el("section", { class: "gebiet", "aria-labelledby": "kap-h" }, [
+        el("h2", { class: "gebiet-titel", id: "kap-h", text: "Kurzfälle nach Kapiteln (" + kurzfaelle.length + " Fälle, " + kd + " geschafft)" }),
+        kl
+      ]));
+    }
     var namen = GEBIETE.slice();
     faelle.forEach(function (f) { var g = gebietVon(f); if (namen.indexOf(g) === -1) namen.push(g); });
     namen.forEach(function (name, gi) {
@@ -340,6 +369,51 @@
         list
       ]));
     });
+  }
+
+  function kapitelKarte(t) {
+    var fs = kurzImKapitel(t.nr), done = 0;
+    fs.forEach(function (f) { if (itemState(f.id).done) done++; });
+    return el("button", { class: "card fade", type: "button", onclick: function () { renderKapitel(t.nr); focusTop(); },
+      "aria-label": "Kapitel " + t.nr + ": " + t.name + ", " + done + " von " + fs.length + " geschafft" }, [
+      el("img", { class: "card-img", src: t.bild, alt: "", "aria-hidden": "true", loading: "lazy", width: "1280", height: "720" }),
+      el("div", { class: "cardhead" }, [
+        el("span", { class: "tag recht", text: "Kapitel " + t.nr })
+      ]),
+      el("div", { class: "cardtitle", text: t.name }),
+      el("div", { class: "cardmeta" }, [el("span", { text: fs.length + " Fälle · " + done + " geschafft" })])
+    ]);
+  }
+
+  function renderKapitel(nr) {
+    var t = kapitelBild(nr);
+    if (!t) { renderAuswahl(); return; }
+    q = null; run = null;
+    clear(app);
+    setAppView();
+    app.appendChild(el("div", { class: "playhead" }, [
+      el("button", { class: "btn ghost", type: "button", text: "← Übersicht", onclick: function () { renderAuswahl(); focusTop(); } })
+    ]));
+    app.appendChild(el("h1", { text: t.name }));
+    app.appendChild(el("img", { class: "quest-img", src: t.bild, alt: t.alt, width: "1280", height: "720" }));
+    app.appendChild(el("p", { class: "muted", text: "Stufe 1 bis 3 zeigt, wie anspruchsvoll ein Fall ist. Es gilt österreichisches Recht." }));
+    var list = el("div", { class: "list" });
+    kurzImKapitel(nr).forEach(function (f) {
+      var st = itemState(f.id);
+      list.appendChild(el("button", { class: "card fade", type: "button", onclick: function () { openFall(f); },
+        "aria-label": f.kennung + " " + f.titel + ", Stufe " + f.stufe + (st.done ? ", geschafft" : "") }, [
+        el("div", { class: "cardhead" }, [
+          el("span", { class: "tag recht", text: f.kennung }),
+          el("span", { class: "muted small", text: "Stufe " + f.stufe })
+        ]),
+        el("div", { class: "cardtitle", text: f.titel }),
+        el("div", { class: "cardmeta" }, [
+          el("span", { text: f.belohnung.xp + " XP" }),
+          el("span", { text: st.done ? "✓ geschafft" : "offen" })
+        ])
+      ]));
+    });
+    app.appendChild(list);
   }
 
   function fallKarte(fall) {
@@ -491,11 +565,11 @@
     var hintBox = el("div", { class: "hint", hidden: true });
     var options = el("div", { class: "options", role: "group", "aria-label": "Antworten" });
     var theoryWrap = el("div", { hidden: true });
-    var nextLabel = run.step + 1 < q.schritte.length ? "Weiter →" : (isBaustein(q) ? "Zum Abschluss →" : (isZivilfall(q) ? "Zum Ergebnis →" : "Zum Urteil →"));
+    var nextLabel = run.step + 1 < q.schritte.length ? "Weiter →" : ((isBaustein(q) || isKurzfall(q)) ? "Zum Abschluss →" : (isZivilfall(q) ? "Zum Ergebnis →" : "Zum Urteil →"));
     function goNext() {
       run.step++;
       if (run.step < q.schritte.length) renderStep();
-      else if (isBaustein(q)) renderAbschluss();
+      else if (isBaustein(q) || isKurzfall(q)) renderAbschluss();
       else renderEndkarte();
       focusTop();
     }
@@ -736,6 +810,14 @@
     var hasRefl = q.reflexion && q.reflexion.optional;
 
     if (run && q) recordProgress(q, run.xp);
+    var kurz = isKurzfall(q), nextKurz = null;
+    if (kurz) {
+      var imK = kurzImKapitel(q.thema_nr), pos = imK.indexOf(q);
+      for (var ni = 1; ni <= imK.length; ni++) {
+        var cand = imK[(pos + ni) % imK.length];
+        if (cand !== q && !itemState(cand.id).done) { nextKurz = cand; break; }
+      }
+    }
     clear(app);
     setAppView();
     run.view = "abschluss";
@@ -750,7 +832,10 @@
         el("p", { text: q.abschluss }),
         (quellen || stand) ? el("p", { class: "sources", style: "margin:0", text: (quellen + stand).trim() }) : null
       ]),
-      el("div", { class: "actions" }, [
+      kurz ? el("div", { class: "actions" }, [
+        nextKurz ? el("button", { class: "btn", type: "button", text: "Nächster Fall →", onclick: function () { openFall(nextKurz); } }) : null,
+        el("button", { class: nextKurz ? "btn secondary" : "btn", type: "button", text: "Zum Kapitel", onclick: function () { renderKapitel(q.thema_nr); focusTop(); } })
+      ]) : el("div", { class: "actions" }, [
         hasRefl ? el("button", { class: "btn", type: "button", text: "Zur Reflexion →", onclick: function () { renderReflexion(); focusTop(); } }) : null,
         hasRefl ? el("button", { class: "btn secondary", type: "button", text: "Zur Übersicht", onclick: function () { renderAuswahl(); focusTop(); } }) : el("button", { class: "btn", type: "button", text: "Zur Übersicht", onclick: function () { renderAuswahl(); focusTop(); } })
       ])
