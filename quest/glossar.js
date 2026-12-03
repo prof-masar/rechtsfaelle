@@ -1,3 +1,1626 @@
-/* Glossar für Rechts-Quest. Format: window.GLOSSAR = [{ begriff: "Verordnung", varianten: ["Verordnungen"], erklaerung: "Kurzerklärung in einfachen Worten." }];
-   Leer = keine Markierung. */
-window.GLOSSAR = [];
+window.GLOSSAR = [
+ {
+  "begriff": "ABGB",
+  "varianten": [],
+  "erklaerung": "Das ABGB ist das zentrale Gesetz für das tägliche Zivilrecht in Österreich. Es gilt z. B. für Verträge, Familie, Eigentum, Erbrecht und Schadenersatz."
+ },
+ {
+  "begriff": "Abschöpfungsverfahren",
+  "varianten": [],
+  "erklaerung": "Im Abschöpfungsverfahren zahlt man in der Insolvenz eine Zeit lang einen festgelegten Teil des Einkommens. Danach können Restschulden erlassen werden."
+ },
+ {
+  "begriff": "Abstammung",
+  "varianten": [],
+  "erklaerung": "Abstammung heißt, wer rechtlich Mutter oder Vater eines Kindes ist. Davon hängen z. B. Sorgerecht, Unterhalt und Erbrecht ab."
+ },
+ {
+  "begriff": "Adoption",
+  "varianten": [
+   "adoptieren"
+  ],
+  "erklaerung": "Adoption heißt, ein Kind rechtlich als eigenes Kind anzunehmen. Das passiert nicht schon durch Zusammenleben, sondern nur, wenn es amtlich ausgesprochen wird."
+ },
+ {
+  "begriff": "AEUV",
+  "varianten": [],
+  "erklaerung": "Der AEUV ist ein wichtiger EU-Vertrag. Er regelt unter anderem den Binnenmarkt und das Recht, in einem anderen EU-Land zu arbeiten oder ein Unternehmen zu führen."
+ },
+ {
+  "begriff": "AGB",
+  "varianten": [],
+  "erklaerung": "AGB sind fertige Vertragstexte, die ein Unternehmen für viele Abschlüsse verwendet. Sind sie für Kundinnen und Kunden grob unfair, gelten sie nicht."
+ },
+ {
+  "begriff": "Agenda 2030",
+  "varianten": [
+   "Resolution 70/1",
+   "A/RES/70/1"
+  ],
+  "erklaerung": "Die Agenda 2030 ist ein UN-Programm für nachhaltige Entwicklung. Sie ist nur eine Empfehlung und gilt in Österreich nicht als Gesetz."
+ },
+ {
+  "begriff": "AK-Umlage",
+  "varianten": [],
+  "erklaerung": "Die AK-Umlage ist ein gesetzlicher Beitrag an die Arbeiterkammer. Sie wird meist vom Lohn einbehalten; ein eigener Beitritt ist nicht nötig."
+ },
+ {
+  "begriff": "AKG",
+  "varianten": [],
+  "erklaerung": "Das AKG ist das Gesetz über die Arbeiterkammern. Es regelt unter anderem die Mitgliedschaft und den Beitrag, die AK-Umlage."
+ },
+ {
+  "begriff": "AlVG",
+  "varianten": [],
+  "erklaerung": "Das AlVG regelt das Arbeitslosengeld. Es bestimmt, wer die Leistung bekommt und welche Versicherungszeiten vorher nötig sind."
+ },
+ {
+  "begriff": "AngG",
+  "varianten": [],
+  "erklaerung": "Das Angestelltengesetz gilt für Angestellte. Es enthält eigene Regeln zu Kündigung, Entlassung und Fristen."
+ },
+ {
+  "begriff": "Anspruch",
+  "varianten": [
+   "Ansprüche"
+  ],
+  "erklaerung": "Ein Anspruch ist das Recht, von jemand anderem etwas Bestimmtes zu verlangen, z. B. Geld. Ob er besteht, steht im Gesetz oder im Vertrag."
+ },
+ {
+  "begriff": "Anwaltspflicht",
+  "varianten": [],
+  "erklaerung": "Anwaltspflicht heißt: In manchen Verfahren darf man nicht allein auftreten, sondern braucht eine Anwältin oder einen Anwalt. Beim Bezirksgericht gilt das nicht immer."
+ },
+ {
+  "begriff": "Anwartschaft",
+  "varianten": [],
+  "erklaerung": "Anwartschaft ist die Versicherungszeit, die man für eine Leistung gesammelt haben muss, z. B. Arbeitslosengeld. Bei jüngeren Personen kann die nötige Zeit kürzer sein."
+ },
+ {
+  "begriff": "Anzeige",
+  "varianten": [],
+  "erklaerung": "Anzeige kann zweierlei bedeuten: die Meldung einer Demonstration an die Behörde oder die Meldung eines möglichen Straftatverdachts bei der Polizei."
+ },
+ {
+  "begriff": "Arbeiterkammer",
+  "varianten": [],
+  "erklaerung": "Die Arbeiterkammer vertritt gesetzlich die Interessen der Beschäftigten. Mitglied ist man von Gesetzes wegen, nicht erst durch einen freiwilligen Beitritt."
+ },
+ {
+  "begriff": "Arbeitnehmerfreizügigkeit",
+  "varianten": [],
+  "erklaerung": "Arbeitnehmerfreizügigkeit heißt: EU-Bürgerinnen und EU-Bürger dürfen in einem anderen EU-Land zu denselben Bedingungen arbeiten wie die dortigen Staatsangehörigen."
+ },
+ {
+  "begriff": "Arbeits- und Sozialgericht",
+  "varianten": [],
+  "erklaerung": "Dieses Gericht ist für Streitigkeiten aus dem Job und für viele Sozialleistungen zuständig. Solche Fälle gehören in der Regel nicht vors Bezirks- oder Landesgericht."
+ },
+ {
+  "begriff": "Arbeitslosengeld",
+  "varianten": [],
+  "erklaerung": "Arbeitslosengeld ist eine Geldleistung, wenn jemand arbeitslos ist und der Vermittlung zur Verfügung steht. Dafür muss man vorher lange genug versichert gewesen sein."
+ },
+ {
+  "begriff": "Arbeitsunfall",
+  "varianten": [],
+  "erklaerung": "Ein Arbeitsunfall ist ein Unfall bei der versicherten Arbeit oder in engem Zusammenhang damit. Dann zahlt meist die gesetzliche Unfallversicherung."
+ },
+ {
+  "begriff": "ArbVG",
+  "varianten": [],
+  "erklaerung": "Das ArbVG regelt die Mitbestimmung im Betrieb. Es sagt z. B., wann ein Betriebsrat zu wählen ist und was eine Betriebsvereinbarung ist."
+ },
+ {
+  "begriff": "ÄrzteG",
+  "varianten": [
+   "AerzteG"
+  ],
+  "erklaerung": "Das Ärztegesetz enthält die Berufspflichten von Ärztinnen und Ärzten. Dazu gehört vor allem, über Patientinnen und Patienten zu schweigen."
+ },
+ {
+  "begriff": "ASGG",
+  "varianten": [],
+  "erklaerung": "Das ASGG legt fest, wann das Arbeits- und Sozialgericht zuständig ist. Das betrifft vor allem Streit aus dem Job und Ansprüche auf Sozialleistungen."
+ },
+ {
+  "begriff": "ASVG",
+  "varianten": [],
+  "erklaerung": "Das ASVG ist das zentrale Gesetz zur Sozialversicherung in Österreich. Es gilt vor allem für Kranken-, Unfall- und Pensionsversicherung."
+ },
+ {
+  "begriff": "Ausbildungsverhältnis",
+  "varianten": [],
+  "erklaerung": "Ein Ausbildungsverhältnis dient vor allem dem Lernen eines Berufs, z. B. die Lehre. Für Jugendliche gelten dabei oft die Schutzregeln des KJBG."
+ },
+ {
+  "begriff": "Auskunft",
+  "varianten": [],
+  "erklaerung": "Auskunft heißt hier: Man darf erfahren, welche persönlichen Daten gespeichert sind, und eine Kopie verlangen. Die Stelle muss in einer gesetzlichen Frist antworten."
+ },
+ {
+  "begriff": "AußStrG",
+  "varianten": [],
+  "erklaerung": "Das AußStrG gilt für viele Verfahren ohne klassischen Prozess mit Klage und Urteil. Dazu gehören z. B. Sorgerecht, Erbschaft oder bestimmte Unterhaltssachen."
+ },
+ {
+  "begriff": "AVG",
+  "varianten": [],
+  "erklaerung": "Das AVG enthält die allgemeinen Regeln, nach denen Behörden ihre Verfahren führen. Es bestimmt z. B., in welcher Frist eine Behörde entscheiden muss."
+ },
+ {
+  "begriff": "AVRAG",
+  "varianten": [],
+  "erklaerung": "Das AVRAG ergänzt das Arbeitsvertragsrecht. Wichtig ist vor allem, dass der Arbeitgeber die wesentlichen Rechte und Pflichten schriftlich festhalten muss."
+ },
+ {
+  "begriff": "AZG",
+  "varianten": [],
+  "erklaerung": "Das AZG bestimmt, wie lange Erwachsene arbeiten dürfen und wann Pausen zustehen. Für Jugendliche gelten zusätzlich die strengeren Regeln des KJBG."
+ },
+ {
+  "begriff": "B-KJHG",
+  "varianten": [],
+  "erklaerung": "Das B-KJHG ist das Bundesgesetz zur Kinder- und Jugendhilfe. Es regelt, wann die Behörde ein Kind schützen und helfen muss."
+ },
+ {
+  "begriff": "B-VG",
+  "varianten": [],
+  "erklaerung": "Das B-VG ist die zentrale Verfassung Österreichs. Es legt fest, wie der Staat aufgebaut ist und nach welchen Grundsätzen Gesetze erlassen werden."
+ },
+ {
+  "begriff": "BAG",
+  "varianten": [],
+  "erklaerung": "Das BAG regelt die Lehre. Es enthält Regeln zum Lehrvertrag, zur Berufsschule und dazu, wann ein Lehrverhältnis vorzeitig enden kann."
+ },
+ {
+  "begriff": "bedingt nachgesehen",
+  "varianten": [
+   "nachgesehen"
+  ],
+  "erklaerung": "Eine Strafe ist bedingt nachgesehen, wenn man sie zuerst nicht antreten muss und eine Probezeit bekommt. Verläuft diese ohne neue Verurteilung, bleibt es meist dabei."
+ },
+ {
+  "begriff": "bedungen",
+  "varianten": [],
+  "erklaerung": "Bedungen heißt einfach: vereinbart. Steht im Arbeitsvertrag nichts über Geld und ist unbezahlt nicht vereinbart, gilt eine angemessene Bezahlung als vereinbart."
+ },
+ {
+  "begriff": "Befristung",
+  "varianten": [
+   "befristet"
+  ],
+  "erklaerung": "Eine Befristung legt von Anfang an fest, wann ein Vertrag endet, z. B. bei einer Wohnung. Es gibt gesetzliche Mindestdauern; eine zu kurze Frist gilt oft nicht."
+ },
+ {
+  "begriff": "Berufung",
+  "varianten": [
+   "Berufungsfrist",
+   "Berufungsgericht"
+  ],
+  "erklaerung": "Mit der Berufung legt man gegen ein Urteil der ersten Stufe ein. Das nächsthöhere Gericht prüft den Fall dann noch einmal."
+ },
+ {
+  "begriff": "Bescheid",
+  "varianten": [],
+  "erklaerung": "Ein Bescheid ist eine schriftliche Entscheidung einer Behörde in einem Fall, z. B. eine Strafe. Dagegen geht man zum Verwaltungsgericht, nicht zum Bezirksgericht."
+ },
+ {
+  "begriff": "Beschwerde",
+  "varianten": [],
+  "erklaerung": "Mit einer Beschwerde wehrt man sich gegen eine schriftliche Entscheidung einer Behörde oder gegen ihr Nichtentscheiden. Darüber entscheidet das Verwaltungsgericht."
+ },
+ {
+  "begriff": "Besitz",
+  "varianten": [],
+  "erklaerung": "Besitz heißt: Man hat eine Sache tatsächlich bei sich. Eigentum heißt: Die Sache gehört einem rechtlich."
+ },
+ {
+  "begriff": "Besitzstörung",
+  "varianten": [
+   "Besitzstörungsklage"
+  ],
+  "erklaerung": "Besitzstörung liegt vor, wenn jemand den ruhigen Besitz einer Sache stört, z. B. auf einem fremden Stellplatz parkt. Dagegen kann man schnell eine eigene Klage erheben."
+ },
+ {
+  "begriff": "Betriebskosten",
+  "varianten": [],
+  "erklaerung": "Betriebskosten sind laufende Kosten eines Hauses, z. B. Müllabfuhr oder Reinigung. Große Reparaturen am Gebäude muss die Mietpartei meist nicht als Betriebskosten zahlen."
+ },
+ {
+  "begriff": "Betriebsrat",
+  "varianten": [
+   "Betriebsrats"
+  ],
+  "erklaerung": "Der Betriebsrat ist die gewählte Vertretung der Belegschaft. Ab einer bestimmten Mitarbeiterzahl muss er gewählt werden; seine Größe hängt von der Belegschaft ab."
+ },
+ {
+  "begriff": "Betriebsvereinbarung",
+  "varianten": [],
+  "erklaerung": "Eine Betriebsvereinbarung ist eine schriftliche Abmachung zwischen Geschäftsführung und Betriebsrat, z. B. über Arbeitszeiten. Das ist kein Kollektivvertrag."
+ },
+ {
+  "begriff": "Bezirksgericht",
+  "varianten": [
+   "Bezirksgerichts",
+   "Bezirksgerichte"
+  ],
+  "erklaerung": "Das Bezirksgericht ist oft die erste Stelle bei kleineren Streitigkeiten oder leichteren Strafsachen. Meist entscheidet eine einzelne Richterin oder ein Richter."
+ },
+ {
+  "begriff": "BGBlG",
+  "varianten": [],
+  "erklaerung": "Das BGBlG regelt, wie Bundesgesetze im Bundesgesetzblatt veröffentlicht werden. Steht im Gesetz nichts anderes, gilt es ab dem auf die Veröffentlichung folgenden Tag."
+ },
+ {
+  "begriff": "BPGG",
+  "varianten": [],
+  "erklaerung": "Das BPGG regelt das Pflegegeld. Die Höhe richtet sich nach dem monatlichen Pflegebedarf, eingeteilt in Stufen."
+ },
+ {
+  "begriff": "Bundesgesetzblatt",
+  "varianten": [
+   "BGBl",
+   "BGBl."
+  ],
+  "erklaerung": "Das Bundesgesetzblatt ist das amtliche Blatt, in dem Bundesgesetze veröffentlicht werden. Erst dadurch werden sie verbindlich."
+ },
+ {
+  "begriff": "Bürgschaft",
+  "varianten": [],
+  "erklaerung": "Mit einer Bürgschaft verspricht man, fremde Schulden zu zahlen, wenn die andere Person nicht zahlt. Das muss meist schriftlich sein und kann die volle Summe treffen."
+ },
+ {
+  "begriff": "Darlehen",
+  "varianten": [],
+  "erklaerung": "Beim Darlehen bekommt man z. B. Geld und muss später denselben Betrag zurückzahlen. Bei der Leihe muss dieselbe Sache zurückgegeben werden."
+ },
+ {
+  "begriff": "Delikt",
+  "varianten": [],
+  "erklaerung": "Ein Delikt ist eine verbotene Schädigung, für die man oft Schadenersatz zahlen muss. Im Strafrecht meint das Wort auch eine Tat, die vor Gericht bestraft wird."
+ },
+ {
+  "begriff": "DHG",
+  "varianten": [],
+  "erklaerung": "Das DHG begrenzt, wann Beschäftigte für Schäden haften, die sie bei der Arbeit verursachen. Je nach Verschulden kann die Haftung sinken oder ganz entfallen."
+ },
+ {
+  "begriff": "Dienstleistungsfreiheit",
+  "varianten": [],
+  "erklaerung": "Dienstleistungsfreiheit heißt: Selbständige aus der EU dürfen ihre Dienste vorübergehend auch in einem anderen EU-Land anbieten, ohne dort ein Unternehmen zu gründen."
+ },
+ {
+  "begriff": "Dienstverhältnis",
+  "varianten": [
+   "Dienstverhältnisses"
+  ],
+  "erklaerung": "Ein Dienstverhältnis ist das Arbeitsverhältnis zwischen Arbeitgeber und Beschäftigten. Daran knüpfen Arbeitsrecht, Sozialversicherung und oft ein Kollektivvertrag."
+ },
+ {
+  "begriff": "Dienstvertrag",
+  "varianten": [],
+  "erklaerung": "Beim Dienstvertrag arbeitet man nach Anweisungen für andere. Wurde über Geld nichts ausgemacht, steht angemessene Bezahlung zu, außer man hat Gratisarbeit vereinbart."
+ },
+ {
+  "begriff": "Dienstzettel",
+  "varianten": [],
+  "erklaerung": "Der Dienstzettel hält die wichtigsten Rechte und Pflichten aus dem Job schriftlich fest. Der Arbeitgeber muss ihn rasch aushändigen, auch bei nur mündlichem Vertrag."
+ },
+ {
+  "begriff": "Diskriminierung",
+  "varianten": [],
+  "erklaerung": "Diskriminierung ist eine unsachliche Benachteiligung wegen eines geschützten Merkmals, z. B. Herkunft, Geschlecht. Sie ist in Arbeit und manchen Alltagslagen verboten."
+ },
+ {
+  "begriff": "Diversion",
+  "varianten": [],
+  "erklaerung": "Diversion beendet ein Strafverfahren ohne Urteil und ohne Vorstrafe, z. B. gegen gemeinnützige Arbeit. Das geht nur unter Bedingungen, etwa bei nicht schwerer Schuld."
+ },
+ {
+  "begriff": "DSG",
+  "varianten": [],
+  "erklaerung": "Das DSG ist das österreichische Datenschutzgesetz. Es ergänzt die europäischen Regeln zum Schutz persönlicher Daten."
+ },
+ {
+  "begriff": "DSGVO",
+  "varianten": [],
+  "erklaerung": "Die DSGVO ist das EU-Datenschutzrecht und gilt in Österreich direkt. Sie regelt, wann persönliche Daten verarbeitet werden dürfen und welche Rechte Betroffene haben."
+ },
+ {
+  "begriff": "ECG",
+  "varianten": [],
+  "erklaerung": "Das ECG enthält Regeln für Angebote im Internet. Wichtig ist vor allem, dass auf einer Website ein Impressum mit bestimmten Angaben stehen muss."
+ },
+ {
+  "begriff": "Ehefähig",
+  "varianten": [],
+  "erklaerung": "Ehefähig ist, wer 18 ist und die Bedeutung der Ehe verstehen kann. Die Zustimmung der Eltern ersetzt das Alter nicht."
+ },
+ {
+  "begriff": "EheG",
+  "varianten": [],
+  "erklaerung": "Das Ehegesetz regelt, wie man heiratet, wann eine Ehe verboten ist und wie man sich scheiden lässt. Heiraten darf, wer 18 ist und die Entscheidung verstehen kann."
+ },
+ {
+  "begriff": "Eigentum",
+  "varianten": [
+   "Eigentümer",
+   "Eigentümerin"
+  ],
+  "erklaerung": "Eigentum bedeutet: Eine Sache gehört einem rechtlich. Man darf sie in den Grenzen des Gesetzes nutzen, verkaufen und von anderen zurückverlangen."
+ },
+ {
+  "begriff": "Eigenverwaltung",
+  "varianten": [],
+  "erklaerung": "Eigenverwaltung heißt: In der Insolvenz führt die Unternehmerseite unter Aufsicht weiter. Den Gläubigern muss meist ein gesetzlicher Mindestanteil angeboten werden."
+ },
+ {
+  "begriff": "Einantwortung",
+  "varianten": [],
+  "erklaerung": "Die Einantwortung ist die gerichtliche Übergabe des Nachlasses an die Erbinnen und Erben. Erst dann gehört ihnen das Vermögen; vorher darf niemand einfach zugreifen."
+ },
+ {
+  "begriff": "eingetragene Partnerschaft",
+  "varianten": [],
+  "erklaerung": "Die eingetragene Partnerschaft war die frühere Rechtsform für gleichgeschlechtliche Paare. Heute können auch zwei Frauen oder zwei Männer einander heiraten."
+ },
+ {
+  "begriff": "Einspruch",
+  "varianten": [],
+  "erklaerung": "Mit einem Einspruch wehrt man sich gegen bestimmte Entscheidungen einer Behörde, vor allem gegen eine Strafverfügung. Dann wird der Fall noch einmal geprüft."
+ },
+ {
+  "begriff": "Einverleibung",
+  "varianten": [],
+  "erklaerung": "Einverleibung heißt: ein Recht wird ins Grundbuch eingetragen, z. B. Eigentum oder eine Hypothek. Bei Grundstücken entsteht dieses Recht meist erst mit der Eintragung."
+ },
+ {
+  "begriff": "Einwilligung",
+  "varianten": [],
+  "erklaerung": "Einwilligung heißt: Man stimmt einem sonst unzulässigen Eingriff zu, z. B. einer Behandlung oder einem Tattoo. Sie gilt nur, wenn man die Entscheidung verstehen kann."
+ },
+ {
+  "begriff": "EKHG",
+  "varianten": [],
+  "erklaerung": "Das EKHG macht die Halterin oder den Halter eines Autos in bestimmten Fällen schadenersatzpflichtig. Ein eigenes Verschulden ist dafür nicht nötig."
+ },
+ {
+  "begriff": "Empfehlung",
+  "varianten": [
+   "Empfehlungen"
+  ],
+  "erklaerung": "Eine Empfehlung fordert zu einem Verhalten auf, verpflichtet aber nicht wie ein Gesetz. UN-Resolutionen der Generalversammlung sind in der Regel solche Empfehlungen."
+ },
+ {
+  "begriff": "EMRK",
+  "varianten": [],
+  "erklaerung": "Die EMRK schützt Grundrechte, z. B. ein faires Verfahren oder die Freiheit. In Österreich gilt sie wie Verfassungsrecht; unter Bedingungen kann man nach Straßburg gehen."
+ },
+ {
+  "begriff": "Entgelt",
+  "varianten": [
+   "Entgeltanspruch",
+   "angemessenes Entgelt"
+  ],
+  "erklaerung": "Entgelt ist die Bezahlung für Arbeit, also Lohn oder Gehalt. Steht im Vertrag nichts zur Höhe und ist unbezahlt nicht vereinbart, gebührt angemessene Bezahlung."
+ },
+ {
+  "begriff": "Entlassung",
+  "varianten": [],
+  "erklaerung": "Die Entlassung beendet den Job sofort aus einem wichtigen Grund, z. B. einem schweren Vertrauensbruch. Fehlt ein solcher Grund, ist die Entlassung unberechtigt."
+ },
+ {
+  "begriff": "Entscheidungsfähigkeit",
+  "varianten": [
+   "entscheidungsfähig",
+   "entscheidungsfähige"
+  ],
+  "erklaerung": "Entscheidungsfähig ist, wer versteht, worum es geht, die Folgen abschätzen und danach handeln kann. Fehlt das, kann man allein oft keinen wirksamen Vertrag schließen."
+ },
+ {
+  "begriff": "Entsendung",
+  "varianten": [],
+  "erklaerung": "Entsendung heißt, dass Personen amtlich ins Ausland geschickt werden, z. B. zu einer Friedensmission. Für österreichische Einsätze gelten besondere Regeln der Verfassung."
+ },
+ {
+  "begriff": "EO",
+  "varianten": [],
+  "erklaerung": "Die EO regelt, wie man eine Forderung mit staatlicher Hilfe zwangsweise eintreibt, z. B. durch Pfändung. Dafür braucht man zuerst eine Grundlage wie ein Urteil."
+ },
+ {
+  "begriff": "EPG",
+  "varianten": [],
+  "erklaerung": "Das EPG war das Gesetz über die eingetragene Partnerschaft gleichgeschlechtlicher Paare. Seit der Öffnung der Ehe können auch zwei Frauen oder zwei Männer heiraten."
+ },
+ {
+  "begriff": "Erbantrittserklärung",
+  "varianten": [],
+  "erklaerung": "Mit der Erbantrittserklärung sagt man dem Gericht, dass man die Erbschaft annimmt. Bei bedingter Annahme haftet man in der Regel nur mit dem Nachlass, nicht privat."
+ },
+ {
+  "begriff": "Erbunwürdigkeit",
+  "varianten": [
+   "erbunwürdig"
+  ],
+  "erklaerung": "Erbunwürdig ist, wer z. B. eine vorsätzliche schwere Straftat gegen die verstorbene Person begangen hat. Dann erbt man nicht, auch wenn ein Testament etwas anderes sagt."
+ },
+ {
+  "begriff": "Erpressung",
+  "varianten": [],
+  "erklaerung": "Erpressung liegt vor, wenn jemand mit einem ernsthaften Nachteil droht, um unrechtmäßig an Geld oder einen Vorteil zu kommen. Das ist vor Gericht strafbar."
+ },
+ {
+  "begriff": "Erwachsenenschutzverein",
+  "varianten": [],
+  "erklaerung": "Ein Erwachsenenschutzverein hilft Menschen, die ihre Angelegenheiten nicht mehr selbst entscheiden können. Manche Vorsorgevollmachten können auch dort errichtet werden."
+ },
+ {
+  "begriff": "Erwachsenenvertreter",
+  "varianten": [
+   "Erwachsenenvertreterin"
+  ],
+  "erklaerung": "Ein Erwachsenenvertreter handelt für eine erwachsene Person, die Dinge nicht mehr selbst entscheiden kann. Die Vertretung gilt nur für festgelegte Angelegenheiten."
+ },
+ {
+  "begriff": "EU-Verordnung",
+  "varianten": [],
+  "erklaerung": "Eine EU-Verordnung gilt in allen EU-Ländern direkt, ohne österreichisches Umsetzungsgesetz. Das ist etwas anderes als eine Verordnung der österreichischen Regierung."
+ },
+ {
+  "begriff": "Europäischer Gerichtshof für Menschenrechte",
+  "varianten": [
+   "Europäischen Gerichtshof für Menschenrechte"
+  ],
+  "erklaerung": "Dieser Gerichtshof in Straßburg prüft, ob die EMRK verletzt wurde. Man kann ihn erst anrufen, wenn der Weg durch die österreichischen Gerichte ausgeschöpft ist."
+ },
+ {
+  "begriff": "Exekution",
+  "varianten": [
+   "exekutieren",
+   "Exekutionsantrag"
+  ],
+  "erklaerung": "Exekution bedeutet, eine Forderung mit staatlicher Hilfe zwangsweise einzutreiben, z. B. durch Pfändung. Dafür braucht man zuerst eine Grundlage wie ein Urteil."
+ },
+ {
+  "begriff": "Exekutionstitel",
+  "varianten": [],
+  "erklaerung": "Ein Exekutionstitel ist die Grundlage für eine Pfändung, z. B. ein endgültiges Urteil oder ein Zahlungsbefehl. Ohne ihn darf in der Regel nicht gepfändet werden."
+ },
+ {
+  "begriff": "Exekutor",
+  "varianten": [],
+  "erklaerung": "Der Exekutor führt die Pfändung vor Ort durch, z. B. in der Wohnung. Er darf nur das pfänden, was das Gesetz erlaubt."
+ },
+ {
+  "begriff": "Existenzminimum",
+  "varianten": [],
+  "erklaerung": "Das Existenzminimum ist der Teil des Einkommens, der bei einer Pfändung bleiben muss. Nicht alles Einkommen darf gepfändet werden."
+ },
+ {
+  "begriff": "FAGG",
+  "varianten": [],
+  "erklaerung": "Das FAGG schützt Verbraucher beim Online-Kauf und bei Verträgen außerhalb von Geschäften. Es regelt vor allem die Pflicht zur Information und das Rücktrittsrecht."
+ },
+ {
+  "begriff": "Fahrlässigkeit",
+  "varianten": [
+   "fahrlässig"
+  ],
+  "erklaerung": "Fahrlässig handelt, wer die übliche und zumutbare Sorgfalt nicht beachtet. Das reicht oft für Schadenersatz, für Strafe nur, wenn das Gesetz das ausdrücklich erfasst."
+ },
+ {
+  "begriff": "Familienbeihilfe",
+  "varianten": [],
+  "erklaerung": "Die Familienbeihilfe ist eine staatliche Leistung für den Unterhalt von Kindern. Sie kann auch nach 18 zustehen, solange Ausbildung und Einkommensgrenzen stimmen."
+ },
+ {
+  "begriff": "Ferialjob",
+  "varianten": [
+   "Ferialjobs"
+  ],
+  "erklaerung": "Ein Ferialjob ist eine bezahlte Aushilfe in den Ferien, meist als normales Arbeitsverhältnis. Das ist etwas anderes als ein Pflichtpraktikum oder ein reines Volontariat."
+ },
+ {
+  "begriff": "Ferialpraktikum",
+  "varianten": [],
+  "erklaerung": "Ferialpraktikum ist ein unscharfer Ferienausdruck. Es kann Pflichtpraktikum, Ferialjob oder Volontariat sein; entscheidend sind Arbeitspflicht und Geldabmachung."
+ },
+ {
+  "begriff": "Fernabsatz",
+  "varianten": [],
+  "erklaerung": "Fernabsatz meint Verträge, die nur über Distanz geschlossen werden, z. B. im Online-Shop. Verbraucher dürfen meist in einer Frist ohne Angabe von Gründen zurücktreten."
+ },
+ {
+  "begriff": "Firmenbuch",
+  "varianten": [],
+  "erklaerung": "Das Firmenbuch ist das öffentliche Register für bestimmte Unternehmen, z. B. eine GmbH. Die Gesellschaft entsteht in der Regel erst mit der Eintragung."
+ },
+ {
+  "begriff": "FLAG",
+  "varianten": [],
+  "erklaerung": "Das FLAG ist die Grundlage der Familienbeihilfe. Es bestimmt, für wen und unter welchen Bedingungen die Leistung gebührt, auch bei eigenem Einkommen der Kinder."
+ },
+ {
+  "begriff": "freie Trauung",
+  "varianten": [],
+  "erklaerung": "Eine freie Trauung ist eine Feier ohne Standesbeamtin oder Standesbeamten. Sie begründet in Österreich keine Ehe; die Ehe entsteht nur vor dem Standesamt."
+ },
+ {
+  "begriff": "Freiheitsstrafe",
+  "varianten": [],
+  "erklaerung": "Die Freiheitsstrafe ist eine Strafe, die man im Gefängnis verbüßt. Das Gericht kann festlegen, dass man sie zuerst nicht antreten muss, bei eingehaltener Probezeit."
+ },
+ {
+  "begriff": "Friedensmission",
+  "varianten": [
+   "UN-Friedensmission"
+  ],
+  "erklaerung": "Eine Friedensmission ist ein internationaler Einsatz zur Friedenssicherung, oft der UNO. Ob Österreich teilnimmt, richtet sich nach besonderen Verfassungsregeln."
+ },
+ {
+  "begriff": "GBG",
+  "varianten": [],
+  "erklaerung": "Das GBG regelt das Grundbuch. Rechte an Grundstücken, z. B. Eigentum oder Hypothek, entstehen in der Regel erst mit der Eintragung."
+ },
+ {
+  "begriff": "Geldstrafe",
+  "varianten": [],
+  "erklaerung": "Die Geldstrafe ist eine gerichtliche Strafe in Tagessätzen. Die Zahl der Sätze richtet sich nach der Tat, die Höhe eines Satzes nach den persönlichen Verhältnissen."
+ },
+ {
+  "begriff": "gemeinnützige",
+  "varianten": [],
+  "erklaerung": "Gemeinnützige Arbeit ist hier eine unbezahlte Tätigkeit für die Allgemeinheit, etwa bei einer Diversion. Sie ist keine Strafe und kann das Verfahren ohne Urteil beenden."
+ },
+ {
+  "begriff": "Generalversammlung",
+  "varianten": [
+   "UN-Generalversammlung"
+  ],
+  "erklaerung": "Die Generalversammlung ist die Versammlung aller UN-Mitgliedstaaten. Ihre Beschlüsse sind in der Regel nur Empfehlungen und wirken nicht wie ein Gesetz."
+ },
+ {
+  "begriff": "Gerichtsstand",
+  "varianten": [],
+  "erklaerung": "Der Gerichtsstand ist der Ort, an dem man klagen darf oder muss. Bei Verbraucherverträgen darf ein Unternehmen diesen Ort nicht einfach einseitig festlegen."
+ },
+ {
+  "begriff": "Geringfügigkeitsgrenze",
+  "varianten": [
+   "geringfügig",
+   "geringfügigem",
+   "geringfügiges"
+  ],
+  "erklaerung": "Die Geringfügigkeitsgrenze ist der gesetzliche Verdienst, bis zu dem ein Job als geringfügig gilt. Dann ist man meist unfallversichert, aber nicht voll versichert."
+ },
+ {
+  "begriff": "Gewährleistung",
+  "varianten": [
+   "Gewähr"
+  ],
+  "erklaerung": "Gewährleistung heißt: Die verkaufende Person haftet dafür, dass die Ware bei Übergabe in Ordnung ist. Möglich sind Reparatur, Austausch, weniger zahlen oder Rücktritt."
+ },
+ {
+  "begriff": "Gewerbe",
+  "varianten": [
+   "Gewerbes",
+   "freies Gewerbe"
+  ],
+  "erklaerung": "Ein Gewerbe ist eine selbständige Tätigkeit auf Dauer und Verdienst, die der Gewerbeordnung unterliegt. Viele freie Gewerbe muss man anmelden, bevor man sie ausüben darf."
+ },
+ {
+  "begriff": "GKG",
+  "varianten": [],
+  "erklaerung": "Das GKG bestimmt die Gebühren bei Gericht. Ohne die vorgesehenen Gebühren kann ein Antrag liegen bleiben."
+ },
+ {
+  "begriff": "Gläubiger",
+  "varianten": [
+   "Gläubigern"
+  ],
+  "erklaerung": "Gläubigerin oder Gläubiger ist, wer von einer anderen Person etwas verlangen kann, z. B. Geld. In der Insolvenz bekommen sie oft nur einen Teil ihrer Forderung."
+ },
+ {
+  "begriff": "GlBG",
+  "varianten": [],
+  "erklaerung": "Das GlBG schützt vor Diskriminierung, z. B. wegen Geschlecht, Herkunft oder Religion. Der Schutz gilt in der Arbeitswelt und in manchen Alltagssituationen."
+ },
+ {
+  "begriff": "GmbH",
+  "varianten": [],
+  "erklaerung": "Die GmbH ist eine Kapitalgesellschaft. Für Schulden haftet grundsätzlich das Gesellschaftsvermögen, nicht das Privatvermögen; vor der Eintragung gelten besondere Regeln."
+ },
+ {
+  "begriff": "GmbHG",
+  "varianten": [],
+  "erklaerung": "Das GmbHG enthält die Regeln zu Gründung, Vertretung und Haftung der GmbH. Es bestimmt z. B., wann die Gesellschaft entsteht und wer für frühere Schulden haftet."
+ },
+ {
+  "begriff": "Grundbuch",
+  "varianten": [],
+  "erklaerung": "Das Grundbuch ist das öffentliche Register für Rechte an Grundstücken. Wer darin steht, gilt im Geschäftsleben in der Regel als berechtigt; Einsicht ist möglich."
+ },
+ {
+  "begriff": "gutgläubig",
+  "varianten": [
+   "gutgläubige",
+   "gutgläubiger"
+  ],
+  "erklaerung": "Gutgläubig handelt, wer den Fehler weder kennt noch kennen muss. So kann man oft Eigentum erwerben, auch wenn es dem Verkäufer nicht gehörte; bei Diebesgut meist nicht."
+ },
+ {
+  "begriff": "Halter",
+  "varianten": [],
+  "erklaerung": "Halterin oder Halter ist, wer ein Tier oder ein Fahrzeug für sich nutzt und darüber bestimmt. Daran knüpft das Gesetz besondere Haftung, z. B. bei einem Biss oder Unfall."
+ },
+ {
+  "begriff": "Hauptausschuss",
+  "varianten": [],
+  "erklaerung": "Der Hauptausschuss ist ein wichtiges Gremium des Nationalrats. Bestimmte Vorhaben der Regierung, z. B. manche Einsätze im Ausland, brauchen sein Einvernehmen."
+ },
+ {
+  "begriff": "Hauptwohnsitz",
+  "varianten": [],
+  "erklaerung": "Der Hauptwohnsitz ist der Ort, an dem jemand den Mittelpunkt seines Lebens hat. Er muss innerhalb einer gesetzlichen Frist bei der Meldebehörde angemeldet werden."
+ },
+ {
+  "begriff": "Hilfeleistung",
+  "varianten": [],
+  "erklaerung": "Wer in einer Notlage die mögliche, zumutbare Hilfe unterlässt, kann sich strafbar machen. Die Pflicht gilt auch gegenüber Fremden, nicht nur gegenüber der Familie."
+ },
+ {
+  "begriff": "Hinterlegung",
+  "varianten": [
+   "hinterlegt",
+   "Hinterlegte"
+  ],
+  "erklaerung": "Hinterlegung heißt: Ein Schreiben wird z. B. beim Postamt hinterlegt, mit Benachrichtigung. Nach einer gesetzlichen Zeit kann es als zugestellt gelten, auch ohne Abholen."
+ },
+ {
+  "begriff": "Hypothek",
+  "varianten": [],
+  "erklaerung": "Eine Hypothek ist ein Pfandrecht an einem Grundstück und sichert meist ein Darlehen. Sie entsteht in der Regel erst mit der Eintragung ins Grundbuch."
+ },
+ {
+  "begriff": "IESG",
+  "varianten": [],
+  "erklaerung": "Das IESG sichert offene Ansprüche aus dem Job, wenn der Arbeitgeber insolvent ist. Unter Bedingungen zahlt ein Fonds Lohn oder Gehalt für einen begrenzten Zeitraum."
+ },
+ {
+  "begriff": "Impressum",
+  "varianten": [],
+  "erklaerung": "Das Impressum ist die gesetzlich vorgeschriebene Angabe, wer hinter einer Website steht, mit Name und Anschrift. Nur ein Vorname und ein Social-Media-Konto reichen nicht."
+ },
+ {
+  "begriff": "Informationspflichten",
+  "varianten": [],
+  "erklaerung": "Informationspflichten sagen, worüber ein Unternehmen Kundinnen und Kunden aufklären muss, z. B. über das Rücktrittsrecht. Wird das versäumt, können Fristen länger laufen."
+ },
+ {
+  "begriff": "Inkrafttreten",
+  "varianten": [],
+  "erklaerung": "Inkrafttreten heißt, ab wann eine Regelung gilt. Steht im Gesetz nichts anderes, gilt ein veröffentlichtes Bundesgesetz ab dem nächsten Tag nach der Veröffentlichung."
+ },
+ {
+  "begriff": "Insolvenz",
+  "varianten": [],
+  "erklaerung": "Insolvenz bedeutet, dass jemand fällige Schulden dauerhaft nicht mehr zahlen kann. Dann gibt es ein gerichtliches Verfahren, damit die Gläubiger fair behandelt werden."
+ },
+ {
+  "begriff": "Insolvenz-Entgelt",
+  "varianten": [],
+  "erklaerung": "Insolvenz-Entgelt ist eine Leistung, wenn der Arbeitgeber insolvent ist und Lohn schuldig bleibt. Sie kommt aus einem Fonds und gilt nur für einen begrenzten Zeitraum."
+ },
+ {
+  "begriff": "Insolvenzgläubiger",
+  "varianten": [
+   "Insolvenzgläubigern"
+  ],
+  "erklaerung": "Insolvenzgläubiger sind Personen mit Geldansprüchen gegen die insolvente Person. Im Verfahren bekommen sie meist nur einen Anteil, nicht die volle Forderung."
+ },
+ {
+  "begriff": "Insolvenzverfahren",
+  "varianten": [
+   "Insolvenzverfahrens"
+  ],
+  "erklaerung": "Das Insolvenzverfahren ist das Gerichtsverfahren bei Zahlungsunfähigkeit. Ziel ist die geordnete Verteilung an die Gläubiger, manchmal auch die Rettung des Unternehmens."
+ },
+ {
+  "begriff": "Instanz",
+  "varianten": [
+   "Instanzen"
+  ],
+  "erklaerung": "Eine Instanz ist eine Stufe im Gerichtsverfahren. Zuerst entscheidet die erste Instanz; gegen ihr Urteil kann man oft das nächsthöhere Gericht anrufen."
+ },
+ {
+  "begriff": "IO",
+  "varianten": [],
+  "erklaerung": "Die IO regelt das Verfahren bei Zahlungsunfähigkeit. Dazu gehören die Sanierung, die Verteilung an die Gläubiger und die Möglichkeit, von Restschulden befreit zu werden."
+ },
+ {
+  "begriff": "Irrtum",
+  "varianten": [],
+  "erklaerung": "Ein beachtlicher Irrtum liegt vor, wenn man sich über den Inhalt eines Geschäfts oder wichtige Umstände täuscht. Unter Bedingungen kann man den Vertrag dann lösen."
+ },
+ {
+  "begriff": "JGG",
+  "varianten": [
+   "Jugendgerichtsgesetzes"
+  ],
+  "erklaerung": "Das JGG enthält Sonderregeln für Straftaten Jugendlicher und junger Erwachsener. Dazu gehören andere Strafrahmen und eigene Verfahrensregeln."
+ },
+ {
+  "begriff": "JN",
+  "varianten": [],
+  "erklaerung": "Die JN bestimmt, welches Gericht zuständig ist. Sie sagt z. B., ob das Bezirks- oder das Landesgericht entscheidet und an welchem Ort geklagt werden muss."
+ },
+ {
+  "begriff": "Jugendliche",
+  "varianten": [
+   "Jugendlicher",
+   "Jugendlichen"
+  ],
+  "erklaerung": "Im Alltag meint man mit Jugendlichen oft Teenager; im Recht kommt es auf das Gesetz an. Im KJBG sind das meist Personen unter 18, im JGG 14- bis 17-Jährige."
+ },
+ {
+  "begriff": "Jugendversammlung",
+  "varianten": [],
+  "erklaerung": "Die Jugendversammlung ist die Versammlung der jugendlichen Beschäftigten im Betrieb. Ab einer bestimmten Zahl ist sie einzuberufen und kann eine eigene Vertretung wählen."
+ },
+ {
+  "begriff": "Jugendvertrauensrat",
+  "varianten": [],
+  "erklaerung": "Der Jugendvertrauensrat vertritt die Jugendlichen im Betrieb. Dazu zählen alle unter 18 sowie Lehrlinge unter 21; ab fünf Jugendlichen ist er in der Regel zu wählen."
+ },
+ {
+  "begriff": "junger Erwachsener",
+  "varianten": [],
+  "erklaerung": "Im Strafrecht ist ein junger Erwachsener, wer zur Tatzeit 18, 19 oder 20 ist. Für diese Altersgruppe kann das Gericht unter Bedingungen noch Jugendregeln anwenden."
+ },
+ {
+  "begriff": "Kapitalverkehrsfreiheit",
+  "varianten": [
+   "Kapitalverkehr"
+  ],
+  "erklaerung": "Kapitalverkehrsfreiheit heißt: Geld und Kapital dürfen zwischen EU-Ländern grundsätzlich frei fließen. Eine behördliche Genehmigung dafür ist in der Regel nicht nötig."
+ },
+ {
+  "begriff": "Kaufvertrag",
+  "varianten": [],
+  "erklaerung": "Beim Kaufvertrag tauscht eine Seite eine Sache gegen Geld. Das Eigentum geht meist über, wenn die Sache übergeben wird."
+ },
+ {
+  "begriff": "Kinder- und Jugendhilfe",
+  "varianten": [],
+  "erklaerung": "Die Kinder- und Jugendhilfe ist die Behörde, die Kinder schützt und Familien unterstützt. Bei einer ernstlichen Gefahr kann sie rasch Schutzmaßnahmen setzen."
+ },
+ {
+  "begriff": "KJBG",
+  "varianten": [
+   "Kinder- und Jugendlichen-Beschäftigungsgesetz"
+  ],
+  "erklaerung": "Das KJBG schützt Jugendliche bei der Arbeit, etwa bei Arbeitszeit und Nachtruhe. Es gilt in der Regel bis zum 18. Geburtstag, auch im Pflichtpraktikum mit Arbeitsvertrag."
+ },
+ {
+  "begriff": "Klage",
+  "varianten": [
+   "geklagt",
+   "Kläger"
+  ],
+  "erklaerung": "Mit der Klage bringt man einen zivilen Streit vor Gericht, z. B. um Geld oder Räumung. Die andere Seite muss dann innerhalb einer Frist schriftlich antworten."
+ },
+ {
+  "begriff": "Klagebeantwortung",
+  "varianten": [],
+  "erklaerung": "Die Klagebeantwortung ist die schriftliche Gegendarstellung der beklagten Person. Kommt sie zu spät, kann das Gericht den Anspruch ohne volle Verhandlung zusprechen."
+ },
+ {
+  "begriff": "Kollektivvertrag",
+  "varianten": [
+   "Kollektivverträge"
+  ],
+  "erklaerung": "Ein Kollektivvertrag ist eine Abmachung zwischen Gewerkschaft und Arbeitgeberverband über Lohn und Arbeitsbedingungen. Er gilt unter Bedingungen auch für Nichtmitglieder."
+ },
+ {
+  "begriff": "Kontaktrecht",
+  "varianten": [],
+  "erklaerung": "Das Kontaktrecht ist das Recht, einander zu sehen, für Kind und den nicht betreuenden Elternteil. Bloßer Streit der Eltern erlaubt keine Verweigerung."
+ },
+ {
+  "begriff": "Körperverletzung",
+  "varianten": [],
+  "erklaerung": "Körperverletzung ist das Verletzen einer anderen Person, vorsätzlich oder wo vorgesehen auch fahrlässig. Wer wirksam zustimmt, z. B. zum Tattoo, ist oft nicht strafbar."
+ },
+ {
+  "begriff": "Krisenpflegefamilie",
+  "varianten": [],
+  "erklaerung": "Eine Krisenpflegefamilie nimmt ein Kind vorübergehend auf, wenn es zu Hause nicht sicher bleiben kann. Die Jugendhilfe bringt das Kind dorthin, um es sofort zu schützen."
+ },
+ {
+  "begriff": "KSchG",
+  "varianten": [],
+  "erklaerung": "Das KSchG schützt Verbraucherinnen und Verbraucher gegenüber Unternehmen. Es enthält z. B. Regeln zu Vertragsklauseln und dazu, wo man klagen darf."
+ },
+ {
+  "begriff": "KSE-BVG",
+  "varianten": [],
+  "erklaerung": "Das KSE-BVG ist ein Verfassungsgesetz über Einsätze im Ausland, z. B. Friedensmissionen. Dafür braucht es meist das Einvernehmen von Regierung und Hauptausschuss."
+ },
+ {
+  "begriff": "Kündigung",
+  "varianten": [
+   "kündigen",
+   "gekündigt",
+   "Kündigungsfrist",
+   "Kündigungsschreiben"
+  ],
+  "erklaerung": "Die Kündigung beendet den Job durch eine einseitige Erklärung und mit einer Frist. Das ist etwas anderes als die Entlassung, die sofort wirkt."
+ },
+ {
+  "begriff": "Kündigungsentschädigung",
+  "varianten": [],
+  "erklaerung": "Kündigungsentschädigung ist das Geld bis zum Fristende, wenn der Job unberechtigt sofort beendet wurde. Man soll so stehen, als wäre ordentlich gekündigt worden."
+ },
+ {
+  "begriff": "Kündigungsschutz",
+  "varianten": [],
+  "erklaerung": "Kündigungsschutz heißt: In bestimmten Lagen gilt eine Kündigung nicht oder nur mit Zustimmung von Gericht oder Behörde. Wichtig ist der Schutz in der Schwangerschaft."
+ },
+ {
+  "begriff": "Kundmachung",
+  "varianten": [
+   "Kundmachungstages",
+   "kundgemacht",
+   "kundzumachen"
+  ],
+  "erklaerung": "Kundmachung heißt: Ein Gesetz wird amtlich veröffentlicht, Bundesgesetze im Bundesgesetzblatt, Landesgesetze im Landesgesetzblatt. Erst dann gilt es."
+ },
+ {
+  "begriff": "Landesgericht",
+  "varianten": [],
+  "erklaerung": "Das Landesgericht entscheidet bei größeren Zivil- und schwereren Strafsachen zuerst. Außerdem prüft es bestimmte Urteile der Bezirksgerichte in der nächsten Stufe."
+ },
+ {
+  "begriff": "Lebensgefährte",
+  "varianten": [
+   "Lebensgefährten",
+   "Lebensgefährtin"
+  ],
+  "erklaerung": "Lebensgefährte ist, wer fest zusammenlebt, ohne verheiratet zu sein. Daran knüpfen einzelne Rechte, z. B. beim Mietvertrag, aber kein Erbrecht wie bei Ehegatten."
+ },
+ {
+  "begriff": "Lehrling",
+  "varianten": [
+   "Lehrlinge",
+   "Lehrlingsgehalt"
+  ],
+  "erklaerung": "Ein Lehrling wird in einem anerkannten Lehrberuf ausgebildet und geht meist in die Berufsschule. Es gelten besondere Regeln zu Entgelt und zur Auflösung der Lehre."
+ },
+ {
+  "begriff": "Leihe",
+  "varianten": [],
+  "erklaerung": "Leihe ist das kostenlose Überlassen einer Sache zum Gebrauch; dieselbe Sache muss zurück. Beim Darlehen gibt man später nur die gleiche Art zurück, etwa denselben Betrag."
+ },
+ {
+  "begriff": "Liegenschaft",
+  "varianten": [],
+  "erklaerung": "Eine Liegenschaft ist ein Grundstück und was rechtlich dazugehört. Rechte daran werden meist im Grundbuch eingetragen."
+ },
+ {
+  "begriff": "List",
+  "varianten": [],
+  "erklaerung": "List bedeutet hier eine bewusste Täuschung, durch die jemand zu einem Vertrag gebracht wird. Wer so in den Vertrag gelockt wurde, ist in der Regel nicht daran gebunden."
+ },
+ {
+  "begriff": "Makler",
+  "varianten": [
+   "Maklerprovisionen"
+  ],
+  "erklaerung": "Ein Makler vermittelt gegen Provision, z. B. eine Wohnung. Wurde er zuerst nur von einer Seite beauftragt, muss die andere sie nicht schon wegen des Abschlusses zahlen."
+ },
+ {
+  "begriff": "MaklerG",
+  "varianten": [],
+  "erklaerung": "Das MaklerG regelt, wann ein Immobilienmakler Provision verlangen darf. Wurde er zuerst nur vom Vermieter beauftragt, muss die suchende Seite sie meist nicht zahlen."
+ },
+ {
+  "begriff": "Meinungsfreiheit",
+  "varianten": [],
+  "erklaerung": "Die Meinungsfreiheit schützt das Äußern einer Meinung, etwa mit Flugblättern oder einer Demo. Einschränkungen sind nur begrenzt erlaubt, nicht durch beliebige Vorzensur."
+ },
+ {
+  "begriff": "Meldebehörde",
+  "varianten": [],
+  "erklaerung": "Die Meldebehörde führt das Melderegister und nimmt An- und Abmeldungen des Wohnsitzes entgegen. Das ist meist das Gemeindeamt oder der Magistrat."
+ },
+ {
+  "begriff": "MeldeG",
+  "varianten": [],
+  "erklaerung": "Das MeldeG verpflichtet dazu, den Hauptwohnsitz an- und abzumelden. Dafür gibt es gesetzliche Fristen."
+ },
+ {
+  "begriff": "Mietvertrag",
+  "varianten": [],
+  "erklaerung": "Ein Mietvertrag erlaubt den Gebrauch einer Sache auf Zeit gegen Bezahlung, meist einer Wohnung. Für viele Wohnungsmieten gelten zusätzlich die Schutzregeln des MRG."
+ },
+ {
+  "begriff": "Mietzins",
+  "varianten": [
+   "Mietzinsminderung"
+  ],
+  "erklaerung": "Mietzins ist das Entgelt für die Miete, umgangssprachlich oft einfach die Miete. Wird die Wohnung unbrauchbar, ohne Schuld der Mietpartei, kann der Mietzins sinken."
+ },
+ {
+  "begriff": "Minderjährige",
+  "varianten": [
+   "Minderjähriger"
+  ],
+  "erklaerung": "Minderjährig ist, wer noch nicht 18 ist. Minderjährige dürfen viele Verträge nicht oder nur beschränkt allein abschließen."
+ },
+ {
+  "begriff": "Mitverschulden",
+  "varianten": [],
+  "erklaerung": "Mitverschulden liegt vor, wenn die geschädigte Person den Schaden mitverursacht hat. Dann wird der Ersatz meist anteilig gekürzt."
+ },
+ {
+  "begriff": "Mitversicherung",
+  "varianten": [
+   "mitversichert"
+  ],
+  "erklaerung": "Mitversicherung heißt: Eine Angehörige ist über eine andere Person krankenversichert, z. B. ein Kind über einen Elternteil. Dafür gibt es Alters- und Einkommensgrenzen."
+ },
+ {
+  "begriff": "MRG",
+  "varianten": [],
+  "erklaerung": "Das MRG enthält besonderen Schutz für viele Wohnungsmieten. Es regelt z. B. Kündigung, Befristung und die Minderung des Mietzinses, wenn die Wohnung unbrauchbar ist."
+ },
+ {
+  "begriff": "MSchG",
+  "varianten": [],
+  "erklaerung": "Das MSchG schützt schwangere Arbeitnehmerinnen. Eine Kündigung in der Schutzfrist gilt grundsätzlich nicht, auch wenn die Schwangerschaft erst kurz danach bekannt wird."
+ },
+ {
+  "begriff": "mündiger Minderjähriger",
+  "varianten": [
+   "mündiger",
+   "Mündige",
+   "Mündige Minderjährige"
+  ],
+  "erklaerung": "Mündig minderjährig ist, wer 14, aber noch nicht 18 ist. Sie dürfen bestimmte Geschäfte selbst schließen, z. B. über Arbeitseinkommen oder angemessenes Taschengeld."
+ },
+ {
+  "begriff": "Nachfrist",
+  "varianten": [],
+  "erklaerung": "Eine Nachfrist ist eine zusätzliche, angemessene Frist, die man setzt, wenn die andere Seite nicht rechtzeitig erfüllt. Erst danach kann man oft vom Vertrag zurücktreten."
+ },
+ {
+  "begriff": "Nachlass",
+  "varianten": [
+   "Nachlasses"
+  ],
+  "erklaerung": "Der Nachlass ist das Vermögen und die Schulden, die eine Person mit ihrem Tod hinterlässt. Darüber entscheidet das Gericht in einem eigenen Verfahren."
+ },
+ {
+  "begriff": "Nachtruhe",
+  "varianten": [],
+  "erklaerung": "Nachtruhe ist die Zeit, in der Jugendliche nicht arbeiten dürfen. Im KJBG dauert sie meist von 20 bis 6 Uhr; im Gastgewerbe gibt es abweichende Zeiten."
+ },
+ {
+  "begriff": "nichtig",
+  "varianten": [],
+  "erklaerung": "Nichtig heißt: Ein Geschäft gilt von Anfang an nicht. Das Gesetz ordnet das nur in bestimmten Fällen an, z. B. bei einer zweiten Ehe, solange die erste noch besteht."
+ },
+ {
+  "begriff": "Niederlassungsfreiheit",
+  "varianten": [],
+  "erklaerung": "Niederlassungsfreiheit heißt: EU-Bürger dürfen sich in einem anderen EU-Land selbständig niederlassen. Sie dürfen dort nicht schlechter behandelt werden als Einheimische."
+ },
+ {
+  "begriff": "Notstand",
+  "varianten": [],
+  "erklaerung": "Notstand heißt: Man verletzt etwas, um aus unmittelbarer Gefahr ein wichtigeres Gut zu retten, z. B. eine fremde Hütte. Unter Bedingungen ist das nicht strafbar."
+ },
+ {
+  "begriff": "Nottestament",
+  "varianten": [],
+  "erklaerung": "Ein Nottestament ist in akuter Gefahr formell erleichtert. Es gilt meist nicht mehr, wenn die Gefahr vorbei ist und danach noch Zeit für ein normales Testament blieb."
+ },
+ {
+  "begriff": "Notwehr",
+  "varianten": [],
+  "erklaerung": "Notwehr ist die notwendige Verteidigung gegen einen gerade laufenden, unerlaubten Angriff. Eine Tat in diesen Grenzen ist erlaubt und daher in der Regel nicht strafbar."
+ },
+ {
+  "begriff": "Oberlandesgericht",
+  "varianten": [],
+  "erklaerung": "Das Oberlandesgericht prüft Urteile der Landesgerichte in der nächsten Stufe. Es steht zwischen Landesgericht und Oberstem Gerichtshof."
+ },
+ {
+  "begriff": "Oberster Gerichtshof",
+  "varianten": [
+   "OGH",
+   "Oberste Gerichtshof",
+   "Obersten Gerichtshof"
+  ],
+  "erklaerung": "Der Oberste Gerichtshof ist das höchste Gericht in Zivil- und Strafsachen. Er prüft nicht jeden Fall, sondern vor allem wichtige Rechtsfragen."
+ },
+ {
+  "begriff": "Obsorge",
+  "varianten": [
+   "obsorgeberechtigte",
+   "Obsorgeberechtigten"
+  ],
+  "erklaerung": "Obsorge ist die Verantwortung für ein Kind: Pflege, Erziehung, Vertretung und Vermögen. Wer sie hat, richtet sich nach den Eltern, einer Vereinbarung oder dem Gericht."
+ },
+ {
+  "begriff": "Patientenverfügung",
+  "varianten": [],
+  "erklaerung": "Eine Patientenverfügung legt fest, welche Behandlungen man später ablehnt, wenn man sich nicht mehr äußern kann. Verbindlich nur in bestimmter Form und bei Erneuerung."
+ },
+ {
+  "begriff": "PatVG",
+  "varianten": [],
+  "erklaerung": "Das PatVG regelt die verbindliche Patientenverfügung. Wird sie nicht rechtzeitig erneuert, gilt sie nach Ablauf der Frist nicht mehr als verbindlich."
+ },
+ {
+  "begriff": "PersFrG",
+  "varianten": [],
+  "erklaerung": "Dieses Verfassungsgesetz schützt vor willkürlicher Festnahme und Anhaltung. Ohne richterlichen Befehl ist eine Festnahme nur in genannten Fällen und nur begrenzt erlaubt."
+ },
+ {
+  "begriff": "pfändbar",
+  "varianten": [
+   "pfändbare",
+   "pfändbaren"
+  ],
+  "erklaerung": "Pfändbar ist, was bei einer Pfändung genommen werden darf, z. B. ein Teil des Gehalts. Manche Sachen und Einkünfte nimmt das Gesetz davon aus."
+ },
+ {
+  "begriff": "Pfandrecht",
+  "varianten": [
+   "Pfand"
+  ],
+  "erklaerung": "Ein Pfandrecht sichert eine Forderung; wird nicht gezahlt, darf die Sache verwertet werden. Bei Sachen braucht es meist die Übergabe, bei Grundstücken die Eintragung."
+ },
+ {
+  "begriff": "Pfändung",
+  "varianten": [
+   "pfänden",
+   "gepfändet"
+  ],
+  "erklaerung": "Pfändung heißt: Das Gericht greift auf Vermögen zu, etwa auf Gehalt oder Sachen. Bestimmte Dinge und ein Teil des Einkommens dürfen nicht gepfändet werden."
+ },
+ {
+  "begriff": "Pflegefreistellung",
+  "varianten": [],
+  "erklaerung": "Pflegefreistellung ist bezahlte Zeit für die Pflege naher Angehöriger. Das Ausmaß folgt der Wochenarbeitszeit; eine zweite Woche gibt es nur in bestimmten Fällen."
+ },
+ {
+  "begriff": "Pflegegeld",
+  "varianten": [
+   "Pflegegelds",
+   "Pflegegeldstufe"
+  ],
+  "erklaerung": "Pflegegeld ist eine Geldleistung bei dauerhaftem Pflegebedarf. Die Stufe richtet sich nach den Pflegestunden im Monat; das Geld darf meist nicht gepfändet werden."
+ },
+ {
+  "begriff": "Pflichtpraktikum",
+  "varianten": [],
+  "erklaerung": "Ein Pflichtpraktikum schreibt die Schule oder Ausbildung vor. Gibt es einen Arbeitsvertrag und Arbeitspflicht, gelten meist Arbeitsrecht und Jugendschutz."
+ },
+ {
+  "begriff": "Pflichtteil",
+  "varianten": [
+   "pflichtteilsberechtigt",
+   "Pflichtteilsberechtigt",
+   "Pflichtteilsberechtigter"
+  ],
+  "erklaerung": "Der Pflichtteil ist der gesetzliche Mindestanteil am Nachlass für enge Angehörige, z. B. Kinder und Ehepartner. Ein Testament kann ihn grundsätzlich nicht streichen."
+ },
+ {
+  "begriff": "Prämienarbeit",
+  "varianten": [
+   "Akkord-"
+  ],
+  "erklaerung": "Prämien- oder Akkordarbeit ist Arbeit, deren Bezahlung stark vom Tempo oder Ergebnis abhängt. Jugendliche unter 16 dürfen dazu in der Regel nicht herangezogen werden."
+ },
+ {
+  "begriff": "Privatkopie",
+  "varianten": [],
+  "erklaerung": "Die Privatkopie erlaubt unter engen Bedingungen, ein Werk für den eigenen Gebrauch zu kopieren. Das Laden aus offensichtlich illegalen Quellen deckt sie meist nicht."
+ },
+ {
+  "begriff": "Probezeit",
+  "varianten": [],
+  "erklaerung": "Im Job können beide in der Probezeit leichter lösen. Im Strafrecht kann eine noch nicht angetretene Strafe bei neuer Verurteilung in dieser Zeit vollstreckt werden."
+ },
+ {
+  "begriff": "Quote",
+  "varianten": [],
+  "erklaerung": "Die Quote ist in der Insolvenz der Anteil, den Gläubiger auf ihre Forderungen bekommen. Für bestimmte Sanierungen gibt es gesetzliche Mindestquoten."
+ },
+ {
+  "begriff": "rechtskräftig",
+  "varianten": [],
+  "erklaerung": "Rechtskräftig ist eine Entscheidung, wenn man dagegen nicht mehr auf dem normalen Weg vorgehen kann. Ein solches Urteil kann als Grundlage für eine Pfändung dienen."
+ },
+ {
+  "begriff": "Rechtsmittel",
+  "varianten": [],
+  "erklaerung": "Rechtsmittel sind förmliche Wege, gegen eine Entscheidung von Gericht oder Behörde vorzugehen, z. B. Berufung oder Beschwerde. Dafür gibt es Fristen und Formvorschriften."
+ },
+ {
+  "begriff": "Resolution",
+  "varianten": [
+   "Resolutionen"
+  ],
+  "erklaerung": "Eine Resolution ist ein förmlicher Beschluss, z. B. der UN-Generalversammlung. Solche Beschlüsse sind in der Regel nur Empfehlungen, kein österreichisches Gesetz."
+ },
+ {
+  "begriff": "Restschuldbefreiung",
+  "varianten": [
+   "Restschulden"
+  ],
+  "erklaerung": "Die Restschuldbefreiung erlässt unter Bedingungen unbezahlte Insolvenzschulden. Dafür muss man den Zahlungsplan einhalten und sich redlich verhalten."
+ },
+ {
+  "begriff": "Revision",
+  "varianten": [],
+  "erklaerung": "Die Revision geht an den Obersten Gerichtshof gegen bestimmte Urteile. Sie ist nicht automatisch erlaubt, sondern nur bei wichtigen Rechtsfragen und unter Wertgrenzen."
+ },
+ {
+  "begriff": "Richtlinie",
+  "varianten": [
+   "EU-Richtlinie"
+  ],
+  "erklaerung": "Eine EU-Richtlinie verpflichtet die Staaten zu einem Ziel, lässt ihnen aber Spielraum bei der Umsetzung. In Österreich gilt sie meist erst nach einem nationalen Gesetz."
+ },
+ {
+  "begriff": "Rücktritt",
+  "varianten": [
+   "Rücktrittsrecht",
+   "Rücktrittserklärung"
+  ],
+  "erklaerung": "Rücktritt heißt, sich von einem schon geschlossenen Vertrag wieder zu lösen. Beim Online-Kauf dürfen Verbraucher das meist ohne Angabe von Gründen."
+ },
+ {
+  "begriff": "Sachbeschädigung",
+  "varianten": [],
+  "erklaerung": "Sachbeschädigung ist das absichtliche Zerstören, Beschädigen oder Unbrauchbarmachen einer fremden Sache. Das ist strafbar und kann zusätzlich Schadenersatz auslösen."
+ },
+ {
+  "begriff": "Sanierungsplan",
+  "varianten": [],
+  "erklaerung": "Der Sanierungsplan schlägt vor, das Unternehmen zu retten und den Gläubigern einen Anteil zu zahlen. Dafür braucht es eine gesetzliche Mindestquote und die Annahme."
+ },
+ {
+  "begriff": "Sanierungsverfahren",
+  "varianten": [],
+  "erklaerung": "Ein Sanierungsverfahren ist ein Insolvenzverfahren mit dem Ziel, das Unternehmen zu retten. Den Gläubigern muss dafür ein gesetzlich bestimmter Anteil angeboten werden."
+ },
+ {
+  "begriff": "Säumnisbeschwerde",
+  "varianten": [],
+  "erklaerung": "Mit der Säumnisbeschwerde wendet man sich an das Verwaltungsgericht, weil eine Behörde in der Frist nicht entscheidet. Es geht gegen das Ausbleiben einer Entscheidung."
+ },
+ {
+  "begriff": "Schadenersatz",
+  "varianten": [
+   "Schadenersatzansprüche"
+  ],
+  "erklaerung": "Schadenersatz heißt, einen Schaden ersetzt zu bekommen. Dafür muss jemand etwas Unerlaubtes und Vorwerfbares getan haben, oder es gilt eine besondere Haftungsregel."
+ },
+ {
+  "begriff": "Sicherheitsrat",
+  "varianten": [
+   "Sicherheitsrats",
+   "UN-Sicherheitsrat"
+  ],
+  "erklaerung": "Der Sicherheitsrat ist das wichtigste Friedensorgan der UNO. Ein ausdrückliches Nein eines ständigen Mitglieds kann einen Beschluss verhindern; das nennt man Veto."
+ },
+ {
+  "begriff": "Sozialversicherung",
+  "varianten": [],
+  "erklaerung": "Die Sozialversicherung umfasst vor allem Kranken-, Unfall- und Pensionsversicherung, oft auch die Arbeitslosenversicherung. Die Pflicht knüpft meist an einen Job."
+ },
+ {
+  "begriff": "Statuten",
+  "varianten": [],
+  "erklaerung": "Statuten sind die schriftlichen Regeln eines Vereins. Ein Verein braucht sie in der Regel, wenn er der Behörde angezeigt wird."
+ },
+ {
+  "begriff": "StGB",
+  "varianten": [],
+  "erklaerung": "Das StGB bestimmt, welche Taten in Österreich vor Gericht strafbar sind und welche Strafen drohen. Es enthält auch Regeln zu Notwehr und Notstand."
+ },
+ {
+  "begriff": "StGG",
+  "varianten": [],
+  "erklaerung": "Das StGG von 1867 enthält zentrale Grundrechte, z. B. die Meinungsfreiheit. Es gilt in Österreich weiter als Verfassungsrecht und wird durch die EMRK ergänzt."
+ },
+ {
+  "begriff": "stimmberechtigte",
+  "varianten": [
+   "stimmberechtigten"
+  ],
+  "erklaerung": "Stimmberechtigt sind im Betrieb die Beschäftigten, die den Betriebsrat mitwählen dürfen. Ihre Zahl entscheidet, ob ein Betriebsrat zu errichten ist und wie groß er wird."
+ },
+ {
+  "begriff": "StPO",
+  "varianten": [],
+  "erklaerung": "Die StPO regelt das Verfahren in Strafsachen von der Ermittlung bis zum Urteil. Sie bestimmt auch die Rechte der beschuldigten Person."
+ },
+ {
+  "begriff": "Strafbescheid",
+  "varianten": [],
+  "erklaerung": "Ein Strafbescheid ist eine Strafentscheidung einer Behörde in schriftlicher Form. Dagegen geht man zum Verwaltungsgericht, nicht zuerst zum Bezirks- oder Landesgericht."
+ },
+ {
+  "begriff": "Strafverfügung",
+  "varianten": [],
+  "erklaerung": "Eine Strafverfügung ist eine Strafe einer Behörde, oft ohne vorherige Verhandlung. Man kann Einspruch erheben, dann wird der Fall genauer geprüft."
+ },
+ {
+  "begriff": "Streitwert",
+  "varianten": [
+   "Streitwerts"
+  ],
+  "erklaerung": "Der Streitwert ist der Geldwert dessen, worum gestritten wird. Er entscheidet z. B. über das zuständige Gericht, die Anwaltspflicht und weitere Schritte."
+ },
+ {
+  "begriff": "StVO",
+  "varianten": [],
+  "erklaerung": "Die StVO enthält die Verkehrsregeln. Dazu gehört z. B. die Pflicht, den Gehsteig vor dem Haus bei Glätte zu streuen."
+ },
+ {
+  "begriff": "Tagessatz",
+  "varianten": [
+   "Tagessätzen"
+  ],
+  "erklaerung": "Tagessätze sind die Maßeinheit der gerichtlichen Geldstrafe. Die Zahl richtet sich nach der Tat, der Betrag eines Satzes nach den wirtschaftlichen Verhältnissen."
+ },
+ {
+  "begriff": "Testament",
+  "varianten": [
+   "Testamente"
+  ],
+  "erklaerung": "Ein Testament legt fest, wer nach dem Tod das Vermögen bekommen soll. Es braucht gesetzliche Form; ein ausgedruckter, unterschriebener Computertext reicht meist nicht."
+ },
+ {
+  "begriff": "Tierhalter",
+  "varianten": [],
+  "erklaerung": "Tierhalter ist, wer ein Tier für sich hält und darüber bestimmt. Diese Person haftet für Schäden durch das Tier, wenn sie nicht beweist, dass sie es richtig verwahrt hat."
+ },
+ {
+  "begriff": "Tilgungsplan",
+  "varianten": [],
+  "erklaerung": "Der Tilgungsplan ist ein Zahlungsplan in der Insolvenz für eine gesetzliche Dauer. Wird er erfüllt, kann die Restschuldbefreiung eintreten."
+ },
+ {
+  "begriff": "Überstunden",
+  "varianten": [],
+  "erklaerung": "Überstunden liegen über der Normalarbeitszeit. Sie sind extra mit Geld oder Freizeit abzugelten; eine Pauschale gilt nur, wenn das erlaubt vereinbart ist."
+ },
+ {
+  "begriff": "UbG",
+  "varianten": [],
+  "erklaerung": "Das UbG regelt die Unterbringung gegen den Willen in der Psychiatrie. Das ist nur unter engen Voraussetzungen erlaubt und muss dem Gericht gemeldet werden."
+ },
+ {
+  "begriff": "UN-Charta",
+  "varianten": [
+   "Satzung der Vereinten Nationen"
+  ],
+  "erklaerung": "Die UN-Charta ist der Gründungsvertrag der UNO; amtlich heißt sie Satzung der Vereinten Nationen. Beschlüsse der Generalversammlung sind in der Regel nur Empfehlungen."
+ },
+ {
+  "begriff": "Unentgeltlichkeit",
+  "varianten": [
+   "unentgeltlich",
+   "unentgeltliche",
+   "unentgeltlichen"
+  ],
+  "erklaerung": "Unentgeltlichkeit heißt, dass kein Geld geschuldet sein soll. Das muss vereinbart oder aus den Umständen klar sein; das Wort Praktikum allein genügt dafür nicht."
+ },
+ {
+  "begriff": "Unfallversicherung",
+  "varianten": [
+   "unfallversichert"
+  ],
+  "erklaerung": "Die Unfallversicherung leistet bei Arbeitsunfällen, Wegunfällen und bestimmten Schülerunfällen. Es kommt nicht darauf an, dass jemand den Unfall verschuldet hat."
+ },
+ {
+  "begriff": "unmündig",
+  "varianten": [],
+  "erklaerung": "Unmündig ist, wer noch nicht 14 Jahre alt ist. Unmündige Kinder sind in der Regel nicht selbst strafbar und dürfen nur sehr beschränkt allein handeln."
+ },
+ {
+  "begriff": "unpfändbar",
+  "varianten": [],
+  "erklaerung": "Unpfändbar sind Dinge und Einkünfte, die Gläubiger nicht pfänden dürfen. Dazu gehören z. B. das Existenzminimum und das Pflegegeld."
+ },
+ {
+  "begriff": "Unterbringung",
+  "varianten": [],
+  "erklaerung": "Unterbringung meint hier die Aufnahme in der Psychiatrie gegen den Willen. Das ist nur bei einer ernstlichen Gefahr erlaubt und muss dem Gericht gemeldet werden."
+ },
+ {
+  "begriff": "Unterhalt",
+  "varianten": [],
+  "erklaerung": "Unterhalt ist das Geld für den Lebensbedarf, vor allem von Kindern gegenüber ihren Eltern. Mit 18 endet der Anspruch nicht automatisch, solange die Ausbildung andauert."
+ },
+ {
+  "begriff": "Unterhaltsvorschuss",
+  "varianten": [],
+  "erklaerung": "Der Unterhaltsvorschuss ist Geld vom Bund, wenn ein Elternteil den Kindesunterhalt nicht zahlt. Das Kind wird laufend unterstützt; der Bund holt den Betrag später zurück."
+ },
+ {
+  "begriff": "Unternehmer",
+  "varianten": [],
+  "erklaerung": "Unternehmerin oder Unternehmer ist, wer selbständig ein Unternehmen betreibt. Gegenüber Verbraucherinnen und Verbrauchern gelten dann besondere Schutzgesetze."
+ },
+ {
+  "begriff": "unwirksam",
+  "varianten": [],
+  "erklaerung": "Unwirksam heißt, dass eine Erklärung oder ein Vertrag nicht wirkt. Gründe können fehlende Entscheidungsfähigkeit, ein Gesetzesverstoß oder eine unfaire Klausel sein."
+ },
+ {
+  "begriff": "UrhG",
+  "varianten": [],
+  "erklaerung": "Das UrhG schützt geistige Werke wie Texte, Fotos, Musik oder Filme. Es regelt, wer ein Werk nutzen darf und wann Ausnahmen wie Zitat oder Privatkopie greifen."
+ },
+ {
+  "begriff": "UrlG",
+  "varianten": [],
+  "erklaerung": "Das UrlG regelt den bezahlten Urlaub und die Pflegefreistellung. Den Urlaubstermin darf der Arbeitgeber in der Regel nicht allein festlegen."
+ },
+ {
+  "begriff": "Urteil",
+  "varianten": [
+   "Urteile"
+  ],
+  "erklaerung": "Ein Urteil ist die Gerichtsentscheidung über eine Klage oder Anklage. Es bleibt wirksam, bis es in der nächsten Stufe geändert wird, und kann danach vollstreckt werden."
+ },
+ {
+  "begriff": "UVG",
+  "varianten": [],
+  "erklaerung": "Das UVG ermöglicht, dass der Bund den Unterhalt für ein Kind vorstreckt, wenn ein Elternteil nicht zahlt. Dafür müssen gesetzliche Voraussetzungen erfüllt sein."
+ },
+ {
+  "begriff": "Vaterschaft",
+  "varianten": [],
+  "erklaerung": "Vaterschaft ordnet ein Kind rechtlich einem Vater zu. Sie entsteht nicht durch eine private Nachricht, sondern durch gesetzliche Vermutung, Anerkennung oder ein Gericht."
+ },
+ {
+  "begriff": "Verbraucher",
+  "varianten": [
+   "Verbraucherin"
+  ],
+  "erklaerung": "Verbraucher ist, wer ein Geschäft nicht für sein Unternehmen abschließt. Dieser Gruppe stehen besondere Rechte zu, z. B. Gewährleistung und Rücktritt beim Online-Kauf."
+ },
+ {
+  "begriff": "Vereinsbehörde",
+  "varianten": [],
+  "erklaerung": "Die Vereinsbehörde nimmt die Anzeige einer Gründung entgegen und prüft sie in einer Frist. Untersagt sie den Verein nicht rechtzeitig, entsteht er mit Ablauf der Frist."
+ },
+ {
+  "begriff": "Verfahrenshilfe",
+  "varianten": [],
+  "erklaerung": "Verfahrenshilfe hilft bei wenig Geld, ein Verfahren zu führen, ohne die Kosten sofort selbst zu tragen. Unter Bedingungen kann auch eine Anwältin beigestellt werden."
+ },
+ {
+  "begriff": "Verfassungsgerichtshof",
+  "varianten": [
+   "VfGH"
+  ],
+  "erklaerung": "Der Verfassungsgerichtshof ist das höchste Gericht in Verfassungsfragen. Er kann Gesetze und Verordnungen aufheben, wenn sie der Verfassung widersprechen."
+ },
+ {
+  "begriff": "Verfassungsgesetz",
+  "varianten": [],
+  "erklaerung": "Ein Verfassungsgesetz steht über den einfachen Gesetzen und darf nur erschwert geändert werden. Einfache Gesetze und Verordnungen müssen sich daran halten."
+ },
+ {
+  "begriff": "VerG",
+  "varianten": [],
+  "erklaerung": "Das VerG regelt, wie ein Verein entsteht. Nach der Anzeige entsteht er unter den gesetzlichen Bedingungen auch dann, wenn die Behörde in der Frist nicht untersagt."
+ },
+ {
+  "begriff": "Verkürzung",
+  "varianten": [],
+  "erklaerung": "Verkürzung über die Hälfte liegt vor, wenn Leistung und Gegenleistung krass auseinanderklaffen. Der benachteiligte Teil kann den Vertrag dann unter Bedingungen lösen."
+ },
+ {
+  "begriff": "Verlassenschaft",
+  "varianten": [],
+  "erklaerung": "Verlassenschaft meint den Nachlass und das gerichtliche Verfahren dazu. Dazu gehören die Feststellung der Erben und die Übergabe des Vermögens durch das Gericht."
+ },
+ {
+  "begriff": "Vermächtnis",
+  "varianten": [
+   "Vermächtnisnehmer"
+  ],
+  "erklaerung": "Ein Vermächtnis ist die Zuwendung eines einzelnen Gegenstands aus dem Nachlass, ohne dass man Erbe wird. Man kann ihn erst nach der Abwicklung verlangen, nicht sofort."
+ },
+ {
+  "begriff": "Verordnung",
+  "varianten": [
+   "Verordnungen"
+  ],
+  "erklaerung": "Eine Verordnung ist eine allgemein geltende Regel der Regierung oder einer Behörde, kein Gesetz. Sie muss sich ans Gesetz halten und gilt, bis sie aufgehoben wird."
+ },
+ {
+  "begriff": "Versäumungsurteil",
+  "varianten": [],
+  "erklaerung": "Ein Versäumungsurteil ergeht, wenn eine Seite etwas Wichtiges versäumt, z. B. die Klageantwort. Das Gericht kann den Anspruch dann ohne Verhandlung zusprechen."
+ },
+ {
+  "begriff": "Verschwiegenheit",
+  "varianten": [],
+  "erklaerung": "Ärztliche Verschwiegenheit verpflichtet, über Patienten zu schweigen. Angehörige bekommen nicht schon deshalb Auskunft, weil sie verwandt sind oder zahlen."
+ },
+ {
+  "begriff": "VersG",
+  "varianten": [],
+  "erklaerung": "Das VersG regelt Versammlungen und Demonstrationen. Eine behördliche Genehmigung ist meist nicht nötig, die Demo muss der Behörde aber rechtzeitig angezeigt werden."
+ },
+ {
+  "begriff": "Verwaltungsgericht",
+  "varianten": [],
+  "erklaerung": "Das Verwaltungsgericht prüft Behördenentscheidungen und Fälle, in denen eine Behörde zu spät entscheidet. Es ist nicht dasselbe wie Bezirks- oder Landesgericht."
+ },
+ {
+  "begriff": "Verwaltungsstrafe",
+  "varianten": [],
+  "erklaerung": "Eine Verwaltungsstrafe verhängt eine Behörde, nicht das Strafgericht, z. B. wegen Verkehrsübertretung. Dagegen kann man sich wehren, oft mit Einspruch oder Beschwerde."
+ },
+ {
+  "begriff": "Veto",
+  "varianten": [],
+  "erklaerung": "Ein Veto ist das Recht, einen Beschluss zu verhindern. Im UN-Sicherheitsrat reicht dafür das ausdrückliche Nein eines ständigen Mitglieds."
+ },
+ {
+  "begriff": "VGG",
+  "varianten": [],
+  "erklaerung": "Das VGG regelt die Gewährleistung beim Verkauf einer Ware an Verbraucher. Es bestimmt Fristen und Rechte auf Reparatur, Austausch, weniger zahlen oder Rücktritt."
+ },
+ {
+  "begriff": "volljährig",
+  "varianten": [
+   "volljährige",
+   "Volljährigkeit"
+  ],
+  "erklaerung": "Volljährig ist, wer 18 geworden ist. Damit darf man in der Regel allein Verträge schließen; einzelne Rechte und Pflichten, z. B. der Unterhalt, können weiterbestehen."
+ },
+ {
+  "begriff": "Vollversicherung",
+  "varianten": [],
+  "erklaerung": "Vollversicherung heißt, dass Kranken-, Unfall- und Pensionsversicherung bestehen. Geringfügig Beschäftigte sind oft nicht voll erfasst."
+ },
+ {
+  "begriff": "Volontariat",
+  "varianten": [
+   "Volontärin",
+   "Volontäre"
+  ],
+  "erklaerung": "Ein Volontariat ist meist ein unbezahltes Lernverhältnis ohne Arbeitspflicht. Wer dagegen wie im Job Anweisungen befolgen muss, hat in der Regel Anspruch auf Bezahlung."
+ },
+ {
+  "begriff": "Vorsatz",
+  "varianten": [
+   "vorsätzlich"
+  ],
+  "erklaerung": "Vorsätzlich handelt, wer den Schaden für möglich hält und sich damit abfindet oder ihn will. Vorsatz ist bei vielen Straftaten nötig und kann die Haftung verschärfen."
+ },
+ {
+  "begriff": "Vorsorgevollmacht",
+  "varianten": [],
+  "erklaerung": "Eine Vorsorgevollmacht legt fest, wer einen später vertreten soll, wenn man selbst nicht mehr entscheiden kann. Sie braucht bestimmte Form; ein Zettel reicht nicht."
+ },
+ {
+  "begriff": "Vorstrafe",
+  "varianten": [
+   "Vorstrafen"
+  ],
+  "erklaerung": "Eine Vorstrafe entsteht durch ein strafgerichtliches Urteil, das die Schuld feststellt. Endet das Verfahren durch Diversion ohne Urteil, bleibt man ohne Vorstrafe."
+ },
+ {
+  "begriff": "VStG",
+  "varianten": [],
+  "erklaerung": "Das VStG enthält die allgemeinen Regeln über Verwaltungsstrafen. Dazu gehören z. B. die Strafverfügung und der Einspruch dagegen."
+ },
+ {
+  "begriff": "VwGVG",
+  "varianten": [],
+  "erklaerung": "Das VwGVG regelt das Verfahren vor Verwaltungsgerichten. Es bestimmt, wie man gegen eine Behördenentscheidung vorgeht und was gilt, wenn die Behörde nicht entscheidet."
+ },
+ {
+  "begriff": "Wahleltern",
+  "varianten": [
+   "Wahlkind"
+  ],
+  "erklaerung": "Wahleltern sind die Personen, die ein Kind adoptieren; das Kind heißt dann Wahlkind. Wahleltern müssen ein gesetzliches Mindestalter haben und älter sein als das Kind."
+ },
+ {
+  "begriff": "Wegunfall",
+  "varianten": [],
+  "erklaerung": "Ein Wegunfall ist ein Unfall auf dem direkten Weg zur Arbeit, zur Schule oder zurück. Er kann wie ein Arbeitsunfall in der Unfallversicherung geschützt sein."
+ },
+ {
+  "begriff": "Weisung",
+  "varianten": [
+   "Anweisungen",
+   "weisungsgebunden"
+  ],
+  "erklaerung": "Eine Weisung ist eine Anordnung, wie die Arbeit zu erledigen ist. Wer Anweisungen befolgen muss und im Betrieb eingebunden ist, steht meist in einem Arbeitsverhältnis."
+ },
+ {
+  "begriff": "Werkvertrag",
+  "varianten": [],
+  "erklaerung": "Beim Werkvertrag wird ein bestimmter Erfolg geschuldet, z. B. eine fertige Website, nicht nur bemühtes Arbeiten. Beim Dienstvertrag zählt die Arbeitsleistung selbst."
+ },
+ {
+  "begriff": "Wirtschaftskammer",
+  "varianten": [],
+  "erklaerung": "Die Wirtschaftskammer vertritt gesetzlich die Interessen der Unternehmer. Mitglied ist man von Gesetzes wegen, sobald man ein Gewerbe berechtigt ausübt."
+ },
+ {
+  "begriff": "WKG",
+  "varianten": [],
+  "erklaerung": "Das WKG begründet die Mitgliedschaft in der Wirtschaftskammer. Wer ein Gewerbe rechtmäßig selbständig betreibt, ist in der Regel automatisch Mitglied."
+ },
+ {
+  "begriff": "Zahlungsbefehl",
+  "varianten": [],
+  "erklaerung": "Ein Zahlungsbefehl fordert gerichtlich zum Zahlen auf, meist ohne Verhandlung. Dagegen kann man rechtzeitig Einspruch erheben, sonst kann daraus gepfändet werden."
+ },
+ {
+  "begriff": "Zahlungsunfähigkeit",
+  "varianten": [
+   "zahlungsunfähig"
+  ],
+  "erklaerung": "Zahlungsunfähig ist, wer fällige Schulden nicht mehr zahlen kann und das nicht nur kurzfristig so ist. Das ist der zentrale Grund für ein Insolvenzverfahren."
+ },
+ {
+  "begriff": "Zeitausgleich",
+  "varianten": [],
+  "erklaerung": "Zeitausgleich heißt, Mehrarbeit nicht auszuzahlen, sondern durch Freizeit auszugleichen. Die Zulässigkeit richtet sich nach Gesetz, Kollektivvertrag oder Vereinbarung."
+ },
+ {
+  "begriff": "Zitat",
+  "varianten": [
+   "Zitats"
+  ],
+  "erklaerung": "Ein Zitat darf eine veröffentlichte Stelle mit Quellenangabe übernehmen, aber nur so weit, wie der Zweck es braucht. Ein ganzer Text darf nicht einfach übernommen werden."
+ },
+ {
+  "begriff": "Zollunion",
+  "varianten": [
+   "Zölle"
+  ],
+  "erklaerung": "In der Zollunion der EU gibt es zwischen den Staaten grundsätzlich keine Zölle. Eine Zollabgabe nur, weil Ware von einem EU-Land ins andere kommt, ist meist unzulässig."
+ },
+ {
+  "begriff": "ZPO",
+  "varianten": [],
+  "erklaerung": "Die ZPO regelt das Verfahren vor den Zivilgerichten. Dazu gehören z. B. Klage, schriftliche Antwort, Versäumungsurteil, Berufung und Revision."
+ },
+ {
+  "begriff": "Zueignungsvorsatz",
+  "varianten": [],
+  "erklaerung": "Zueignungsvorsatz heißt, eine fremde Sache für sich oder andere behalten zu wollen, nicht nur kurz zu benutzen. Ohne diesen Vorsatz liegt meist kein Diebstahl vor."
+ },
+ {
+  "begriff": "Zustellung",
+  "varianten": [
+   "zugestellt"
+  ],
+  "erklaerung": "Zustellung heißt, dass ein amtliches Schreiben in der vorgesehenen Form übermittelt wird. Damit beginnen oft Fristen, auch wenn man das Schreiben nicht sofort liest."
+ },
+ {
+  "begriff": "ZustG",
+  "varianten": [],
+  "erklaerung": "Das ZustG bestimmt, wann ein behördliches oder gerichtliches Schreiben als zugestellt gilt. Wird es hinterlegt, kann die Wirkung auch ohne sofortiges Abholen eintreten."
+ }
+];

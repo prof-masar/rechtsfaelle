@@ -36,7 +36,7 @@
   function setAppView() {
     stopFloatWatch();
     closeGloss(true);
-    app.classList.remove("view-urteil", "view-ergebnis", "view-step", "has-step-actions");
+    app.classList.remove("view-urteil", "view-ergebnis", "view-step", "has-step-actions", "view-abschluss");
     for (var i = 0; i < arguments.length; i++) {
       if (arguments[i]) app.classList.add(arguments[i]);
     }
@@ -987,7 +987,7 @@
       else goUebersicht();
     }
     clear(app);
-    setAppView();
+    setAppView("view-abschluss");
     run.view = "abschluss";
     playHeader().forEach(function (n) { app.appendChild(n); });
 
@@ -1002,11 +1002,12 @@
       ]),
       hasRefl ? el("p", { class: "finish-refl" }, [
         el("button", { class: "btn ghost", type: "button", text: "Zur Reflexion", onclick: function () { renderReflexion(); focusTop(); } })
-      ]) : null,
-      el("div", { class: "actions finish-nav" }, [
-        el("button", { class: nextFall ? "btn secondary" : "btn", type: "button", text: leftLabel, onclick: goLeft }),
-        nextFall ? el("button", { class: "btn", type: "button", text: "Nächster Fall →", onclick: function () { openFall(nextFall, run.from); } }) : null
-      ])
+      ]) : null
+    ]));
+    /* Leiste außerhalb von .fade, sonst erzeugt die Animation einen Containing Block und position:fixed greift nicht */
+    app.appendChild(el("div", { class: "actions finish-nav" }, [
+      el("button", { class: nextFall ? "btn secondary" : "btn", type: "button", text: leftLabel, onclick: goLeft }),
+      nextFall ? el("button", { class: "btn", type: "button", text: "Nächster Fall →", onclick: function () { openFall(nextFall, run.from); } }) : null
     ]));
   }
 

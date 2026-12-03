@@ -352,6 +352,28 @@ footer { margin-top: 24px; text-align: center; }
 .gebiet-titel { font-size: 1.05rem; margin: 18px 0 10px; color: var(--ink); }
 .rechtsstand { margin: -6px 0 12px; }
 
+
+@media (max-width: 699px) {
+  /* Abschluss-Leiste unten fixiert, gleiche Maße wie die Schritt-Leiste der Kurzfälle */
+  .app.view-abschluss {
+    padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+  }
+  .app.view-abschluss .actions.finish-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 5;
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 8px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -2px 10px rgba(30, 36, 48, .08);
+  }
+}
+
 /* Vorschau: Abschluss-Navigation – Zum Kapitel links, Nächster Fall rechts, auch schmal */
 .finish .actions.finish-nav {
   display: flex;
@@ -363,7 +385,7 @@ footer { margin-top: 24px; text-align: center; }
 .finish-nav .btn {
   flex: 1 1 0;
   min-width: 0;
-  min-height: 44px;
+  min-height: 48px;
 }
 
 
