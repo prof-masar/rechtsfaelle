@@ -414,7 +414,12 @@
       dots.appendChild(el("span", { class: "dot" + (step > i || step >= q.schritte.length ? " ok" : step === i ? " now" : "") }));
     });
     if (view === "urteil" || view === "ergebnis") return [head];
+    if (isSingleStep()) return [head, el("h2", { text: q.titel })];
     return [head, el("h2", { text: q.titel }), dots];
+  }
+
+  function isSingleStep() {
+    return !!(q && q.schritte && q.schritte.length === 1);
   }
 
   function figureBlock(text) {
@@ -643,47 +648,9 @@
 
   function openFall(fall, from) {
     q = fall;
-    run = { step: -1, xp: 0, stepXp: stepXpList(q), view: "start", from: from || null };
-    renderStart();
+    run = { step: 0, xp: 0, stepXp: stepXpList(q), view: "step", from: from || null };
+    renderStep();
     focusTop();
-  }
-
-  function renderStart() {
-    clear(app);
-    setAppView();
-    run.step = -1;
-    run.view = "start";
-    playHeader().forEach(function (n) { app.appendChild(n); });
-    app.appendChild(el("p", { class: "muted small", text: q.fach + " · " + q.klasse + " · " + q.schritte.length + " Schritte" }));
-    if (q.rechtsstand || (Array.isArray(q.hauptnormen) && q.hauptnormen.length)) {
-      app.appendChild(el("p", { class: "muted small rechtsstand" }, [
-        q.rechtsstand ? "Rechtsstand: " + q.rechtsstand : null,
-        q.rechtsstand && q.hauptnormen && q.hauptnormen.length ? " · " : null,
-        q.hauptnormen && q.hauptnormen.length ? "Hauptnormen: " + q.hauptnormen.join(", ") : null
-      ]));
-    }
-    if (isKurzfall(q) && q.vorab_hinweis && q.vorab_hinweis !== STANDARD_HINWEIS) {
-      app.appendChild(el("div", { class: "notice", role: "note" }, [
-        el("p", { style: "margin:0", text: q.vorab_hinweis })
-      ]));
-    }
-    if (isKurzfall(q)) {
-      var startImg = sceneImage("start");
-      if (startImg) app.appendChild(startImg);
-      app.appendChild(figureBlock(q.einleitung));
-    } else if (q.einleitung) {
-      /* Langfälle und Ergänzung: gleiche Fallansicht wie die Kurzfälle, ohne Bild und ohne Figur-Blase */
-      app.appendChild(el("details", { class: "sachverhalt", open: true }, [
-        el("summary", { text: "Fallschilderung" }),
-        el("p", { style: "margin:8px 0 0", text: q.einleitung })
-      ]));
-    }
-    app.appendChild(el("button", { class: "btn block", type: "button", text: "Los geht's →", onclick: function () {
-      run.step = 0;
-      run.view = "step";
-      renderStep();
-      focusTop();
-    } }));
   }
 
   function renderStep() {
@@ -694,32 +661,59 @@
     run.view = "step";
     playHeader().forEach(function (n) { app.appendChild(n); });
     if (s.abschnitt) app.appendChild(el("p", { class: "abschnitt", text: s.abschnitt }));
+    if (run.step === 0) {
+      if (isKurzfall(q)) {
+        app.appendChild(el("p", { class: "muted small", text: q.fach + " · " + q.klasse }));
+      }
+      if (q.rechtsstand || (Array.isArray(q.hauptnormen) && q.hauptnormen.length)) {
+        app.appendChild(el("p", { class: "muted small rechtsstand" }, [
+          q.rechtsstand ? "Rechtsstand: " + q.rechtsstand : null,
+          q.rechtsstand && q.hauptnormen && q.hauptnormen.length ? " · " : null,
+          q.hauptnormen && q.hauptnormen.length ? "Hauptnormen: " + q.hauptnormen.join(", ") : null
+        ]));
+      }
+      if (isKurzfall(q) && q.vorab_hinweis && q.vorab_hinweis !== STANDARD_HINWEIS) {
+        app.appendChild(el("div", { class: "notice", role: "note" }, [
+          el("p", { style: "margin:0", text: q.vorab_hinweis })
+        ]));
+      }
+      if (isKurzfall(q)) {
+        var startImg = sceneImage("start");
+        if (startImg) app.appendChild(startImg);
+      }
+    }
     if (isKurzfall(q) && isFirstVerhandlung(run.step)) {
       var vImg = sceneImage("verfahren") || sceneImage("verhandlung");
       if (vImg) app.appendChild(vImg);
     }
-    app.appendChild(el("p", { class: "muted small", style: "margin:0 0 6px", text: "Schritt " + (run.step + 1) + " von " + q.schritte.length }));
+    if (!isSingleStep()) {
+      app.appendChild(el("p", { class: "muted small", style: "margin:0 0 6px", text: "Schritt " + (run.step + 1) + " von " + q.schritte.length }));
+    }
     if (q.einleitung) {
-      var svKids = [
-        el("summary", { text: "Fallschilderung" }),
-        el("p", { style: "margin:8px 0 0", text: q.einleitung })
-      ];
-      if (run.step > 0) {
-        var hist = el("div", { class: "verlauf" }, [
-          el("p", { class: "muted small", style: "margin:10px 0 6px", text: "Bisher im Fall" })
-        ]);
-        for (var hi = 0; hi < run.step; hi++) {
-          var hs = q.schritte[hi];
-          hist.appendChild(el("p", { style: "margin:0 0 4px", text: "Schritt " + (hi + 1) + ": " + (hs.text || "") }));
-          var hf = null;
-          (hs.optionen || []).forEach(function (o) {
-            if (o.richtig && o.feedback) hf = o.feedback;
-          });
-          if (hf) hist.appendChild(setRich(el("p", { class: "muted", style: "margin:0 0 8px" }), hf));
+      if (isSingleStep() && isKurzfall(q)) {
+        app.appendChild(figureBlock(q.einleitung));
+      } else {
+        var svKids = [
+          el("summary", { text: "Fallschilderung" }),
+          el("p", { style: "margin:8px 0 0", text: q.einleitung })
+        ];
+        if (run.step > 0) {
+          var hist = el("div", { class: "verlauf" }, [
+            el("p", { class: "muted small", style: "margin:10px 0 6px", text: "Bisher im Fall" })
+          ]);
+          for (var hi = 0; hi < run.step; hi++) {
+            var hs = q.schritte[hi];
+            hist.appendChild(el("p", { style: "margin:0 0 4px", text: "Schritt " + (hi + 1) + ": " + (hs.text || "") }));
+            var hf = null;
+            (hs.optionen || []).forEach(function (o) {
+              if (o.richtig && o.feedback) hf = o.feedback;
+            });
+            if (hf) hist.appendChild(setRich(el("p", { class: "muted", style: "margin:0 0 8px" }), hf));
+          }
+          svKids.push(hist);
         }
-        svKids.push(hist);
+        app.appendChild(el("details", { class: "sachverhalt", open: run.step === 0 }, svKids));
       }
-      app.appendChild(el("details", { class: "sachverhalt", open: true }, svKids));
     }
     var frageBlock = isKurzfall(q)
       ? figureBlock(s.text)
