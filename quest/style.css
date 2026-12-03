@@ -160,7 +160,7 @@ footer { margin-top: 24px; text-align: center; }
 
 @media (max-width: 699px) {
   .app.view-step.has-step-actions {
-    padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
   }
   .app.view-step .actions.step-actions.is-active {
     position: fixed;
@@ -171,7 +171,7 @@ footer { margin-top: 24px; text-align: center; }
     width: 100%;
     max-width: 640px;
     margin: 0 auto;
-    padding: 8px 16px calc(48px + env(safe-area-inset-bottom, 0px));
+    padding: 8px 16px calc(10px + env(safe-area-inset-bottom, 0px));
     background: var(--bg);
     border-top: 1px solid var(--line);
     box-shadow: 0 -2px 10px rgba(30, 36, 48, .08);
@@ -243,7 +243,7 @@ footer { margin-top: 24px; text-align: center; }
   gap: 8px;
   align-items: stretch;
   margin: 10px 0 0;
-  scroll-margin-bottom: calc(112px + env(safe-area-inset-bottom, 0px));
+  scroll-margin-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
 }
 .review-actions .btn {
   flex: 1 1 0;
@@ -353,3 +353,17 @@ footer { margin-top: 24px; text-align: center; }
 .gebiet { margin: 0 0 8px; }
 .gebiet-titel { font-size: 1.05rem; margin: 18px 0 10px; color: var(--ink); }
 .rechtsstand { margin: -6px 0 12px; }
+
+/* Vorschau: Abschluss-Navigation – Zum Kapitel links, Nächster Fall rechts, auch schmal */
+.finish .actions.finish-nav {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 10px;
+}
+.finish-nav .btn {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 44px;
+}

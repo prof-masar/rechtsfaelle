@@ -832,9 +832,9 @@
         el("p", { text: q.abschluss }),
         (quellen || stand) ? el("p", { class: "sources", style: "margin:0", text: (quellen + stand).trim() }) : null
       ]),
-      kurz ? el("div", { class: "actions" }, [
-        nextKurz ? el("button", { class: "btn", type: "button", text: "Nächster Fall →", onclick: function () { openFall(nextKurz); } }) : null,
-        el("button", { class: nextKurz ? "btn secondary" : "btn", type: "button", text: "Zum Kapitel", onclick: function () { renderKapitel(q.thema_nr); focusTop(); } })
+      kurz ? el("div", { class: "actions finish-nav" }, [
+        el("button", { class: nextKurz ? "btn secondary" : "btn", type: "button", text: "Zum Kapitel", onclick: function () { renderKapitel(q.thema_nr); focusTop(); } }),
+        nextKurz ? el("button", { class: "btn", type: "button", text: "Nächster Fall →", onclick: function () { openFall(nextKurz); } }) : null
       ]) : el("div", { class: "actions" }, [
         hasRefl ? el("button", { class: "btn", type: "button", text: "Zur Reflexion →", onclick: function () { renderReflexion(); focusTop(); } }) : null,
         hasRefl ? el("button", { class: "btn secondary", type: "button", text: "Zur Übersicht", onclick: function () { renderAuswahl(); focusTop(); } }) : el("button", { class: "btn", type: "button", text: "Zur Übersicht", onclick: function () { renderAuswahl(); focusTop(); } })
