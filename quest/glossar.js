@@ -50,6 +50,13 @@ window.GLOSSAR = [
   "erklaerung": "Das AKG ist das Gesetz über die Arbeiterkammern. Es regelt unter anderem die Mitgliedschaft und den Beitrag, die AK-Umlage."
  },
  {
+  "begriff": "Akkordarbeit",
+  "varianten": [
+   "Akkord-"
+  ],
+  "erklaerung": "Bei Akkordarbeit wird nach Menge oder Tempo bezahlt, etwa pro Stück. Jugendliche unter 16 dürfen dazu in der Regel nicht herangezogen werden."
+ },
+ {
   "begriff": "AlVG",
   "varianten": [],
   "erklaerung": "Das AlVG regelt das Arbeitslosengeld. Es bestimmt, wer die Leistung bekommt und welche Versicherungszeiten vorher nötig sind."
@@ -110,13 +117,6 @@ window.GLOSSAR = [
   "begriff": "ArbVG",
   "varianten": [],
   "erklaerung": "Das ArbVG regelt die Mitbestimmung im Betrieb. Es sagt z. B., wann ein Betriebsrat zu wählen ist und was eine Betriebsvereinbarung ist."
- },
- {
-  "begriff": "ÄrzteG",
-  "varianten": [
-   "AerzteG"
-  ],
-  "erklaerung": "Das Ärztegesetz enthält die Berufspflichten von Ärztinnen und Ärzten. Dazu gehört vor allem, über Patientinnen und Patienten zu schweigen."
  },
  {
   "begriff": "ASGG",
@@ -595,13 +595,6 @@ window.GLOSSAR = [
   "erklaerung": "Die Geringfügigkeitsgrenze ist der gesetzliche Verdienst, bis zu dem ein Job als geringfügig gilt. Dann ist man meist unfallversichert, aber nicht voll versichert."
  },
  {
-  "begriff": "Gewährleistung",
-  "varianten": [
-   "Gewähr"
-  ],
-  "erklaerung": "Gewährleistung heißt: Die verkaufende Person haftet dafür, dass die Ware bei Übergabe in Ordnung ist. Möglich sind Reparatur, Austausch, weniger zahlen oder Rücktritt."
- },
- {
   "begriff": "Gewerbe",
   "varianten": [
    "Gewerbes",
@@ -610,9 +603,21 @@ window.GLOSSAR = [
   "erklaerung": "Ein Gewerbe ist eine selbständige Tätigkeit auf Dauer und Verdienst, die der Gewerbeordnung unterliegt. Viele freie Gewerbe muss man anmelden, bevor man sie ausüben darf."
  },
  {
+  "begriff": "Gewährleistung",
+  "varianten": [
+   "Gewähr"
+  ],
+  "erklaerung": "Gewährleistung heißt: Die verkaufende Person haftet dafür, dass die Ware bei Übergabe in Ordnung ist. Möglich sind Reparatur, Austausch, weniger zahlen oder Rücktritt."
+ },
+ {
   "begriff": "GKG",
   "varianten": [],
   "erklaerung": "Das GKG bestimmt die Gebühren bei Gericht. Ohne die vorgesehenen Gebühren kann ein Antrag liegen bleiben."
+ },
+ {
+  "begriff": "GlBG",
+  "varianten": [],
+  "erklaerung": "Das GlBG schützt vor Diskriminierung, z. B. wegen Geschlecht, Herkunft oder Religion. Der Schutz gilt in der Arbeitswelt und in manchen Alltagssituationen."
  },
  {
   "begriff": "Gläubiger",
@@ -620,11 +625,6 @@ window.GLOSSAR = [
    "Gläubigern"
   ],
   "erklaerung": "Gläubigerin oder Gläubiger ist, wer von einer anderen Person etwas verlangen kann, z. B. Geld. In der Insolvenz bekommen sie oft nur einen Teil ihrer Forderung."
- },
- {
-  "begriff": "GlBG",
-  "varianten": [],
-  "erklaerung": "Das GlBG schützt vor Diskriminierung, z. B. wegen Geschlecht, Herkunft oder Religion. Der Schutz gilt in der Arbeitswelt und in manchen Alltagssituationen."
  },
  {
   "begriff": "GmbH",
@@ -828,11 +828,6 @@ window.GLOSSAR = [
   "erklaerung": "Das Kontaktrecht ist das Recht, einander zu sehen, für Kind und den nicht betreuenden Elternteil. Bloßer Streit der Eltern erlaubt keine Verweigerung."
  },
  {
-  "begriff": "Körperverletzung",
-  "varianten": [],
-  "erklaerung": "Körperverletzung ist das Verletzen einer anderen Person, vorsätzlich oder wo vorgesehen auch fahrlässig. Wer wirksam zustimmt, z. B. zum Tattoo, ist oft nicht strafbar."
- },
- {
   "begriff": "Krisenpflegefamilie",
   "varianten": [],
   "erklaerung": "Eine Krisenpflegefamilie nimmt ein Kind vorübergehend auf, wenn es zu Hause nicht sicher bleiben kann. Die Jugendhilfe bringt das Kind dorthin, um es sofort zu schützen."
@@ -846,6 +841,20 @@ window.GLOSSAR = [
   "begriff": "KSE-BVG",
   "varianten": [],
   "erklaerung": "Das KSE-BVG ist ein Verfassungsgesetz über Einsätze im Ausland, z. B. Friedensmissionen. Dafür braucht es meist das Einvernehmen von Regierung und Hauptausschuss."
+ },
+ {
+  "begriff": "Kundmachung",
+  "varianten": [
+   "Kundmachungstages",
+   "kundgemacht",
+   "kundzumachen"
+  ],
+  "erklaerung": "Kundmachung heißt: Ein Gesetz wird amtlich veröffentlicht, Bundesgesetze im Bundesgesetzblatt, Landesgesetze im Landesgesetzblatt. Erst dann gilt es."
+ },
+ {
+  "begriff": "Körperverletzung",
+  "varianten": [],
+  "erklaerung": "Körperverletzung ist das Verletzen einer anderen Person, vorsätzlich oder wo vorgesehen auch fahrlässig. Wer wirksam zustimmt, z. B. zum Tattoo, ist oft nicht strafbar."
  },
  {
   "begriff": "Kündigung",
@@ -866,15 +875,6 @@ window.GLOSSAR = [
   "begriff": "Kündigungsschutz",
   "varianten": [],
   "erklaerung": "Kündigungsschutz heißt: In bestimmten Lagen gilt eine Kündigung nicht oder nur mit Zustimmung von Gericht oder Behörde. Wichtig ist der Schutz in der Schwangerschaft."
- },
- {
-  "begriff": "Kundmachung",
-  "varianten": [
-   "Kundmachungstages",
-   "kundgemacht",
-   "kundzumachen"
-  ],
-  "erklaerung": "Kundmachung heißt: Ein Gesetz wird amtlich veröffentlicht, Bundesgesetze im Bundesgesetzblatt, Landesgesetze im Landesgesetzblatt. Erst dann gilt es."
  },
  {
   "begriff": "Landesgericht",
@@ -1069,27 +1069,11 @@ window.GLOSSAR = [
   "erklaerung": "Dieses Verfassungsgesetz schützt vor willkürlicher Festnahme und Anhaltung. Ohne richterlichen Befehl ist eine Festnahme nur in genannten Fällen und nur begrenzt erlaubt."
  },
  {
-  "begriff": "pfändbar",
-  "varianten": [
-   "pfändbare",
-   "pfändbaren"
-  ],
-  "erklaerung": "Pfändbar ist, was bei einer Pfändung genommen werden darf, z. B. ein Teil des Gehalts. Manche Sachen und Einkünfte nimmt das Gesetz davon aus."
- },
- {
   "begriff": "Pfandrecht",
   "varianten": [
    "Pfand"
   ],
   "erklaerung": "Ein Pfandrecht sichert eine Forderung; wird nicht gezahlt, darf die Sache verwertet werden. Bei Sachen braucht es meist die Übergabe, bei Grundstücken die Eintragung."
- },
- {
-  "begriff": "Pfändung",
-  "varianten": [
-   "pfänden",
-   "gepfändet"
-  ],
-  "erklaerung": "Pfändung heißt: Das Gericht greift auf Vermögen zu, etwa auf Gehalt oder Sachen. Bestimmte Dinge und ein Teil des Einkommens dürfen nicht gepfändet werden."
  },
  {
   "begriff": "Pflegefreistellung",
@@ -1119,11 +1103,20 @@ window.GLOSSAR = [
   "erklaerung": "Der Pflichtteil ist der gesetzliche Mindestanteil am Nachlass für enge Angehörige, z. B. Kinder und Ehepartner. Ein Testament kann ihn grundsätzlich nicht streichen."
  },
  {
-  "begriff": "Prämienarbeit",
+  "begriff": "pfändbar",
   "varianten": [
-   "Akkord-"
+   "pfändbare",
+   "pfändbaren"
   ],
-  "erklaerung": "Prämien- oder Akkordarbeit ist Arbeit, deren Bezahlung stark vom Tempo oder Ergebnis abhängt. Jugendliche unter 16 dürfen dazu in der Regel nicht herangezogen werden."
+  "erklaerung": "Pfändbar ist, was bei einer Pfändung genommen werden darf, z. B. ein Teil des Gehalts. Manche Sachen und Einkünfte nimmt das Gesetz davon aus."
+ },
+ {
+  "begriff": "Pfändung",
+  "varianten": [
+   "pfänden",
+   "gepfändet"
+  ],
+  "erklaerung": "Pfändung heißt: Das Gericht greift auf Vermögen zu, etwa auf Gehalt oder Sachen. Bestimmte Dinge und ein Teil des Einkommens dürfen nicht gepfändet werden."
  },
  {
   "begriff": "Privatkopie",
@@ -1134,6 +1127,11 @@ window.GLOSSAR = [
   "begriff": "Probezeit",
   "varianten": [],
   "erklaerung": "Im Job können beide in der Probezeit leichter lösen. Im Strafrecht kann eine noch nicht angetretene Strafe bei neuer Verurteilung in dieser Zeit vollstreckt werden."
+ },
+ {
+  "begriff": "Prämienarbeit",
+  "varianten": [],
+  "erklaerung": "Bei Prämienarbeit hängt die Bezahlung stark vom Ergebnis ab, etwa einer Prämie pro Stück. Jugendliche unter 16 dürfen dazu in der Regel nicht herangezogen werden."
  },
  {
   "begriff": "Quote",
@@ -1198,11 +1196,6 @@ window.GLOSSAR = [
   "begriff": "Sanierungsverfahren",
   "varianten": [],
   "erklaerung": "Ein Sanierungsverfahren ist ein Insolvenzverfahren mit dem Ziel, das Unternehmen zu retten. Den Gläubigern muss dafür ein gesetzlich bestimmter Anteil angeboten werden."
- },
- {
-  "begriff": "Säumnisbeschwerde",
-  "varianten": [],
-  "erklaerung": "Mit der Säumnisbeschwerde wendet man sich an das Verwaltungsgericht, weil eine Behörde in der Frist nicht entscheidet. Es geht gegen das Ausbleiben einer Entscheidung."
  },
  {
   "begriff": "Schadenersatz",
@@ -1274,6 +1267,11 @@ window.GLOSSAR = [
   "erklaerung": "Die StVO enthält die Verkehrsregeln. Dazu gehört z. B. die Pflicht, den Gehsteig vor dem Haus bei Glätte zu streuen."
  },
  {
+  "begriff": "Säumnisbeschwerde",
+  "varianten": [],
+  "erklaerung": "Mit der Säumnisbeschwerde wendet man sich an das Verwaltungsgericht, weil eine Behörde in der Frist nicht entscheidet. Es geht gegen das Ausbleiben einer Entscheidung."
+ },
+ {
   "begriff": "Tagessatz",
   "varianten": [
    "Tagessätzen"
@@ -1296,11 +1294,6 @@ window.GLOSSAR = [
   "begriff": "Tilgungsplan",
   "varianten": [],
   "erklaerung": "Der Tilgungsplan ist ein Zahlungsplan in der Insolvenz für eine gesetzliche Dauer. Wird er erfüllt, kann die Restschuldbefreiung eintreten."
- },
- {
-  "begriff": "Überstunden",
-  "varianten": [],
-  "erklaerung": "Überstunden liegen über der Normalarbeitszeit. Sie sind extra mit Geld oder Freizeit abzugelten; eine Pauschale gilt nur, wenn das erlaubt vereinbart ist."
  },
  {
   "begriff": "UbG",
@@ -1451,11 +1444,6 @@ window.GLOSSAR = [
   "erklaerung": "Eine Verordnung ist eine allgemein geltende Regel der Regierung oder einer Behörde, kein Gesetz. Sie muss sich ans Gesetz halten und gilt, bis sie aufgehoben wird."
  },
  {
-  "begriff": "Versäumungsurteil",
-  "varianten": [],
-  "erklaerung": "Ein Versäumungsurteil ergeht, wenn eine Seite etwas Wichtiges versäumt, z. B. die Klageantwort. Das Gericht kann den Anspruch dann ohne Verhandlung zusprechen."
- },
- {
   "begriff": "Verschwiegenheit",
   "varianten": [],
   "erklaerung": "Ärztliche Verschwiegenheit verpflichtet, über Patienten zu schweigen. Angehörige bekommen nicht schon deshalb Auskunft, weil sie verwandt sind oder zahlen."
@@ -1464,6 +1452,11 @@ window.GLOSSAR = [
   "begriff": "VersG",
   "varianten": [],
   "erklaerung": "Das VersG regelt Versammlungen und Demonstrationen. Eine behördliche Genehmigung ist meist nicht nötig, die Demo muss der Behörde aber rechtzeitig angezeigt werden."
+ },
+ {
+  "begriff": "Versäumungsurteil",
+  "varianten": [],
+  "erklaerung": "Ein Versäumungsurteil ergeht, wenn eine Seite etwas Wichtiges versäumt, z. B. die Klageantwort. Das Gericht kann den Anspruch dann ohne Verhandlung zusprechen."
  },
  {
   "begriff": "Verwaltungsgericht",
@@ -1622,5 +1615,17 @@ window.GLOSSAR = [
   "begriff": "ZustG",
   "varianten": [],
   "erklaerung": "Das ZustG bestimmt, wann ein behördliches oder gerichtliches Schreiben als zugestellt gilt. Wird es hinterlegt, kann die Wirkung auch ohne sofortiges Abholen eintreten."
+ },
+ {
+  "begriff": "ÄrzteG",
+  "varianten": [
+   "AerzteG"
+  ],
+  "erklaerung": "Das Ärztegesetz enthält die Berufspflichten von Ärztinnen und Ärzten. Dazu gehört vor allem, über Patientinnen und Patienten zu schweigen."
+ },
+ {
+  "begriff": "Überstunden",
+  "varianten": [],
+  "erklaerung": "Überstunden liegen über der Normalarbeitszeit. Sie sind extra mit Geld oder Freizeit abzugelten; eine Pauschale gilt nur, wenn das erlaubt vereinbart ist."
  }
 ];

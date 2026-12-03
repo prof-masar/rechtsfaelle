@@ -135,7 +135,10 @@
       });
       if (forms.length) {
         forms.sort(function (a, b) { return b.length - a.length; });
-        glossRe = new RegExp("(^|[^\\p{L}\\p{N}])(" + forms.map(esc).join("|") + ")(?![\\p{L}\\p{N}])", "giu");
+        /* Varianten, die auf Bindestrich enden (z. B. „Akkord-“): Bindestrich gehört zum Treffer, keine Wortgrenze danach. */
+        glossRe = new RegExp("(^|[^\\p{L}\\p{N}])(" + forms.map(function (f) {
+          return /-$/.test(f) ? esc(f) : (esc(f) + "(?![\\p{L}\\p{N}])");
+        }).join("|") + ")", "giu");
       }
     } catch (err) { glossIndex = { map: {}, entries: [] }; glossRe = null; }
   }
@@ -159,7 +162,7 @@
     return node;
   }
   function glossButton(word, idx) {
-    /* span statt button: ein Inline-Element lässt die Zeilenhöhe unverändert, die Tap-Fläche wird per Padding vergrößert */
+    /* span statt button, damit die Zeilenhöhe gleich bleibt; ohne Extra-Padding, damit Nachbarmarken sich nicht überlappen */
     var b = document.createElement("span");
     b.className = "gloss";
     b.textContent = word;
