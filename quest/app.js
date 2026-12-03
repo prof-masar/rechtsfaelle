@@ -12,6 +12,9 @@
   var kurzfaelle = (Array.isArray(window.KURZFAELLE) ? window.KURZFAELLE : []).filter(function (f) {
     return f && f.id && f.typ === "kurzfall" && Array.isArray(f.schritte) && f.schritte.length;
   });
+  var musterfaelle = (Array.isArray(window.MUSTERFAELLE) ? window.MUSTERFAELLE : []).filter(function (f) {
+    return f && f.id && f.typ === "kurzfall" && Array.isArray(f.schritte) && f.schritte.length;
+  });
   var q = null;
   var app = document.getElementById("app");
 
@@ -372,6 +375,24 @@
     if (!b) return null;
     return el("img", { class: b.cls || "quest-img", src: b.src, alt: b.alt, loading: "lazy", width: "1280", height: b.cls && b.cls.indexOf("strip") >= 0 ? "427" : "720" });
   }
+  /* Bild je Schritt: Schritt-bild, dann Fall-bild, dann Kapitelbild (nur Kurzfälle). Feste 16:9-Box, kein Sprung beim Schrittwechsel. */
+  function stepImageData(fall, i) {
+    var st = fall.schritte[i] || {};
+    if (st.bild) return { src: st.bild, alt: st.bild_alt || "" };
+    if (fall.bild) return { src: fall.bild, alt: fall.bild_alt || "" };
+    if (fall.typ === "kurzfall") {
+      var k = kapitelBild(fall.thema_nr);
+      if (k) return { src: k.bild, alt: k.alt };
+    }
+    return null;
+  }
+  function stepImage(i) {
+    var b = stepImageData(q, i);
+    if (!b) return null;
+    var nx = q.schritte[i + 1] && stepImageData(q, i + 1);
+    if (nx) { try { var pre = new Image(); pre.src = nx.src; } catch (e) {} }
+    return el("img", { class: "quest-img quest-img-step", src: b.src, alt: b.alt, width: "1280", height: "720" });
+  }
   function isZivilfall(fall) {
     fall = fall || q;
     return !!(fall && fall.ergebnis && !fall.urteil);
@@ -396,9 +417,9 @@
   function playHeader() {
     var step = run ? run.step : -1;
     var head = el("div", { class: "playhead" }, [
-      el("button", { class: "btn ghost", type: "button", text: isKurzfall(q) ? "← Kapitel" : "← Übersicht", onclick: function () {
+      el("button", { class: "btn ghost", type: "button", text: (isKurzfall(q) && !q.muster) ? "← Kapitel" : "← Übersicht", onclick: function () {
         if (openedFromFortschritt()) { renderFortschritt(); focusTop(); }
-        else if (isKurzfall(q)) { renderKapitel(q.thema_nr); focusTop(); }
+        else if (isKurzfall(q) && !q.muster) { renderKapitel(q.thema_nr); focusTop(); }
         else { renderAuswahl(); focusTop(); }
       } }),
       el("span", { class: "headright" }, [
@@ -461,6 +482,16 @@
     ]));
     app.appendChild(el("p", { class: "muted", text: "Wähle einen Lernfall." }));
     if (!faelle.length) app.appendChild(el("p", { class: "note", text: "Keine Fälle gefunden." }));
+    if (musterfaelle.length) {
+      var md = 0;
+      musterfaelle.forEach(function (f) { if (itemState(f.id).done) md++; });
+      var ml = el("div", { class: "list" });
+      musterfaelle.forEach(function (f) { ml.appendChild(musterKarte(f)); });
+      app.appendChild(el("section", { class: "gebiet", "aria-labelledby": "muster-h" }, [
+        el("h2", { class: "gebiet-titel", id: "muster-h", text: "Musterfälle mit mehreren Schritten (" + musterfaelle.length + " Fälle, " + md + " geschafft)" }),
+        ml
+      ]));
+    }
     if (kurzfaelle.length && kurzThemen.length) {
       var kd = 0;
       kurzfaelle.forEach(function (f) { if (itemState(f.id).done) kd++; });
@@ -484,6 +515,23 @@
         list
       ]));
     });
+  }
+
+  function musterKarte(f) {
+    var st = itemState(f.id), b = stepImageData(f, 0);
+    return el("button", { class: "card fade", type: "button", onclick: function () { openFall(f); },
+      "aria-label": "Musterfall " + f.kennung + " " + f.titel + ", " + f.schritte.length + " Schritte" + (st.done ? ", geschafft" : "") }, [
+      b ? el("img", { class: "card-img", src: b.src, alt: "", "aria-hidden": "true", loading: "lazy", width: "1280", height: "720" }) : null,
+      el("div", { class: "cardhead" }, [
+        el("span", { class: "tag recht", text: "Muster " + f.kennung }),
+        el("span", { class: "muted small", text: f.schritte.length + " Schritte" })
+      ]),
+      el("div", { class: "cardtitle", text: f.titel }),
+      el("div", { class: "cardmeta" }, [
+        el("span", { text: f.belohnung.xp + " XP" }),
+        el("span", { text: st.done ? "✓ geschafft" : "offen" })
+      ])
+    ]);
   }
 
   function kapitelKarte(t) {
@@ -662,7 +710,7 @@
     playHeader().forEach(function (n) { app.appendChild(n); });
     if (s.abschnitt) app.appendChild(el("p", { class: "abschnitt", text: s.abschnitt }));
     if (run.step === 0) {
-      if (isKurzfall(q)) {
+      if (isKurzfall(q) && !q.muster) {
         app.appendChild(el("p", { class: "muted small", text: q.fach + " · " + q.klasse }));
       }
       if (q.rechtsstand || (Array.isArray(q.hauptnormen) && q.hauptnormen.length)) {
@@ -677,10 +725,14 @@
           el("p", { style: "margin:0", text: q.vorab_hinweis })
         ]));
       }
-      if (isKurzfall(q)) {
+      if (isKurzfall(q) && !q.muster) {
         var startImg = sceneImage("start");
         if (startImg) app.appendChild(startImg);
       }
+    }
+    if (q.muster) {
+      var stImg = stepImage(run.step);
+      if (stImg) app.appendChild(stImg);
     }
     if (isKurzfall(q) && isFirstVerhandlung(run.step)) {
       var vImg = sceneImage("verfahren") || sceneImage("verhandlung");
@@ -714,6 +766,11 @@
         }
         app.appendChild(el("details", { class: "sachverhalt", open: run.step === 0 }, svKids));
       }
+    }
+    if (s.zusatz) {
+      app.appendChild(el("div", { class: "notice zusatz", role: "note" }, [
+        el("p", { style: "margin:0" }, [el("strong", { text: "Neu im Fall: " }), s.zusatz])
+      ]));
     }
     var frageBlock = isKurzfall(q)
       ? figureBlock(s.text)
@@ -968,9 +1025,9 @@
     var hasRefl = q.reflexion && q.reflexion.optional;
 
     if (run && q) recordProgress(q, run.xp);
-    var kurz = isKurzfall(q), nextFall = null;
-    if (kurz) {
-      var imK = kurzImKapitel(q.thema_nr), pos = imK.indexOf(q);
+    var kurz = isKurzfall(q) && !q.muster, nextFall = null;
+    if (kurz || q.muster) {
+      var imK = q.muster ? musterfaelle : kurzImKapitel(q.thema_nr), pos = imK.indexOf(q);
       for (var ni = 1; ni <= imK.length; ni++) {
         var cand = imK[(pos + ni) % imK.length];
         if (cand !== q && !itemState(cand.id).done) { nextFall = cand; break; }

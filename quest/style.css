@@ -460,3 +460,6 @@ footer { margin-top: 24px; text-align: center; }
 }
 .finish-refl { margin: 0 0 10px; }
 .finish-refl .btn.ghost { min-height: 44px; }
+
+.quest-img.quest-img-step { background: #efe3cf; }
+.notice.zusatz { margin: 0 0 12px; }
