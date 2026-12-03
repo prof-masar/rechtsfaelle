@@ -1,10 +1,10 @@
 import json, os, subprocess, time
 from playwright.sync_api import sync_playwright
 
-Q = "/workspace/rechtsfaelle_repo/quest"
-S = "/workspace/recht_quest/screens_vorschau_glossar/"
+Q = os.environ.get("QUEST_DIR", "/workspace/recht_quest/wt_deploy/quest")
+S = os.environ.get("QUEST_SCREEN_DIR", "/workspace/recht_quest/screens_vorschau_glossar/")
 os.makedirs(S, exist_ok=True)
-PORT = "8774"
+PORT = os.environ.get("QUEST_PORT", "8774")
 srv = subprocess.Popen(["python3", "-m", "http.server", PORT, "-d", Q],
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 time.sleep(1)
@@ -58,7 +58,7 @@ with sync_playwright() as p:
     pg.wait_for_timeout(400)
     n = pg.evaluate("Array.isArray(window.GLOSSAR) ? window.GLOSSAR.length : -1")
     print("GLOSSAR geladen:", n)
-    assert n == 284, n
+    assert n == 287, n
 
     samples = {
         "eu": "Die EU-Verordnung gilt unmittelbar.",
@@ -74,7 +74,7 @@ with sync_playwright() as p:
     }
     got = pg.evaluate(MATCH_JS, samples)
     print("Matcher:", json.dumps(got["res"], ensure_ascii=False))
-    assert got["n"] == 284
+    assert got["n"] == 287
     assert got["res"]["eu"] == ["EU-Verordnung=>EU-Verordnung"]
     assert got["res"]["vo"] == ["Verordnung=>Verordnung"]
     assert got["res"]["beide"] == ["Verordnung=>Verordnung", "EU-Verordnung=>EU-Verordnung"]
@@ -103,7 +103,7 @@ with sync_playwright() as p:
     assert "Verordnung" in marks
     # längste zuerst: wenn EU-Verordnung im Text stünde, wäre sie nicht als Verordnung markiert
     # hier nur Verordnung
-    first = pg.locator(".feedback .gloss", has_text="Verordnung")
+    first = pg.locator(".feedback .gloss", has_text="Verordnung").first
     first.evaluate("e => e.scrollIntoView({block:'center'})")
     pg.wait_for_timeout(200)
     box = first.bounding_box()

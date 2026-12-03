@@ -128,12 +128,19 @@
       list.forEach(function (e, ei) {
         if (!e || typeof e.begriff !== "string" || !e.begriff.trim() || typeof e.erklaerung !== "string" || !e.erklaerung.trim()) return;
         var idx = glossIndex.entries.length;
-        glossIndex.entries.push({ begriff: e.begriff.trim(), erklaerung: e.erklaerung.trim(), ausser: Array.isArray(e.ausser_klassen) ? e.ausser_klassen : [] });
+        glossIndex.entries.push({
+          begriff: e.begriff.trim(),
+          erklaerung: e.erklaerung.trim(),
+          ausser: Array.isArray(e.ausser_klassen) ? e.ausser_klassen : [],
+          nurKlassen: Array.isArray(e.nur_klassen) ? e.nur_klassen : [],
+          nurFaelle: Array.isArray(e.nur_faelle) ? e.nur_faelle : []
+        });
         var vs = [e.begriff].concat(Array.isArray(e.varianten) ? e.varianten : []);
         vs.forEach(function (v) {
           if (typeof v !== "string" || !v.trim()) return;
           var k = v.trim().toLowerCase();
-          if (glossIndex.map[k] === undefined) { glossIndex.map[k] = idx; forms.push(v.trim()); }
+          if (glossIndex.map[k] === undefined) { glossIndex.map[k] = []; forms.push(v.trim()); }
+          if (glossIndex.map[k].indexOf(idx) < 0) glossIndex.map[k].push(idx);
         });
       });
       if (forms.length) {
@@ -153,10 +160,21 @@
     var used = {}, last = 0, m;
     glossRe.lastIndex = 0;
     while ((m = glossRe.exec(text)) !== null) {
-      var idx = glossIndex.map[m[2].toLowerCase()];
-      if (idx === undefined || used[idx]) continue;
-      /* Begriff gilt in diesem Rechtsgebiet nicht (ausser_klassen im Glossar): Wort bleibt ohne Markierung. */
-      if (q && q.klasse && glossIndex.entries[idx].ausser.indexOf(q.klasse) >= 0) continue;
+      var cands = glossIndex.map[m[2].toLowerCase()];
+      if (!cands || !cands.length) continue;
+      var idx = undefined;
+      for (var ci = 0; ci < cands.length; ci++) {
+        var cand = cands[ci];
+        if (used[cand]) continue;
+        var en = glossIndex.entries[cand];
+        /* ausser_klassen: Begriff gilt in diesem Rechtsgebiet nicht. nur_klassen / nur_faelle: nur dort markieren. */
+        if (q && q.klasse && en.ausser.indexOf(q.klasse) >= 0) continue;
+        if (en.nurKlassen.length && !(q && q.klasse && en.nurKlassen.indexOf(q.klasse) >= 0)) continue;
+        if (en.nurFaelle.length && !(q && q.id && en.nurFaelle.indexOf(q.id) >= 0)) continue;
+        idx = cand;
+        break;
+      }
+      if (idx === undefined) continue;
       used[idx] = true;
       var start = m.index + m[1].length;
       if (start > last) node.appendChild(document.createTextNode(text.slice(last, start)));

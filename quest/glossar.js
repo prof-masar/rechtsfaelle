@@ -134,10 +134,23 @@ window.GLOSSAR = [
   "erklaerung": "Ein Ausbildungsverhältnis dient vor allem dem Lernen eines Berufs, z. B. die Lehre. Für Jugendliche gelten dabei oft die Schutzregeln des KJBG."
  },
  {
+  "begriff": "Auskunftsrecht (Datenschutz)",
+  "varianten": [
+   "Auskunftsrecht",
+   "Auskunft über meine Daten",
+   "Datenauskunft"
+  ],
+  "nur_klassen": [
+   "Recht im Internet"
+  ],
+  "erklaerung": "Jede Person darf von einem Unternehmen erfahren, ob und welche Daten über sie gespeichert sind, wofür sie verwendet werden und an wen sie weitergegeben werden (Art 15 DSGVO)."
+ },
+ {
   "begriff": "Auskunft",
   "varianten": [],
   "ausser_klassen": [
-   "Soziales, Gesundheit und Behörden"
+   "Soziales, Gesundheit und Behörden",
+   "Recht im Internet"
   ],
   "erklaerung": "Auskunft heißt hier: Man darf erfahren, welche persönlichen Daten gespeichert sind, und eine Kopie verlangen. Die Stelle muss in einer gesetzlichen Frist antworten."
  },
@@ -377,6 +390,18 @@ window.GLOSSAR = [
   "begriff": "Einverleibung",
   "varianten": [],
   "erklaerung": "Einverleibung heißt: ein Recht wird ins Grundbuch eingetragen, z. B. Eigentum oder eine Hypothek. Bei Grundstücken entsteht dieses Recht meist erst mit der Eintragung."
+ },
+ {
+  "begriff": "Einwilligung (Datenschutz)",
+  "varianten": [
+   "Einwilligung",
+   "Einwilligung in die Datenverarbeitung",
+   "eingewilligt"
+  ],
+  "nur_klassen": [
+   "Recht im Internet"
+  ],
+  "erklaerung": "Eine Einwilligung ist die freiwillige, klare Zustimmung einer Person, dass ihre Daten für einen bestimmten Zweck verarbeitet werden dürfen. Sie kann jederzeit widerrufen werden (Art 6 Abs 1 lit a, Art 7 DSGVO)."
  },
  {
   "begriff": "Einwilligung",
