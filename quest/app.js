@@ -376,6 +376,12 @@
     return el("img", { class: b.cls || "quest-img", src: b.src, alt: b.alt, loading: "lazy", width: "1280", height: b.cls && b.cls.indexOf("strip") >= 0 ? "427" : "720" });
   }
   /* Bild je Schritt: Schritt-bild, dann Fall-bild, dann Kapitelbild (nur Kurzfälle). Feste 16:9-Box, kein Sprung beim Schrittwechsel. */
+  /* Eigene Fall-/Schrittbilder (Musterfälle und Kurzfälle mit bild): ein Bild je Schritt statt der alten Szenenbilder. */
+  function hatEigeneBilder(fall) {
+    if (!fall) return false;
+    if (fall.muster || fall.bild) return true;
+    return (fall.schritte || []).some(function (s) { return !!s.bild; });
+  }
   function stepImageData(fall, i) {
     var st = fall.schritte[i] || {};
     if (st.bild) return { src: st.bild, alt: st.bild_alt || "" };
@@ -483,7 +489,10 @@
       bubbleKids.push(setRich(el("p", { class: "sach-text", style: "margin:0" }), q.einleitung));
     }
     if (s.zusatz) {
-      bubbleKids.push(setRich(el("p", { class: "zusatz-text", style: "margin:12px 0 0" }), "Neu im Fall: " + s.zusatz));
+      bubbleKids.push(el("div", { class: "zusatz-block" }, [
+        el("span", { class: "neu-label", text: "Neu im Fall" }),
+        setRich(el("p", { class: "zusatz-text", style: "margin:2px 0 0" }), s.zusatz)
+      ]));
     }
     var frage = el("p", { class: "step-frage", style: bubbleKids.length ? "margin:1em 0 0" : "margin:0" });
     var strong = el("strong");
@@ -763,16 +772,16 @@
           el("p", { style: "margin:0", text: q.vorab_hinweis })
         ]));
       }
-      if (isKurzfall(q) && !q.muster) {
+      if (isKurzfall(q) && !hatEigeneBilder(q)) {
         var startImg = sceneImage("start");
         if (startImg) app.appendChild(startImg);
       }
     }
-    if (q.muster) {
+    if (hatEigeneBilder(q)) {
       var stImg = stepImage(run.step);
       if (stImg) app.appendChild(stImg);
     }
-    if (isKurzfall(q) && isFirstVerhandlung(run.step)) {
+    if (isKurzfall(q) && !hatEigeneBilder(q) && isFirstVerhandlung(run.step)) {
       var vImg = sceneImage("verfahren") || sceneImage("verhandlung");
       if (vImg) app.appendChild(vImg);
     }

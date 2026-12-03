@@ -474,3 +474,6 @@ footer { margin-top: 24px; text-align: center; }
 }
 .bubble .step-frage { font-size: 1.06rem; line-height: 1.45; }
 .bubble .step-frage strong { font-weight: 700; }
+
+.bubble .zusatz-block { margin: 12px 0 0; padding-left: 10px; border-left: 3px solid var(--accent, #e8a33d); }
+.bubble .neu-label { display: block; font-size: .8rem; font-weight: 600; letter-spacing: .02em; color: var(--muted, #6b6258); }
