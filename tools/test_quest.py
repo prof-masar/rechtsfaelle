@@ -1,0 +1,205 @@
+import json, sys, os, subprocess, time
+from playwright.sync_api import sync_playwright
+
+Q = os.environ.get("QUEST_DIR", "/workspace/rechtsfaelle_repo/quest")
+S = os.environ.get("QUEST_SCREEN_DIR", "/workspace/recht_quest/screens_v6/")
+os.makedirs(S, exist_ok=True)
+PORT = os.environ.get("QUEST_PORT", "8767")
+srv = subprocess.Popen(
+    ["python3", "-m", "http.server", PORT, "-d", Q],
+    stdout=subprocess.DEVNULL,
+    stderr=subprocess.DEVNULL,
+)
+time.sleep(1)
+URL = "http://localhost:%s/index.html" % PORT
+errs, bad = [], []
+
+def is_noise(s):
+    t = (s or "").lower()
+    return "favicon" in t
+
+v4 = json.load(open("/workspace/recht_quest/Rechtsfaelle_RechtQuest_v4_App.json"))
+v4_items = {f["id"]: {"done": True, "bestXp": 10, "lastXp": 10} for f in v4["faelle"]}
+v4_items["rq-unbekannt-alt"] = {"done": True, "bestXp": 15, "lastXp": 15}
+v4_progress = {"v": 1, "items": v4_items}
+
+try:
+    with sync_playwright() as p:
+        b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+
+        # localStorage aus v4 darf die App nicht brechen
+        ctx = b.new_context(viewport={"width": 390, "height": 844})
+        pg = ctx.new_page()
+        pg.on("pageerror", lambda e: errs.append("v4-ls " + str(e)))
+        pg.goto(URL)
+        pg.evaluate("s => localStorage.setItem('rechtsquest_v1', s)", json.dumps(v4_progress))
+        pg.reload()
+        pg.wait_for_timeout(600)
+        nkap = pg.locator("button.card:has-text('Kapitel ')").count()
+        assert nkap == 14, nkap
+        chip = pg.locator(".progress-chip").inner_text()
+        print("v4-localStorage Chip:", chip)
+        assert "XP" in chip
+        # App bleibt bedienbar
+        pg.locator("button.card:has-text('Kapitel ')").first.click()
+        pg.locator("button.card").first.click()
+        assert "Los geht" not in pg.inner_text("#app")
+        assert pg.locator("button.opt").count() == 3
+        pg.screenshot(path=S + "m390_mit_v4_fortschritt.png")
+        print("v4-localStorage: App bricht nicht")
+        ctx.close()
+
+        for name, w, h in (("m390", 390, 844), ("d1280", 1280, 800)):
+            ctx = b.new_context(viewport={"width": w, "height": h})
+            pg = ctx.new_page()
+            pg.on("console", lambda m: errs.append(m.text) if m.type == "error" and not is_noise(m.text) else None)
+            pg.on("pageerror", lambda e: errs.append(str(e)))
+            pg.on("response", lambda r: bad.append(r.url) if r.status >= 400 and "favicon" not in r.url else None)
+            pg.goto(URL)
+            pg.wait_for_timeout(500)
+            cards = pg.locator("button.card:has-text('Kapitel ')")
+            assert cards.count() == 14, cards.count()
+            # alte Fälle stehen unter den Kapiteln
+            order = pg.evaluate(
+                """() => {
+                  const cards=[...document.querySelectorAll('button.card')];
+                  const mus=cards.map((c,i)=>c.textContent.includes('Muster M')?i:-1).filter(i=>i>=0);
+                  const kap=cards.map((c,i)=>c.textContent.includes('Kapitel ')?i:-1).filter(i=>i>=0);
+                  const alt=cards.map((c,i)=>(c.textContent.includes('Kapitel ')||c.textContent.includes('Muster M'))?-1:i).filter(i=>i>=0);
+                  return {nMus:mus.length, lastMus:mus.at(-1), nKap:kap.length, firstKap:kap[0], nAlt:alt.length, lastKap:kap.at(-1), firstAlt:alt[0]};
+                }"""
+            )
+            print(name, "Reihenfolge", order)
+            assert order["nKap"] == 14 and order["nAlt"] >= 14 and order["nMus"] == 3
+            assert order["lastMus"] < order["firstKap"], order  # Musterfälle stehen oben
+            assert order["lastKap"] < order["firstAlt"], order
+            pg.evaluate("document.querySelectorAll('img').forEach(i=>i.loading='eager')")
+            pg.wait_for_timeout(800)
+            ok = pg.evaluate(
+                "Array.from(document.querySelectorAll('img.card-img')).filter(i=>i.src.includes('kapitel_')).every(i=>i.complete&&i.naturalWidth>0)"
+            )
+            print(name, "kapitelbilder geladen", ok, "anzahl 14 erwartet")
+            assert ok
+            nimg = pg.evaluate("document.querySelectorAll('img.card-img').length")
+            assert nimg >= 14
+            ov = pg.evaluate("document.documentElement.scrollWidth-document.documentElement.clientWidth")
+            print(name, "overflowX", ov)
+            assert ov == 0, ov
+            hinweis = "Fiktiver Lernfall. Personen und Geschehen sind erfunden. Es gilt österreichisches Recht."
+            assert hinweis in pg.inner_text("body"), "Hinweis fehlt auf der Übersicht"
+            pg.screenshot(path=S + name + "_uebersicht.png")
+            pg.screenshot(path=S + name + "_uebersicht_voll.png", full_page=True)
+            # Kapitel 11, 12, 13 Stichprobe
+            for ki, label in ((10, "11"), (11, "12"), (12, "13")):
+                pg.locator("button.card:has-text('Kapitel ')").nth(ki).click()
+                pg.wait_for_timeout(250)
+                pg.screenshot(path=S + name + "_kapitel" + label + ".png")
+                pg.get_by_text("← Übersicht").click()
+                pg.wait_for_timeout(200)
+            cards.nth(6).click()
+            pg.wait_for_timeout(250)
+            print(name, "Fälle in Kap 7:", pg.locator("button.card").count())
+            pg.locator("button.card").first.click()
+            pg.wait_for_timeout(250)
+            pg.screenshot(path=S + name + "_fall_start.png")
+            opts = pg.locator("button.opt")
+            assert opts.count() == 3
+            assert "Los geht" not in pg.inner_text("#app")
+            assert "Schritt 1 von 1" not in pg.inner_text("#app")
+            assert pg.locator(".figure").count() == 1, "genau eine Justizia-Figur erwartet"
+            assert pg.locator(".figure .avatar").count() == 1 and pg.locator(".figure .figname").inner_text().strip() == "Justizia"
+            assert pg.locator(".figure .bubble").count() == 1, "genau eine Sprechblase"
+            assert pg.locator(".bubble .sach-text").count() == 1 and pg.locator(".bubble .step-frage strong").count() == 1, "Schilderung und Frage in einer Blase"
+            assert pg.locator("details.sachverhalt").count() == 0
+            step_txt = pg.locator(".app").inner_text()
+            assert hinweis not in step_txt, "Standard-Hinweis erscheint noch auf dem Antwort-Screen"
+            for i in range(3):
+                opts.nth(i).click()
+                pg.wait_for_timeout(150)
+                if pg.locator("button.opt.right").count():
+                    break
+                if i == 0:
+                    pg.screenshot(path=S + name + "_fall_falsch.png")
+            pg.screenshot(path=S + name + "_fall_richtig.png")
+            pg.locator("button:has-text('Zum Abschluss')").first.click()
+            pg.wait_for_timeout(200)
+            pg.screenshot(path=S + name + "_abschluss.png")
+            assert "lehrer" not in pg.content().lower()
+            pg.goto(URL)
+            pg.wait_for_timeout(300)
+            pg.locator("button.card:not(:has-text('Kapitel '))").first.click()
+            assert "Los geht" not in pg.inner_text("#app")
+            assert pg.locator("button.opt").count() >= 2
+            pg.screenshot(path=S + name + "_altfall.png")
+            ctx.close()
+
+        # Fallbild-Feld: rq-8.15 hat ein eigenes Bild, ein Fall ohne Feld behält das Kapitelbild
+        if os.path.exists(os.path.join(Q, "bilder/faelle/rq-8.15.webp")):
+            ctx = b.new_context(viewport={"width": 390, "height": 844})
+            pg = ctx.new_page()
+            pg.on("pageerror", lambda e: errs.append("bildtest " + str(e)))
+            pg.goto(URL)
+            pg.wait_for_timeout(400)
+            pg.locator("button.card[aria-label^='Kapitel 8:']").click()
+            pg.locator("button.card:has-text('Eine Runde auf dem Moped')").click()
+            pg.wait_for_timeout(400)
+            img = pg.locator("#app img.quest-img")
+            assert img.count() >= 1, "rq-8.15 ohne Fallbild"
+            src = img.first.get_attribute("src") or ""
+            assert "bilder/faelle/rq-8.15" in src, src
+            box = pg.locator(".quest-img-box").first
+            assert box.count() == 1
+            assert pg.evaluate("el => el.complete && el.naturalWidth > 0", img.first.element_handle())
+            ratio = pg.evaluate("el => el.getBoundingClientRect().width / el.getBoundingClientRect().height", box.element_handle())
+            assert 1.6 < ratio < 1.9, ratio
+            pg.screenshot(path=S + "m390_fallbild_rq-8.15.png")
+            print("Fallbild rq-8.15 ok", src)
+            pg.goto(URL)
+            pg.wait_for_timeout(400)
+            pg.locator("button.card[aria-label^='Kapitel 1:']").click()
+            pg.wait_for_timeout(200)
+            pg.locator("button.card").first.click()
+            pg.wait_for_timeout(300)
+            src1 = pg.locator("#app img.quest-img").first.get_attribute("src") or ""
+            assert "kapitel_01" in src1, src1
+            print("Kapitelbild-Fallback ok", src1)
+            ctx.close()
+
+        # alle 221 Fälle bei 390 px
+
+        ctx = b.new_context(viewport={"width": 390, "height": 844})
+        pg = ctx.new_page()
+        pg.on("pageerror", lambda e: errs.append(str(e)))
+        pg.goto(URL)
+        pg.wait_for_timeout(300)
+        tot = 0
+        for k in range(14):
+            pg.locator("button.card:has-text('Kapitel ')").nth(k).click()
+            n = pg.locator("button.card").count()
+            for i in range(n):
+                pg.locator("button.card").nth(i).click()
+                assert pg.locator("button.opt").count() == 3
+                assert "Los geht" not in pg.inner_text("#app")
+                for j in range(3):
+                    pg.locator("button.opt:not([disabled])").nth(0).click()
+                    if pg.locator("button.opt.right").count():
+                        break
+                assert pg.locator("button.opt.right").count() == 1
+                pg.locator("button:has-text('Zum Abschluss')").first.click()
+                pg.get_by_text("Zum Kapitel").click()
+                tot += 1
+            pg.get_by_text("← Übersicht").click()
+        print("Fälle durchgespielt:", tot)
+        assert tot == 221, tot
+        pg.screenshot(path=S + "m390_nach_durchlauf.png")
+        ctx.close()
+        b.close()
+finally:
+    srv.kill()
+
+js = [e for e in errs if not is_noise(e)]
+print("Konsolenfehler:", js)
+print("HTTP>=400:", bad)
+assert not js, js
+assert not bad, bad
+print("TEST OK")

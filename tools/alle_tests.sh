@@ -1,0 +1,11 @@
+#!/bin/bash
+# usage: alle_tests.sh <quest-dir>   (alle Tests muessen gruen sein, vor jedem Deploy)
+export QUEST_DIR=$(readlink -f "${1:-/workspace/recht_quest/wt_deploy/quest}"); export QUEST_SCREEN_DIR=/tmp/scr_all/; unset QUEST_EXPECT_FALLBILD
+mkdir -p $QUEST_SCREEN_DIR; T=$(dirname $(readlink -f $0)); P=8900; rc=0
+for t in test_quest test_glossar_echt test_glossar_vorschau test_langfaelle_vorschau test_bilder; do
+  P=$((P+1)); QUEST_PORT=$P python3 $T/$t.py >/tmp/scr_all/$t.log 2>&1 && echo "OK   $t" || { echo "FAIL $t"; tail -4 /tmp/scr_all/$t.log; rc=1; }
+done
+sed "s#/workspace/recht_quest/wt_muster/quest#$QUEST_DIR#;s#8795#8999#g;s#/workspace/recht_quest/screens_vorschau_muster/#/tmp/scr_all/#" $T/test_muster_vorschau.py > /tmp/scr_all/m.py
+python3 /tmp/scr_all/m.py >/tmp/scr_all/m.log 2>&1 && echo "OK   test_muster" || { echo "FAIL test_muster"; tail -4 /tmp/scr_all/m.log; rc=1; }
+n=$(grep -lE "lehrer_hinweis|quelle_alt|nicht belegt" $QUEST_DIR/*.js $QUEST_DIR/index.html 2>/dev/null | wc -l); [ "$n" = 0 ] && echo "OK   teacher grep 0" || { echo "FAIL teacher grep $n"; rc=1; }
+exit $rc
