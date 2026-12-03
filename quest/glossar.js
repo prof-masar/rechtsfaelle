@@ -54,7 +54,7 @@ window.GLOSSAR = [
   "varianten": [
    "Akkord-"
   ],
-  "erklaerung": "Bei Akkordarbeit wird nach Menge oder Tempo bezahlt, etwa pro Stück. Jugendliche unter 16 dürfen dazu in der Regel nicht herangezogen werden."
+  "erklaerung": "Bei Akkordarbeit wird nach Menge oder Tempo bezahlt, etwa pro Stück. Jugendliche unter 16 und Lehrlinge dürfen das nicht machen, außer in Heimarbeit."
  },
  {
   "begriff": "AlVG",
@@ -1131,7 +1131,7 @@ window.GLOSSAR = [
  {
   "begriff": "Prämienarbeit",
   "varianten": [],
-  "erklaerung": "Bei Prämienarbeit hängt die Bezahlung stark vom Ergebnis ab, etwa einer Prämie pro Stück. Jugendliche unter 16 dürfen dazu in der Regel nicht herangezogen werden."
+  "erklaerung": "Bei Prämienarbeit hängt die Bezahlung vom Tempo oder Ergebnis ab, etwa pro Stück. Jugendliche unter 16 und Lehrlinge dürfen das nicht machen, außer in Heimarbeit."
  },
  {
   "begriff": "Quote",
