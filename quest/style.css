@@ -367,3 +367,36 @@ footer { margin-top: 24px; text-align: center; }
   min-width: 0;
   min-height: 44px;
 }
+
+
+/* Vorschau: Fallschilderung über der Frage, einklappbar, standardmäßig offen */
+.sachverhalt {
+  background: var(--card);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 8px 14px 10px;
+  margin: 0 0 12px;
+  text-align: left;
+}
+.sachverhalt summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1rem;
+  list-style: none;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+}
+.sachverhalt summary::-webkit-details-marker { display: none; }
+.sachverhalt summary::before {
+  content: "▾\00a0";
+  color: var(--accent, #1e3a5f);
+  font-weight: 700;
+}
+.sachverhalt:not([open]) summary::before { content: "▸\00a0"; }
+.sachverhalt .verlauf {
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line, #d6dbe6);
+}
+.sachverhalt .verlauf p { font-size: 1rem; }

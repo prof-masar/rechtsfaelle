@@ -162,6 +162,12 @@
     fall = fall || q;
     return !!(fall && fall.typ === "kurzfall");
   }
+  var STANDARD_HINWEIS = "Fiktiver Lernfall. Personen und Geschehen sind erfunden. Es gilt österreichisches Recht.";
+  function standardHinweis() {
+    return el("div", { class: "notice", role: "note" }, [
+      el("p", { style: "margin:0", text: STANDARD_HINWEIS })
+    ]);
+  }
   function kurzImKapitel(nr) {
     return kurzfaelle.filter(function (f) { return f.thema_nr === nr; });
   }
@@ -331,6 +337,7 @@
     app.appendChild(el("header", { class: "top" }, [
       el("h1", {}, [el("span", { class: "logo", "aria-hidden": "true", text: "⚖️ " }), "Rechts-Quest"])
     ]));
+    app.appendChild(standardHinweis());
     var xpNow = totalXp();
     var ordenItems = allOrdenItems();
     var ordenGot = 0;
@@ -395,6 +402,7 @@
       el("button", { class: "btn ghost", type: "button", text: "← Übersicht", onclick: function () { renderAuswahl(); focusTop(); } })
     ]));
     app.appendChild(el("h1", { text: t.name }));
+    app.appendChild(standardHinweis());
     app.appendChild(el("img", { class: "quest-img", src: t.bild, alt: t.alt, width: "1280", height: "720" }));
     app.appendChild(el("p", { class: "muted", text: "Stufe 1 bis 3 zeigt, wie anspruchsvoll ein Fall ist. Es gilt österreichisches Recht." }));
     var list = el("div", { class: "list" });
@@ -528,7 +536,7 @@
         q.hauptnormen && q.hauptnormen.length ? "Hauptnormen: " + q.hauptnormen.join(", ") : null
       ]));
     }
-    if (q.vorab_hinweis) {
+    if (q.vorab_hinweis && q.vorab_hinweis !== STANDARD_HINWEIS) {
       app.appendChild(el("div", { class: "notice", role: "note" }, [
         el("p", { style: "margin:0", text: q.vorab_hinweis })
       ]));
@@ -557,6 +565,28 @@
       if (vImg) app.appendChild(vImg);
     }
     app.appendChild(el("p", { class: "muted small", style: "margin:0 0 6px", text: "Schritt " + (run.step + 1) + " von " + q.schritte.length }));
+    if (q.einleitung) {
+      var svKids = [
+        el("summary", { text: "Fallschilderung" }),
+        el("p", { style: "margin:8px 0 0", text: q.einleitung })
+      ];
+      if (run.step > 0) {
+        var hist = el("div", { class: "verlauf" }, [
+          el("p", { class: "muted small", style: "margin:10px 0 6px", text: "Bisher im Fall" })
+        ]);
+        for (var hi = 0; hi < run.step; hi++) {
+          var hs = q.schritte[hi];
+          hist.appendChild(el("p", { style: "margin:0 0 4px", text: "Schritt " + (hi + 1) + ": " + (hs.text || "") }));
+          var hf = null;
+          (hs.optionen || []).forEach(function (o) {
+            if (o.richtig && o.feedback) hf = o.feedback;
+          });
+          if (hf) hist.appendChild(el("p", { class: "muted", style: "margin:0 0 8px", text: hf }));
+        }
+        svKids.push(hist);
+      }
+      app.appendChild(el("details", { class: "sachverhalt", open: true }, svKids));
+    }
     var frageBlock = figureBlock(s.text);
     frageBlock.id = "ausgangsfrage";
     app.appendChild(frageBlock);
