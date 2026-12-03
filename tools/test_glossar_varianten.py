@@ -108,7 +108,7 @@ def open_case(pg, kap, title):
 def click_gloss(pg, word, expect_title):
     found = False
     for i, t in enumerate(glosses(pg)):
-        if t.lower() == word.lower():
+        if t.lower() == word.lower() and pg.locator("#app .gloss").nth(i).is_visible():   # eingeklappte Falltexte (Schritt 2+) sind nicht klickbar
             pg.locator("#app .gloss").nth(i).click()
             pg.wait_for_timeout(150)
             got = pg.locator(".gloss-sheet h2").inner_text().strip()
