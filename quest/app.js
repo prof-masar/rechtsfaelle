@@ -247,14 +247,22 @@
     var s = loadProgress();
     var prev = s.items[item.id] || {};
     var best = Math.max(Number(prev.bestXp) || 0, xp);
-    s.items[item.id] = { done: true, bestXp: best, lastXp: xp };
+    s.items[item.id] = Object.assign({}, prev, { done: true, bestXp: best, lastXp: xp });
     saveProgress(s);
     return s;
+  }
+  /* XP schon beim Antworten sichern (teilXp), damit sie über Neuladen und neue Fälle erhalten bleiben. "done" setzt das nicht. */
+  function noteXp(item, xp) {
+    var s = loadProgress();
+    var prev = s.items[item.id] || {};
+    if ((Number(prev.teilXp) || 0) >= xp) return;
+    s.items[item.id] = Object.assign({}, prev, { teilXp: xp });
+    saveProgress(s);
   }
   function itemState(id) { return loadProgress().items[id] || {}; }
   function totalXp() {
     var s = loadProgress(), sum = 0;
-    Object.keys(s.items).forEach(function (id) { sum += Number(s.items[id].bestXp) || 0; });
+    Object.keys(s.items).forEach(function (id) { sum += Math.max(Number(s.items[id].bestXp) || 0, Number(s.items[id].teilXp) || 0); });
     return sum;
   }
   function levelInfo(xp) {
@@ -416,10 +424,7 @@
   }
 
   function headerXpLabel() {
-    if (isBaustein(q)) {
-      return "⭐ " + (totalXp() + (run ? run.xp : 0)) + " XP gesamt";
-    }
-    return "⭐ " + (run ? run.xp : 0) + " XP";
+    return "⭐ " + totalXp() + " XP gesamt";
   }
 
   function playHeader() {
@@ -431,7 +436,7 @@
         else { renderAuswahl(); focusTop(); }
       } }),
       el("span", { class: "headright" }, [
-        el("span", { class: "xpcount", id: "xpcount", "aria-label": isBaustein(q) ? "XP gesamt" : "XP in diesem Fall", text: headerXpLabel() }),
+        el("span", { class: "xpcount", id: "xpcount", "aria-label": "XP gesamt", text: headerXpLabel() }),
         el("span", { class: "tag recht", text: q.fach })
       ])
     ]);
@@ -745,7 +750,7 @@
 
   function openFall(fall, from) {
     q = fall;
-    run = { step: 0, xp: 0, stepXp: stepXpList(q), view: "step", from: from || null };
+    run = { step: 0, xp: 0, stepXp: stepXpList(q), view: "step", from: from || null, vorher: !!itemState(fall.id).done };
     renderStep();
     focusTop();
   }
@@ -905,12 +910,14 @@
           solved = true;
           var gained = stepGain(run.stepXp[run.step], tries);
           run.xp += gained;
+          noteXp(q, run.xp);
           b.classList.add("right");
           b.insertBefore(el("span", { class: "mark", "aria-hidden": "true", text: "✓" }), b.firstChild);
           xpPill.textContent = "+" + gained + " XP";
           xpPill.hidden = false;
           var cnt = document.getElementById("xpcount");
           if (cnt) cnt.textContent = headerXpLabel();
+          if (window.RQErfolge) RQErfolge.antwort(true, tries === 1);
           setMainDisabled(true);
           feedback.className = "feedback ok";
           setRich(feedback, "✓ " + (opt.feedback || "Richtig!") + " (+" + gained + " XP)");
@@ -919,6 +926,7 @@
         } else {
           b.classList.add("wrong");
           b.disabled = true;
+          if (window.RQErfolge) RQErfolge.antwort(false);
           b.insertBefore(el("span", { class: "mark", "aria-hidden": "true", text: "↺" }), b.firstChild);
           feedback.className = "feedback warn";
           setRich(feedback, "↺ " + (opt.feedback || "Noch nicht ganz.") + " Versuch es nochmal (dann gibt es die halben XP).");
@@ -1078,6 +1086,16 @@
       el("button", { class: nextFall ? "btn secondary" : "btn", type: "button", text: leftLabel, onclick: goLeft }),
       nextFall ? el("button", { class: "btn", type: "button", text: "Nächster Fall →", onclick: function () { openFall(nextFall, run.from); } }) : null
     ]));
+    /* Erfolgsmeldung nur beim ersten Abschluss eines Falls */
+    if (window.RQErfolge && !run.vorher && !run.gefeiert) {
+      run.gefeiert = true;
+      if (q.muster) RQErfolge.muster();
+      else if (kurz) {
+        var kap = kurzImKapitel(q.thema_nr), alle = kap.every(function (f) { return itemState(f.id).done; });
+        var kb = kapitelBild(q.thema_nr);
+        if (alle && kb) RQErfolge.kapitel(kb.name);
+      }
+    }
   }
 
   function renderReflexion() {
@@ -1103,5 +1121,6 @@
     app.appendChild(el("p", { class: "note", text: "Fall-Daten fehlen." }));
     return;
   }
+  if (window.RQErfolge) RQErfolge.init({ load: loadProgress, save: saveProgress, total: totalXp });
   renderAuswahl();
 })();
