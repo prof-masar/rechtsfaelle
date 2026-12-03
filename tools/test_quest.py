@@ -99,7 +99,8 @@ try:
             cards.nth(6).click()
             pg.wait_for_timeout(250)
             print(name, "Fälle in Kap 7:", pg.locator("button.card").count())
-            pg.locator("button.card").first.click()
+            t7 = pg.evaluate("window.KURZFAELLE.find(f => f.thema_nr === 7 && f.schritte.length === 1).titel")
+            pg.locator("button.card").filter(has_text=t7).first.click()
             pg.wait_for_timeout(250)
             pg.screenshot(path=S + name + "_fall_start.png")
             opts = pg.locator("button.opt")
@@ -174,25 +175,33 @@ try:
         pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.goto(URL)
         pg.wait_for_timeout(300)
-        tot = 0
+        tot = 0; totst = 0
         for k in range(14):
             pg.locator("button.card:has-text('Kapitel ')").nth(k).click()
             n = pg.locator("button.card").count()
             for i in range(n):
                 pg.locator("button.card").nth(i).click()
-                assert pg.locator("button.opt").count() == 3
-                assert "Los geht" not in pg.inner_text("#app")
-                for j in range(3):
-                    pg.locator("button.opt:not([disabled])").nth(0).click()
-                    if pg.locator("button.opt.right").count():
+                for stp in range(4):                      # 1 bis 3 Schritte je Fall
+                    assert pg.locator("button.opt").count() == 3
+                    assert "Los geht" not in pg.inner_text("#app")
+                    for j in range(3):
+                        pg.locator("button.opt:not([disabled])").nth(0).click()
+                        if pg.locator("button.opt.right").count():
+                            break
+                    assert pg.locator("button.opt.right").count() == 1
+                    totst += 1
+                    if pg.locator("button:visible:has-text('Zum Abschluss')").count():
                         break
-                assert pg.locator("button.opt.right").count() == 1
+                    pg.locator("button:visible:has-text('Weiter')").first.click()
+                else:
+                    raise AssertionError("mehr als 3 Schritte")
                 pg.locator("button:has-text('Zum Abschluss')").first.click()
                 pg.get_by_text("Zum Kapitel").click()
                 tot += 1
             pg.get_by_text("← Übersicht").click()
-        print("Fälle durchgespielt:", tot)
+        print("Fälle durchgespielt:", tot, "Schritte:", totst)
         assert tot == 221, tot
+        assert totst == pg.evaluate("window.KURZFAELLE.reduce((a, f) => a + f.schritte.length, 0)"), totst
         pg.screenshot(path=S + "m390_nach_durchlauf.png")
         ctx.close()
         b.close()

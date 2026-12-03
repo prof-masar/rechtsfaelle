@@ -408,6 +408,8 @@
   function hatEigeneBilder(fall) {
     if (!fall) return false;
     if (fall.muster || fall.bild) return true;
+    /* Mehrstufige Kurzfälle immer über die Schrittbild-Kette (Schritt → Fall → Kapitel), auch ganz ohne eigenes Bild */
+    if (fall.typ === "kurzfall" && (fall.schritte || []).length > 1) return true;
     return (fall.schritte || []).some(function (s) { return !!s.bild; });
   }
   function stepImageData(fall, i) {

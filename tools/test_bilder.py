@@ -14,7 +14,7 @@ try:
     pg.on("console",lambda m:errs.append(m.text) if m.type=="error" and "favicon" not in str(m.location.get("url")) else None)
     pg.on("response",lambda r:bad.append(r.url) if r.status>=400 and "favicon" not in r.url else None)
     pg.goto(URL);pg.wait_for_timeout(600)
-    js=pg.evaluate("()=>window.KURZFAELLE.map(f=>[f.id,f.thema_nr,f.bild||null,f.schritte.length])")
+    js=pg.evaluate("()=>window.KURZFAELLE.map(f=>[f.id,f.thema_nr,f.schritte[0].bild||f.bild||null,f.schritte.length])")
     withb=[j for j in js if j[2]]
     print("kurzfaelle",len(js),"mit bild",len(withb))
     for fid,kap,bild,ns in withb:

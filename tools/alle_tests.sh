@@ -7,5 +7,6 @@ for t in test_quest test_glossar_echt test_glossar_vorschau test_glossar_variant
 done
 sed "s#/workspace/recht_quest/wt_muster/quest#$QUEST_DIR#;s#8795#8999#g;s#/workspace/recht_quest/screens_vorschau_muster/#/tmp/scr_all/#" $T/test_muster_vorschau.py > /tmp/scr_all/m.py
 python3 /tmp/scr_all/m.py >/tmp/scr_all/m.log 2>&1 && echo "OK   test_muster" || { echo "FAIL test_muster"; tail -4 /tmp/scr_all/m.log; rc=1; }
+[ -f $QUEST_DIR/erfolge.js ] && { QUEST_PORT=8990 QUEST_SCREEN_DIR_XP=/tmp/scr_all/xp/ python3 $T/test_erfolge.py >/tmp/scr_all/test_erfolge.log 2>&1 && echo "OK   test_erfolge" || { echo "FAIL test_erfolge"; tail -4 /tmp/scr_all/test_erfolge.log; rc=1; }; }
 n=$(grep -lE "lehrer_hinweis|quelle_alt|nicht belegt" $QUEST_DIR/*.js $QUEST_DIR/index.html 2>/dev/null | wc -l); [ "$n" = 0 ] && echo "OK   teacher grep 0" || { echo "FAIL teacher grep $n"; rc=1; }
 exit $rc
