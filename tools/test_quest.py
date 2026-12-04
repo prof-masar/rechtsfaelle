@@ -173,6 +173,34 @@ try:
                 print("Kapitelbild-Fallback: alle Kurzfälle haben eigene Bilder")
             ctx.close()
 
+        # Annahme-Zusätze nur im jeweiligen Schritt (rq-11.17)
+        ctx = b.new_context(viewport={"width": 390, "height": 844})
+        pg = ctx.new_page()
+        pg.on("pageerror", lambda e: errs.append("hyp " + str(e)))
+        pg.goto(URL)
+        pg.wait_for_timeout(300)
+        f = pg.evaluate("() => window.KURZFAELLE.find(x => x.id === 'rq-11.17')")
+        assert f and f["titel"] == "Lehrling im dritten Monat", f and f["titel"]
+        pg.locator("button.card[aria-label^='Kapitel 11:']").click()
+        pg.locator("button.card").filter(has_text=f["titel"]).first.click()
+        pg.wait_for_selector("button.opt")
+        body = pg.inner_text("#app .falltext")
+        assert "Nur für diese Frage" not in body and "Neue Annahme" not in body
+        for si in range(2):
+            t = [o["text"] for o in f["schritte"][si]["optionen"] if o["richtig"]][0]
+            idx = pg.evaluate("t => [...document.querySelectorAll('button.opt:not([disabled])')].findIndex(x => x.textContent.trim()===t.trim())", t)
+            pg.locator("button.opt:not([disabled])").nth(idx).click()
+            pg.wait_for_timeout(150)
+            pg.locator("button:visible").filter(has_text="Weiter →").first.click()
+            pg.wait_for_selector("#app .falltext")
+            body = pg.inner_text("#app .falltext")
+            if si == 0:
+                assert "Nur für diese Frage" in body and "Neue Annahme" not in body, body
+            else:
+                assert "Neue Annahme" in body and "Nur für diese Frage" not in body and "mündlich" not in body, body
+        print("Annahme-Zusätze rq-11.17 ok")
+        ctx.close()
+
         # alle 221 Fälle bei 390 px
 
         ctx = b.new_context(viewport={"width": 390, "height": 844})

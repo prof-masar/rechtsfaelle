@@ -64,6 +64,12 @@ assert any(e["begriff"] == "geringfügiger Mangel" for e in form_ents["nicht nur
 assert any(e["begriff"] == "Einwilligung (Datenschutz)" for e in form_ents["einwilligung"])
 assert any(e["begriff"] == "Einwilligung" for e in form_ents["einwilligung"])
 assert any(e["begriff"] == "Auskunftsrecht (Datenschutz)" for e in form_ents["auskunftsrecht"])
+assert any(e["begriff"] == "Auskunftsrecht (Datenschutz)" for e in form_ents["auskunft"])
+assert any(e["begriff"] == "Auskunftsrecht (Datenschutz)" for e in form_ents["recht auf auskunft"])
+assert all(e["begriff"] == "Auskunftsrecht (Datenschutz)" for e in form_ents["auskunft"])
+assert all(e["begriff"] == "Auskunftsrecht (Datenschutz)" for e in form_ents["recht auf auskunft"])
+assert not any(e["begriff"] == "Auskunft" for e in G)
+assert len(G) == 286
 print("Glossar-Daten ok:", len(G), "Begriffe,", len(form_ents), "Formen")
 
 srv = subprocess.Popen(["python3", "-m", "http.server", PORT, "-d", Q], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

@@ -138,21 +138,14 @@ window.GLOSSAR = [
   "varianten": [
    "Auskunftsrecht",
    "Auskunft über meine Daten",
-   "Datenauskunft"
+   "Datenauskunft",
+   "Auskunft",
+   "Recht auf Auskunft"
   ],
   "nur_klassen": [
    "Recht im Internet"
   ],
   "erklaerung": "Jede Person darf von einem Unternehmen erfahren, ob und welche Daten über sie gespeichert sind, wofür sie verwendet werden und an wen sie weitergegeben werden (Art 15 DSGVO)."
- },
- {
-  "begriff": "Auskunft",
-  "varianten": [],
-  "ausser_klassen": [
-   "Soziales, Gesundheit und Behörden",
-   "Recht im Internet"
-  ],
-  "erklaerung": "Auskunft heißt hier: Man darf erfahren, welche persönlichen Daten gespeichert sind, und eine Kopie verlangen. Die Stelle muss in einer gesetzlichen Frist antworten."
  },
  {
   "begriff": "AußStrG",

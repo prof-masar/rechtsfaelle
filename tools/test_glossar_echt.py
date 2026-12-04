@@ -58,7 +58,7 @@ with sync_playwright() as p:
     pg.wait_for_timeout(400)
     n = pg.evaluate("Array.isArray(window.GLOSSAR) ? window.GLOSSAR.length : -1")
     print("GLOSSAR geladen:", n)
-    assert n == 287, n
+    assert n == 286, n
 
     samples = {
         "eu": "Die EU-Verordnung gilt unmittelbar.",
@@ -74,7 +74,7 @@ with sync_playwright() as p:
     }
     got = pg.evaluate(MATCH_JS, samples)
     print("Matcher:", json.dumps(got["res"], ensure_ascii=False))
-    assert got["n"] == 287
+    assert got["n"] == 286
     assert got["res"]["eu"] == ["EU-Verordnung=>EU-Verordnung"]
     assert got["res"]["vo"] == ["Verordnung=>Verordnung"]
     assert got["res"]["beide"] == ["Verordnung=>Verordnung", "EU-Verordnung=>EU-Verordnung"]

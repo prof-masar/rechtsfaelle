@@ -488,6 +488,10 @@
       ])
     ]);
   }
+  var HYPOTHESE_ZUSATZ = /^\s*(Angenommen\b|Nur für diese Frage\b|Neue Annahme\b)/;
+  function isHypotheseZusatz(z) {
+    return !!(z && HYPOTHESE_ZUSATZ.test(z));
+  }
   function buildFalltext() {
     var box = el("div", { class: "falltext" });
     var has = false;
@@ -499,6 +503,8 @@
     for (i = 0; i <= run.step; i++) {
       var z = q.schritte[i] && q.schritte[i].zusatz;
       if (!z) continue;
+      /* Hypothetische Varianten nur im eigenen Schritt, nicht in Folgeschritte kumulieren. */
+      if (isHypotheseZusatz(z) && i !== run.step) continue;
       box.appendChild(setRich(el("p", { class: "zusatz-text", style: has ? "margin:1em 0 0" : "margin:0" }), z));
       has = true;
     }
