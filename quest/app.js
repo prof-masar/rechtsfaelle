@@ -831,9 +831,11 @@
       var startImg = sceneImage("start");
       if (startImg) visual.appendChild(startImg);
     }
-    visual.appendChild(el("div", { class: "figure step-who fade" }, [justiziaWho()]));
+    var copy = el("div", { class: "step-copy" });
+    copy.appendChild(el("div", { class: "figure step-who fade" }, [justiziaWho()]));
     var fallBox = buildFalltext();
-    if (fallBox) visual.appendChild(fallBox);
+    if (fallBox) copy.appendChild(fallBox);
+    visual.appendChild(copy);
 
     var ask = el("div", { class: "step-ask", id: "ausgangsfrage" });
     ask.appendChild(buildFrage());
