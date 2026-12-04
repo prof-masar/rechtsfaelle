@@ -37,7 +37,11 @@ p { margin: 0 0 12px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 button { font: inherit; cursor: pointer; }
-/* Fokus (WCAG AA): dunkler Außenrahmen, gelber Innenring wie bisher */
+/* Fokus (WCAG AA): nur bei Tastatur (:focus-visible), nicht nach Touch/Klick */
+button:focus:not(:focus-visible),
+.card:focus:not(:focus-visible),
+.opt:focus:not(:focus-visible),
+.btn-back:focus:not(:focus-visible) { outline: none; box-shadow: none; }
 button:focus-visible, .card:focus-visible { outline: 3px solid #1f2430; outline-offset: 2px; box-shadow: 0 0 0 2px #f2b705; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -70,7 +74,6 @@ button:focus-visible, .card:focus-visible { outline: 3px solid #1f2430; outline-
   box-shadow: var(--shadow); padding: 14px 16px;
   transition: transform .2s ease, border-color .2s ease;
 }
-.card:hover { border-color: #c9d3ee; }
 .card:active { transform: scale(.99); }
 .cardhead { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
 .tag { display: inline-block; padding: 2px 10px; border-radius: 99px; font-size: .9rem; font-weight: 700; background: #eceef3; color: #333a48; }
@@ -114,7 +117,6 @@ button:focus-visible, .card:focus-visible { outline: 3px solid #1f2430; outline-
   border-radius: 14px; border: 2px solid #cfd6e6; background: var(--card); color: var(--ink); font-size: 1.05rem;
   transition: border-color .2s ease, background-color .2s ease, transform .15s ease;
 }
-.opt:hover:not(:disabled) { border-color: var(--accent); }
 .opt:active:not(:disabled) { transform: scale(.99); }
 .opt:disabled { cursor: default; }
 .opt.right { border-color: var(--ok); background: var(--ok-bg); }
@@ -341,7 +343,6 @@ footer { margin-top: 24px; text-align: center; }
   border: 2px solid #d9d4c8; border-radius: 14px; background: var(--card);
   color: var(--ink); font-weight: 700; box-shadow: var(--shadow);
 }
-.progress-chip:hover { border-color: var(--accent); }
 .progress-chip .chip-dot { color: var(--muted); font-weight: 400; }
 .app.view-urteil .end-actions { display: grid; gap: 8px; width: 100%; }
 .app.view-urteil .end-actions .btn { width: 100%; }
@@ -561,8 +562,15 @@ footer { margin-top: 24px; text-align: center; }
   outline-offset: 2px;
   box-shadow: 0 0 0 2px #f2b705;
 }
-.btn-back:hover,
 .btn-back:active { color: var(--ink); background: rgba(31, 36, 48, .06); }
 
 .bubble .zusatz-block { margin: 12px 0 0; padding-left: 10px; border-left: 3px solid var(--accent, #e8a33d); }
 .bubble .neu-label { display: block; font-size: .8rem; font-weight: 600; letter-spacing: .02em; color: var(--muted, #6b6258); }
+
+/* Hover nur bei Maus/Trackpad, nicht als klebender Rahmen am Touch-Handy */
+@media (hover: hover) and (pointer: fine) {
+  .opt:hover:not(:disabled) { border-color: var(--accent); }
+  .card:hover { border-color: #c9d3ee; }
+  .progress-chip:hover { border-color: var(--accent); }
+  .btn-back:hover { color: var(--ink); background: rgba(31, 36, 48, .06); }
+}
