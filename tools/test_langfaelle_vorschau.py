@@ -75,22 +75,27 @@ def play_to_geschafft(pg):
             time.sleep(0.1)
     raise SystemExit("nicht bis Fall geschafft: " + body(pg)[:400])
 
-def assert_new_view(pg, at, schild_open=True):
+def assert_new_view(pg, at, step=1):
     txt = body(pg)
     assert HINWEIS not in txt, f"{at}: gelber Hinweis"
     assert pg.locator(".notice").count() == 0, f"{at}: .notice"
     assert pg.locator(".figure").count() == 1 and pg.locator(".figure .avatar").count() == 1, f"{at}: Justizia-Figur"
-    assert pg.locator(".figure .bubble").count() == 1, f"{at}: genau eine Sprechblase"
-    assert pg.locator(".bubble details.sachverhalt").count() == 1, f"{at}: Fallschilderung gehört in die Blase"
-    assert pg.locator(".bubble .step-frage strong").count() == 1, f"{at}: Frage fehlt"
+    assert pg.locator(".falltext").count() == 1, f"{at}: Falltext fehlt"
+    assert pg.locator("details.sachverhalt, summary").count() == 0, f"{at}: kein Fallschilderung-Toggle"
+    assert "Neu im Fall" not in txt, f"{at}: Label Neu im Fall"
+    assert pg.locator(".zusatz-block").count() == 0, f"{at}: blauer Strich"
+    assert pg.locator(".figure .bubble, .falltext .bubble, .step-ask .bubble").count() == 0, f"{at}: Falltext/Frage ohne Sprechblase"
+    assert pg.locator(".step-frage strong").count() == 1, f"{at}: Frage fehlt"
     if EXPECT_FALLBILD:
         assert pg.locator("#app img.quest-img-step").count() == 1, f"{at}: Schrittbild fehlt"
         assert pg.evaluate("(() => { const i=document.querySelector('#app img.quest-img-step'); const r=i.getBoundingClientRect(); return Math.abs(r.width/r.height-16/9)<0.05; })()"), f"{at}: kein 16:9"
-    assert pg.locator("details.sachverhalt").count() >= 1, f"{at}: keine Fallschilderung"
-    if schild_open:
-        assert pg.locator("details.sachverhalt[open]").count() >= 1, f"{at}: Fallschilderung nicht offen"
+    if step <= 1:
+        assert pg.locator(".btn-back").count() == 0, f"{at}: kein Zurück in Schritt 1"
     else:
-        assert pg.locator("details.sachverhalt[open]").count() == 0, f"{at}: Fallschilderung sollte zugeklappt sein"
+        assert pg.locator(".btn-back").count() == 1, f"{at}: Zurück-Button fehlt"
+        assert pg.locator(".btn-back").get_attribute("aria-label") == "Zurück zum vorigen Schritt"
+        box = pg.locator(".btn-back").bounding_box()
+        assert box and box["width"] >= 44 and box["height"] >= 44, box
 
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
@@ -128,10 +133,26 @@ with sync_playwright() as p:
     solve_step(pg)
     assert click_next(pg)
     assert "Schritt 2 von" in body(pg)
-    assert_new_view(pg, "schritt2", schild_open=False)
-    # Verlauf liegt in der zugeklappten Fallschilderung
-    det = pg.locator("details.sachverhalt")
-    assert "Bisher im Fall" in (det.evaluate("e => e.textContent") or "")
+    assert_new_view(pg, "schritt2", step=2)
+    xp_before = pg.locator("#xpcount").inner_text()
+    pg.locator(".btn-back").click()
+    pg.wait_for_timeout(200)
+    assert "Schritt 1 von" in body(pg)
+    assert pg.locator(".btn-back").count() == 0
+    assert pg.locator("button.opt.right").count() == 1
+    assert pg.locator("button.opt:not([disabled])").count() == 0, "Zurück darf Antworten nicht zurücksetzen"
+    assert pg.locator("#xpcount").inner_text() == xp_before
+    assert click_next(pg)
+    assert "Schritt 2 von" in body(pg)
+    assert_new_view(pg, "schritt2-nach-zurueck", step=2)
+    assert pg.locator("button.opt.right").count() == 0, "aktueller Schritt bleibt ungelöst"
+    assert pg.locator("#xpcount").inner_text() == xp_before
+    pg.locator(".btn-back").focus()
+    pg.keyboard.press("Enter")
+    pg.wait_for_timeout(200)
+    assert "Schritt 1 von" in body(pg)
+    assert click_next(pg)
+    assert "Schritt 2 von" in body(pg)
     pg.screenshot(path=S + "06_langfall_schritt2.png")
     print("Schritt 2 ok")
     # rest bis geschafft

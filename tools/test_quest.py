@@ -109,9 +109,9 @@ try:
             assert "Schritt 1 von 1" not in pg.inner_text("#app")
             assert pg.locator(".figure").count() == 1, "genau eine Justizia-Figur erwartet"
             assert pg.locator(".figure .avatar").count() == 1 and pg.locator(".figure .figname").inner_text().strip() == "Justizia"
-            assert pg.locator(".figure .bubble").count() == 1, "genau eine Sprechblase"
-            assert pg.locator(".bubble .sach-text").count() == 1 and pg.locator(".bubble .step-frage strong").count() == 1, "Schilderung und Frage in einer Blase"
+            assert pg.locator(".falltext .sach-text").count() == 1 and pg.locator(".step-frage strong").count() == 1, "Schilderung und Frage sichtbar"
             assert pg.locator("details.sachverhalt").count() == 0
+            assert pg.locator(".figure .bubble").count() == 0, "Falltext ohne Sprechblase"
             step_txt = pg.locator(".app").inner_text()
             assert hinweis not in step_txt, "Standard-Hinweis erscheint noch auf dem Antwort-Screen"
             for i in range(3):
@@ -157,7 +157,10 @@ try:
             pg.goto(URL)
             pg.wait_for_timeout(400)
             # Fall ohne eigenes Bild (Kapitel 14 noch nicht bebildert oder Kapitel mit Lücke): Kapitelbild
-            nobild = pg.evaluate("(() => { const f = window.KURZFAELLE.find(f => !f.bild); return f ? [f.thema_nr, f.titel] : null; })()")
+            nobild = pg.evaluate("""(() => {
+              const f = window.KURZFAELLE.find(f => !f.bild && !(f.schritte || []).some(s => s.bild));
+              return f ? [f.thema_nr, f.titel] : null;
+            })()""")
             if nobild:
                 pg.locator("button.card[aria-label^='Kapitel %d:']" % nobild[0]).click()
                 pg.wait_for_timeout(200)
@@ -165,7 +168,9 @@ try:
                 pg.wait_for_timeout(300)
                 src1 = pg.locator("#app img").first.get_attribute("src") or ""
                 assert "kapitel_%02d" % nobild[0] in src1, src1
-            print("Kapitelbild-Fallback ok", src1)
+                print("Kapitelbild-Fallback ok", src1)
+            else:
+                print("Kapitelbild-Fallback: alle Kurzfälle haben eigene Bilder")
             ctx.close()
 
         # alle 221 Fälle bei 390 px

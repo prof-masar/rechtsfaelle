@@ -1,8 +1,8 @@
 import json, os, subprocess, time
 from playwright.sync_api import sync_playwright
-Q="/workspace/rechtsfaelle_repo/quest"; S="/workspace/recht_quest/screens_vorschau_glossar/"
+Q=os.environ.get("QUEST_DIR","/workspace/rechtsfaelle_repo/quest"); S=os.environ.get("QUEST_SCREEN_DIR","/workspace/recht_quest/screens_vorschau_glossar/")
 os.makedirs(S,exist_ok=True)
-PORT="8769"
+PORT=os.environ.get("QUEST_PORT","8769")
 srv=subprocess.Popen(["python3","-m","http.server",PORT,"-d",Q],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL); time.sleep(1)
 URL="http://localhost:%s/index.html"%PORT
 GL=open("/workspace/recht_quest/testdaten/glossar_test.js",encoding="utf-8").read()
@@ -28,6 +28,17 @@ def answer(pg):
     for i in range(3):
         pg.locator("button.opt:not([disabled])").nth(0).click()
         if pg.locator("button.opt.right").count(): break
+def to_finish(pg):
+    for _ in range(12):
+        if pg.locator("#fin-h").count():
+            return
+        if pg.locator("button.opt:not([disabled])").count():
+            answer(pg)
+        nxt=pg.locator("button.btn:visible:has-text('Zum Abschluss'), button.btn:visible:has-text('Weiter')")
+        if nxt.count() and nxt.first.is_visible() and not nxt.first.get_attribute("hidden"):
+            nxt.first.click(); pg.wait_for_timeout(200)
+            continue
+        break
 
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path="/usr/bin/google-chrome",args=["--no-sandbox"])
@@ -62,7 +73,7 @@ with sync_playwright() as p:
     assert pg.locator(".notice").count()==0
     pg.screenshot(path=S+"04_fall_screen_ohne_hinweis.png")
     # Fall geschafft, Buttons
-    answer(pg); pg.locator("button:has-text('Zum Abschluss')").first.click(); pg.wait_for_timeout(300)
+    answer(pg); to_finish(pg)
     txt=pg.locator(".finish-nav button").all_inner_texts(); print("Buttons",txt)
     assert txt==["Zum Kapitel","Nächster Fall →"],txt
     assert pg.locator(".notice").count()==0
@@ -114,9 +125,10 @@ with sync_playwright() as p:
     # X
     pg.locator(".feedback .gloss").nth(1).click(); pg.locator(".gloss-close").click(); assert pg.locator(".gloss-sheet").count()==0
     # Abschluss-Text markiert
-    pg.locator("button:has-text('Zum Abschluss')").first.click(); pg.wait_for_timeout(300)
-    print("Abschluss Marken",pg.locator(".finish .panel .gloss").all_inner_texts())
-    assert pg.locator(".finish .panel .gloss").count()>=2
+    to_finish(pg)
+    marks=pg.locator(".finish .panel .gloss").all_inner_texts(); print("Abschluss Marken",marks)
+    assert "Verordnung" in "".join(marks) or "Verordnungen" in marks, marks
+    assert pg.locator(".finish .panel .gloss").count()>=1
     assert pg.locator(".finish button.btn .gloss").count()==0
     # Sheet schließt bei Ansichtswechsel
     pg.locator(".finish .panel .gloss").first.click(); assert pg.locator(".gloss-sheet").count()==1

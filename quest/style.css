@@ -426,8 +426,10 @@ footer { margin-top: 24px; text-align: center; }
 .gloss {
   display: inline; cursor: pointer;
   padding: 0; margin: 0;
-  text-decoration: underline dotted; text-decoration-thickness: 2px; text-underline-offset: .18em;
-  text-decoration-color: #3b5bb5; -webkit-tap-highlight-color: transparent;
+  font-weight: 700;
+  color: #3b5bb5;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
 }
 .gloss:focus-visible { outline: 3px solid #1f2430; outline-offset: 1px; border-radius: 4px; box-shadow: 0 0 0 2px #f2b705; }
 .gloss-root { position: fixed; inset: 0; z-index: 1000; }
@@ -472,8 +474,95 @@ footer { margin-top: 24px; text-align: center; }
   padding: 0;
   margin: 0;
 }
-.bubble .step-frage { font-size: 1.06rem; line-height: 1.45; }
-.bubble .step-frage strong { font-weight: 700; }
+.falltext {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 14px 16px;
+  margin: 0 0 0;
+  text-align: left;
+  font-size: 1.06rem;
+  line-height: 1.45;
+}
+.falltext p { margin: 0; }
+.falltext p + p { margin-top: 1em; }
+.step-who { margin-bottom: 14px; }
+.step-frage {
+  font-size: 1.06rem;
+  line-height: 1.45;
+  color: var(--ink);
+  margin: 1em 0 14px;
+}
+.step-frage strong { font-weight: 700; color: var(--ink); }
+.step-frage .gloss,
+.falltext .gloss,
+.bubble .gloss {
+  font-weight: 700;
+  color: #3b5bb5;
+}
+
+/* Handy: eine Spalte, gleiche Reihenfolge wie bisher (Bild, Figur, Falltext, Frage, Antworten). */
+.step-layout { display: block; }
+
+/* Laptop/Desktop: links Bild + Falltext, rechts Frage + Antworten, oben bündig, rechts sticky. */
+@media (min-width: 1000px) {
+  .app.view-step {
+    max-width: 1120px;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .step-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 28px 32px;
+    align-items: start;
+  }
+  .step-ask {
+    position: sticky;
+    top: 16px;
+    align-self: start;
+  }
+  .step-ask .step-frage { margin-top: 0; }
+  .step-visual .quest-img { margin-bottom: 14px; }
+  .app.view-step .dots { justify-content: flex-start; }
+}
+
+/* Schrittzeile: Zurück und Zähler in einer Reihe, gleiche Höhe in allen Schritten */
+.step-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px 10px;
+  min-height: 44px;
+  margin: 0 0 6px;
+}
+.step-nav .step-count { margin: 0; }
+.step-nav .btn-back { margin: 0; }
+
+/* Kleiner Zurück-Button ab Schritt 2 (Ansicht, links, gut tippbar) */
+.btn-back {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0 10px;
+  padding: 8px 12px 8px 8px;
+  min-height: 44px;
+  min-width: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-back:focus-visible {
+  outline: 3px solid #1f2430;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #f2b705;
+}
+.btn-back:hover,
+.btn-back:active { color: var(--ink); background: rgba(31, 36, 48, .06); }
 
 .bubble .zusatz-block { margin: 12px 0 0; padding-left: 10px; border-left: 3px solid var(--accent, #e8a33d); }
 .bubble .neu-label { display: block; font-size: .8rem; font-weight: 600; letter-spacing: .02em; color: var(--muted, #6b6258); }

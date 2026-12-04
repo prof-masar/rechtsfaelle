@@ -3,7 +3,8 @@ from playwright.sync_api import sync_playwright
 Q=os.environ.get("QUEST_DIR","/workspace/recht_quest/wt_deploy/quest"); S="/workspace/recht_quest/screens_live_bilder/"; os.makedirs(S,exist_ok=True)
 URL=sys.argv[1] if len(sys.argv)>1 else None; srv=None
 if not URL:
-    srv=subprocess.Popen(["python3","-m","http.server","8890","-d",Q],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1);URL="http://localhost:8890/index.html"
+    PORT=os.environ.get("QUEST_PORT","8890")
+    srv=subprocess.Popen(["python3","-m","http.server",PORT,"-d",Q],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1);URL="http://localhost:%s/index.html"%PORT
 pref="live_" if sys.argv[1:] else ""
 errs=[];bad=[]
 try:
@@ -52,8 +53,12 @@ try:
         if pg.locator("button.opt.right").count():break
         pg.locator("button.opt:not([disabled])").nth(0).click();pg.wait_for_timeout(100)
     pg.locator("button.btn:visible:has-text('Weiter')").first.click();pg.wait_for_timeout(300)
-    assert pg.locator(".bubble").count()==1 and pg.locator(".notice.zusatz").count()==0
-    assert "Neu im Fall" in pg.inner_text(".bubble")
+    assert pg.locator(".notice.zusatz").count()==0
+    assert "Neu im Fall" not in pg.inner_text("#app")
+    assert pg.locator(".falltext").count()==1
+    assert pg.locator(".zusatz-block").count()==0
+    assert pg.locator("details.sachverhalt").count()==0
+    assert pg.locator(".btn-back").count()==1
     pg.screenshot(path=S+pref+"M1_schritt2.png")
     b.close()
 finally:

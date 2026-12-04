@@ -488,48 +488,29 @@
       ])
     ]);
   }
-  function caseSpeech() {
+  function buildFalltext() {
+    var box = el("div", { class: "falltext" });
+    var has = false;
+    if (q.einleitung) {
+      box.appendChild(setRich(el("p", { class: "sach-text", style: "margin:0" }), q.einleitung));
+      has = true;
+    }
+    var i;
+    for (i = 0; i <= run.step; i++) {
+      var z = q.schritte[i] && q.schritte[i].zusatz;
+      if (!z) continue;
+      box.appendChild(setRich(el("p", { class: "zusatz-text", style: has ? "margin:1em 0 0" : "margin:0" }), z));
+      has = true;
+    }
+    return has ? box : null;
+  }
+  function buildFrage() {
     var s = q.schritte[run.step];
-    var bubbleKids = [];
-    if (!isSingleStep() && q.einleitung) {
-      var svKids = [
-        el("summary", { text: "Fallschilderung" }),
-        setRich(el("p", { style: "margin:8px 0 0" }), q.einleitung)
-      ];
-      if (run.step > 0) {
-        var hist = el("div", { class: "verlauf" }, [
-          el("p", { class: "muted small", style: "margin:10px 0 6px", text: "Bisher im Fall" })
-        ]);
-        for (var hi = 0; hi < run.step; hi++) {
-          var hs = q.schritte[hi];
-          hist.appendChild(el("p", { style: "margin:0 0 4px", text: "Schritt " + (hi + 1) + ": " + (hs.text || "") }));
-          var hf = null;
-          (hs.optionen || []).forEach(function (o) {
-            if (o.richtig && o.feedback) hf = o.feedback;
-          });
-          if (hf) hist.appendChild(setRich(el("p", { class: "muted", style: "margin:0 0 8px" }), hf));
-        }
-        svKids.push(hist);
-      }
-      bubbleKids.push(el("details", { class: "sachverhalt in-bubble", open: run.step === 0 }, svKids));
-    } else if (q.einleitung) {
-      bubbleKids.push(setRich(el("p", { class: "sach-text", style: "margin:0" }), q.einleitung));
-    }
-    if (s.zusatz) {
-      bubbleKids.push(el("div", { class: "zusatz-block" }, [
-        el("span", { class: "neu-label", text: "Neu im Fall" }),
-        setRich(el("p", { class: "zusatz-text", style: "margin:2px 0 0" }), s.zusatz)
-      ]));
-    }
-    var frage = el("p", { class: "step-frage", style: bubbleKids.length ? "margin:1em 0 0" : "margin:0" });
+    var frage = el("p", { class: "step-frage" });
     var strong = el("strong");
     setRich(strong, s.text);
     frage.appendChild(strong);
-    bubbleKids.push(frage);
-    return el("div", { class: "figure fade", id: "ausgangsfrage" }, [
-      justiziaWho(),
-      el("div", { class: "bubble" }, bubbleKids)
-    ]);
+    return frage;
   }
 
   function renderAuswahl() {
@@ -770,14 +751,38 @@
 
   function openFall(fall, from) {
     q = fall;
-    run = { step: 0, xp: 0, stepXp: stepXpList(q), view: "step", from: from || null, vorher: !!itemState(fall.id).done };
+    run = { step: 0, xp: 0, stepXp: stepXpList(q), view: "step", from: from || null, vorher: !!itemState(fall.id).done, doneSteps: [] };
     renderStep();
     focusTop();
   }
 
+  function stepState(idx) {
+    if (!run.doneSteps) run.doneSteps = [];
+    return run.doneSteps[idx] || null;
+  }
+  function collectOptMeta() {
+    var wrongs = [], order = [];
+    var root = document.querySelector('#app .options[aria-label="Antworten"]');
+    if (!root) return { wrongTexts: wrongs, order: order };
+    Array.prototype.forEach.call(root.querySelectorAll("button.opt"), function (x) {
+      var t = x.getAttribute("data-opt");
+      if (!t) return;
+      order.push(t);
+      if (x.classList.contains("wrong")) wrongs.push(t);
+    });
+    return { wrongTexts: wrongs, order: order };
+  }
+  function saveStepProgress(idx, patch) {
+    if (!run.doneSteps) run.doneSteps = [];
+    run.doneSteps[idx] = Object.assign({}, run.doneSteps[idx] || {}, patch);
+  }
+
   function renderStep() {
     var s = q.schritte[run.step];
-    var tries = 0, solved = false, reviewDone = !s.wiederholung;
+    var saved = stepState(run.step);
+    var tries = (saved && saved.tries) ? saved.tries : 0;
+    var solved = !!(saved && saved.solved);
+    var reviewDone = !s.wiederholung || solved;
     clear(app);
     setAppView("view-step");
     run.view = "step";
@@ -799,30 +804,57 @@
           el("p", { style: "margin:0", text: q.vorab_hinweis })
         ]));
       }
-      if (isKurzfall(q) && !hatEigeneBilder(q)) {
-        var startImg = sceneImage("start");
-        if (startImg) app.appendChild(startImg);
-      }
     }
+    if (!isSingleStep()) {
+      var navKids = [];
+      if (run.step > 0) {
+        navKids.push(el("button", {
+          class: "btn-back", type: "button",
+          "aria-label": "Zurück zum vorigen Schritt",
+          text: "← Zurück",
+          onclick: function () { goPrevStep(); }
+        }));
+      }
+      navKids.push(el("p", { class: "muted small step-count", text: "Schritt " + (run.step + 1) + " von " + q.schritte.length }));
+      app.appendChild(el("div", { class: "step-nav" }, navKids));
+    }
+    var visual = el("div", { class: "step-visual" });
     if (hatEigeneBilder(q)) {
       var stImg = stepImage(run.step);
-      if (stImg) app.appendChild(stImg);
+      if (stImg) visual.appendChild(stImg);
     }
     if (isKurzfall(q) && !hatEigeneBilder(q) && isFirstVerhandlung(run.step)) {
       var vImg = sceneImage("verfahren") || sceneImage("verhandlung");
-      if (vImg) app.appendChild(vImg);
+      if (vImg) visual.appendChild(vImg);
     }
-    if (!isSingleStep()) {
-      app.appendChild(el("p", { class: "muted small", style: "margin:0 0 6px", text: "Schritt " + (run.step + 1) + " von " + q.schritte.length }));
+    if (run.step === 0 && isKurzfall(q) && !hatEigeneBilder(q)) {
+      var startImg = sceneImage("start");
+      if (startImg) visual.appendChild(startImg);
     }
-    var frageBlock = caseSpeech();
-    app.appendChild(frageBlock);
+    visual.appendChild(el("div", { class: "figure step-who fade" }, [justiziaWho()]));
+    var fallBox = buildFalltext();
+    if (fallBox) visual.appendChild(fallBox);
+
+    var ask = el("div", { class: "step-ask", id: "ausgangsfrage" });
+    ask.appendChild(buildFrage());
+    app.appendChild(el("div", { class: "step-layout" }, [visual, ask]));
 
     var feedback = el("div", { class: "feedback", role: "status", "aria-live": "polite" });
     var hintBox = el("div", { class: "hint", hidden: true });
     var options = el("div", { class: "options", role: "group", "aria-label": "Antworten" });
     var theoryWrap = el("div", { hidden: true });
     var nextLabel = run.step + 1 < q.schritte.length ? "Weiter →" : ((isBaustein(q) || isKurzfall(q)) ? "Zum Abschluss →" : (isZivilfall(q) ? "Zum Ergebnis →" : "Zum Urteil →"));
+    function snapshotOpenStep() {
+      if (solved) return;
+      saveStepProgress(run.step, Object.assign({ solved: false, tries: tries }, collectOptMeta()));
+    }
+    function goPrevStep() {
+      if (run.step <= 0) return;
+      snapshotOpenStep();
+      run.step--;
+      renderStep();
+      focusTop();
+    }
     function goNext() {
       run.step++;
       if (run.step < q.schritte.length) renderStep();
@@ -920,8 +952,19 @@
       try { theoryWrap.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
     }
 
-    shuffle(s.optionen).forEach(function (opt) {
-      var b = el("button", { class: "opt", type: "button" }, [opt.text]);
+    var opts = (s.optionen || []).slice();
+    if (saved && saved.order && saved.order.length) {
+      opts.sort(function (a, b) {
+        var ia = saved.order.indexOf(a.text), ib = saved.order.indexOf(b.text);
+        if (ia < 0) ia = 99;
+        if (ib < 0) ib = 99;
+        return ia - ib;
+      });
+    } else {
+      opts = shuffle(opts);
+    }
+    opts.forEach(function (opt) {
+      var b = el("button", { class: "opt", type: "button", "data-opt": opt.text }, [opt.text]);
       b.addEventListener("click", function () {
         if (solved) return;
         if (s.wiederholung && !reviewDone && tries > 0) return;
@@ -931,6 +974,7 @@
           var gained = stepGain(run.stepXp[run.step], tries);
           run.xp += gained;
           noteXp(q, run.xp);
+          saveStepProgress(run.step, Object.assign({ solved: true, tries: tries, gained: gained, rightText: opt.text }, collectOptMeta()));
           b.classList.add("right");
           b.insertBefore(el("span", { class: "mark", "aria-hidden": "true", text: "✓" }), b.firstChild);
           xpPill.textContent = "+" + gained + " XP";
@@ -950,17 +994,43 @@
           b.insertBefore(el("span", { class: "mark", "aria-hidden": "true", text: "↺" }), b.firstChild);
           feedback.className = "feedback warn";
           setRich(feedback, "↺ " + (opt.feedback || "Noch nicht ganz.") + " Versuch es nochmal (dann gibt es die halben XP).");
+          saveStepProgress(run.step, Object.assign({ solved: false, tries: tries }, collectOptMeta()));
           if (!reviewDone || !s.wiederholung) showTheoryThenReview();
         }
       });
       options.appendChild(b);
     });
 
-    app.appendChild(options);
-    app.appendChild(hintBox);
-    app.appendChild(feedback);
-    app.appendChild(theoryWrap);
-    app.appendChild(actions);
+    if (saved) {
+      Array.prototype.forEach.call(options.querySelectorAll("button.opt"), function (x) {
+        var t = x.getAttribute("data-opt");
+        if (saved.solved && t === saved.rightText) {
+          x.classList.add("right");
+          if (!x.querySelector(".mark")) x.insertBefore(el("span", { class: "mark", "aria-hidden": "true", text: "✓" }), x.firstChild);
+        } else if (saved.wrongTexts && saved.wrongTexts.indexOf(t) >= 0) {
+          x.classList.add("wrong");
+          x.disabled = true;
+          if (!x.querySelector(".mark")) x.insertBefore(el("span", { class: "mark", "aria-hidden": "true", text: "↺" }), x.firstChild);
+        }
+      });
+      if (saved.solved) {
+        setMainDisabled(true);
+        var rightOpt = null;
+        (s.optionen || []).forEach(function (o) { if (o.richtig) rightOpt = o; });
+        feedback.className = "feedback ok";
+        var shownGain = saved.gained;
+        setRich(feedback, "✓ " + ((rightOpt && rightOpt.feedback) || "Richtig!") + (shownGain != null ? " (+" + shownGain + " XP)" : ""));
+        if (hintBtn) hintBtn.hidden = true;
+        if (shownGain != null) { xpPill.textContent = "+" + shownGain + " XP"; xpPill.hidden = false; }
+        revealNext();
+      }
+    }
+
+    ask.appendChild(options);
+    ask.appendChild(hintBox);
+    ask.appendChild(feedback);
+    ask.appendChild(theoryWrap);
+    ask.appendChild(actions);
     app.appendChild(nextFloat);
   }
 

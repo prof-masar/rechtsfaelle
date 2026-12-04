@@ -27,15 +27,20 @@ try:
         for st in range(3):
             body=pg.inner_text("#app")
             assert "Schritt %d von 3"%(st+1) in body, body[:200]
-            det=pg.locator("details.sachverhalt")
-            assert det.evaluate("e=>e.open")==(st==0)
+            assert pg.locator("details.sachverhalt").count()==0
+            assert pg.locator(".falltext").count()==1
+            assert "Neu im Fall" not in body
+            assert pg.locator(".zusatz-block").count()==0
+            if st==0:
+                assert pg.locator(".btn-back").count()==0
+            else:
+                assert pg.locator(".btn-back").count()==1
             img=pg.locator("img.quest-img-step"); assert img.count()==1
             pg.wait_for_function("document.querySelector('img.quest-img-step').complete && document.querySelector('img.quest-img-step').naturalWidth>0")
             box=img.bounding_box(); srcs.append(img.get_attribute("src"))
             assert srcs[-1].endswith("_s%d.webp"%(st+1))
             if prevbox: assert abs(box["y"]-prevbox["y"])<1 and abs(box["height"]-prevbox["height"])<1,(box,prevbox)
             prevbox=box
-            if st>0: assert "Neu im Fall" in body
             assert "lehrer" not in pg.content().lower()
             pg.screenshot(path=S+pref+"%s_schritt%d.png"%(name,st+1))
             for _ in range(3):
