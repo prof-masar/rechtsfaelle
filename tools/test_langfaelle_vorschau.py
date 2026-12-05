@@ -79,7 +79,7 @@ def assert_new_view(pg, at, step=1):
     txt = body(pg)
     assert HINWEIS not in txt, f"{at}: gelber Hinweis"
     assert pg.locator(".notice").count() == 0, f"{at}: .notice"
-    assert pg.locator(".figure").count() == 1 and pg.locator(".figure .avatar").count() == 1, f"{at}: Justizia-Figur"
+    assert pg.locator(".figure, .step-who, .figname, .figrolle, .avatar").count() == 0, f"{at}: Justizia-Kopf noch da"
     assert pg.locator(".falltext").count() == 1, f"{at}: Falltext fehlt"
     assert pg.locator("details.sachverhalt, summary").count() == 0, f"{at}: kein Fallschilderung-Toggle"
     assert "Neu im Fall" not in txt, f"{at}: Label Neu im Fall"

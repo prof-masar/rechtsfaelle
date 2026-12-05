@@ -108,8 +108,8 @@ try:
             assert opts.count() == 3
             assert "Los geht" not in pg.inner_text("#app")
             assert "Schritt 1 von 1" not in pg.inner_text("#app")
-            assert pg.locator(".figure").count() == 1, "genau eine Justizia-Figur erwartet"
-            assert pg.locator(".figure .avatar").count() == 1 and pg.locator(".figure .figname").inner_text().strip() == "Justizia"
+            assert pg.locator(".figure, .step-who, .figname, .figrolle, .avatar").count() == 0, "Justizia-Kopf ist entfernt"
+            assert "Justizia" not in pg.locator("#app").inner_text() and "Rechtsberatung" not in pg.locator("#app").inner_text()
             assert pg.locator(".falltext .sach-text").count() == 1 and pg.locator(".step-frage strong").count() == 1, "Schilderung und Frage sichtbar"
             assert pg.locator("details.sachverhalt").count() == 0
             assert pg.locator(".figure .bubble").count() == 0, "Falltext ohne Sprechblase"

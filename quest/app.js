@@ -95,7 +95,6 @@
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
     return m ? (Number(m[3]) + "." + Number(m[2]) + "." + m[1]) : String(iso || "");
   }
-  function safeColor(c) { return /^#[0-9a-fA-F]{3,8}$/.test(String(c || "")) ? c : "#2f4f7f"; }
   function stepXpList(quest) {
     var total = Math.max(0, Math.round(Number(quest.belohnung && quest.belohnung.xp) || 0));
     var n = quest.schritte.length, base = Math.floor(total / n), rest = total - base * n, out = [];
@@ -474,18 +473,6 @@
     return !!(q && q.schritte && q.schritte.length === 1);
   }
 
-  function justiziaWho() {
-    var f = q.figur || {};
-    var name = f.name || "Justizia";
-    var rolle = (typeof f.rolle === "string" && f.rolle.trim()) ? f.rolle.trim() : "Rechtsberatung";
-    return el("div", { class: "figwho" }, [
-      el("div", { class: "avatar", "aria-hidden": "true", style: "background:" + safeColor(f.farbe), text: f.emoji || "⚖️" }),
-      el("div", { class: "figtext" }, [
-        el("div", { class: "figname", text: name }),
-        el("div", { class: "figrolle", text: rolle })
-      ])
-    ]);
-  }
   var HYPOTHESE_ZUSATZ = /^\s*(Angenommen\b|Nur für diese Frage\b|Neue Annahme\b)/;
   function isHypotheseZusatz(z) {
     return !!(z && HYPOTHESE_ZUSATZ.test(z));
@@ -845,11 +832,12 @@
       var startImg = sceneImage("start");
       if (startImg) visual.appendChild(startImg);
     }
-    var copy = el("div", { class: "step-copy" });
-    copy.appendChild(el("div", { class: "figure step-who fade" }, [justiziaWho()]));
     var fallBox = buildFalltext();
-    if (fallBox) copy.appendChild(fallBox);
-    visual.appendChild(copy);
+    if (fallBox) {
+      var copy = el("div", { class: "step-copy" });
+      copy.appendChild(fallBox);
+      visual.appendChild(copy);
+    }
 
     var ask = el("div", { class: "step-ask", id: "ausgangsfrage" });
     ask.appendChild(buildFrage());

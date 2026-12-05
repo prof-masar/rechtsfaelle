@@ -502,11 +502,11 @@ footer { margin-top: 24px; text-align: center; }
   color: #3b5bb5;
 }
 
-/* Handy: eine Spalte, gleiche Reihenfolge wie bisher (Bild, Figur, Falltext, Frage, Antworten). */
+/* Handy: eine Spalte, gleiche Reihenfolge wie bisher (Bild, Falltext, Frage, Antworten). */
 .step-layout { display: block; }
 .step-side { display: block; }
 
-/* Laptop/Desktop: oben Bild links, Justizia + Falltext rechts; darunter Frage und Antworten. */
+/* Laptop/Desktop: oben Bild links, Falltext rechts; darunter Frage und Antworten. */
 @media (min-width: 1000px) {
   .app.view-step {
     max-width: 1120px;
