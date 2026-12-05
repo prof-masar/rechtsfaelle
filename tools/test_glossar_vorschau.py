@@ -44,7 +44,7 @@ with sync_playwright() as p:
     b=p.chromium.launch(executable_path="/usr/bin/google-chrome",args=["--no-sandbox"])
     # --- 1/2: Fortschritt, Karten klickbar, Hinweis genau einmal
     ctx,pg=newpage(b)
-    assert pg.locator(".notice").count()==1
+    assert pg.locator(".fussnote").count()==1 and pg.locator(".notice").count()==0
     assert pg.url.endswith("index.html")
     pg.locator(".progress-chip").click(); pg.wait_for_timeout(300)
     cards=pg.locator(".fortschritt-card")

@@ -87,6 +87,7 @@ try:
             assert ov == 0, ov
             hinweis = "Fiktiver Lernfall. Personen und Geschehen sind erfunden. Es gilt österreichisches Recht."
             assert hinweis in pg.inner_text("body"), "Hinweis fehlt auf der Übersicht"
+            assert pg.evaluate("(()=>{const f=document.querySelector('.fussnote');const a=document.querySelector('.progress-chip');return !!f && f.getBoundingClientRect().top>a.getBoundingClientRect().top+400 && f.nextElementSibling===null})()"), "Hinweis nicht ganz unten"
             pg.screenshot(path=S + name + "_uebersicht.png")
             pg.screenshot(path=S + name + "_uebersicht_voll.png", full_page=True)
             # Kapitel 11, 12, 13 Stichprobe

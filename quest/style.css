@@ -587,3 +587,5 @@ footer { margin-top: 24px; text-align: center; }
   .progress-chip:hover { border-color: var(--accent); }
   .btn-back:hover { color: var(--ink); background: rgba(31, 36, 48, .06); }
 }
+
+.fussnote { margin: 28px 0 8px; text-align: center; font-size: 0.9rem; color: #555c6b; }

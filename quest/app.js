@@ -294,9 +294,7 @@
   }
   var STANDARD_HINWEIS = "Fiktiver Lernfall. Personen und Geschehen sind erfunden. Es gilt österreichisches Recht.";
   function standardHinweis() {
-    return el("div", { class: "notice", role: "note" }, [
-      el("p", { style: "margin:0", text: STANDARD_HINWEIS })
-    ]);
+    return el("p", { class: "fussnote", role: "note", text: STANDARD_HINWEIS });
   }
   function kurzImKapitel(nr) {
     return kurzfaelle.filter(function (f) { return f.thema_nr === nr; });
@@ -527,7 +525,6 @@
     app.appendChild(el("header", { class: "top" }, [
       el("h1", {}, [el("span", { class: "logo", "aria-hidden": "true", text: "⚖️ " }), "Rechts-Quest"])
     ]));
-    app.appendChild(standardHinweis());
     var xpNow = totalXp();
     var ordenItems = allOrdenItems();
     var ordenGot = 0;
@@ -576,6 +573,7 @@
         list
       ]));
     });
+    app.appendChild(standardHinweis());
   }
 
   function musterKarte(f) {
