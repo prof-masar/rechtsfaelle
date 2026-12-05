@@ -498,6 +498,16 @@
       has = true;
     }
     var i;
+    if (q.text_pro_schritt) {
+      /* Jeder Schritt zeigt nur seinen eigenen Text (Schritt 1: Einleitung, ab Schritt 2: nur der Text des Schritts). */
+      var own = q.schritte[run.step] && q.schritte[run.step].zusatz;
+      if (run.step > 0 && own) {
+        if (box.firstChild) box.removeChild(box.firstChild);
+        box.appendChild(setRich(el("p", { class: "sach-text", style: "margin:0" }), own));
+        return box;
+      }
+      if (run.step === 0) return has ? box : null;
+    }
     for (i = 0; i <= run.step; i++) {
       var z = q.schritte[i] && q.schritte[i].zusatz;
       if (!z) continue;
@@ -889,6 +899,15 @@
       app.classList.add("has-step-actions");
       watchNextFloat(nextFloat);
       try { nextBtn.focus({ preventScroll: true }); } catch (e) { nextBtn.focus(); }
+      /* Laptop: liegt „Weiter“ trotzdem unter dem sichtbaren Bereich (sehr niedriges Fenster), automatisch ins Bild holen. */
+      if (window.matchMedia && window.matchMedia("(min-width: 1000px)").matches) {
+        setTimeout(function () {
+          var r = nextBtn.getBoundingClientRect();
+          if (r.bottom > window.innerHeight - 8) {
+            try { nextBtn.scrollIntoView({ block: "end", behavior: "smooth" }); } catch (e2) { nextBtn.scrollIntoView(false); }
+          }
+        }, 60);
+      }
     }
 
     function setMainDisabled(dis) {
@@ -1033,10 +1052,8 @@
     }
 
     ask.appendChild(options);
-    ask.appendChild(hintBox);
-    ask.appendChild(feedback);
-    ask.appendChild(theoryWrap);
-    ask.appendChild(actions);
+    /* Rückmeldung, Theorie und Weiter in eigener Spalte (am Laptop rechts neben den Antworten, am Handy wie bisher darunter). */
+    ask.appendChild(el("div", { class: "step-side" }, [hintBox, feedback, theoryWrap, actions]));
     app.appendChild(nextFloat);
   }
 
