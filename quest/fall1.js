@@ -4,6 +4,7 @@ window.FALL = {
   "fach": "Recht",
   "klasse": "Strafrecht",
   "titel": "Dreimal das falsche Getränk",
+  "text_pro_schritt": true,
   "vorab_hinweis": "Fiktiver Lernfall. Personen und Geschehen sind erfunden. Es gilt österreichisches Recht.",
   "einleitung": "Herr Kasimir Reiter sitzt in einem Wiener Lokal. Dreimal bringt ihm der Kellner, Herr Jovan Marić, das falsche Getränk. Herr Reiter wird sehr wütend. Kurz danach kommt es zu einem Zwischenfall. Herr Marić stirbt. Du begleitest das Strafverfahren.",
   "figur": {
@@ -28,7 +29,8 @@ window.FALL = {
   "schritte": [
     {
       "abschnitt": "Teil 1 – Erste Einschätzung",
-      "text": "Bei der Polizei sagt Herr Reiter: „Ich bin wütend aufgesprungen und gestolpert. Dabei habe ich den Kellner umgestoßen. Er ist mit dem Kopf gegen die Theke gefallen. Das wollte ich nicht.“ Angenommen, das stimmt: Welche Straftat kommt in Frage?",
+      "zusatz": "Bei der Polizei sagt Herr Reiter: „Ich bin wütend aufgesprungen und gestolpert. Dabei habe ich den Kellner umgestoßen. Er ist mit dem Kopf gegen die Theke gefallen. Das wollte ich nicht.“",
+      "text": "Angenommen, das stimmt: Welche Straftat kommt in Frage?",
       "hinweis": "Wollte Herr Reiter den Tod? Oder ist etwas aus Unachtsamkeit passiert?",
       "optionen": [
         {
@@ -64,7 +66,8 @@ window.FALL = {
     },
     {
       "abschnitt": "Teil 1 – Erste Einschätzung",
-      "text": "Bleiben wir bei dieser Version: fahrlässige Tötung eines Menschen. Welcher Strafrahmen steht in § 80 Abs 1 StGB?",
+      "zusatz": "Bleiben wir bei dieser Version: fahrlässige Tötung eines Menschen.",
+      "text": "Welcher Strafrahmen steht in § 80 Abs 1 StGB?",
       "optionen": [
         {
           "text": "Freiheitsstrafe bis zu 1 Jahr oder Geldstrafe bis zu 720 Tagessätzen",
@@ -99,7 +102,8 @@ window.FALL = {
     },
     {
       "abschnitt": "Teil 2 – Die Verhandlung",
-      "text": "In der Hauptverhandlung zeigt die Staatsanwältin ein Video aus dem Lokal. Zwei Gäste sagen als Zeugen aus. Alles passt zusammen: Herr Reiter ist nicht gestolpert. Er ging gezielt auf den Kellner los, rief „Dich bring ich um!“ und griff ihn mehrmals heftig an. Was ändert sich?",
+      "zusatz": "In der Hauptverhandlung zeigt die Staatsanwältin ein Video aus dem Lokal. Zwei Gäste sagen als Zeugen aus. Alles passt zusammen: Herr Reiter ist nicht gestolpert. Er ging gezielt auf den Kellner los, rief „Dich bring ich um!“ und griff ihn mehrmals heftig an.",
+      "text": "Was ändert sich?",
       "hinweis": "Was zeigen der Satz „Dich bring ich um!“ und die gezielten Angriffe über seinen Willen?",
       "optionen": [
         {
@@ -135,7 +139,8 @@ window.FALL = {
     },
     {
       "abschnitt": "Teil 2 – Die Verhandlung",
-      "text": "Der Verteidiger sagt: „Mein Mandant war außer sich vor Wut. Das ist eine heftige Gemütsbewegung. Also ist es Totschlag, nicht Mord.“ Reicht heftige Wut für Totschlag?",
+      "zusatz": "Der Verteidiger sagt: „Mein Mandant war außer sich vor Wut. Das ist eine heftige Gemütsbewegung. Also ist es Totschlag, nicht Mord.“",
+      "text": "Reicht heftige Wut für Totschlag?",
       "hinweis": "Lies § 76 StGB genau: Welches Wort steht vor „heftigen Gemütsbewegung“?",
       "optionen": [
         {
@@ -166,7 +171,8 @@ window.FALL = {
     },
     {
       "abschnitt": "Teil 2 – Die Verhandlung",
-      "text": "Jetzt die Kernfrage: Herr Reiter bekam dreimal das falsche Getränk. Ist seine heftige Wut darüber „allgemein begreiflich“?",
+      "zusatz": "Jetzt die Kernfrage: Herr Reiter bekam dreimal das falsche Getränk.",
+      "text": "Ist seine heftige Wut darüber „allgemein begreiflich“?",
       "hinweis": "Stell dir einen durchschnittlichen, rechtstreuen Menschen in derselben Lage vor. Wäre er auch in einen solchen Ausnahmezustand geraten?",
       "optionen": [
         {
@@ -197,7 +203,8 @@ window.FALL = {
     },
     {
       "abschnitt": "Urteil",
-      "text": "Wegen Mordes entscheidet ein Geschworenengericht, weil Mord mit lebenslanger Freiheitsstrafe bedroht ist (§ 31 Abs 2 Z 1 StPO). Die Geschworenen haben beraten. Welches Urteil passt zu allem, was wir festgestellt haben?",
+      "zusatz": "Wegen Mordes entscheidet ein Geschworenengericht, weil Mord mit lebenslanger Freiheitsstrafe bedroht ist (§ 31 Abs 2 Z 1 StPO). Die Geschworenen haben beraten.",
+      "text": "Welches Urteil passt zu allem, was wir festgestellt haben?",
       "optionen": [
         {
           "text": "Schuldig des Mordes (§ 75 StGB): 10 bis 20 Jahre oder lebenslang",

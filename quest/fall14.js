@@ -5,6 +5,7 @@ window.FALL14 = {
  "gebiet": "Rechtsordnung und Staat",
  "klasse": "EU-Recht",
  "titel": "Brüssel ist näher, als du denkst",
+ "text_pro_schritt": true,
  "quelle_justizia": "Akte 09 „Brüssel ist näher als du denkst“",
  "vorab_hinweis": "Fiktiver Lernfall. Personen und Geschehen sind erfunden. Es gilt österreichisches Recht.",
  "einleitung": "Jonas ist 19 und hat gerade maturiert. Er will drei Monate in einer Bar in Rotterdam in den Niederlanden arbeiten. Seine Tante sagt: „Dafür brauchst du ein Visum. Und überhaupt entscheidet die EU eh alles.“",
@@ -74,7 +75,8 @@ window.FALL14 = {
   },
   {
    "abschnitt": "Teil 1 – Der Fall",
-   "text": "Jonas will verstehen, wer in der EU Gesetze macht. Wer schlägt neue EU-Gesetze in der Regel vor?",
+   "zusatz": "Jonas will verstehen, wer in der EU Gesetze macht.",
+   "text": "Wer schlägt neue EU-Gesetze in der Regel vor?",
    "hinweis": "Kommission und Rat werden oft verwechselt.",
    "optionen": [
     {
@@ -110,7 +112,8 @@ window.FALL14 = {
   },
   {
    "abschnitt": "Teil 2 – Weiterdenken",
-   "text": "In Rotterdam telefoniert Jonas mit seinem österreichischen Handy. Die Roaming-Regeln stehen in einer EU-Verordnung. Gilt sie direkt, auch in Österreich?",
+   "zusatz": "In Rotterdam telefoniert Jonas mit seinem österreichischen Handy. Die Roaming-Regeln stehen in einer EU-Verordnung.",
+   "text": "Gilt sie direkt, auch in Österreich?",
    "optionen": [
     {
      "text": "Ja. Eine Verordnung gilt unmittelbar in jedem EU-Staat.",
@@ -145,7 +148,8 @@ window.FALL14 = {
   },
   {
    "abschnitt": "Teil 2 – Weiterdenken",
-   "text": "Angenommen, ein österreichisches Gesetz widerspricht dieser EU-Verordnung. Was gilt?",
+   "zusatz": "Angenommen, ein österreichisches Gesetz widerspricht der EU-Roaming-Verordnung.",
+   "text": "Was gilt?",
    "optionen": [
     {
      "text": "Die EU-Verordnung. Das österreichische Gesetz wird insoweit nicht angewendet.",
@@ -180,7 +184,8 @@ window.FALL14 = {
   },
   {
    "abschnitt": "Teil 2 – Weiterdenken",
-   "text": "Die Tante sagt: „Die EU entscheidet eh alles. Der Nationalrat ist nur Theater.“ Stimmt das?",
+   "zusatz": "Die Tante sagt: „Die EU entscheidet eh alles. Der Nationalrat ist nur Theater.“",
+   "text": "Stimmt das?",
    "optionen": [
     {
      "text": "Nein. Die EU darf nur dort handeln, wo die Mitgliedstaaten ihr Zuständigkeiten übertragen haben.",

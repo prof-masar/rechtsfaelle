@@ -4,6 +4,7 @@ window.FALL4 = {
   "fach": "Recht",
   "klasse": "Strafrecht",
   "titel": "Rache am Auto",
+  "text_pro_schritt": true,
   "vorab_hinweis": "Fiktiver Lernfall. Personen und Geschehen sind erfunden. Es gilt österreichisches Recht.",
   "einleitung": "Cornelius Pichler ist 34. Seine Nachbarin, Frau Yasmin Tauber, hat ihn bei der Hausverwaltung wegen Lärm gemeldet. Aus Rache zerkratzt er in der Nacht ihr Auto. Eine Kamera in der Garage filmt ihn. Du begleitest das Strafverfahren.",
   "figur": {
@@ -23,7 +24,8 @@ window.FALL4 = {
   "schritte": [
     {
       "abschnitt": "Teil 1 – Erste Einschätzung",
-      "text": "Die Polizei hat das Video. Cornelius gibt die Kratzer zu. Welche Straftat liegt vor?",
+      "zusatz": "Die Polizei hat das Video. Cornelius gibt die Kratzer zu.",
+      "text": "Welche Straftat liegt vor?",
       "optionen": [
         {
           "text": "Sachbeschädigung (§ 125 StGB)",
@@ -58,7 +60,8 @@ window.FALL4 = {
     },
     {
       "abschnitt": "Teil 1 – Erste Einschätzung",
-      "text": "Die Werkstatt schätzt zuerst: 900 Euro Schaden. Welcher Strafrahmen gilt für die Sachbeschädigung (§ 125 StGB)?",
+      "zusatz": "Die Werkstatt schätzt zuerst: 900 Euro Schaden.",
+      "text": "Welcher Strafrahmen gilt für die Sachbeschädigung (§ 125 StGB)?",
       "optionen": [
         {
           "text": "Freiheitsstrafe bis zu 6 Monaten oder Geldstrafe bis zu 360 Tagessätzen",
@@ -93,7 +96,8 @@ window.FALL4 = {
     },
     {
       "abschnitt": "Teil 2 – Die Verhandlung",
-      "text": "In der Verhandlung liegt ein Gutachten vor: Die Kratzer gehen über alle Seiten. Das ganze Auto muss neu lackiert werden. Schaden: 6.300 Euro. Cornelius sagt: „Ich wollte, dass sie das ganze Auto neu lackieren muss.“ Was ändert sich?",
+      "zusatz": "In der Verhandlung liegt ein Gutachten vor: Die Kratzer gehen über alle Seiten. Das ganze Auto muss neu lackiert werden. Schaden: 6.300 Euro. Cornelius sagt: „Ich wollte, dass sie das ganze Auto neu lackieren muss.“",
+      "text": "Was ändert sich?",
       "hinweis": "Vergleich den Schaden mit der Wertgrenze in § 126 Abs 1 Z 7 StGB.",
       "optionen": [
         {
@@ -164,7 +168,8 @@ window.FALL4 = {
     },
     {
       "abschnitt": "Teil 2 – Die Verhandlung",
-      "text": "Der Verteidiger sagt: „Frau Tauber hat ihn zuerst gemeldet. Er hat sich nur gewehrt.“ Ändert der Rache-Grund etwas daran, ob die Tat strafbar ist?",
+      "zusatz": "Der Verteidiger sagt: „Frau Tauber hat ihn zuerst gemeldet. Er hat sich nur gewehrt.“",
+      "text": "Ändert der Rache-Grund etwas daran, ob die Tat strafbar ist?",
       "optionen": [
         {
           "text": "Nein. Das Motiv ist für den Tatbestand egal.",
@@ -194,7 +199,8 @@ window.FALL4 = {
     },
     {
       "abschnitt": "Urteil",
-      "text": "Das Gericht entscheidet. Welches Urteil passt zu allem, was wir festgestellt haben?",
+      "zusatz": "Das Gericht entscheidet.",
+      "text": "Welches Urteil passt zu allem, was wir festgestellt haben?",
       "optionen": [
         {
           "text": "Schuldig der schweren Sachbeschädigung (§ 126 Abs 1 Z 7 StGB): bis 2 Jahre",

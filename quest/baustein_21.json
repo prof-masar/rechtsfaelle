@@ -3,6 +3,7 @@
   "fach": "Recht",
   "klasse": "Strafrecht",
   "titel": "Was wäre, wenn …? Das psychiatrische Gutachten",
+  "text_pro_schritt": true,
   "typ": "ergaenzungskarte",
   "bezug_fall": "recht_fall1",
   "vorab_hinweis": "Fiktive Variante zu Fall 1 „Dreimal das falsche Getränk“. Es gilt österreichisches Recht.",
@@ -23,7 +24,8 @@
   "schritte": [
     {
       "abschnitt": "Was wäre, wenn …? – Das Gutachten",
-      "text": "Variante A: Laut Gutachten konnte Herr Reiter wegen der Störung zur Tatzeit nicht einsehen, dass sein Handeln Unrecht war. Kann er bestraft werden?",
+      "zusatz": "Variante A: Laut Gutachten konnte Herr Reiter wegen der Störung zur Tatzeit nicht einsehen, dass sein Handeln Unrecht war.",
+      "text": "Kann er bestraft werden?",
       "hinweis": "Strafe setzt Schuld voraus. Was sagt § 11 StGB über die Schuld?",
       "optionen": [
         {
@@ -59,7 +61,8 @@
     },
     {
       "abschnitt": "Was wäre, wenn …? – Das Gutachten",
-      "text": "Variante B: Laut Gutachten war Herr Reiter zurechnungsfähig. Er wusste, dass er Unrecht tut. Die Tat geschah aber unter dem maßgeblichen Einfluss seiner Störung. Es besteht hohe Gefahr weiterer schwerer Taten. Was ordnet das Gericht an?",
+      "zusatz": "Variante B: Laut Gutachten war Herr Reiter zurechnungsfähig. Er wusste, dass er Unrecht tut. Die Tat geschah aber unter dem maßgeblichen Einfluss seiner Störung. Es besteht hohe Gefahr weiterer schwerer Taten.",
+      "text": "Was ordnet das Gericht an?",
       "optionen": [
         {
           "text": "Strafe und zugleich Unterbringung",
@@ -94,7 +97,8 @@
     },
     {
       "abschnitt": "Was wäre, wenn …? – Das Gutachten",
-      "text": "Nicht jede Tat führt zu einer Unterbringung. Welche Voraussetzungen nennt § 21 StGB?",
+      "zusatz": "Nicht jede Tat führt zu einer Unterbringung.",
+      "text": "Welche Voraussetzungen nennt § 21 StGB?",
       "optionen": [
         {
           "text": "Die Tat ist mit mehr als 1 Jahr Freiheitsstrafe bedroht, und es ist mit hoher Wahrscheinlichkeit eine weitere Tat mit schweren Folgen zu befürchten.",
@@ -129,7 +133,8 @@
     },
     {
       "abschnitt": "Was wäre, wenn …? – Das Gutachten",
-      "text": "Herr Reiter wird untergebracht. Wie lange dauert das?",
+      "zusatz": "Herr Reiter wird untergebracht.",
+      "text": "Wie lange dauert das?",
       "optionen": [
         {
           "text": "Unbestimmt. Das Gericht prüft mindestens jährlich, ob sie noch nötig ist. Entlassen wird nur bedingt, mit Probezeit.",

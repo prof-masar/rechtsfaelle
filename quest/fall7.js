@@ -5,6 +5,7 @@ window.FALL7 = {
  "gebiet": "Rechtsordnung und Staat",
  "klasse": "Bundesverfassung",
  "titel": "Wer hat hier das Sagen?",
+ "text_pro_schritt": true,
  "quelle_justizia": "Akte 02 „Wer hat hier das Sagen?“",
  "vorab_hinweis": "Fiktiver Lernfall. Personen und Geschehen sind erfunden. Es gilt österreichisches Recht.",
  "einleitung": "Max ist 16 und darf bei der nächsten Nationalratswahl zum ersten Mal wählen. Er glaubt: Der Bundespräsident macht die Gesetze, so wie ein Direktor die Hausordnung. Justizia klärt mit ihm, wer in Österreich was entscheidet.",
@@ -37,7 +38,8 @@ window.FALL7 = {
  "schritte": [
   {
    "abschnitt": "Teil 1 – Der Fall",
-   "text": "Max sagt: „Der Bundespräsident ist der Chef. Er schreibt die Gesetze.“ Wer beschließt die Bundesgesetze?",
+   "zusatz": "Max sagt: „Der Bundespräsident ist der Chef. Er schreibt die Gesetze.“",
+   "text": "Wer beschließt die Bundesgesetze?",
    "optionen": [
     {
      "text": "Der Nationalrat gemeinsam mit dem Bundesrat",
@@ -107,7 +109,8 @@ window.FALL7 = {
   },
   {
    "abschnitt": "Teil 2 – Weiterdenken",
-   "text": "Der Nationalrat hat ein neues Bundesgesetz beschlossen. Was passiert danach typischerweise?",
+   "zusatz": "Der Nationalrat hat ein neues Bundesgesetz beschlossen.",
+   "text": "Was passiert danach typischerweise?",
    "hinweis": "Ein Gesetz muss veröffentlicht werden, bevor es gilt.",
    "optionen": [
     {
@@ -143,7 +146,8 @@ window.FALL7 = {
   },
   {
    "abschnitt": "Teil 2 – Weiterdenken",
-   "text": "Ein neues Gesetz würde allen Jugendlichen verbieten, im Internet ihre Meinung zur Politik zu sagen. Max hält das für verfassungswidrig. Wer kann so ein Gesetz aufheben?",
+   "zusatz": "Ein neues Gesetz würde allen Jugendlichen verbieten, im Internet ihre Meinung zur Politik zu sagen. Max hält das für verfassungswidrig.",
+   "text": "Wer kann so ein Gesetz aufheben?",
    "optionen": [
     {
      "text": "Der Verfassungsgerichtshof",
@@ -178,7 +182,8 @@ window.FALL7 = {
   },
   {
    "abschnitt": "Teil 2 – Weiterdenken",
-   "text": "Eine Partei möchte die Republik abschaffen und wieder einen Kaiser einsetzen. Was braucht es dafür jedenfalls?",
+   "zusatz": "Eine Partei möchte die Republik abschaffen und wieder einen Kaiser einsetzen.",
+   "text": "Was braucht es dafür jedenfalls?",
    "optionen": [
     {
      "text": "Eine Volksabstimmung, weil das eine Gesamtänderung der Verfassung wäre",

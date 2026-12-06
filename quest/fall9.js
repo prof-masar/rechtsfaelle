@@ -5,6 +5,7 @@ window.FALL9 = {
  "gebiet": "Privatrecht im Alltag",
  "klasse": "Mietrecht",
  "titel": "Herr Gruber und die Kaution",
+ "text_pro_schritt": true,
  "quelle_justizia": "Akte 04 „Herr Gruber und die Kaution“",
  "vorab_hinweis": "Fiktiver Lernfall. Personen und Geschehen sind erfunden. Es gilt österreichisches Recht.",
  "einleitung": "Leyla hat eine Altbauwohnung in Wien gemietet. Das Mietrechtsgesetz gilt voll. Der Vermieter, Herr Gruber, kommt am Sonntag ohne Ankündigung mit seinem Schlüssel in die Wohnung. Nach einem Jahr zieht Leyla aus. Herr Gruber will die Kaution behalten, weil die Wände „nicht mehr ganz weiß“ sind.",
@@ -39,7 +40,8 @@ window.FALL9 = {
  "schritte": [
   {
    "abschnitt": "Teil 1 – Der Fall",
-   "text": "Leyla fragt: „Gehört die Wohnung jetzt mir, solange ich hier wohne?“ Was stimmt?",
+   "zusatz": "Leyla fragt: „Gehört die Wohnung jetzt mir, solange ich hier wohne?“",
+   "text": "Was stimmt?",
    "optionen": [
     {
      "text": "Nein. Herr Gruber bleibt Eigentümer. Leyla darf die Wohnung als Mieterin benutzen.",
@@ -74,7 +76,8 @@ window.FALL9 = {
   },
   {
    "abschnitt": "Teil 1 – Der Fall",
-   "text": "Sonntag, 9 Uhr: Herr Gruber steht in Leylas Küche. Er will „nur kontrollieren“. Es gibt keinen Notfall. Darf er das?",
+   "zusatz": "Sonntag, 9 Uhr: Herr Gruber steht in Leylas Küche. Er will „nur kontrollieren“. Es gibt keinen Notfall.",
+   "text": "Darf er das?",
    "hinweis": "Ist eine Kontrolle ohne Anlass ein wichtiger Grund?",
    "optionen": [
     {
@@ -110,7 +113,8 @@ window.FALL9 = {
   },
   {
    "abschnitt": "Teil 2 – Weiterdenken",
-   "text": "Beim Einzug hat Leyla drei Monatsmieten Kaution bezahlt. Jetzt zieht sie aus. Was muss Herr Gruber mit der Kaution machen?",
+   "zusatz": "Beim Einzug hat Leyla drei Monatsmieten Kaution bezahlt. Jetzt zieht sie aus.",
+   "text": "Was muss Herr Gruber mit der Kaution machen?",
    "optionen": [
     {
      "text": "Er muss sie samt Zinsen zurückzahlen, abzüglich berechtigter Forderungen.",
@@ -145,7 +149,8 @@ window.FALL9 = {
   },
   {
    "abschnitt": "Teil 2 – Weiterdenken",
-   "text": "Herr Gruber sagt: „Die Wände sind nicht mehr ganz weiß. Ich behalte die Kaution.“ Leyla hat ganz normal gewohnt, ohne Schäden. Darf er dafür etwas abziehen?",
+   "zusatz": "Herr Gruber sagt: „Die Wände sind nicht mehr ganz weiß. Ich behalte die Kaution.“ Leyla hat ganz normal gewohnt, ohne Schäden.",
+   "text": "Darf er dafür etwas abziehen?",
    "optionen": [
     {
      "text": "Nein. Normale Abnützung durch Wohnen muss Leyla nicht ersetzen.",
@@ -180,7 +185,8 @@ window.FALL9 = {
   },
   {
    "abschnitt": "Teil 2 – Weiterdenken",
-   "text": "Herr Gruber zahlt trotzdem nicht. Leyla wohnte in Wien. Was kann sie tun?",
+   "zusatz": "Herr Gruber zahlt trotzdem nicht. Leyla wohnte in Wien.",
+   "text": "Was kann sie tun?",
    "optionen": [
     {
      "text": "Einen Antrag bei der Schlichtungsstelle stellen, danach kann sie zum Bezirksgericht",

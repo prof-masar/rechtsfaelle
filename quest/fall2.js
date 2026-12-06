@@ -4,6 +4,7 @@ window.FALL2 = {
   "fach": "Recht",
   "klasse": "Strafrecht",
   "titel": "Das Fahrrad im Gras",
+  "text_pro_schritt": true,
   "vorab_hinweis": "Fiktiver Lernfall. Personen und Geschehen sind erfunden. Es gilt österreichisches Recht.",
   "einleitung": "Bastian Wöss ist 19. Im Park sieht er ein Fahrrad im Gras liegen, ohne Schloss. Niemand ist in der Nähe. Das Rad ist etwa 450 Euro wert. Bastian nimmt es mit und behält es. Zwei Wochen später erkennt die Besitzerin ihr Rad. Du begleitest das Strafverfahren.",
   "figur": {
@@ -26,7 +27,8 @@ window.FALL2 = {
   "schritte": [
     {
       "abschnitt": "Teil 1 – Erste Einschätzung",
-      "text": "Bastian sagt: „Das Rad lag einfach herum. Ich dachte, jemand hat es verloren.“ Angenommen, das Rad war wirklich verloren: Welche Straftat kommt in Frage, weil er es behalten hat?",
+      "zusatz": "Bastian sagt: „Das Rad lag einfach herum. Ich dachte, jemand hat es verloren.“",
+      "text": "Angenommen, das Rad war wirklich verloren: Welche Straftat kommt in Frage, weil er es behalten hat?",
       "hinweis": "Diebstahl heißt: etwas jemandem wegnehmen. Hatte bei einer verlorenen Sache noch jemand die Sache in seiner Gewalt?",
       "optionen": [
         {
@@ -62,7 +64,8 @@ window.FALL2 = {
     },
     {
       "abschnitt": "Teil 1 – Erste Einschätzung",
-      "text": "Bleiben wir bei der Fundunterschlagung. Das Rad ist 450 Euro wert. Welcher Strafrahmen steht in § 134 Abs 1 StGB?",
+      "zusatz": "Bleiben wir bei der Fundunterschlagung. Das Rad ist 450 Euro wert.",
+      "text": "Welcher Strafrahmen steht in § 134 Abs 1 StGB?",
       "optionen": [
         {
           "text": "Freiheitsstrafe bis zu 6 Monaten oder Geldstrafe bis zu 360 Tagessätzen",
@@ -97,7 +100,8 @@ window.FALL2 = {
     },
     {
       "abschnitt": "Teil 2 – Die Verhandlung",
-      "text": "In der Verhandlung sagt die Besitzerin, Frau Ilvy Hasenöhrl, aus: „Ich habe das Rad selbst ins Gras gelegt. Ich war 20 Minuten mit meinem Neffen am Spielplatz daneben. Ich wusste genau, wo es liegt.“ Ein Zeuge sagt: Bastian hat gesehen, wie sie das Rad hinlegte. Was bedeutet das?",
+      "zusatz": "In der Verhandlung sagt die Besitzerin, Frau Ilvy Hasenöhrl, aus: „Ich habe das Rad selbst ins Gras gelegt. Ich war 20 Minuten mit meinem Neffen am Spielplatz daneben. Ich wusste genau, wo es liegt.“ Ein Zeuge sagt: Bastian hat gesehen, wie sie das Rad hinlegte.",
+      "text": "Was bedeutet das?",
       "hinweis": "Muss man direkt neben einer Sache stehen, damit sie noch einem gehört und man über sie verfügt?",
       "optionen": [
         {
@@ -128,7 +132,8 @@ window.FALL2 = {
     },
     {
       "abschnitt": "Teil 2 – Die Verhandlung",
-      "text": "Das Rad war also nur abgestellt und nicht verloren. Bastian hat es trotzdem mitgenommen und behalten. Welche Straftat liegt jetzt vor?",
+      "zusatz": "Das Rad war also nur abgestellt und nicht verloren. Bastian hat es trotzdem mitgenommen und behalten.",
+      "text": "Welche Straftat liegt jetzt vor?",
       "optionen": [
         {
           "text": "Diebstahl (§ 127 StGB)",
@@ -163,7 +168,8 @@ window.FALL2 = {
     },
     {
       "abschnitt": "Teil 2 – Die Verhandlung",
-      "text": "Die Staatsanwältin prüft noch: Ist es ein schwerer Diebstahl wegen des Werts? Das Rad ist 450 Euro wert.",
+      "zusatz": "Die Staatsanwältin prüft noch. Das Rad ist 450 Euro wert.",
+      "text": "Ist es ein schwerer Diebstahl wegen des Werts?",
       "optionen": [
         {
           "text": "Nein. Wegen des Werts wäre es erst über 5.000 Euro ein schwerer Diebstahl.",
@@ -193,7 +199,8 @@ window.FALL2 = {
     },
     {
       "abschnitt": "Urteil",
-      "text": "Das Gericht entscheidet. Welches Urteil passt zu allem, was wir festgestellt haben?",
+      "zusatz": "Das Gericht entscheidet.",
+      "text": "Welches Urteil passt zu allem, was wir festgestellt haben?",
       "optionen": [
         {
           "text": "Schuldig des Diebstahls (§ 127 StGB): bis 6 Monate oder Geldstrafe bis 360 Tagessätze",

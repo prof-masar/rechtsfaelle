@@ -5,6 +5,7 @@ window.FALL8 = {
  "gebiet": "Privatrecht im Alltag",
  "klasse": "Gewährleistung · Online-Kauf",
  "titel": "Der Lautsprecher, der schweigt",
+ "text_pro_schritt": true,
  "quelle_justizia": "Akte 03 „Die Fake-AirPods“",
  "vorab_hinweis": "Fiktiver Lernfall. Personen und Geschehen sind erfunden. Es gilt österreichisches Recht.",
  "einleitung": "Max ist 19. Er bestellt in einem Online-Shop einen kabellosen Lautsprecher um 89 Euro. Der Shop gehört einer Firma mit Impressum. Max kauft privat. Nach drei Tagen kommt das Paket.",
@@ -41,7 +42,8 @@ window.FALL8 = {
  "schritte": [
   {
    "abschnitt": "Teil 1 – Der Fall",
-   "text": "Max hat auf „Zahlungspflichtig bestellen“ geklickt. Der Shop hat die Bestellung per E-Mail angenommen. Gibt es einen Vertrag, obwohl Max nichts unterschrieben hat?",
+   "zusatz": "Max hat auf „Zahlungspflichtig bestellen“ geklickt. Der Shop hat die Bestellung per E-Mail angenommen.",
+   "text": "Gibt es einen Vertrag, obwohl Max nichts unterschrieben hat?",
    "optionen": [
     {
      "text": "Ja. Angebot und Annahme passen zusammen. Eine Unterschrift braucht es nicht.",
@@ -76,7 +78,8 @@ window.FALL8 = {
   },
   {
    "abschnitt": "Teil 1 – Der Fall",
-   "text": "Der Lautsprecher ist seit 6 Tagen da. Max gefällt der Klang nicht. Darf er ohne Grund vom Vertrag zurücktreten?",
+   "zusatz": "Der Lautsprecher ist seit 6 Tagen da. Max gefällt der Klang nicht.",
+   "text": "Darf er ohne Grund vom Vertrag zurücktreten?",
    "hinweis": "Max kauft privat, der Shop ist ein Unternehmen.",
    "optionen": [
     {
@@ -112,7 +115,8 @@ window.FALL8 = {
   },
   {
    "abschnitt": "Teil 1 – Der Fall",
-   "text": "Max behält den Lautsprecher doch. Nach 5 Monaten geht er plötzlich nicht mehr. Max hat ihn nicht fallen lassen. Was kann Max zuerst verlangen?",
+   "zusatz": "Max behält den Lautsprecher doch. Nach 5 Monaten geht er plötzlich nicht mehr. Max hat ihn nicht fallen lassen.",
+   "text": "Was kann Max zuerst verlangen?",
    "optionen": [
     {
      "text": "Reparatur oder Austausch",
@@ -147,7 +151,8 @@ window.FALL8 = {
   },
   {
    "abschnitt": "Teil 2 – Weiterdenken",
-   "text": "Der Shop schreibt: „Wenden Sie sich an den Hersteller. Der gibt Garantie.“ Muss Max das tun?",
+   "zusatz": "Der Shop schreibt: „Wenden Sie sich an den Hersteller. Der gibt Garantie.“",
+   "text": "Muss Max das tun?",
    "optionen": [
     {
      "text": "Nein. Der Shop als Verkäufer muss Gewähr leisten. Die Garantie ist nur ein Extra.",
@@ -182,7 +187,8 @@ window.FALL8 = {
   },
   {
    "abschnitt": "Teil 2 – Weiterdenken",
-   "text": "In den AGB des Shops steht: „Jede Gewährleistung ist ausgeschlossen.“ Gilt das für Max?",
+   "zusatz": "In den AGB des Shops steht: „Jede Gewährleistung ist ausgeschlossen.“",
+   "text": "Gilt das für Max?",
    "optionen": [
     {
      "text": "Nein. Gegenüber Verbrauchern kann man die Gewährleistung vorher nicht ausschließen.",

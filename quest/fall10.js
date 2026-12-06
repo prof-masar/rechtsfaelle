@@ -5,6 +5,7 @@ window.FALL10 = {
  "gebiet": "Arbeit und Unternehmen",
  "klasse": "Arbeitsrecht",
  "titel": "Schwarz und 50 Stunden",
+ "text_pro_schritt": true,
  "quelle_justizia": "Akte 05 „Schwarz und 50 Stunden“",
  "vorab_hinweis": "Fiktiver Lernfall. Personen und Geschehen sind erfunden. Es gilt österreichisches Recht.",
  "einleitung": "Samira ist 19 und arbeitet seit 8 Monaten in einem Café, fünf Tage pro Woche und oft 50 Stunden. Den Lohn bekommt sie bar. Einen Dienstzettel hat sie nie bekommen, zur Sozialversicherung ist sie nicht angemeldet. „Wir sind wie eine Familie“, sagt der Chef.",
@@ -74,7 +75,8 @@ window.FALL10 = {
   },
   {
    "abschnitt": "Teil 1 – Der Fall",
-   "text": "Der Chef hat Samira nicht bei der Sozialversicherung angemeldet. Wer ist dafür verantwortlich?",
+   "zusatz": "Der Chef hat Samira nicht bei der Sozialversicherung angemeldet.",
+   "text": "Wer ist dafür verantwortlich?",
    "optionen": [
     {
      "text": "Der Arbeitgeber. Er muss sie vor Arbeitsbeginn anmelden.",
@@ -109,7 +111,8 @@ window.FALL10 = {
   },
   {
    "abschnitt": "Teil 1 – Der Fall",
-   "text": "Samira arbeitet oft 50 Stunden pro Woche. Für die Stunden über 40 bekommt sie nichts extra. Was gilt?",
+   "zusatz": "Samira arbeitet oft 50 Stunden pro Woche. Für die Stunden über 40 bekommt sie nichts extra.",
+   "text": "Was gilt?",
    "hinweis": "Wie viele Stunden pro Woche sind die Normalarbeitszeit?",
    "optionen": [
     {
@@ -145,7 +148,8 @@ window.FALL10 = {
   },
   {
    "abschnitt": "Teil 2 – Weiterdenken",
-   "text": "Samira ist zwei Tage krank. Was muss sie tun?",
+   "zusatz": "Samira ist zwei Tage krank.",
+   "text": "Was muss sie tun?",
    "optionen": [
     {
      "text": "Den Krankenstand sofort melden und auf Verlangen eine ärztliche Bestätigung bringen",
@@ -180,7 +184,8 @@ window.FALL10 = {
   },
   {
    "abschnitt": "Teil 2 – Weiterdenken",
-   "text": "Am Freitag sagt der Chef: „Ab Montag brauchst du nicht mehr kommen.“ Einen wichtigen Grund gibt es nicht. Die Probezeit ist längst vorbei. Was ist das rechtlich?",
+   "zusatz": "Am Freitag sagt der Chef: „Ab Montag brauchst du nicht mehr kommen.“ Einen wichtigen Grund gibt es nicht. Die Probezeit ist längst vorbei.",
+   "text": "Was ist das rechtlich?",
    "optionen": [
     {
      "text": "Eine Entlassung ohne Grund. Samira bekommt Kündigungsentschädigung.",

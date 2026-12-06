@@ -4,6 +4,7 @@
   "gebiet": "Arbeit und Unternehmen",
   "klasse": "Gewerberecht · Rechtsformen",
   "titel": "Mirella macht auf",
+  "text_pro_schritt": true,
   "quelle_justizia": "Akte 07 (Gewerbe und Rechtsformen)",
   "vorab_hinweis": "Fiktiver Lernfall. Personen und Geschehen sind erfunden. Es gilt österreichisches Recht.",
   "einleitung": "Mirella ist 22. Sie will Kunstnägel modellieren und dazu Nagellack online verkaufen. Sie hat 2.400 Euro gespart und einen kleinen Raum gemietet. Ihre Cousine sagt: „Gründe eine GmbH, sonst haftest du mit allem.“",
@@ -75,7 +76,8 @@
     },
     {
       "abschnitt": "Teil 1 – Der Fall",
-      "text": "Mirella hat keine Ausbildung zur Kosmetikerin. Sie will nur Kunstnägel modellieren. Braucht sie dafür einen Befähigungsnachweis?",
+      "zusatz": "Mirella hat keine Ausbildung zur Kosmetikerin. Sie will nur Kunstnägel modellieren.",
+      "text": "Braucht sie dafür einen Befähigungsnachweis?",
       "hinweis": "Kosmetik und Kunstnägel sind nicht dasselbe Gewerbe.",
       "optionen": [
         {
@@ -111,7 +113,8 @@
     },
     {
       "abschnitt": "Teil 2 – Weiterdenken",
-      "text": "Mirella startet allein, mit wenig Risiko und 2.400 Euro. Welche Rechtsform passt für den Start am besten?",
+      "zusatz": "Mirella startet allein, mit wenig Risiko und 2.400 Euro.",
+      "text": "Welche Rechtsform passt für den Start am besten?",
       "optionen": [
         {
           "text": "Einzelunternehmen",
@@ -146,7 +149,8 @@
     },
     {
       "abschnitt": "Teil 2 – Weiterdenken",
-      "text": "Das Studio läuft gut. Mirella will mit ihrer Freundin Jana weitermachen. Jana soll nur Geld einbringen und nicht unbeschränkt haften. Welche Personengesellschaft passt?",
+      "zusatz": "Das Studio läuft gut. Mirella will mit ihrer Freundin Jana weitermachen. Jana soll nur Geld einbringen und nicht unbeschränkt haften.",
+      "text": "Welche Personengesellschaft passt?",
       "optionen": [
         {
           "text": "Eine KG mit Jana als Kommanditistin",
@@ -181,7 +185,8 @@
     },
     {
       "abschnitt": "Teil 2 – Weiterdenken",
-      "text": "Mirella verkauft Nagellack auch über ihren Online-Shop an Privatkundinnen. Was muss sie beachten?",
+      "zusatz": "Mirella verkauft Nagellack auch über ihren Online-Shop an Privatkundinnen.",
+      "text": "Was muss sie beachten?",
       "optionen": [
         {
           "text": "Sie braucht ein Impressum, und ihre Kundinnen haben 14 Tage Rücktrittsrecht.",

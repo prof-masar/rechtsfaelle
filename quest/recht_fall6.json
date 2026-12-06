@@ -4,6 +4,7 @@
   "gebiet": "Rechtsordnung und Staat",
   "klasse": "Geschäftsfähigkeit · Stufenbau",
   "titel": "Du wirst 18",
+  "text_pro_schritt": true,
   "quelle_justizia": "Akte 01 „Du wirst 18“",
   "vorab_hinweis": "Fiktiver Lernfall. Personen und Geschehen sind erfunden. Es gilt österreichisches Recht.",
   "einleitung": "Smilla wird morgen 18. Ihre Schwester Mia ist 16, ihr Bruder Ben ist 9. Alle drei wollen etwas kaufen. Justizia erklärt, was in welchem Alter gilt und wie die Rechtsordnung aufgebaut ist.",
@@ -34,7 +35,8 @@
   "schritte": [
     {
       "abschnitt": "Teil 1 – Der Fall",
-      "text": "Smilla fragt: „Habe ich erst ab 18 Rechte?“ Was stimmt?",
+      "zusatz": "Smilla fragt: „Habe ich erst ab 18 Rechte?“",
+      "text": "Was stimmt?",
       "optionen": [
         {
           "text": "Rechte hat man ab der Geburt. Ab 18 kann man Verträge voll selbst schließen.",
@@ -69,7 +71,8 @@
     },
     {
       "abschnitt": "Teil 1 – Der Fall",
-      "text": "Mia (16) will ein Handy um 1.200 Euro in 24 Raten kaufen. Sie hat nur Taschengeld und kein eigenes Einkommen. Die Eltern wissen nichts davon. Was gilt?",
+      "zusatz": "Mia (16) will ein Handy um 1.200 Euro in 24 Raten kaufen. Sie hat nur Taschengeld und kein eigenes Einkommen. Die Eltern wissen nichts davon.",
+      "text": "Was gilt?",
       "hinweis": "Reicht ihr Taschengeld für 24 Raten?",
       "optionen": [
         {
@@ -105,7 +108,8 @@
     },
     {
       "abschnitt": "Teil 1 – Der Fall",
-      "text": "Ben (9) kauft mit seinem Taschengeld eine Kugel Eis um 2 Euro und zahlt sofort. Ist der Kauf wirksam?",
+      "zusatz": "Ben (9) kauft mit seinem Taschengeld eine Kugel Eis um 2 Euro und zahlt sofort.",
+      "text": "Ist der Kauf wirksam?",
       "optionen": [
         {
           "text": "Ja. Das ist ein kleines Alltagsgeschäft, und er hat schon bezahlt.",
@@ -140,7 +144,8 @@
     },
     {
       "abschnitt": "Teil 2 – Weiterdenken",
-      "text": "Smilla bekommt zwei Briefe: einen Kaufvertrag für ihr neues Fahrrad und eine Strafverfügung der Behörde, weil sie bei Rot gefahren ist. Welcher Brief gehört zum öffentlichen Recht?",
+      "zusatz": "Smilla bekommt zwei Briefe: einen Kaufvertrag für ihr neues Fahrrad und eine Strafverfügung der Behörde, weil sie bei Rot gefahren ist.",
+      "text": "Welcher Brief gehört zum öffentlichen Recht?",
       "optionen": [
         {
           "text": "Die Strafverfügung. Hier tritt der Staat mit Befehlsgewalt auf.",
@@ -175,7 +180,8 @@
     },
     {
       "abschnitt": "Teil 2 – Weiterdenken",
-      "text": "Smilla liest: Eine Verordnung einer Ministerin widerspricht einem Gesetz. Was gilt nach dem Stufenbau der Rechtsordnung?",
+      "zusatz": "Smilla liest: Eine Verordnung einer Ministerin widerspricht einem Gesetz.",
+      "text": "Was gilt nach dem Stufenbau der Rechtsordnung?",
       "optionen": [
         {
           "text": "Das Gesetz geht vor. Die Verordnung ist gesetzwidrig.",

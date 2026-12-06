@@ -5,6 +5,7 @@ window.FALL13 = {
  "gebiet": "Familie und Erbe",
  "klasse": "Erbrecht · Obsorge",
  "titel": "Oma Hilde und das Haus",
+ "text_pro_schritt": true,
  "quelle_justizia": "Akte 08 „Oma Hilde und das Haus“",
  "vorab_hinweis": "Fiktiver Lernfall. Personen und Geschehen sind erfunden. Es gilt österreichisches Recht.",
  "einleitung": "Franz ist gestorben. Er war 52 Jahre mit Hilde verheiratet. Das Haus gehörte ihm allein. Ein Testament gibt es nicht. Sein Sohn Werner sagt: „Das Haus gehört mir, ich habe immer den Garten gemacht.“ Franz' Tochter Petra ist schon vor Jahren gestorben. Sie hat eine Tochter, Sophie (16).",
@@ -42,7 +43,8 @@ window.FALL13 = {
  "schritte": [
   {
    "abschnitt": "Teil 1 – Der Fall",
-   "text": "Es gibt kein Testament. Wer erbt nach dem Gesetz?",
+   "zusatz": "Es gibt kein Testament.",
+   "text": "Wer erbt nach dem Gesetz?",
    "optionen": [
     {
      "text": "Hilde, Werner und Sophie",
@@ -77,6 +79,7 @@ window.FALL13 = {
   },
   {
    "abschnitt": "Teil 1 – Der Fall",
+   "zusatz": "Franz ist ohne Testament gestorben. Seine Erben sind Hilde, Werner und Sophie.",
    "text": "Wie viel vom Nachlass bekommt jede Person?",
    "hinweis": "Zuerst den Anteil der Ehefrau abziehen, dann den Rest aufteilen.",
    "optionen": [
@@ -113,7 +116,8 @@ window.FALL13 = {
   },
   {
    "abschnitt": "Teil 1 – Der Fall",
-   "text": "Werner hat jahrelang den Garten gemacht. Bekommt er deshalb das Haus?",
+   "zusatz": "Werner, der Sohn des verstorbenen Franz, hat jahrelang den Garten gemacht.",
+   "text": "Bekommt er deshalb das Haus?",
    "optionen": [
     {
      "text": "Nein. Gartenarbeit ändert die gesetzliche Erbfolge nicht.",
@@ -148,7 +152,8 @@ window.FALL13 = {
   },
   {
    "abschnitt": "Teil 2 – Weiterdenken",
-   "text": "Angenommen, Franz hätte ein gültiges Testament geschrieben: „Werner bekommt alles.“ Was hätte Sophie dann?",
+   "zusatz": "Angenommen, Franz hätte ein gültiges Testament geschrieben: „Werner bekommt alles.“ Sophie ist Franz’ Enkelin.",
+   "text": "Was hätte Sophie dann?",
    "optionen": [
     {
      "text": "Ihren Pflichtteil, also die Hälfte ihres gesetzlichen Erbteils",
@@ -183,7 +188,8 @@ window.FALL13 = {
   },
   {
    "abschnitt": "Teil 2 – Weiterdenken",
-   "text": "Werner taucht mit einem Testament auf. Es ist am Computer geschrieben und nur von Franz unterschrieben. Zeugen gab es keine. Ist es gültig?",
+   "zusatz": "Werner taucht mit einem Testament auf. Es ist am Computer geschrieben und nur von Franz unterschrieben. Zeugen gab es keine.",
+   "text": "Ist es gültig?",
    "optionen": [
     {
      "text": "Nein. Ein schriftliches Testament ohne Zeugen muss ganz mit der Hand geschrieben und unterschrieben sein.",

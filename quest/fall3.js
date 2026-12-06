@@ -4,6 +4,7 @@ window.FALL3 = {
   "fach": "Recht",
   "klasse": "Strafrecht",
   "titel": "Die Konsole, die nicht kam",
+  "text_pro_schritt": true,
   "vorab_hinweis": "Fiktiver Lernfall. Personen und Geschehen sind erfunden. Es gilt österreichisches Recht.",
   "einleitung": "Mira Ebner bestellt im Online-Shop von Ole Brandauer eine Spielkonsole um 480 Euro. Sie zahlt im Voraus. Nach fünf Wochen ist noch nichts da. Ole antwortet nicht auf ihre E-Mails. Mira zeigt ihn an. Du begleitest das Strafverfahren.",
   "figur": {
@@ -22,7 +23,8 @@ window.FALL3 = {
   "schritte": [
     {
       "abschnitt": "Teil 1 – Erste Einschätzung",
-      "text": "Mira sagt: „Ich habe bezahlt, aber nichts bekommen. Er hat mich reingelegt!“ Welche Straftat liegt nach diesem ersten Bild nahe?",
+      "zusatz": "Mira sagt: „Ich habe bezahlt, aber nichts bekommen. Er hat mich reingelegt!“",
+      "text": "Welche Straftat liegt nach diesem ersten Bild nahe?",
       "optionen": [
         {
           "text": "Betrug (§ 146 StGB)",
@@ -57,7 +59,8 @@ window.FALL3 = {
     },
     {
       "abschnitt": "Teil 1 – Erste Einschätzung",
-      "text": "Für Betrug müssen mehrere Merkmale zusammenkommen. Welche Aufzählung ist richtig?",
+      "zusatz": "Für Betrug müssen mehrere Merkmale zusammenkommen.",
+      "text": "Welche Aufzählung ist richtig?",
       "optionen": [
         {
           "text": "Täuschung über Tatsachen, Irrtum, Vermögensschaden, Bereicherungsvorsatz",
@@ -92,7 +95,8 @@ window.FALL3 = {
     },
     {
       "abschnitt": "Teil 1 – Erste Einschätzung",
-      "text": "Angenommen, es ist Betrug. Der Schaden beträgt 480 Euro. Welcher Strafrahmen gilt?",
+      "zusatz": "Angenommen, es ist Betrug. Der Schaden beträgt 480 Euro.",
+      "text": "Welcher Strafrahmen gilt?",
       "optionen": [
         {
           "text": "Freiheitsstrafe bis zu 6 Monaten oder Geldstrafe bis zu 360 Tagessätzen",
@@ -127,7 +131,8 @@ window.FALL3 = {
     },
     {
       "abschnitt": "Teil 2 – Die Verhandlung",
-      "text": "In der Verhandlung legt Ole Belege vor: Er hat die Konsolen beim Großhändler bestellt und bezahlt. Der Großhändler hat zu spät geliefert. Ole war zwei Wochen im Spital und hat keine E-Mails gelesen. In Woche 7 hat er an alle geliefert, auch an Mira. Was fehlt jetzt für Betrug?",
+      "zusatz": "In der Verhandlung legt Ole Belege vor: Er hat die Konsolen beim Großhändler bestellt und bezahlt. Der Großhändler hat zu spät geliefert. Ole war zwei Wochen im Spital und hat keine E-Mails gelesen. In Woche 7 hat er an alle geliefert, auch an Mira.",
+      "text": "Was fehlt jetzt für Betrug?",
       "hinweis": "Wollte Ole bei der Bestellung Mira wirklich reinlegen?",
       "optionen": [
         {
@@ -158,7 +163,8 @@ window.FALL3 = {
     },
     {
       "abschnitt": "Teil 2 – Die Verhandlung",
-      "text": "Ole hat schlecht kommuniziert und zu spät geliefert. Was ist das rechtlich?",
+      "zusatz": "Ole hat schlecht kommuniziert und zu spät geliefert.",
+      "text": "Was ist das rechtlich?",
       "optionen": [
         {
           "text": "Ein Vertragsproblem: verspätete Lieferung, das klärt man im Zivilrecht",
@@ -193,7 +199,8 @@ window.FALL3 = {
     },
     {
       "abschnitt": "Urteil",
-      "text": "Das Gericht entscheidet. Welches Urteil passt?",
+      "zusatz": "Das Gericht entscheidet.",
+      "text": "Welches Urteil passt?",
       "optionen": [
         {
           "text": "Freispruch",

@@ -3,6 +3,7 @@
   "fach": "Recht",
   "klasse": "Familienrecht",
   "titel": "Sonntag bei Papa?",
+  "text_pro_schritt": true,
   "verfahrensart": "zivilrecht-ausserstreit",
   "vorab_hinweis": "Fiktiver Lernfall. Personen und Geschehen sind erfunden. Es gilt österreichisches Recht.",
   "einleitung": "Joris ist 14. Seine Eltern, Saskia und Arvid Lindtner, haben sich getrennt. Joris wohnt bei seiner Mutter. Sein Vater möchte ihn jedes zweite Wochenende von Freitag bis Sonntag sehen. Die Mutter ist dagegen, weil Joris am Samstag Fußballtraining hat. Die Eltern einigen sich nicht.",
@@ -29,7 +30,8 @@
   "schritte": [
     {
       "abschnitt": "Teil 1 – Erste Einschätzung",
-      "text": "Die Mutter sagt: „Joris wohnt bei mir. Also bestimme ich, wann er seinen Vater sieht.“ Wer hat nach dem Gesetz ein Recht auf persönliche Kontakte?",
+      "zusatz": "Die Mutter sagt: „Joris wohnt bei mir. Also bestimme ich, wann er seinen Vater sieht.“",
+      "text": "Wer hat nach dem Gesetz ein Recht auf persönliche Kontakte?",
       "optionen": [
         {
           "text": "Das Kind und jeder Elternteil",
@@ -64,7 +66,8 @@
     },
     {
       "abschnitt": "Teil 1 – Erste Einschätzung",
-      "text": "Am besten regeln Kind und Eltern die Kontakte gemeinsam. Das klappt hier nicht. Was kann der Vater tun?",
+      "zusatz": "Am besten regeln Kind und Eltern die Kontakte gemeinsam. Das klappt hier nicht.",
+      "text": "Was kann der Vater tun?",
       "optionen": [
         {
           "text": "Einen Antrag beim Bezirksgericht stellen",
@@ -99,7 +102,8 @@
     },
     {
       "abschnitt": "Teil 1 – Erste Einschätzung",
-      "text": "Vater und Mutter streiten: Wer hat recht? Worauf schaut das Gericht vor allem?",
+      "zusatz": "Vater und Mutter streiten.",
+      "text": "Wer hat recht? Worauf schaut das Gericht vor allem?",
       "hinweis": "Um wen geht es bei den Kontakten eigentlich?",
       "optionen": [
         {
@@ -135,7 +139,8 @@
     },
     {
       "abschnitt": "Teil 2 – Das Verfahren",
-      "text": "Die Richterin spricht mit Joris persönlich. Joris sagt: „Ich will Papa sehen. Aber Samstag habe ich Training. Lieber den ganzen Sonntag und einmal unter der Woche nach der Schule.“ Wie zählt seine Meinung?",
+      "zusatz": "Die Richterin spricht mit Joris persönlich. Joris sagt: „Ich will Papa sehen. Aber Samstag habe ich Training. Lieber den ganzen Sonntag und einmal unter der Woche nach der Schule.“",
+      "text": "Wie zählt seine Meinung?",
       "optionen": [
         {
           "text": "Sie ist besonders zu berücksichtigen. Mit 14 kann Joris auch selbst Anträge stellen.",
@@ -170,7 +175,8 @@
     },
     {
       "abschnitt": "Teil 2 – Das Verfahren",
-      "text": "Eine Mitschülerin fragt: „Und wenn Joris gar keinen Kontakt wollte? Muss er dann trotzdem hin?“ Was sagt das Gesetz für Kinder ab 14?",
+      "zusatz": "Eine Mitschülerin fragt: „Und wenn Joris gar keinen Kontakt wollte? Muss er dann trotzdem hin?“",
+      "text": "Was sagt das Gesetz für Kinder ab 14?",
       "optionen": [
         {
           "text": "Lehnt er ausdrücklich ab und hilft auch eine Einigung nicht, weist das Gericht den Antrag ab.",
@@ -205,7 +211,8 @@
     },
     {
       "abschnitt": "Ergebnis",
-      "text": "Die Familiengerichtshilfe spricht mit allen. Am Ende einigen sich Joris und seine Eltern: Joris ist jeden zweiten Sonntag ganztags und jeden Mittwoch nach der Schule beim Vater. Wie endet das Verfahren?",
+      "zusatz": "Die Familiengerichtshilfe spricht mit allen. Am Ende einigen sich Joris und seine Eltern: Joris ist jeden zweiten Sonntag ganztags und jeden Mittwoch nach der Schule beim Vater.",
+      "text": "Wie endet das Verfahren?",
       "optionen": [
         {
           "text": "Das Gericht nimmt die Einigung in eine Niederschrift auf. Damit ist das Verfahren beendet.",
