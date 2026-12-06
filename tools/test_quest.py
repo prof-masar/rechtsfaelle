@@ -30,6 +30,7 @@ try:
         # localStorage aus v4 darf die App nicht brechen
         ctx = b.new_context(viewport={"width": 390, "height": 844})
         pg = ctx.new_page()
+        pg.add_init_script("setInterval(function(){var b=document.querySelector('.lv-weiter'); if(b) b.click();}, 40)")   # Stufen-Overlay beim Durchspielen wegklicken
         pg.on("pageerror", lambda e: errs.append("v4-ls " + str(e)))
         pg.goto(URL)
         pg.evaluate("s => localStorage.setItem('rechtsquest_v1', s)", json.dumps(v4_progress))
@@ -52,6 +53,7 @@ try:
         for name, w, h in (("m390", 390, 844), ("d1280", 1280, 800)):
             ctx = b.new_context(viewport={"width": w, "height": h})
             pg = ctx.new_page()
+            pg.add_init_script("setInterval(function(){var b=document.querySelector('.lv-weiter'); if(b) b.click();}, 40)")   # Stufen-Overlay beim Durchspielen wegklicken
             pg.on("console", lambda m: errs.append(m.text) if m.type == "error" and not is_noise(m.text) else None)
             pg.on("pageerror", lambda e: errs.append(str(e)))
             pg.on("response", lambda r: bad.append(r.url) if r.status >= 400 and "favicon" not in r.url else None)
@@ -139,6 +141,7 @@ try:
         if os.path.exists(os.path.join(Q, "bilder/faelle/rq-8.15.webp")):
             ctx = b.new_context(viewport={"width": 390, "height": 844})
             pg = ctx.new_page()
+            pg.add_init_script("setInterval(function(){var b=document.querySelector('.lv-weiter'); if(b) b.click();}, 40)")   # Stufen-Overlay beim Durchspielen wegklicken
             pg.on("pageerror", lambda e: errs.append("bildtest " + str(e)))
             pg.goto(URL)
             pg.wait_for_timeout(400)
@@ -177,6 +180,7 @@ try:
         # Annahme-Zusätze nur im jeweiligen Schritt (rq-11.17)
         ctx = b.new_context(viewport={"width": 390, "height": 844})
         pg = ctx.new_page()
+        pg.add_init_script("setInterval(function(){var b=document.querySelector('.lv-weiter'); if(b) b.click();}, 40)")   # Stufen-Overlay beim Durchspielen wegklicken
         pg.on("pageerror", lambda e: errs.append("hyp " + str(e)))
         pg.goto(URL)
         pg.wait_for_timeout(300)
@@ -206,6 +210,7 @@ try:
 
         ctx = b.new_context(viewport={"width": 390, "height": 844})
         pg = ctx.new_page()
+        pg.add_init_script("setInterval(function(){var b=document.querySelector('.lv-weiter'); if(b) b.click();}, 40)")   # Stufen-Overlay beim Durchspielen wegklicken
         pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.goto(URL)
         pg.wait_for_timeout(300)

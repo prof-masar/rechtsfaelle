@@ -18,18 +18,18 @@ window.FALL6 = {
  "stand": "2026-11-24",
  "rechtsstand": "November 2026",
  "hauptnormen": [
-  "§ 16 ABGB",
+  "§ 16 Allgemeines bürgerliches Gesetzbuch (ABGB)",
   "§ 21 ABGB",
   "§ 170 ABGB",
   "§ 865 Abs 4 ABGB",
-  "Art 18 B-VG"
+  "Art 18 Bundes-Verfassungsgesetz (B-VG)"
  ],
  "quellen": [
-  "§ 16 ABGB (Rechtsfähigkeit)",
+  "§ 16 Allgemeines bürgerliches Gesetzbuch [ABGB] (Rechtsfähigkeit)",
   "§ 21 Abs 2 ABGB (Volljährigkeit)",
   "§ 170 ABGB (Rechtsgeschäfte Minderjähriger)",
   "§ 865 Abs 4 ABGB (schwebende Unwirksamkeit)",
-  "Art 18 B-VG (Bindung an die Gesetze)",
+  "Art 18 Bundes-Verfassungsgesetz [B-VG] (Bindung an die Gesetze)",
   "Art 49 B-VG (Kundmachung)",
   "Art 139 B-VG (Prüfung von Verordnungen)"
  ],
@@ -55,7 +55,7 @@ window.FALL6 = {
      "feedback": "Nein. Mit 14 ist man mündig minderjährig. Rechte hat man aber schon ab der Geburt."
     }
    ],
-   "theorie": "Rechtsfähigkeit heißt: Man kann Rechte und Pflichten haben. Jeder Mensch hat sie ab der Geburt (§ 16 ABGB). Geschäftsfähigkeit heißt: Man kann selbst wirksam Verträge schließen. Voll geschäftsfähig ist man ab 18, mit der Volljährigkeit (§ 21 Abs 2 ABGB).",
+   "theorie": "Rechtsfähigkeit heißt: Man kann Rechte und Pflichten haben. Jeder Mensch hat sie ab der Geburt (§ 16 Allgemeines bürgerliches Gesetzbuch [ABGB]). Geschäftsfähigkeit heißt: Man kann selbst wirksam Verträge schließen. Voll geschäftsfähig ist man ab 18, mit der Volljährigkeit (§ 21 Abs 2 ABGB).",
    "wiederholung": {
     "frage": "Kann ein Baby Eigentümer eines Hauses sein?",
     "optionen": [
@@ -79,12 +79,12 @@ window.FALL6 = {
     {
      "text": "Der Vertrag gilt erst, wenn die Eltern zustimmen.",
      "richtig": true,
-     "feedback": "Richtig. Ohne Zustimmung der Eltern ist der Vertrag schwebend unwirksam (§ 170 Abs 1, § 865 Abs 4 ABGB)."
+     "feedback": "Richtig. Ohne Zustimmung der Eltern ist der Vertrag schwebend unwirksam (§ 170 Abs 1, § 865 Abs 4 Allgemeines bürgerliches Gesetzbuch [ABGB])."
     },
     {
      "text": "Der Vertrag gilt, sie hat ja Taschengeld.",
      "richtig": false,
-     "feedback": "Nein. 1.200 Euro in 24 Raten gehen weit über ihr Taschengeld hinaus (§ 170 Abs 2 ABGB). Dafür braucht sie die Zustimmung der Eltern."
+     "feedback": "Nein. 1.200 Euro in 24 Raten gehen weit über ihr Taschengeld hinaus (§ 170 Abs 2 Allgemeines bürgerliches Gesetzbuch [ABGB]). Dafür braucht sie die Zustimmung der Eltern."
     },
     {
      "text": "Mit 16 kann sie gar keinen Vertrag schließen.",
@@ -92,7 +92,7 @@ window.FALL6 = {
      "feedback": "Zu streng. Mit 16 kann sie über ihr Taschengeld selbst verfügen und kleine Alltagsgeschäfte machen."
     }
    ],
-   "theorie": "Minderjährige brauchen für Verträge grundsätzlich die Zustimmung der Eltern als gesetzliche Vertreter (§ 170 Abs 1 ABGB). Ab 14 dürfen sie über Sachen, die ihnen zur freien Verfügung überlassen wurden (zum Beispiel Taschengeld), und über eigenes Einkommen selbst verfügen, solange ihr Lebensunterhalt nicht gefährdet ist (§ 170 Abs 2 ABGB). Eine Ratenschuld von 1.200 Euro geht darüber weit hinaus. Fehlt die Zustimmung, ist der Vertrag schwebend unwirksam: Er gilt erst, wenn die Eltern zustimmen (§ 865 Abs 4 ABGB).",
+   "theorie": "Minderjährige brauchen für Verträge grundsätzlich die Zustimmung der Eltern als gesetzliche Vertreter (§ 170 Abs 1 Allgemeines bürgerliches Gesetzbuch [ABGB]). Ab 14 dürfen sie über Sachen, die ihnen zur freien Verfügung überlassen wurden (zum Beispiel Taschengeld), und über eigenes Einkommen selbst verfügen, solange ihr Lebensunterhalt nicht gefährdet ist (§ 170 Abs 2 ABGB). Eine Ratenschuld von 1.200 Euro geht darüber weit hinaus. Fehlt die Zustimmung, ist der Vertrag schwebend unwirksam: Er gilt erst, wenn die Eltern zustimmen (§ 865 Abs 4 ABGB).",
    "wiederholung": {
     "frage": "Was heißt „schwebend unwirksam“?",
     "optionen": [
@@ -115,7 +115,7 @@ window.FALL6 = {
     {
      "text": "Ja. Das ist ein kleines Alltagsgeschäft, und er hat schon bezahlt.",
      "richtig": true,
-     "feedback": "Richtig. Ein kleines Alltagsgeschäft wird wirksam, sobald das Kind bezahlt hat (§ 170 Abs 3 ABGB)."
+     "feedback": "Richtig. Ein kleines Alltagsgeschäft wird wirksam, sobald das Kind bezahlt hat (§ 170 Abs 3 Allgemeines bürgerliches Gesetzbuch [ABGB])."
     },
     {
      "text": "Nein. Unter 14 ist jeder Vertrag unwirksam.",
@@ -128,7 +128,7 @@ window.FALL6 = {
      "feedback": "Nein. Bei einem kleinen Alltagsgeschäft müssen die Eltern nicht dabei sein. Es zählt, dass Ben bezahlt hat."
     }
    ],
-   "theorie": "Bei Kindern zählt das Alter: unter 7, von 7 bis 14 (unmündig) und von 14 bis 18 (mündig). Für alle Minderjährigen gilt: Ein kleines Geschäft des täglichen Lebens, wie es Kinder in diesem Alter üblich schließen, wird mit dem Bezahlen wirksam (§ 170 Abs 3 ABGB).",
+   "theorie": "Bei Kindern zählt das Alter: unter 7, von 7 bis 14 (unmündig) und von 14 bis 18 (mündig). Für alle Minderjährigen gilt: Ein kleines Geschäft des täglichen Lebens, wie es Kinder in diesem Alter üblich schließen, wird mit dem Bezahlen wirksam (§ 170 Abs 3 Allgemeines bürgerliches Gesetzbuch [ABGB]).",
    "wiederholung": {
     "frage": "Wann wird ein kleines Alltagsgeschäft eines Kindes wirksam?",
     "optionen": [
@@ -187,7 +187,7 @@ window.FALL6 = {
     {
      "text": "Das Gesetz geht vor. Die Verordnung ist gesetzwidrig.",
      "richtig": true,
-     "feedback": "Richtig. Verordnungen dürfen nur auf Grund der Gesetze erlassen werden (Art 18 Abs 2 B-VG)."
+     "feedback": "Richtig. Verordnungen dürfen nur auf Grund der Gesetze erlassen werden (Art 18 Abs 2 Bundes-Verfassungsgesetz [B-VG])."
     },
     {
      "text": "Die Verordnung geht vor, weil sie neuer ist.",
@@ -200,7 +200,7 @@ window.FALL6 = {
      "feedback": "Nein. Die Rechtsordnung hat Stufen. Das Gesetz steht über der Verordnung."
     }
    ],
-   "theorie": "Stufenbau der Rechtsordnung: oben die Bundesverfassung, darunter die Gesetze (zum Beispiel ABGB, StGB), dann die Verordnungen, unten Bescheide und Urteile im Einzelfall. Jede Stufe muss zur höheren passen. Ob eine Verordnung gesetzwidrig ist, prüft der Verfassungsgerichtshof (Art 139 B-VG). Den geltenden Text der Bundesgesetze findet man kostenlos im RIS, dem Rechtsinformationssystem des Bundes.",
+   "theorie": "Stufenbau der Rechtsordnung: oben die Bundesverfassung, darunter die Gesetze (zum Beispiel Allgemeines bürgerliches Gesetzbuch [ABGB], Strafgesetzbuch [StGB]), dann die Verordnungen, unten Bescheide und Urteile im Einzelfall. Jede Stufe muss zur höheren passen. Ob eine Verordnung gesetzwidrig ist, prüft der Verfassungsgerichtshof (Art 139 Bundes-Verfassungsgesetz [B-VG]). Den geltenden Text der Bundesgesetze findet man kostenlos im RIS, dem Rechtsinformationssystem des Bundes.",
    "wiederholung": {
     "frage": "Was steht im Stufenbau über der Verordnung?",
     "optionen": [
@@ -220,9 +220,9 @@ window.FALL6 = {
   "art": "Mias Ratenkauf braucht die Zustimmung der Eltern",
   "inhalt": "Smilla ist ab 18 voll geschäftsfähig. Bens Eis ist gültig gekauft.",
   "begruendung": [
-   "Rechtsfähig ist jeder Mensch ab der Geburt, voll geschäftsfähig ab 18 (§ 16, § 21 Abs 2 ABGB).",
-   "Ohne Zustimmung der Eltern ist Mias Ratenkauf schwebend unwirksam (§ 170 Abs 1, § 865 Abs 4 ABGB).",
-   "Kleine Alltagsgeschäfte werden mit dem Bezahlen wirksam (§ 170 Abs 3 ABGB)."
+   "Rechtsfähig ist jeder Mensch ab der Geburt, voll geschäftsfähig ab 18 (§ 16, § 21 Abs 2 Allgemeines bürgerliches Gesetzbuch [ABGB]).",
+   "Ohne Zustimmung der Eltern ist Mias Ratenkauf schwebend unwirksam (§ 170 Abs 1, § 865 Abs 4 Allgemeines bürgerliches Gesetzbuch [ABGB]).",
+   "Kleine Alltagsgeschäfte werden mit dem Bezahlen wirksam (§ 170 Abs 3 Allgemeines bürgerliches Gesetzbuch [ABGB])."
   ]
  },
  "reflexion": {

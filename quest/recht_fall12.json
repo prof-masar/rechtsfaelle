@@ -20,8 +20,8 @@
     "§ 5 GewO",
     "§ 339 GewO",
     "§§ 105, 161 UGB",
-    "§ 6 GmbHG",
-    "§ 5 ECG"
+    "§ 6 Gesetz über Gesellschaften mit beschränkter Haftung (GmbHG)",
+    "§ 5 E-Commerce-Gesetz (ECG)"
   ],
   "quellen": [
     "§ 1 GewO (Gewerbsmäßigkeit)",
@@ -34,9 +34,9 @@
     "§ 128 UGB (Haftung in der OG)",
     "§ 161 UGB (KG)",
     "§ 171 Abs 1 UGB (Haftung der Kommanditistin)",
-    "§ 6 und § 10 GmbHG (Stammkapital)",
-    "§ 5 ECG (Informationspflichten online)",
-    "§ 11 FAGG (Rücktrittsrecht)"
+    "§ 6 und § 10 Gesetz über Gesellschaften mit beschränkter Haftung [GmbHG] (Stammkapital)",
+    "§ 5 E-Commerce-Gesetz [ECG] (Informationspflichten online)",
+    "§ 11 Fern- und Auswärtsgeschäfte-Gesetz [FAGG] (Rücktrittsrecht)"
   ],
   "schritte": [
     {
@@ -124,7 +124,7 @@
         {
           "text": "GmbH",
           "richtig": false,
-          "feedback": "Für den Start kaum möglich. Eine GmbH braucht mindestens 10.000 Euro Stammkapital, davon 5.000 Euro bar (§ 6, § 10 GmbHG)."
+          "feedback": "Für den Start kaum möglich. Eine GmbH braucht mindestens 10.000 Euro Stammkapital, davon 5.000 Euro bar (§ 6, § 10 Gesetz über Gesellschaften mit beschränkter Haftung [GmbHG])."
         },
         {
           "text": "Offene Gesellschaft (OG)",
@@ -132,7 +132,7 @@
           "feedback": "Nein. Eine OG braucht mindestens zwei Gesellschafter. Mirella startet allein."
         }
       ],
-      "theorie": "Einzelunternehmen: eine Person, sie haftet unbeschränkt mit ihrem ganzen Vermögen. OG: mindestens zwei Gesellschafter, alle haften unbeschränkt (§ 105, § 128 UGB). KG: Komplementäre haften unbeschränkt, Kommanditisten nur bis zu ihrer Haftsumme (§ 161, § 171 Abs 1 UGB). GmbH: eigene juristische Person, die Gesellschafter haften grundsätzlich nicht persönlich. Sie braucht einen Notariatsakt, die Eintragung ins Firmenbuch und mindestens 10.000 Euro Stammkapital (§ 6 GmbHG).",
+      "theorie": "Einzelunternehmen: eine Person, sie haftet unbeschränkt mit ihrem ganzen Vermögen. OG: mindestens zwei Gesellschafter, alle haften unbeschränkt (§ 105, § 128 UGB). KG: Komplementäre haften unbeschränkt, Kommanditisten nur bis zu ihrer Haftsumme (§ 161, § 171 Abs 1 UGB). GmbH: eigene juristische Person, die Gesellschafter haften grundsätzlich nicht persönlich. Sie braucht einen Notariatsakt, die Eintragung ins Firmenbuch und mindestens 10.000 Euro Stammkapital (§ 6 Gesetz über Gesellschaften mit beschränkter Haftung [GmbHG]).",
       "wiederholung": {
         "frage": "Wie viel Stammkapital braucht eine GmbH mindestens?",
         "optionen": [
@@ -191,20 +191,20 @@
         {
           "text": "Sie braucht ein Impressum, und ihre Kundinnen haben 14 Tage Rücktrittsrecht.",
           "richtig": true,
-          "feedback": "Richtig. Online-Anbieter müssen zum Beispiel Name, Anschrift und E-Mail angeben (§ 5 ECG). Verbraucher können binnen 14 Tagen zurücktreten (§ 11 FAGG)."
+          "feedback": "Richtig. Online-Anbieter müssen zum Beispiel Name, Anschrift und E-Mail angeben (§ 5 E-Commerce-Gesetz [ECG]). Verbraucher können binnen 14 Tagen zurücktreten (§ 11 Fern- und Auswärtsgeschäfte-Gesetz [FAGG])."
         },
         {
           "text": "Nichts. Online gelten keine Verbraucherrechte.",
           "richtig": false,
-          "feedback": "Nein. Gerade beim Online-Verkauf an Verbraucher gelten KSchG, FAGG und VGG."
+          "feedback": "Nein. Gerade beim Online-Verkauf an Verbraucher gelten Konsumentenschutzgesetz (KSchG), Fern- und Auswärtsgeschäfte-Gesetz (FAGG) und Verbrauchergewährleistungsgesetz (VGG)."
         },
         {
           "text": "Ein Impressum braucht sie erst ab einem hohen Umsatz.",
           "richtig": false,
-          "feedback": "Nein. Die Informationspflichten nach § 5 ECG gelten unabhängig vom Umsatz."
+          "feedback": "Nein. Die Informationspflichten nach § 5 E-Commerce-Gesetz (ECG) gelten unabhängig vom Umsatz."
         }
       ],
-      "theorie": "Wer online Waren oder Dienstleistungen anbietet, muss leicht auffindbar Name, Anschrift und E-Mail angeben, dazu falls vorhanden Firmenbuchnummer, UID-Nummer, Kammer und Aufsichtsbehörde (§ 5 ECG). Verkauft Mirella an Verbraucher, gelten zusätzlich das KSchG, das FAGG (zum Beispiel 14 Tage Rücktrittsrecht) und das VGG (Gewährleistung). Kundendaten muss sie nach der DSGVO schützen.",
+      "theorie": "Wer online Waren oder Dienstleistungen anbietet, muss leicht auffindbar Name, Anschrift und E-Mail angeben, dazu falls vorhanden Firmenbuchnummer, UID-Nummer, Kammer und Aufsichtsbehörde (§ 5 E-Commerce-Gesetz [ECG]). Verkauft Mirella an Verbraucher, gelten zusätzlich das Konsumentenschutzgesetz (KSchG), das Fern- und Auswärtsgeschäfte-Gesetz [FAGG] (zum Beispiel 14 Tage Rücktrittsrecht) und das Verbrauchergewährleistungsgesetz [VGG] (Gewährleistung). Kundendaten muss sie nach der Datenschutz-Grundverordnung (DSGVO) schützen.",
       "wiederholung": {
         "frage": "Gilt die Impressumspflicht schon für kleine Online-Shops?",
         "optionen": [
@@ -225,8 +225,8 @@
     "inhalt": "Mirella meldet zwei freie Gewerbe an: Nagelstudio und Handel. Sie startet als Einzelunternehmerin und prüft später eine KG oder GmbH.",
     "begruendung": [
       "Für das Nagelstudio und den Handel reicht die Anmeldung freier Gewerbe (§ 5, § 339 GewO).",
-      "Eine GmbH scheitert am Start am Mindeststammkapital von 10.000 Euro (§ 6 GmbHG).",
-      "Im Online-Shop gelten Impressumspflicht und Verbraucherrechte (§ 5 ECG, § 11 FAGG)."
+      "Eine GmbH scheitert am Start am Mindeststammkapital von 10.000 Euro (§ 6 Gesetz über Gesellschaften mit beschränkter Haftung [GmbHG]).",
+      "Im Online-Shop gelten Impressumspflicht und Verbraucherrechte (§ 5 E-Commerce-Gesetz [ECG], § 11 Fern- und Auswärtsgeschäfte-Gesetz [FAGG])."
     ]
   },
   "reflexion": {

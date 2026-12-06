@@ -18,7 +18,7 @@ window.FALL14 = {
  "stand": "2026-11-24",
  "rechtsstand": "November 2026",
  "hauptnormen": [
-  "Art 45 AEUV",
+  "Art 45 Vertrag über die Arbeitsweise der Europäischen Union (AEUV)",
   "Art 288 AEUV",
   "Art 5 EUV",
   "Art 17 EUV"
@@ -27,7 +27,7 @@ window.FALL14 = {
   "Art 5 EUV (begrenzte Einzelermächtigung)",
   "Art 13 EUV (Organe)",
   "Art 17 Abs 2 EUV (Vorschlagsrecht der Kommission)",
-  "Art 21 AEUV (Freizügigkeit)",
+  "Art 21 Vertrag über die Arbeitsweise der Europäischen Union [AEUV] (Freizügigkeit)",
   "Art 45 AEUV (Arbeitnehmerfreizügigkeit)",
   "Art 267 AEUV (Vorabentscheidung)",
   "Art 288 AEUV (Verordnung, Richtlinie)",
@@ -45,7 +45,7 @@ window.FALL14 = {
     {
      "text": "Nein. Als EU-Bürger darf er in einem anderen EU-Land arbeiten.",
      "richtig": true,
-     "feedback": "Richtig. Die Arbeitnehmerfreizügigkeit erlaubt es, in jedem EU-Land zu arbeiten (Art 45 AEUV)."
+     "feedback": "Richtig. Die Arbeitnehmerfreizügigkeit erlaubt es, in jedem EU-Land zu arbeiten (Art 45 Vertrag über die Arbeitsweise der Europäischen Union [AEUV])."
     },
     {
      "text": "Ja, wie in jedem anderen Land der Welt",
@@ -58,7 +58,7 @@ window.FALL14 = {
      "feedback": "Nein. Die Freizügigkeit gilt für alle Arbeitnehmerinnen und Arbeitnehmer, nicht nur mit Studium."
     }
    ],
-   "theorie": "Der Binnenmarkt beruht auf vier Grundfreiheiten: freier Warenverkehr, Personenfreizügigkeit, Dienstleistungsfreiheit und freier Kapitalverkehr. Unionsbürger dürfen sich in anderen EU-Staaten aufhalten (Art 21 AEUV) und dort arbeiten (Art 45 AEUV). Bei längeren Aufenthalten kann es Meldepflichten geben.",
+   "theorie": "Der Binnenmarkt beruht auf vier Grundfreiheiten: freier Warenverkehr, Personenfreizügigkeit, Dienstleistungsfreiheit und freier Kapitalverkehr. Unionsbürger dürfen sich in anderen EU-Staaten aufhalten (Art 21 Vertrag über die Arbeitsweise der Europäischen Union [AEUV]) und dort arbeiten (Art 45 AEUV). Bei längeren Aufenthalten kann es Meldepflichten geben.",
    "wiederholung": {
     "frage": "Wie viele Grundfreiheiten hat der Binnenmarkt?",
     "optionen": [
@@ -95,7 +95,7 @@ window.FALL14 = {
      "feedback": "Nein. Der Nationalrat macht österreichische Gesetze. EU-Gesetze schlägt die Kommission vor."
     }
    ],
-   "theorie": "Wichtige EU-Organe: Das Europäische Parlament wird direkt gewählt. Im Rat der EU sitzen Ministerinnen und Minister der Mitgliedstaaten. Die Europäische Kommission schlägt Gesetze vor und wacht über ihre Einhaltung. Der Europäische Rat (Staats- und Regierungschefs) gibt die politische Richtung vor. Im ordentlichen Gesetzgebungsverfahren beschließen Parlament und Rat gemeinsam (Art 294 AEUV).",
+   "theorie": "Wichtige EU-Organe: Das Europäische Parlament wird direkt gewählt. Im Rat der EU sitzen Ministerinnen und Minister der Mitgliedstaaten. Die Europäische Kommission schlägt Gesetze vor und wacht über ihre Einhaltung. Der Europäische Rat (Staats- und Regierungschefs) gibt die politische Richtung vor. Im ordentlichen Gesetzgebungsverfahren beschließen Parlament und Rat gemeinsam (Art 294 Vertrag über die Arbeitsweise der Europäischen Union [AEUV]).",
    "wiederholung": {
     "frage": "Wer wird von den EU-Bürgerinnen und EU-Bürgern direkt gewählt?",
     "optionen": [
@@ -118,7 +118,7 @@ window.FALL14 = {
     {
      "text": "Ja. Eine Verordnung gilt unmittelbar in jedem EU-Staat.",
      "richtig": true,
-     "feedback": "Richtig. Verordnungen gelten unmittelbar in allen Mitgliedstaaten (Art 288 AEUV). Roaming regelt die VO (EU) 2022/612."
+     "feedback": "Richtig. Verordnungen gelten unmittelbar in allen Mitgliedstaaten (Art 288 Vertrag über die Arbeitsweise der Europäischen Union [AEUV]). Roaming regelt die VO (EU) 2022/612."
     },
     {
      "text": "Nein. Erst muss der Nationalrat sie als Gesetz beschließen.",
@@ -131,7 +131,7 @@ window.FALL14 = {
      "feedback": "Nein. Eine EU-Verordnung braucht keine Zustimmung des Bundespräsidenten."
     }
    ],
-   "theorie": "Art 288 AEUV: Eine Verordnung gilt unmittelbar in jedem Mitgliedstaat, ähnlich wie ein Gesetz. Eine Richtlinie gibt nur ein Ziel vor. Jeder Staat muss sie mit einem eigenen Gesetz umsetzen. Ein Beispiel für eine Verordnung ist die Roaming-Verordnung (VO (EU) 2022/612). Ein Beispiel für die Umsetzung einer Richtlinie ist das FAGG: Es setzt eine EU-Richtlinie zu Verbraucherrechten beim Online-Kauf um.",
+   "theorie": "Art 288 Vertrag über die Arbeitsweise der Europäischen Union (AEUV): Eine Verordnung gilt unmittelbar in jedem Mitgliedstaat, ähnlich wie ein Gesetz. Eine Richtlinie gibt nur ein Ziel vor. Jeder Staat muss sie mit einem eigenen Gesetz umsetzen. Ein Beispiel für eine Verordnung ist die Roaming-Verordnung (VO (EU) 2022/612). Ein Beispiel für die Umsetzung einer Richtlinie ist das Fern- und Auswärtsgeschäfte-Gesetz (FAGG): Es setzt eine EU-Richtlinie zu Verbraucherrechten beim Online-Kauf um.",
    "wiederholung": {
     "frage": "Was muss mit einer Richtlinie passieren?",
     "optionen": [
@@ -167,7 +167,7 @@ window.FALL14 = {
      "feedback": "Nein. Der Bundespräsident entscheidet nicht über Konflikte zwischen EU-Recht und österreichischem Recht."
     }
    ],
-   "theorie": "Unionsrecht hat Anwendungsvorrang: Widerspricht ein nationales Gesetz dem EU-Recht, wird es im Einzelfall nicht angewendet (EuGH, Costa/ENEL, 1964). Das nationale Gesetz bleibt bestehen, gilt aber insoweit nicht. Wie Unionsrecht auszulegen ist, entscheidet am Ende der Gerichtshof der EU in Luxemburg (Art 267 AEUV).",
+   "theorie": "Unionsrecht hat Anwendungsvorrang: Widerspricht ein nationales Gesetz dem EU-Recht, wird es im Einzelfall nicht angewendet (EuGH, Costa/ENEL, 1964). Das nationale Gesetz bleibt bestehen, gilt aber insoweit nicht. Wie Unionsrecht auszulegen ist, entscheidet am Ende der Gerichtshof der EU in Luxemburg (Art 267 Vertrag über die Arbeitsweise der Europäischen Union [AEUV]).",
    "wiederholung": {
     "frage": "Wo hat der Gerichtshof der EU seinen Sitz?",
     "optionen": [
@@ -190,7 +190,7 @@ window.FALL14 = {
     {
      "text": "Nein. Die EU darf nur dort handeln, wo die Mitgliedstaaten ihr Zuständigkeiten übertragen haben.",
      "richtig": true,
-     "feedback": "Richtig. Das ist das Prinzip der begrenzten Einzelermächtigung (Art 5 EUV). Vieles bleibt national, zum Beispiel das Schulwesen: Dort darf die EU nur unterstützen (Art 6 lit e, Art 165 AEUV)."
+     "feedback": "Richtig. Das ist das Prinzip der begrenzten Einzelermächtigung (Art 5 EUV). Vieles bleibt national, zum Beispiel das Schulwesen: Dort darf die EU nur unterstützen (Art 6 lit e, Art 165 Vertrag über die Arbeitsweise der Europäischen Union [AEUV])."
     },
     {
      "text": "Ja. Seit dem EU-Beitritt hat Österreich nichts mehr zu sagen.",
@@ -203,7 +203,7 @@ window.FALL14 = {
      "feedback": "Nein. Den Nationalrat gibt es weiter. Er macht österreichische Gesetze und setzt Richtlinien um."
     }
    ],
-   "theorie": "Die EU hat nur die Zuständigkeiten, die ihr die Mitgliedstaaten in den Verträgen übertragen haben (Art 5 EUV). Österreich ist seit 1995 EU-Mitglied. Weil der Beitritt eine Gesamtänderung der Bundesverfassung war, gab es 1994 eine Volksabstimmung. Viele Bereiche bleiben national, zum Beispiel das Schulwesen. Bei der Bildung hat die EU nur eine unterstützende Zuständigkeit (Art 6 lit e, Art 165 AEUV).",
+   "theorie": "Die EU hat nur die Zuständigkeiten, die ihr die Mitgliedstaaten in den Verträgen übertragen haben (Art 5 EUV). Österreich ist seit 1995 EU-Mitglied. Weil der Beitritt eine Gesamtänderung der Bundesverfassung war, gab es 1994 eine Volksabstimmung. Viele Bereiche bleiben national, zum Beispiel das Schulwesen. Bei der Bildung hat die EU nur eine unterstützende Zuständigkeit (Art 6 lit e, Art 165 Vertrag über die Arbeitsweise der Europäischen Union [AEUV]).",
    "wiederholung": {
     "frage": "Seit wann ist Österreich EU-Mitglied?",
     "optionen": [
@@ -223,7 +223,7 @@ window.FALL14 = {
   "art": "Freie Fahrt nach Rotterdam",
   "inhalt": "Jonas darf ohne Visum und ohne Arbeitserlaubnis in den Niederlanden arbeiten. EU-Recht und österreichisches Recht greifen ineinander.",
   "begruendung": [
-   "Als Unionsbürger hat Jonas Arbeitnehmerfreizügigkeit (Art 45 AEUV).",
+   "Als Unionsbürger hat Jonas Arbeitnehmerfreizügigkeit (Art 45 Vertrag über die Arbeitsweise der Europäischen Union [AEUV]).",
    "Arbeitet er in den Niederlanden, ist er in der Regel dort sozialversichert (VO (EG) 883/2004).",
    "Die EU handelt nur in übertragenen Bereichen, dort hat ihr Recht aber Vorrang (Art 5 EUV, Costa/ENEL)."
   ]

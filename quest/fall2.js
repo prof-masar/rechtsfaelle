@@ -15,12 +15,12 @@ window.FALL2 = {
   },
   "stand": "2026-11-13",
   "quellen": [
-    "§ 127 StGB (Diebstahl)",
+    "§ 127 Strafgesetzbuch [StGB] (Diebstahl)",
     "§ 128 Abs 1 Z 5 StGB (schwerer Diebstahl)",
     "§ 134 StGB (Unterschlagung)",
     "RIS-Justiz RS0093601",
     "RIS-Justiz RS0093841",
-    "§ 191 StPO",
+    "§ 191 Strafprozessordnung (StPO)",
     "§ 198 StPO",
     "§ 43 StGB"
   ],
@@ -47,7 +47,7 @@ window.FALL2 = {
           "feedback": "Nein. Ein gefundenes Rad bleibt fremd. Wer es sich zueignet, macht sich strafbar."
         }
       ],
-      "theorie": "§ 134 Abs 1 StGB bestraft, wer ein fremdes Gut, das er gefunden hat, mit Bereicherungsvorsatz behält. Diebstahl (§ 127 StGB) verlangt dagegen, dass man die Sache jemandem wegnimmt. Bei einer verlorenen Sache gibt es niemanden, dem man sie wegnimmt.",
+      "theorie": "§ 134 Abs 1 Strafgesetzbuch (StGB) bestraft, wer ein fremdes Gut, das er gefunden hat, mit Bereicherungsvorsatz behält. Diebstahl (§ 127 StGB) verlangt dagegen, dass man die Sache jemandem wegnimmt. Bei einer verlorenen Sache gibt es niemanden, dem man sie wegnimmt.",
       "wiederholung": {
         "frage": "Was braucht Diebstahl, aber nicht die Fundunterschlagung?",
         "optionen": [
@@ -65,7 +65,7 @@ window.FALL2 = {
     {
       "abschnitt": "Teil 1 – Erste Einschätzung",
       "zusatz": "Bleiben wir bei der Fundunterschlagung. Das Rad ist 450 Euro wert.",
-      "text": "Welcher Strafrahmen steht in § 134 Abs 1 StGB?",
+      "text": "Welcher Strafrahmen steht in § 134 Abs 1 Strafgesetzbuch (StGB)?",
       "optionen": [
         {
           "text": "Freiheitsstrafe bis zu 6 Monaten oder Geldstrafe bis zu 360 Tagessätzen",
@@ -83,7 +83,7 @@ window.FALL2 = {
           "feedback": "Nein. So hoch ist der Strafrahmen nicht einmal beim Diebstahl über 300.000 Euro."
         }
       ],
-      "theorie": "Viele Vermögensdelikte haben Wertgrenzen. Bei der Unterschlagung steigt der Strafrahmen erst, wenn das Gut mehr als 5.000 Euro wert ist (§ 134 Abs 3 StGB). Ein Rad um 450 Euro liegt weit darunter.",
+      "theorie": "Viele Vermögensdelikte haben Wertgrenzen. Bei der Unterschlagung steigt der Strafrahmen erst, wenn das Gut mehr als 5.000 Euro wert ist (§ 134 Abs 3 Strafgesetzbuch [StGB]). Ein Rad um 450 Euro liegt weit darunter.",
       "wiederholung": {
         "frage": "Ab welchem Wert wird die Unterschlagung strenger bestraft?",
         "optionen": [
@@ -174,15 +174,15 @@ window.FALL2 = {
         {
           "text": "Nein. Wegen des Werts wäre es erst über 5.000 Euro ein schwerer Diebstahl.",
           "richtig": true,
-          "feedback": "Richtig. § 128 Abs 1 Z 5 StGB: schwerer Diebstahl an einer Sache, deren Wert 5.000 Euro übersteigt."
+          "feedback": "Richtig. § 128 Abs 1 Z 5 Strafgesetzbuch (StGB): schwerer Diebstahl an einer Sache, deren Wert 5.000 Euro übersteigt."
         },
         {
           "text": "Ja. Alles über 300 Euro ist schwerer Diebstahl.",
           "richtig": false,
-          "feedback": "Nein. Die Wertgrenze liegt bei 5.000 Euro (§ 128 Abs 1 Z 5 StGB)."
+          "feedback": "Nein. Die Wertgrenze liegt bei 5.000 Euro (§ 128 Abs 1 Z 5 Strafgesetzbuch [StGB])."
         }
       ],
-      "theorie": "§ 127 StGB: Diebstahl, Freiheitsstrafe bis zu 6 Monaten oder Geldstrafe bis zu 360 Tagessätzen. Erst über 5.000 Euro wird es schwerer Diebstahl, mit Freiheitsstrafe bis zu 3 Jahren (§ 128 Abs 1 Z 5 StGB).",
+      "theorie": "§ 127 Strafgesetzbuch (StGB): Diebstahl, Freiheitsstrafe bis zu 6 Monaten oder Geldstrafe bis zu 360 Tagessätzen. Erst über 5.000 Euro wird es schwerer Diebstahl, mit Freiheitsstrafe bis zu 3 Jahren (§ 128 Abs 1 Z 5 StGB).",
       "wiederholung": {
         "frage": "Welcher Strafrahmen gilt für den Diebstahl des Rads?",
         "optionen": [
@@ -235,7 +235,7 @@ window.FALL2 = {
     }
   ],
   "urteil": {
-    "spruch": "Bastian W. ist schuldig des Diebstahls nach § 127 StGB.",
+    "spruch": "Bastian W. ist schuldig des Diebstahls nach § 127 Strafgesetzbuch (StGB).",
     "strafe": "Fiktiv: Geldstrafe von 60 Tagessätzen (Strafrahmen: bis 6 Monate Freiheitsstrafe oder Geldstrafe bis 360 Tagessätze).",
     "begruendung": [
       "Das Rad war nicht verloren, sondern nur kurz abgestellt. Frau Ilvy H. hatte noch Gewahrsam.",

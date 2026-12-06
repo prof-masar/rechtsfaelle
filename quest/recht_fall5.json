@@ -15,16 +15,16 @@
   },
   "stand": "2026-11-14",
   "quellen": [
-    "§ 21 Abs 2 ABGB",
+    "§ 21 Abs 2 Allgemeines bürgerliches Gesetzbuch (ABGB)",
     "§ 138 ABGB (Kindeswohl)",
     "§ 159 ABGB (Wohlverhaltensgebot)",
     "§ 187 ABGB (persönliche Kontakte)",
-    "§ 104 AußStrG",
+    "§ 104 Außerstreitgesetz (AußStrG)",
     "§ 105 AußStrG",
     "§ 106a AußStrG",
     "§ 108 AußStrG",
     "§ 109 AußStrG",
-    "§ 104a JN",
+    "§ 104a Jurisdiktionsnorm (JN)",
     "§ 109 JN"
   ],
   "schritte": [
@@ -36,7 +36,7 @@
         {
           "text": "Das Kind und jeder Elternteil",
           "richtig": true,
-          "feedback": "Richtig. § 187 Abs 1 ABGB: Das Kind und jeder Elternteil haben das Recht auf regelmäßige persönliche Kontakte."
+          "feedback": "Richtig. § 187 Abs 1 Allgemeines bürgerliches Gesetzbuch (ABGB): Das Kind und jeder Elternteil haben das Recht auf regelmäßige persönliche Kontakte."
         },
         {
           "text": "Nur der Elternteil, bei dem das Kind wohnt",
@@ -49,7 +49,7 @@
           "feedback": "Nein. Das Recht hängt nicht von der Zustimmung der Mutter ab. Es steht im Gesetz."
         }
       ],
-      "theorie": "§ 187 Abs 1 ABGB: Das Kind und jeder Elternteil haben das Recht auf regelmäßige und den Bedürfnissen des Kindes entsprechende persönliche Kontakte. Das ist auch ein Recht des Kindes, nicht nur der Eltern.",
+      "theorie": "§ 187 Abs 1 Allgemeines bürgerliches Gesetzbuch (ABGB): Das Kind und jeder Elternteil haben das Recht auf regelmäßige und den Bedürfnissen des Kindes entsprechende persönliche Kontakte. Das ist auch ein Recht des Kindes, nicht nur der Eltern.",
       "wiederholung": {
         "frage": "Hat auch Joris selbst ein Recht auf Kontakt zu seinem Vater?",
         "optionen": [
@@ -82,10 +82,10 @@
         {
           "text": "Gar nichts. Ohne Einigung gibt es keine Kontakte.",
           "richtig": false,
-          "feedback": "Nein. Gibt es keine Einigung, regelt das Gericht die Kontakte auf Antrag (§ 187 Abs 1 ABGB)."
+          "feedback": "Nein. Gibt es keine Einigung, regelt das Gericht die Kontakte auf Antrag (§ 187 Abs 1 Allgemeines bürgerliches Gesetzbuch [ABGB])."
         }
       ],
-      "theorie": "Einigen sich Kind und Eltern nicht, regelt das Gericht die Kontakte auf Antrag des Kindes oder eines Elternteils (§ 187 Abs 1 ABGB). Das ist ein Außerstreitverfahren beim Bezirksgericht als Pflegschaftsgericht, dort, wo das Kind gewöhnlich lebt (§ 104a, § 109 JN).",
+      "theorie": "Einigen sich Kind und Eltern nicht, regelt das Gericht die Kontakte auf Antrag des Kindes oder eines Elternteils (§ 187 Abs 1 Allgemeines bürgerliches Gesetzbuch [ABGB]). Das ist ein Außerstreitverfahren beim Bezirksgericht als Pflegschaftsgericht, dort, wo das Kind gewöhnlich lebt (§ 104a, § 109 Jurisdiktionsnorm [JN]).",
       "wiederholung": {
         "frage": "Wer darf den Antrag auf Regelung der Kontakte stellen?",
         "optionen": [
@@ -109,7 +109,7 @@
         {
           "text": "Auf das Wohl des Kindes",
           "richtig": true,
-          "feedback": "Richtig. Das Kindeswohl ist der leitende Gesichtspunkt (§ 138 ABGB). Es geht nicht darum, welcher Elternteil gewinnt."
+          "feedback": "Richtig. Das Kindeswohl ist der leitende Gesichtspunkt (§ 138 Allgemeines bürgerliches Gesetzbuch [ABGB]). Es geht nicht darum, welcher Elternteil gewinnt."
         },
         {
           "text": "Darauf, wer von den Eltern mehr verdient",
@@ -122,7 +122,7 @@
           "feedback": "Nein. Wer die Trennung wollte, spielt dafür keine Rolle. Es zählt das Wohl des Kindes."
         }
       ],
-      "theorie": "§ 138 ABGB: In allen Angelegenheiten des Kindes ist das Kindeswohl der leitende Gesichtspunkt. Dazu gehören zB verlässliche Kontakte zu beiden Eltern und die Meinung des Kindes, je nach seinem Verständnis.",
+      "theorie": "§ 138 Allgemeines bürgerliches Gesetzbuch (ABGB): In allen Angelegenheiten des Kindes ist das Kindeswohl der leitende Gesichtspunkt. Dazu gehören zB verlässliche Kontakte zu beiden Eltern und die Meinung des Kindes, je nach seinem Verständnis.",
       "wiederholung": {
         "frage": "Was ist der leitende Gesichtspunkt bei den Kontakten?",
         "optionen": [
@@ -145,12 +145,12 @@
         {
           "text": "Sie ist besonders zu berücksichtigen. Mit 14 kann Joris auch selbst Anträge stellen.",
           "richtig": true,
-          "feedback": "Richtig. Seine Wünsche sind besonders zu berücksichtigen (§ 187 Abs 1 ABGB). Ab 14 kann er selbst vor Gericht handeln (§ 104 Abs 1 AußStrG)."
+          "feedback": "Richtig. Seine Wünsche sind besonders zu berücksichtigen (§ 187 Abs 1 Allgemeines bürgerliches Gesetzbuch [ABGB]). Ab 14 kann er selbst vor Gericht handeln (§ 104 Abs 1 Außerstreitgesetz [AußStrG])."
         },
         {
           "text": "Gar nicht. Das entscheiden nur die Eltern.",
           "richtig": false,
-          "feedback": "Nein. Das Gericht muss Joris hören (§ 105 AußStrG) und seine Wünsche besonders berücksichtigen."
+          "feedback": "Nein. Das Gericht muss Joris hören (§ 105 Außerstreitgesetz [AußStrG]) und seine Wünsche besonders berücksichtigen."
         },
         {
           "text": "Joris bestimmt allein jede Einzelheit.",
@@ -158,7 +158,7 @@
           "feedback": "Nicht ganz. Seine Wünsche zählen stark. Das Gericht wägt sie aber mit dem Kindeswohl ab."
         }
       ],
-      "theorie": "Das Gericht hört Minderjährige in Kontaktverfahren persönlich (§ 105 Abs 1 AußStrG). Alter, Bedürfnisse und Wünsche des Kindes sind besonders zu berücksichtigen (§ 187 Abs 1 ABGB). Ab 14 kann ein Kind in diesen Verfahren selbständig vor Gericht handeln (§ 104 Abs 1 AußStrG).",
+      "theorie": "Das Gericht hört Minderjährige in Kontaktverfahren persönlich (§ 105 Abs 1 Außerstreitgesetz [AußStrG]). Alter, Bedürfnisse und Wünsche des Kindes sind besonders zu berücksichtigen (§ 187 Abs 1 Allgemeines bürgerliches Gesetzbuch [ABGB]). Ab 14 kann ein Kind in diesen Verfahren selbständig vor Gericht handeln (§ 104 Abs 1 AußStrG).",
       "wiederholung": {
         "frage": "Ab welchem Alter kann ein Kind im Kontaktverfahren selbst vor Gericht handeln?",
         "optionen": [
@@ -181,22 +181,22 @@
         {
           "text": "Lehnt er ausdrücklich ab und hilft auch eine Einigung nicht, weist das Gericht den Antrag ab.",
           "richtig": true,
-          "feedback": "Richtig. Das regelt § 108 AußStrG für Kinder ab 14. Vorher wird er aber belehrt, und man versucht eine Einigung."
+          "feedback": "Richtig. Das regelt § 108 Außerstreitgesetz (AußStrG) für Kinder ab 14. Vorher wird er aber belehrt, und man versucht eine Einigung."
         },
         {
           "text": "Das Gericht zwingt ihn trotzdem zu jedem Besuch.",
           "richtig": false,
-          "feedback": "Nein. Bei Kindern ab 14 ist eine ausdrückliche Ablehnung nach § 108 AußStrG entscheidend."
+          "feedback": "Nein. Bei Kindern ab 14 ist eine ausdrückliche Ablehnung nach § 108 Außerstreitgesetz (AußStrG) entscheidend."
         },
         {
           "text": "Sein Nein zählt erst mit 18.",
           "richtig": false,
-          "feedback": "Nein. Schon ab 14 hat sein ausdrückliches Nein nach § 108 AußStrG diese Wirkung."
+          "feedback": "Nein. Schon ab 14 hat sein ausdrückliches Nein nach § 108 Außerstreitgesetz (AußStrG) diese Wirkung."
         }
       ],
-      "theorie": "§ 108 AußStrG: Lehnt ein Kind ab 14 ausdrücklich die Kontakte ab, wird es über die Rechtslage belehrt und darüber, dass Kontakt zu beiden Eltern grundsätzlich seinem Wohl entspricht. Bleibt auch der Einigungsversuch erfolglos, ist der Antrag abzuweisen.",
+      "theorie": "§ 108 Außerstreitgesetz (AußStrG): Lehnt ein Kind ab 14 ausdrücklich die Kontakte ab, wird es über die Rechtslage belehrt und darüber, dass Kontakt zu beiden Eltern grundsätzlich seinem Wohl entspricht. Bleibt auch der Einigungsversuch erfolglos, ist der Antrag abzuweisen.",
       "wiederholung": {
-        "frage": "Was passiert vor einer Abweisung nach § 108 AußStrG?",
+        "frage": "Was passiert vor einer Abweisung nach § 108 Außerstreitgesetz (AußStrG)?",
         "optionen": [
           {
             "text": "Belehrung und Einigungsversuch",
@@ -217,7 +217,7 @@
         {
           "text": "Das Gericht nimmt die Einigung in eine Niederschrift auf. Damit ist das Verfahren beendet.",
           "richtig": true,
-          "feedback": "Richtig. § 109 Abs 1 AußStrG: Ist die Frage durch die Vereinbarung erledigt, ist das Verfahren ohne weiteres beendet."
+          "feedback": "Richtig. § 109 Abs 1 Außerstreitgesetz (AußStrG): Ist die Frage durch die Vereinbarung erledigt, ist das Verfahren ohne weiteres beendet."
         },
         {
           "text": "Mit einem Strafurteil gegen die Mutter",
@@ -230,7 +230,7 @@
           "feedback": "Nein. Die Einigung sichert dem Vater regelmäßige Kontakte, nur zu anderen Zeiten."
         }
       ],
-      "theorie": "Die Familiengerichtshilfe unterstützt das Gericht, auch dabei, eine gütliche Einigung anzubahnen (§ 106a Abs 1 AußStrG). Einigen sich alle, nimmt das Gericht eine Niederschrift auf. Ist die Frage damit erledigt, endet das Verfahren (§ 109 Abs 1 AußStrG).",
+      "theorie": "Die Familiengerichtshilfe unterstützt das Gericht, auch dabei, eine gütliche Einigung anzubahnen (§ 106a Abs 1 Außerstreitgesetz [AußStrG]). Einigen sich alle, nimmt das Gericht eine Niederschrift auf. Ist die Frage damit erledigt, endet das Verfahren (§ 109 Abs 1 AußStrG).",
       "wiederholung": {
         "frage": "Gibt es im Kontaktverfahren eine Strafe für einen Elternteil?",
         "optionen": [
@@ -247,12 +247,12 @@
     }
   ],
   "ergebnis": {
-    "art": "Einigung, vom Gericht als Niederschrift aufgenommen (§ 109 Abs 1 AußStrG)",
+    "art": "Einigung, vom Gericht als Niederschrift aufgenommen (§ 109 Abs 1 Außerstreitgesetz [AußStrG])",
     "inhalt": "Joris ist jeden zweiten Sonntag ganztags und jeden Mittwoch nach der Schule beim Vater.",
     "begruendung": [
-      "Joris und beide Eltern haben ein Recht auf regelmäßige Kontakte (§ 187 Abs 1 ABGB).",
-      "Leitend ist das Kindeswohl (§ 138 ABGB). Die Wünsche des 14-jährigen Joris sind besonders zu berücksichtigen.",
-      "Beide Eltern müssen alles unterlassen, was das Verhältnis von Joris zum anderen Elternteil beeinträchtigt (§ 159 ABGB)."
+      "Joris und beide Eltern haben ein Recht auf regelmäßige Kontakte (§ 187 Abs 1 Allgemeines bürgerliches Gesetzbuch [ABGB]).",
+      "Leitend ist das Kindeswohl (§ 138 Allgemeines bürgerliches Gesetzbuch [ABGB]). Die Wünsche des 14-jährigen Joris sind besonders zu berücksichtigen.",
+      "Beide Eltern müssen alles unterlassen, was das Verhältnis von Joris zum anderen Elternteil beeinträchtigt (§ 159 Allgemeines bürgerliches Gesetzbuch [ABGB])."
     ]
   },
   "reflexion": {

@@ -17,13 +17,13 @@
   "stand": "2026-11-24",
   "rechtsstand": "November 2026",
   "hauptnormen": [
-    "Art 1 B-VG",
+    "Art 1 Bundes-Verfassungsgesetz (B-VG)",
     "Art 24 B-VG",
     "Art 44 B-VG",
     "Art 140 B-VG"
   ],
   "quellen": [
-    "Art 1 B-VG (demokratische Republik)",
+    "Art 1 Bundes-Verfassungsgesetz [B-VG] (demokratische Republik)",
     "Art 24 B-VG (Gesetzgebung des Bundes)",
     "Art 26 B-VG (Nationalratswahl)",
     "Art 41 B-VG (Volksbegehren)",
@@ -32,7 +32,7 @@
     "Art 47 bis 49 B-VG (Beurkundung, Kundmachung)",
     "Art 60 B-VG (Bundespräsident)",
     "Art 140 B-VG (Gesetzesprüfung)",
-    "Art 13 StGG und Art 10 EMRK (Meinungsfreiheit)"
+    "Art 13 Staatsgrundgesetz über die allgemeinen Rechte der Staatsbürger [StGG] und Art 10 Konvention zum Schutze der Menschenrechte und Grundfreiheiten [Europäische Menschenrechtskonvention, EMRK] (Meinungsfreiheit)"
   ],
   "schritte": [
     {
@@ -43,7 +43,7 @@
         {
           "text": "Der Nationalrat gemeinsam mit dem Bundesrat",
           "richtig": true,
-          "feedback": "Richtig. Die Gesetzgebung des Bundes übt der Nationalrat gemeinsam mit dem Bundesrat aus (Art 24 B-VG)."
+          "feedback": "Richtig. Die Gesetzgebung des Bundes übt der Nationalrat gemeinsam mit dem Bundesrat aus (Art 24 Bundes-Verfassungsgesetz [B-VG])."
         },
         {
           "text": "Der Bundespräsident allein",
@@ -56,7 +56,7 @@
           "feedback": "Nicht ganz. Die Regierung schlägt oft Gesetze vor. Beschließen muss sie aber das Parlament."
         }
       ],
-      "theorie": "Art 1 B-VG: Österreich ist eine demokratische Republik. Ihr Recht geht vom Volk aus. Das Volk wählt den Nationalrat mit 183 Abgeordneten für fünf Jahre. Wählen darf, wer österreichische Staatsbürgerin oder Staatsbürger ist und spätestens am Wahltag 16 wird (Art 26 B-VG). Der Nationalrat beschließt mit dem Bundesrat die Bundesgesetze (Art 24 B-VG).",
+      "theorie": "Art 1 Bundes-Verfassungsgesetz (B-VG): Österreich ist eine demokratische Republik. Ihr Recht geht vom Volk aus. Das Volk wählt den Nationalrat mit 183 Abgeordneten für fünf Jahre. Wählen darf, wer österreichische Staatsbürgerin oder Staatsbürger ist und spätestens am Wahltag 16 wird (Art 26 B-VG). Der Nationalrat beschließt mit dem Bundesrat die Bundesgesetze (Art 24 B-VG).",
       "wiederholung": {
         "frage": "Wie viele Abgeordnete hat der Nationalrat?",
         "optionen": [
@@ -78,7 +78,7 @@
         {
           "text": "Das Staatsoberhaupt wird gewählt und nicht vererbt.",
           "richtig": true,
-          "feedback": "Richtig. Der Bundespräsident wird vom Volk für sechs Jahre gewählt (Art 60 B-VG)."
+          "feedback": "Richtig. Der Bundespräsident wird vom Volk für sechs Jahre gewählt (Art 60 Bundes-Verfassungsgesetz [B-VG])."
         },
         {
           "text": "Es gibt keine Gesetze.",
@@ -91,7 +91,7 @@
           "feedback": "Nein. Das betrifft das bundesstaatliche Prinzip: Bund und Länder teilen sich die Aufgaben."
         }
       ],
-      "theorie": "Die Bundesverfassung beruht auf Grundprinzipien: demokratisch, republikanisch, bundesstaatlich, rechtsstaatlich, gewaltentrennend und liberal. Republik heißt: Das Staatsoberhaupt wird gewählt. Der Bundespräsident ist sechs Jahre im Amt und kann einmal direkt wiedergewählt werden (Art 60 Abs 5 B-VG).",
+      "theorie": "Die Bundesverfassung beruht auf Grundprinzipien: demokratisch, republikanisch, bundesstaatlich, rechtsstaatlich, gewaltentrennend und liberal. Republik heißt: Das Staatsoberhaupt wird gewählt. Der Bundespräsident ist sechs Jahre im Amt und kann einmal direkt wiedergewählt werden (Art 60 Abs 5 Bundes-Verfassungsgesetz [B-VG]).",
       "wiederholung": {
         "frage": "Wie lange dauert eine Amtszeit des Bundespräsidenten?",
         "optionen": [
@@ -115,7 +115,7 @@
         {
           "text": "Bundesrat, Beurkundung durch den Bundespräsidenten, Kundmachung im Bundesgesetzblatt",
           "richtig": true,
-          "feedback": "Richtig. Erst mit der Kundmachung im Bundesgesetzblatt wird das Gesetz verbindlich (Art 49 B-VG)."
+          "feedback": "Richtig. Erst mit der Kundmachung im Bundesgesetzblatt wird das Gesetz verbindlich (Art 49 Bundes-Verfassungsgesetz [B-VG])."
         },
         {
           "text": "Es gilt sofort, ohne weitere Schritte.",
@@ -125,10 +125,10 @@
         {
           "text": "Der Verfassungsgerichtshof muss jedes Gesetz vorher genehmigen.",
           "richtig": false,
-          "feedback": "Nein. Der VfGH prüft Gesetze erst nachträglich, wenn das jemand beantragt (Art 140 B-VG)."
+          "feedback": "Nein. Der VfGH prüft Gesetze erst nachträglich, wenn das jemand beantragt (Art 140 Bundes-Verfassungsgesetz [B-VG])."
         }
       ],
-      "theorie": "Ein Gesetzesbeschluss des Nationalrats geht an den Bundesrat. Meist kann der Bundesrat nur Einspruch erheben. Den kann der Nationalrat mit einem Beharrungsbeschluss überstimmen (Art 42 B-VG). Danach beurkundet der Bundespräsident das verfassungsmäßige Zustandekommen, der Bundeskanzler zeichnet gegen (Art 47 B-VG). Zuletzt wird das Gesetz im Bundesgesetzblatt kundgemacht (Art 48, 49 B-VG).",
+      "theorie": "Ein Gesetzesbeschluss des Nationalrats geht an den Bundesrat. Meist kann der Bundesrat nur Einspruch erheben. Den kann der Nationalrat mit einem Beharrungsbeschluss überstimmen (Art 42 Bundes-Verfassungsgesetz [B-VG]). Danach beurkundet der Bundespräsident das verfassungsmäßige Zustandekommen, der Bundeskanzler zeichnet gegen (Art 47 B-VG). Zuletzt wird das Gesetz im Bundesgesetzblatt kundgemacht (Art 48, 49 B-VG).",
       "wiederholung": {
         "frage": "Ab wann ist ein Bundesgesetz verbindlich?",
         "optionen": [
@@ -151,7 +151,7 @@
         {
           "text": "Der Verfassungsgerichtshof",
           "richtig": true,
-          "feedback": "Richtig. Der VfGH prüft, ob Gesetze der Verfassung entsprechen, und kann sie aufheben (Art 140 B-VG)."
+          "feedback": "Richtig. Der VfGH prüft, ob Gesetze der Verfassung entsprechen, und kann sie aufheben (Art 140 Bundes-Verfassungsgesetz [B-VG])."
         },
         {
           "text": "Der Bundespräsident mit einer Rede",
@@ -164,7 +164,7 @@
           "feedback": "Nein. Die Polizei vollzieht Gesetze. Über die Verfassungsmäßigkeit entscheidet sie nicht."
         }
       ],
-      "theorie": "Grundrechte schützen dich vor dem Staat, zum Beispiel die Meinungsfreiheit (Art 13 StGG, Art 10 EMRK). Der Staat darf sie nur durch Gesetz, für ein berechtigtes Ziel und verhältnismäßig einschränken. Verstößt ein Gesetz dagegen, kann der VfGH es als verfassungswidrig aufheben (Art 140 B-VG).",
+      "theorie": "Grundrechte schützen dich vor dem Staat, zum Beispiel die Meinungsfreiheit (Art 13 Staatsgrundgesetz über die allgemeinen Rechte der Staatsbürger [StGG], Art 10 Konvention zum Schutze der Menschenrechte und Grundfreiheiten [Europäische Menschenrechtskonvention, EMRK]). Der Staat darf sie nur durch Gesetz, für ein berechtigtes Ziel und verhältnismäßig einschränken. Verstößt ein Gesetz dagegen, kann der VfGH es als verfassungswidrig aufheben (Art 140 Bundes-Verfassungsgesetz [B-VG]).",
       "wiederholung": {
         "frage": "Vor wem schützen Grundrechte vor allem?",
         "optionen": [
@@ -187,7 +187,7 @@
         {
           "text": "Eine Volksabstimmung, weil das eine Gesamtänderung der Verfassung wäre",
           "richtig": true,
-          "feedback": "Richtig. Eine Gesamtänderung der Bundesverfassung braucht eine Volksabstimmung (Art 44 Abs 3 B-VG)."
+          "feedback": "Richtig. Eine Gesamtänderung der Bundesverfassung braucht eine Volksabstimmung (Art 44 Abs 3 Bundes-Verfassungsgesetz [B-VG])."
         },
         {
           "text": "Ein Volksbegehren mit 100.000 Unterschriften reicht.",
@@ -200,7 +200,7 @@
           "feedback": "Nein. Die Regierung kann die Verfassung nicht ändern. Dafür braucht es das Parlament und hier auch das Volk."
         }
       ],
-      "theorie": "Für Verfassungsgesetze müssen im Nationalrat mindestens die Hälfte der Abgeordneten anwesend sein, und zwei Drittel müssen zustimmen (Art 44 Abs 1 B-VG). Wird ein Grundprinzip wie die Republik aufgegeben, ist das eine Gesamtänderung. Dann muss das Volk in einer Volksabstimmung zustimmen (Art 44 Abs 3 B-VG). Ein Volksbegehren mit 100.000 Unterschriften muss der Nationalrat behandeln (Art 41 Abs 2 B-VG).",
+      "theorie": "Für Verfassungsgesetze müssen im Nationalrat mindestens die Hälfte der Abgeordneten anwesend sein, und zwei Drittel müssen zustimmen (Art 44 Abs 1 Bundes-Verfassungsgesetz [B-VG]). Wird ein Grundprinzip wie die Republik aufgegeben, ist das eine Gesamtänderung. Dann muss das Volk in einer Volksabstimmung zustimmen (Art 44 Abs 3 B-VG). Ein Volksbegehren mit 100.000 Unterschriften muss der Nationalrat behandeln (Art 41 Abs 2 B-VG).",
       "wiederholung": {
         "frage": "Was braucht eine Gesamtänderung der Bundesverfassung?",
         "optionen": [
@@ -220,9 +220,9 @@
     "art": "Die Gesetze macht das Parlament",
     "inhalt": "Max weiß jetzt: Das Volk wählt den Nationalrat. Der Nationalrat beschließt mit dem Bundesrat die Gesetze. Der Verfassungsgerichtshof wacht über die Verfassung.",
     "begruendung": [
-      "Österreich ist eine demokratische Republik, das Recht geht vom Volk aus (Art 1 B-VG).",
-      "Ein Gesetz gilt erst nach Beurkundung und Kundmachung im Bundesgesetzblatt (Art 47 bis 49 B-VG).",
-      "Verfassungswidrige Gesetze kann der Verfassungsgerichtshof aufheben (Art 140 B-VG)."
+      "Österreich ist eine demokratische Republik, das Recht geht vom Volk aus (Art 1 Bundes-Verfassungsgesetz [B-VG]).",
+      "Ein Gesetz gilt erst nach Beurkundung und Kundmachung im Bundesgesetzblatt (Art 47 bis 49 Bundes-Verfassungsgesetz [B-VG]).",
+      "Verfassungswidrige Gesetze kann der Verfassungsgerichtshof aufheben (Art 140 Bundes-Verfassungsgesetz [B-VG])."
     ]
   },
   "reflexion": {

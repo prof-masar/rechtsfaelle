@@ -129,18 +129,114 @@
   };
   var TEXTE_SERIE = { 3: "Weiter so!", 5: "Du bist im Flow.", 10: "Das sitzt." };
 
+  /* ---------- Stufenaufstieg: Overlay mit Konfetti, schließbar mit Weiter oder Esc ---------- */
+  var lvOffen = null, lvTimer = null;
+  function stufeSchliessen() {
+    if (lvTimer) { clearTimeout(lvTimer); lvTimer = null; }
+    var o = lvOffen;
+    if (!o) return;
+    lvOffen = null;
+    document.removeEventListener("keydown", o.onKey, true);
+    if (o.root.parentNode) o.root.parentNode.removeChild(o.root);
+    try { if (o.opener && o.opener.isConnected && !o.opener.disabled) o.opener.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function stufeZeigen(info) {
+    if (lvTimer) { clearTimeout(lvTimer); lvTimer = null; }
+    var still = reduziert();
+    /* kurz warten, damit die richtige Antwort und die Erklärung zuerst gesehen werden */
+    lvTimer = setTimeout(function () { lvTimer = null; stufeAufbauen(info, still); }, still ? 300 : 700);
+  }
+  function stufeAufbauen(info, still) {
+    stufeSchliessen();
+    schliessen();
+    var opener = document.activeElement;
+    var root = document.createElement("div");
+    root.className = "lv-back" + (still ? " lv-still" : "");
+    root.setAttribute("role", "dialog");
+    root.setAttribute("aria-modal", "true");
+    root.setAttribute("aria-labelledby", "lv-titel");
+    root.setAttribute("aria-describedby", "lv-text");
+    if (!still) {
+      var fx = document.createElement("div");
+      fx.className = "lv-fx";
+      fx.setAttribute("aria-hidden", "true");
+      var farben = ["#f2b705", "#3b5bb5", "#1d7a46", "#c0392b", "#8e44ad", "#e67e22"];
+      for (var i = 0; i < 36; i++) {
+        var p = document.createElement("span");
+        p.className = "lv-konfetti";
+        p.style.left = (2 + i * 2.7) + "%";
+        p.style.background = farben[i % farben.length];
+        p.style.animationDelay = ((i % 9) * 0.11) + "s";
+        p.style.animationDuration = (1.9 + (i % 5) * 0.25) + "s";
+        p.style.setProperty("--dx", ((i % 2 ? 1 : -1) * (14 + (i % 6) * 9)) + "px");
+        p.style.setProperty("--rot", ((i % 2 ? 1 : -1) * (200 + (i % 4) * 90)) + "deg");
+        if (i % 3 === 0) p.classList.add("lv-rund");
+        fx.appendChild(p);
+      }
+      root.appendChild(fx);
+    }
+    var card = document.createElement("div");
+    card.className = "lv-card";
+    var badge = document.createElement("div");
+    badge.className = "lv-badge";
+    badge.setAttribute("aria-hidden", "true");
+    var stern = document.createElement("span");
+    stern.className = "lv-stern";
+    stern.textContent = "⭐";
+    var nr = document.createElement("strong");
+    nr.className = "lv-nr";
+    nr.textContent = String(info.level);
+    badge.appendChild(stern);
+    badge.appendChild(nr);
+    var h2 = document.createElement("h2");
+    h2.id = "lv-titel";
+    h2.className = "lv-titel";
+    h2.textContent = "Stufe " + info.level + " erreicht!";
+    var tx = document.createElement("p");
+    tx.id = "lv-text";
+    tx.className = "lv-text";
+    tx.textContent = "Du bist jetzt " + info.title + ". Du hast " + zahl(info.xp) + " XP gesammelt.";
+    var nx = document.createElement("p");
+    nx.className = "lv-next";
+    nx.textContent = "Noch 100 XP bis Stufe " + (info.level + 1) + ".";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn lv-weiter";
+    btn.textContent = "Weiter";
+    btn.addEventListener("click", stufeSchliessen);
+    card.appendChild(badge);
+    card.appendChild(h2);
+    card.appendChild(tx);
+    card.appendChild(nx);
+    card.appendChild(btn);
+    root.appendChild(card);
+    var onKey = function (e) {
+      if (e.key === "Escape") { e.preventDefault(); stufeSchliessen(); }
+      else if (e.key === "Tab") { e.preventDefault(); btn.focus(); }
+    };
+    document.addEventListener("keydown", onKey, true);
+    document.body.appendChild(root);
+    lvOffen = { root: root, onKey: onKey, opener: opener };
+    try { btn.focus({ preventScroll: true }); } catch (e) { btn.focus(); }
+  }
+
   window.RQErfolge = {
     XP_SCHWELLEN: XP_SCHWELLEN,
     /* cfg: { load: function, save: function, total: function } */
     init: function (c) {
       cfg = c;
       try {
-        var s = cfg.load();
-        if (!s.erfolge || typeof s.erfolge.xp !== "number") {
+        var s = cfg.load(), geaendert = false, e = Object.assign({}, s.erfolge || {});
+        if (typeof e.xp !== "number") {
           /* Migration: schon erreichte Schwellen still als gesehen markieren */
           var h = hoechsteSchwelle(cfg.total());
-          if (h > 0) { s.erfolge = { xp: h }; cfg.save(s); }
+          if (h > 0) { e.xp = h; geaendert = true; }
         }
+        if (typeof e.stufe !== "number" && cfg.level) {
+          /* Migration: schon erreichte Stufe still als gesehen markieren */
+          e.stufe = cfg.level(cfg.total()).level; geaendert = true;
+        }
+        if (geaendert) { s.erfolge = e; cfg.save(s); }
       } catch (e) {}
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && toast) schliessen(); }, true);
       document.addEventListener("pointerdown", function () { if (toast) schliessen(); }, true);
@@ -148,13 +244,24 @@
     /* Antwort im Schritt: richtig=true/false, erst=true wenn beim ersten Versuch richtig */
     antwort: function (richtig, erst) {
       if (!cfg) return;
-      if (!richtig || !erst) { serie = 0; return; }   /* Serie endet still */
-      serie++;
+      if (!richtig) { serie = 0; return; }
+      if (erst) serie++; else serie = 0;
       var total = 0, s, h;
       try { total = cfg.total(); s = cfg.load(); } catch (e) { s = null; }
       h = hoechsteSchwelle(total);
+      /* Neue Stufe: großes Overlay mit Weiter. Es ersetzt die kleine XP-Meldung, die gleichzeitig fällig wäre. */
+      if (s && cfg.level) {
+        var info = cfg.level(total), gesehen = s.erfolge && typeof s.erfolge.stufe === "number" ? s.erfolge.stufe : 1;
+        if (info.level > gesehen) {
+          s.erfolge = Object.assign({}, s.erfolge, { stufe: info.level, xp: Math.max(gefeiert(s), h) });
+          try { cfg.save(s); } catch (e3) {}
+          stufeZeigen(info);
+          return;
+        }
+      }
+      if (!erst) return;
       if (s && h > gefeiert(s)) {
-        s.erfolge = { xp: h };
+        s.erfolge = Object.assign({}, s.erfolge, { xp: h });
         try { cfg.save(s); } catch (e2) {}
         zeige("xp", "⭐", zahl(h) + " XP erreicht!", TEXTE_XP[h]);
         return;
@@ -163,12 +270,13 @@
         zeige("serie", "🔥", serie + " richtig in Folge!", TEXTE_SERIE[serie] || "Das sitzt.");
       }
     },
+    stufe: function (info) { stufeZeigen(info); },
     kapitel: function (name) {
       zeige("kapitel", "🏆", "Kapitel geschafft!", "Du hast alle Fälle in „" + name + "“ gelöst.");
     },
     muster: function () {
       zeige("muster", "⚖️", "Musterfall geschafft!", "Du hast alle Schritte durchgespielt.");
     },
-    schliessen: schliessen
+    schliessen: function () { schliessen(); stufeSchliessen(); }
   };
 })();

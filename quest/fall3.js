@@ -15,7 +15,7 @@ window.FALL3 = {
   },
   "stand": "2026-11-13",
   "quellen": [
-    "§ 146 StGB (Betrug)",
+    "§ 146 Strafgesetzbuch [StGB] (Betrug)",
     "§ 147 Abs 2 StGB (schwerer Betrug)",
     "§ 5 Abs 1 StGB (Vorsatz)",
     "§ 7 Abs 1 StGB"
@@ -78,7 +78,7 @@ window.FALL3 = {
           "feedback": "Nein. Gewalt und Drohung gehören zu anderen Delikten. Betrug funktioniert über Täuschung."
         }
       ],
-      "theorie": "§ 146 StGB: Der Täter verleitet jemanden durch Täuschung über Tatsachen zu einer Handlung, die dessen Vermögen schädigt. Er handelt mit dem Vorsatz, sich dadurch unrechtmäßig zu bereichern.",
+      "theorie": "§ 146 Strafgesetzbuch (StGB): Der Täter verleitet jemanden durch Täuschung über Tatsachen zu einer Handlung, die dessen Vermögen schädigt. Er handelt mit dem Vorsatz, sich dadurch unrechtmäßig zu bereichern.",
       "wiederholung": {
         "frage": "Ist eine nicht gelieferte Ware allein schon Betrug?",
         "optionen": [
@@ -101,12 +101,12 @@ window.FALL3 = {
         {
           "text": "Freiheitsstrafe bis zu 6 Monaten oder Geldstrafe bis zu 360 Tagessätzen",
           "richtig": true,
-          "feedback": "Richtig. Das ist der Strafrahmen des § 146 StGB."
+          "feedback": "Richtig. Das ist der Strafrahmen des § 146 Strafgesetzbuch (StGB)."
         },
         {
           "text": "Freiheitsstrafe bis zu 3 Jahren",
           "richtig": false,
-          "feedback": "Nein. Das gilt beim schweren Betrug, zB bei einem Schaden über 5.000 Euro (§ 147 Abs 2 StGB)."
+          "feedback": "Nein. Das gilt beim schweren Betrug, zB bei einem Schaden über 5.000 Euro (§ 147 Abs 2 Strafgesetzbuch [StGB])."
         },
         {
           "text": "Gar keine Strafe, weil der Betrag klein ist",
@@ -114,7 +114,7 @@ window.FALL3 = {
           "feedback": "Nein. Auch ein kleiner Schaden kann Betrug sein."
         }
       ],
-      "theorie": "Der Grundstrafrahmen für Betrug ist bis 6 Monate oder Geldstrafe. Bei einem Schaden über 5.000 Euro wird es schwerer Betrug mit bis zu 3 Jahren (§ 147 Abs 2 StGB).",
+      "theorie": "Der Grundstrafrahmen für Betrug ist bis 6 Monate oder Geldstrafe. Bei einem Schaden über 5.000 Euro wird es schwerer Betrug mit bis zu 3 Jahren (§ 147 Abs 2 Strafgesetzbuch [StGB]).",
       "wiederholung": {
         "frage": "Ab welchem Schaden ist es schwerer Betrug (§ 147 Abs 2)?",
         "optionen": [
@@ -174,7 +174,7 @@ window.FALL3 = {
         {
           "text": "Fahrlässiger Betrug",
           "richtig": false,
-          "feedback": "Den gibt es nicht. Strafbar ist nur vorsätzliches Handeln, wenn das Gesetz nichts anderes bestimmt (§ 7 Abs 1 StGB)."
+          "feedback": "Den gibt es nicht. Strafbar ist nur vorsätzliches Handeln, wenn das Gesetz nichts anderes bestimmt (§ 7 Abs 1 Strafgesetzbuch [StGB])."
         },
         {
           "text": "Trotzdem Betrug, weil Mira sich geärgert hat",
@@ -182,9 +182,9 @@ window.FALL3 = {
           "feedback": "Nein. Ärger ist kein Vermögensschaden durch Täuschung. Es fehlt der Vorsatz."
         }
       ],
-      "theorie": "§ 7 Abs 1 StGB: Wenn das Gesetz nichts anderes bestimmt, ist nur vorsätzliches Handeln strafbar. Einen fahrlässigen Betrug kennt das StGB nicht. Unpünktliche Lieferung ist eine Frage des Vertrags.",
+      "theorie": "§ 7 Abs 1 Strafgesetzbuch (StGB): Wenn das Gesetz nichts anderes bestimmt, ist nur vorsätzliches Handeln strafbar. Einen fahrlässigen Betrug kennt das StGB nicht. Unpünktliche Lieferung ist eine Frage des Vertrags.",
       "wiederholung": {
-        "frage": "Gibt es im StGB einen fahrlässigen Betrug?",
+        "frage": "Gibt es im Strafgesetzbuch (StGB) einen fahrlässigen Betrug?",
         "optionen": [
           {
             "text": "Nein",

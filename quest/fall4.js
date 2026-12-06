@@ -15,9 +15,9 @@ window.FALL4 = {
   },
   "stand": "2026-11-13",
   "quellen": [
-    "§ 125 StGB (Sachbeschädigung)",
+    "§ 125 Strafgesetzbuch [StGB] (Sachbeschädigung)",
     "§ 126 Abs 1 Z 7 StGB (schwere Sachbeschädigung)",
-    "§ 191 StPO",
+    "§ 191 Strafprozessordnung (StPO)",
     "§ 198 StPO",
     "§ 43 StGB"
   ],
@@ -43,7 +43,7 @@ window.FALL4 = {
           "feedback": "Nein. Eine Meldung bei der Hausverwaltung erlaubt keine Rache. Die Beschädigung bleibt strafbar."
         }
       ],
-      "theorie": "§ 125 StGB: Wer eine fremde Sache zerstört, beschädigt, verunstaltet oder unbrauchbar macht, begeht Sachbeschädigung. Ein zerkratzter Lack ist eine Beschädigung.",
+      "theorie": "§ 125 Strafgesetzbuch (StGB): Wer eine fremde Sache zerstört, beschädigt, verunstaltet oder unbrauchbar macht, begeht Sachbeschädigung. Ein zerkratzter Lack ist eine Beschädigung.",
       "wiederholung": {
         "frage": "Ist ein zerkratztes fremdes Auto eine beschädigte Sache?",
         "optionen": [
@@ -61,17 +61,17 @@ window.FALL4 = {
     {
       "abschnitt": "Teil 1 – Erste Einschätzung",
       "zusatz": "Die Werkstatt schätzt zuerst: 900 Euro Schaden.",
-      "text": "Welcher Strafrahmen gilt für die Sachbeschädigung (§ 125 StGB)?",
+      "text": "Welcher Strafrahmen gilt für die Sachbeschädigung (§ 125 Strafgesetzbuch [StGB])?",
       "optionen": [
         {
           "text": "Freiheitsstrafe bis zu 6 Monaten oder Geldstrafe bis zu 360 Tagessätzen",
           "richtig": true,
-          "feedback": "Richtig. Das ist der Strafrahmen des § 125 StGB."
+          "feedback": "Richtig. Das ist der Strafrahmen des § 125 Strafgesetzbuch (StGB)."
         },
         {
           "text": "Freiheitsstrafe bis zu 2 Jahren",
           "richtig": false,
-          "feedback": "Nein. Das ist der Strafrahmen der schweren Sachbeschädigung (§ 126 Abs 1 StGB)."
+          "feedback": "Nein. Das ist der Strafrahmen der schweren Sachbeschädigung (§ 126 Abs 1 Strafgesetzbuch [StGB])."
         },
         {
           "text": "Nur Schadenersatz, keine Strafe",
@@ -98,12 +98,12 @@ window.FALL4 = {
       "abschnitt": "Teil 2 – Die Verhandlung",
       "zusatz": "In der Verhandlung liegt ein Gutachten vor: Die Kratzer gehen über alle Seiten. Das ganze Auto muss neu lackiert werden. Schaden: 6.300 Euro. Cornelius sagt: „Ich wollte, dass sie das ganze Auto neu lackieren muss.“",
       "text": "Was ändert sich?",
-      "hinweis": "Vergleich den Schaden mit der Wertgrenze in § 126 Abs 1 Z 7 StGB.",
+      "hinweis": "Vergleich den Schaden mit der Wertgrenze in § 126 Abs 1 Z 7 Strafgesetzbuch (StGB).",
       "optionen": [
         {
           "text": "Es ist jetzt schwere Sachbeschädigung, weil der Schaden über 5.000 Euro liegt.",
           "richtig": true,
-          "feedback": "Richtig. § 126 Abs 1 Z 7 StGB: Sachbeschädigung mit einem Schaden über 5.000 Euro."
+          "feedback": "Richtig. § 126 Abs 1 Z 7 Strafgesetzbuch (StGB): Sachbeschädigung mit einem Schaden über 5.000 Euro."
         },
         {
           "text": "Nichts. Es bleibt bei § 125 StGB.",
@@ -116,7 +116,7 @@ window.FALL4 = {
           "feedback": "Nein. Die Höhe des Schadens macht aus einer Beschädigung keinen Diebstahl."
         }
       ],
-      "theorie": "Wie bei Diebstahl und Betrug gibt es auch bei der Sachbeschädigung eine Wertgrenze. Liegt der Schaden an der Sache über 5.000 Euro, ist es schwere Sachbeschädigung (§ 126 Abs 1 Z 7 StGB).",
+      "theorie": "Wie bei Diebstahl und Betrug gibt es auch bei der Sachbeschädigung eine Wertgrenze. Liegt der Schaden an der Sache über 5.000 Euro, ist es schwere Sachbeschädigung (§ 126 Abs 1 Z 7 Strafgesetzbuch [StGB]).",
       "wiederholung": {
         "frage": "Ab welchem Schaden ist es schwere Sachbeschädigung?",
         "optionen": [
@@ -133,17 +133,17 @@ window.FALL4 = {
     },
     {
       "abschnitt": "Teil 2 – Die Verhandlung",
-      "text": "Welcher Strafrahmen gilt jetzt für die schwere Sachbeschädigung (§ 126 Abs 1 StGB)?",
+      "text": "Welcher Strafrahmen gilt jetzt für die schwere Sachbeschädigung (§ 126 Abs 1 Strafgesetzbuch [StGB])?",
       "optionen": [
         {
           "text": "Freiheitsstrafe bis zu 2 Jahren",
           "richtig": true,
-          "feedback": "Richtig. Das ist der Strafrahmen des § 126 Abs 1 StGB."
+          "feedback": "Richtig. Das ist der Strafrahmen des § 126 Abs 1 Strafgesetzbuch (StGB)."
         },
         {
           "text": "Freiheitsstrafe von 6 Monaten bis zu 5 Jahren",
           "richtig": false,
-          "feedback": "Nein. Das gilt erst bei einem Schaden über 300.000 Euro (§ 126 Abs 2 StGB)."
+          "feedback": "Nein. Das gilt erst bei einem Schaden über 300.000 Euro (§ 126 Abs 2 Strafgesetzbuch [StGB])."
         },
         {
           "text": "Freiheitsstrafe bis zu 6 Monaten",
@@ -151,7 +151,7 @@ window.FALL4 = {
           "feedback": "Nein. Das ist die einfache Sachbeschädigung. Hier liegt der Schaden über 5.000 Euro."
         }
       ],
-      "theorie": "§ 126 Abs 1 StGB: Freiheitsstrafe bis zu 2 Jahren. § 126 Abs 2 StGB: bei einem Schaden über 300.000 Euro 6 Monate bis 5 Jahre. Der Strafrahmen steigt mit dem Schaden.",
+      "theorie": "§ 126 Abs 1 Strafgesetzbuch (StGB): Freiheitsstrafe bis zu 2 Jahren. § 126 Abs 2 StGB: bei einem Schaden über 300.000 Euro 6 Monate bis 5 Jahre. Der Strafrahmen steigt mit dem Schaden.",
       "wiederholung": {
         "frage": "Welcher Strafrahmen gilt bei 6.300 Euro Schaden?",
         "optionen": [
@@ -235,11 +235,11 @@ window.FALL4 = {
     }
   ],
   "urteil": {
-    "spruch": "Cornelius P. ist schuldig der schweren Sachbeschädigung nach § 126 Abs 1 Z 7 StGB.",
-    "strafe": "Fiktiv: 4 Monate Freiheitsstrafe, bedingt nachgesehen mit 3 Jahren Probezeit (§ 43 StGB; Strafrahmen bis 2 Jahre).",
+    "spruch": "Cornelius P. ist schuldig der schweren Sachbeschädigung nach § 126 Abs 1 Z 7 Strafgesetzbuch (StGB).",
+    "strafe": "Fiktiv: 4 Monate Freiheitsstrafe, bedingt nachgesehen mit 3 Jahren Probezeit (§ 43 Strafgesetzbuch [StGB]; Strafrahmen bis 2 Jahre).",
     "begruendung": [
       "Er hat das Auto der Nachbarin vorsätzlich zerkratzt.",
-      "Der Schaden beträgt 6.300 Euro und liegt damit über 5.000 Euro (§ 126 Abs 1 Z 7 StGB).",
+      "Der Schaden beträgt 6.300 Euro und liegt damit über 5.000 Euro (§ 126 Abs 1 Z 7 Strafgesetzbuch [StGB]).",
       "Rache ist kein Rechtfertigungsgrund."
     ]
   },

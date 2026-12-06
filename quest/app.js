@@ -1219,6 +1219,6 @@
     app.appendChild(el("p", { class: "note", text: "Fall-Daten fehlen." }));
     return;
   }
-  if (window.RQErfolge) RQErfolge.init({ load: loadProgress, save: saveProgress, total: totalXp });
+  if (window.RQErfolge) RQErfolge.init({ load: loadProgress, save: saveProgress, total: totalXp, level: levelInfo });
   renderAuswahl();
 })();

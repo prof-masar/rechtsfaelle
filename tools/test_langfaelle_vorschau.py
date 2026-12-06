@@ -16,6 +16,7 @@ HINWEIS = "Fiktiver Lernfall. Personen und Geschehen sind erfunden. Es gilt öst
 def newpage(b, w=390, h=844):
     ctx = b.new_context(viewport={"width": w, "height": h}, has_touch=True, is_mobile=w < 700, device_scale_factor=2)
     pg = ctx.new_page()
+    pg.add_init_script("setInterval(function(){var b=document.querySelector('.lv-weiter'); if(b) b.click();}, 40)")   # Stufen-Overlay beim Durchspielen wegklicken
     pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.on("console", lambda m: errs.append(m.text) if m.type == "error" and "favicon" not in str(m.location.get("url")) else None)
     pg.on("response", lambda r: bad.append(r.url) if r.status >= 400 and "favicon" not in r.url else None)

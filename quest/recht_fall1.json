@@ -14,17 +14,17 @@
   },
   "stand": "2026-11-13",
   "quellen": [
-    "§ 5 Abs 1 StGB (Vorsatz)",
+    "§ 5 Abs 1 Strafgesetzbuch [StGB] (Vorsatz)",
     "§ 75 StGB (Mord)",
     "§ 76 StGB (Totschlag)",
     "§ 80 Abs 1 StGB (Fahrlässige Tötung)",
-    "§ 31 Abs 2 Z 1 StPO (Geschworenengericht)",
+    "§ 31 Abs 2 Z 1 Strafprozessordnung [StPO] (Geschworenengericht)",
     "RIS-Justiz RS0092259",
     "OGH 15 Os 6/23f",
     "§ 198 Abs 2 StPO (Diversion)",
     "§ 43 Abs 1 StGB (bedingte Strafnachsicht)"
   ],
-  "hinweis_rechtsvergleich": "In Deutschland wäre das nach § 211 StGB (niedriger Beweggrund) zu prüfen – hier gilt österreichisches Recht.",
+  "hinweis_rechtsvergleich": "In Deutschland wäre das nach § 211 Strafgesetzbuch [StGB] (niedriger Beweggrund) zu prüfen – hier gilt österreichisches Recht.",
   "schritte": [
     {
       "abschnitt": "Teil 1 – Erste Einschätzung",
@@ -48,7 +48,7 @@
           "feedback": "Nein. Auch Totschlag ist eine vorsätzliche Tötung. Nach dieser Version fehlt der Vorsatz."
         }
       ],
-      "theorie": "Vorsatz heißt: Der Täter will die Tat oder hält sie ernstlich für möglich und findet sich damit ab (§ 5 Abs 1 StGB). Mord und Totschlag sind vorsätzliche Tötungen. Fehlt der Vorsatz, bleibt nur die fahrlässige Tötung (§ 80 StGB).",
+      "theorie": "Vorsatz heißt: Der Täter will die Tat oder hält sie ernstlich für möglich und findet sich damit ab (§ 5 Abs 1 Strafgesetzbuch [StGB]). Mord und Totschlag sind vorsätzliche Tötungen. Fehlt der Vorsatz, bleibt nur die fahrlässige Tötung (§ 80 StGB).",
       "wiederholung": {
         "frage": "Was braucht man für Mord, aber nicht für fahrlässige Tötung?",
         "optionen": [
@@ -66,7 +66,7 @@
     {
       "abschnitt": "Teil 1 – Erste Einschätzung",
       "zusatz": "Bleiben wir bei dieser Version: fahrlässige Tötung eines Menschen.",
-      "text": "Welcher Strafrahmen steht in § 80 Abs 1 StGB?",
+      "text": "Welcher Strafrahmen steht in § 80 Abs 1 Strafgesetzbuch (StGB)?",
       "optionen": [
         {
           "text": "Freiheitsstrafe bis zu 1 Jahr oder Geldstrafe bis zu 720 Tagessätzen",
@@ -76,15 +76,15 @@
         {
           "text": "Freiheitsstrafe von 5 bis zu 10 Jahren",
           "richtig": false,
-          "feedback": "Nein. Das ist der Strafrahmen für Totschlag (§ 76 StGB)."
+          "feedback": "Nein. Das ist der Strafrahmen für Totschlag (§ 76 Strafgesetzbuch [StGB])."
         },
         {
           "text": "Freiheitsstrafe von 10 bis zu 20 Jahren oder lebenslang",
           "richtig": false,
-          "feedback": "Nein. Das ist der Strafrahmen für Mord (§ 75 StGB)."
+          "feedback": "Nein. Das ist der Strafrahmen für Mord (§ 75 Strafgesetzbuch [StGB])."
         }
       ],
-      "theorie": "Das Gesetz bestraft vorsätzliche Taten viel strenger als fahrlässige. Für fahrlässige Tötung gibt es höchstens 1 Jahr Freiheitsstrafe oder eine Geldstrafe (§ 80 Abs 1 StGB). Für Mord gibt es mindestens 10 Jahre.",
+      "theorie": "Das Gesetz bestraft vorsätzliche Taten viel strenger als fahrlässige. Für fahrlässige Tötung gibt es höchstens 1 Jahr Freiheitsstrafe oder eine Geldstrafe (§ 80 Abs 1 Strafgesetzbuch [StGB]). Für Mord gibt es mindestens 10 Jahre.",
       "wiederholung": {
         "frage": "Welche Tat wird strenger bestraft?",
         "optionen": [
@@ -121,7 +121,7 @@
           "feedback": "Nein. Wut macht eine Tötung nicht straflos. Sie kann höchstens bei Totschlag eine Rolle spielen."
         }
       ],
-      "theorie": "Neue Beweise können die Einschätzung ganz verändern. Das Gericht prüft, was wirklich passiert ist, nicht nur, was der Angeklagte sagt. Will der Täter den Tod, handelt er vorsätzlich (§ 5 Abs 1 StGB).",
+      "theorie": "Neue Beweise können die Einschätzung ganz verändern. Das Gericht prüft, was wirklich passiert ist, nicht nur, was der Angeklagte sagt. Will der Täter den Tod, handelt er vorsätzlich (§ 5 Abs 1 Strafgesetzbuch [StGB]).",
       "wiederholung": {
         "frage": "Ein Täter sagt „Ich wollte das nicht“, aber das Video zeigt einen gezielten Angriff. Worauf stützt sich das Gericht?",
         "optionen": [
@@ -140,7 +140,7 @@
       "abschnitt": "Teil 2 – Die Verhandlung",
       "zusatz": "Der Verteidiger sagt: „Mein Mandant war außer sich vor Wut. Das ist eine heftige Gemütsbewegung. Also ist es Totschlag, nicht Mord.“",
       "text": "Reicht heftige Wut für Totschlag?",
-      "hinweis": "Lies § 76 StGB genau: Welches Wort steht vor „heftigen Gemütsbewegung“?",
+      "hinweis": "Lies § 76 Strafgesetzbuch (StGB) genau: Welches Wort steht vor „heftigen Gemütsbewegung“?",
       "optionen": [
         {
           "text": "Ja. Heftige Wut reicht immer.",
@@ -150,10 +150,10 @@
         {
           "text": "Nein. Die Gemütsbewegung muss auch „allgemein begreiflich“ sein.",
           "richtig": true,
-          "feedback": "Richtig. § 76 StGB verlangt eine „allgemein begreifliche heftige Gemütsbewegung“. Heftig allein genügt nicht."
+          "feedback": "Richtig. § 76 Strafgesetzbuch (StGB) verlangt eine „allgemein begreifliche heftige Gemütsbewegung“. Heftig allein genügt nicht."
         }
       ],
-      "theorie": "§ 76 StGB: „Wer sich in einer allgemein begreiflichen heftigen Gemütsbewegung dazu hinreißen läßt, einen anderen zu töten …“ Es braucht also zwei Dinge: Die Gemütsbewegung ist heftig und sie ist allgemein begreiflich.",
+      "theorie": "§ 76 Strafgesetzbuch (StGB): „Wer sich in einer allgemein begreiflichen heftigen Gemütsbewegung dazu hinreißen läßt, einen anderen zu töten …“ Es braucht also zwei Dinge: Die Gemütsbewegung ist heftig und sie ist allgemein begreiflich.",
       "wiederholung": {
         "frage": "Welche zwei Merkmale braucht die Gemütsbewegung bei Totschlag?",
         "optionen": [
@@ -202,7 +202,7 @@
     },
     {
       "abschnitt": "Urteil",
-      "zusatz": "Wegen Mordes entscheidet ein Geschworenengericht, weil Mord mit lebenslanger Freiheitsstrafe bedroht ist (§ 31 Abs 2 Z 1 StPO). Die Geschworenen haben beraten.",
+      "zusatz": "Wegen Mordes entscheidet ein Geschworenengericht, weil Mord mit lebenslanger Freiheitsstrafe bedroht ist (§ 31 Abs 2 Z 1 Strafprozessordnung [StPO]). Die Geschworenen haben beraten.",
       "text": "Welches Urteil passt zu allem, was wir festgestellt haben?",
       "optionen": [
         {
@@ -238,12 +238,12 @@
     }
   ],
   "urteil": {
-    "spruch": "Herr Kasimir R. ist schuldig des Mordes nach § 75 StGB.",
+    "spruch": "Herr Kasimir R. ist schuldig des Mordes nach § 75 Strafgesetzbuch (StGB).",
     "strafe": "Fiktiv: 15 Jahre Freiheitsstrafe (Strafrahmen: 10 bis 20 Jahre oder lebenslang).",
     "begruendung": [
-      "Video und Zeugen zeigen: Er griff gezielt an und wollte töten. Das ist Vorsatz (§ 5 Abs 1 StGB), keine Fahrlässigkeit.",
+      "Video und Zeugen zeigen: Er griff gezielt an und wollte töten. Das ist Vorsatz (§ 5 Abs 1 Strafgesetzbuch [StGB]), keine Fahrlässigkeit.",
       "Seine Wut war heftig, aber nicht allgemein begreiflich: Dreimal das falsche Getränk bringt einen rechtstreuen Durchschnittsmenschen nicht in einen solchen Ausnahmezustand.",
-      "Deshalb ist es kein Totschlag (§ 76 StGB), sondern Mord (§ 75 StGB)."
+      "Deshalb ist es kein Totschlag (§ 76 Strafgesetzbuch [StGB]), sondern Mord (§ 75 StGB)."
     ]
   },
   "belohnung": {
@@ -253,7 +253,7 @@
       "emoji": "⚖️"
     }
   },
-  "abschluss": "Gut gemacht! Heftige Wut allein macht aus Mord keinen Totschlag. Die Gemütsbewegung muss auch allgemein begreiflich sein. In Deutschland wäre das nach § 211 StGB (niedriger Beweggrund) zu prüfen – hier gilt österreichisches Recht.",
+  "abschluss": "Gut gemacht! Heftige Wut allein macht aus Mord keinen Totschlag. Die Gemütsbewegung muss auch allgemein begreiflich sein. In Deutschland wäre das nach § 211 Strafgesetzbuch [StGB] (niedriger Beweggrund) zu prüfen – hier gilt österreichisches Recht.",
   "reflexion": {
     "optional": true,
     "titel": "Reflexion (optional, zum Diskutieren)",

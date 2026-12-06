@@ -17,13 +17,13 @@
   "stand": "2026-11-24",
   "rechtsstand": "November 2026",
   "hauptnormen": [
-    "§ 8 Abs 2 MRG",
+    "§ 8 Abs 2 Mietrechtsgesetz (MRG)",
     "§ 16b MRG",
-    "§ 1111 ABGB",
+    "§ 1111 Allgemeines bürgerliches Gesetzbuch (ABGB)",
     "§ 37 MRG"
   ],
   "quellen": [
-    "§ 19 ABGB (keine eigenmächtige Selbsthilfe)",
+    "§ 19 Allgemeines bürgerliches Gesetzbuch [ABGB] (keine eigenmächtige Selbsthilfe)",
     "§ 339 ABGB (Besitzschutz)",
     "§ 354 ABGB (Eigentum)",
     "§ 431 ABGB (Eintragung im Grundbuch)",
@@ -31,7 +31,7 @@
     "§ 1090 ABGB (Bestandvertrag)",
     "§ 1109 ABGB (Rückstellung)",
     "§ 1111 ABGB (Haftung für Beschädigung, nicht für gewöhnliche Abnützung)",
-    "§ 8 Abs 2 MRG (Betreten der Wohnung)",
+    "§ 8 Abs 2 Mietrechtsgesetz [MRG] (Betreten der Wohnung)",
     "§ 16b Abs 2 MRG (Rückzahlung der Kaution)",
     "§ 37 Abs 1 Z 8b MRG (Kaution im wohnrechtlichen Verfahren)",
     "§§ 39, 40 MRG (Schlichtungsstelle, Anrufung des Gerichts)"
@@ -45,7 +45,7 @@
         {
           "text": "Nein. Herr G. bleibt Eigentümer. Leyla darf die Wohnung als Mieterin benutzen.",
           "richtig": true,
-          "feedback": "Richtig. Eigentum und Miete sind verschieden. Aus dem Mietvertrag hat Leyla das Recht, die Wohnung zu benutzen (§ 1090 ABGB)."
+          "feedback": "Richtig. Eigentum und Miete sind verschieden. Aus dem Mietvertrag hat Leyla das Recht, die Wohnung zu benutzen (§ 1090 Allgemeines bürgerliches Gesetzbuch [ABGB])."
         },
         {
           "text": "Ja. Wer drin wohnt, ist Eigentümerin.",
@@ -58,7 +58,7 @@
           "feedback": "Nein. Miete macht nie zur Eigentümerin. Dafür braucht es zum Beispiel einen Kauf und die Eintragung im Grundbuch."
         }
       ],
-      "theorie": "Eigentum ist das Recht, mit einer Sache nach Belieben zu verfahren (§ 354 ABGB). Bei Wohnungen und Häusern erwirbt man Eigentum erst mit der Eintragung im Grundbuch (§ 431 ABGB). Wer mietet, bekommt das Recht, die Sache gegen Mietzins zu benutzen (§ 1090 ABGB). Diese Nutzung ist rechtlich geschützt, auch gegen den Eigentümer.",
+      "theorie": "Eigentum ist das Recht, mit einer Sache nach Belieben zu verfahren (§ 354 Allgemeines bürgerliches Gesetzbuch [ABGB]). Bei Wohnungen und Häusern erwirbt man Eigentum erst mit der Eintragung im Grundbuch (§ 431 ABGB). Wer mietet, bekommt das Recht, die Sache gegen Mietzins zu benutzen (§ 1090 ABGB). Diese Nutzung ist rechtlich geschützt, auch gegen den Eigentümer.",
       "wiederholung": {
         "frage": "Wer steht im Grundbuch als Eigentümer?",
         "optionen": [
@@ -82,7 +82,7 @@
         {
           "text": "Nein. Er darf nur aus wichtigem Grund in die Wohnung und muss den Besuch grundsätzlich vorher ankündigen.",
           "richtig": true,
-          "feedback": "Richtig. Er darf nur aus wichtigem Grund in die Wohnung und muss auf Leylas Interessen Rücksicht nehmen, also den Besuch grundsätzlich vorher ankündigen (§ 8 Abs 2 MRG)."
+          "feedback": "Richtig. Er darf nur aus wichtigem Grund in die Wohnung und muss auf Leylas Interessen Rücksicht nehmen, also den Besuch grundsätzlich vorher ankündigen (§ 8 Abs 2 Mietrechtsgesetz [MRG])."
         },
         {
           "text": "Ja. Er ist ja der Eigentümer.",
@@ -95,7 +95,7 @@
           "feedback": "Nein. Der Wochentag spielt keine Rolle. Es braucht einen wichtigen Grund und eine Ankündigung."
         }
       ],
-      "theorie": "Nach § 8 Abs 2 MRG muss die Mieterin das Betreten der Wohnung nur aus wichtigen Gründen erlauben, etwa für notwendige Arbeiten oder um die Wohnung Kauf- oder Mietinteressierten zu zeigen. Der Vermieter muss dabei auf die Interessen der Mieterin Rücksicht nehmen, also den Besuch grundsätzlich vorher ankündigen. Gegen eigenmächtige Eingriffe schützt der Besitzschutz (§ 339 ABGB), zum Beispiel mit einer Besitzstörungsklage.",
+      "theorie": "Nach § 8 Abs 2 Mietrechtsgesetz (MRG) muss die Mieterin das Betreten der Wohnung nur aus wichtigen Gründen erlauben, etwa für notwendige Arbeiten oder um die Wohnung Kauf- oder Mietinteressierten zu zeigen. Der Vermieter muss dabei auf die Interessen der Mieterin Rücksicht nehmen, also den Besuch grundsätzlich vorher ankündigen. Gegen eigenmächtige Eingriffe schützt der Besitzschutz (§ 339 Allgemeines bürgerliches Gesetzbuch [ABGB]), zum Beispiel mit einer Besitzstörungsklage.",
       "wiederholung": {
         "frage": "Wann darf der Vermieter in die Wohnung?",
         "optionen": [
@@ -118,7 +118,7 @@
         {
           "text": "Er muss sie samt Zinsen zurückzahlen, abzüglich berechtigter Forderungen.",
           "richtig": true,
-          "feedback": "Richtig. Die Kaution ist verzinst anzulegen und nach dem Ende unverzüglich samt Zinsen zurückzuzahlen (§ 16b Abs 2 MRG)."
+          "feedback": "Richtig. Die Kaution ist verzinst anzulegen und nach dem Ende unverzüglich samt Zinsen zurückzuzahlen (§ 16b Abs 2 Mietrechtsgesetz [MRG])."
         },
         {
           "text": "Er darf sie behalten. Das ist seine Sicherheit für immer.",
@@ -131,7 +131,7 @@
           "feedback": "Nein. Eine solche Regel gibt es nicht. Abziehen darf er nur, was er wirklich fordern kann."
         }
       ],
-      "theorie": "Die Kaution sichert offene Forderungen des Vermieters, zum Beispiel fehlende Miete oder echte Schäden. Der Vermieter muss sie getrennt und verzinst anlegen. Nach dem Ende der Miete muss er sie unverzüglich samt Zinsen zurückzahlen, soweit er keine berechtigten Forderungen hat (§ 16b Abs 2 MRG). Die Höhe ist gesetzlich nicht geregelt; üblich sind drei Monatsmieten; eine unangemessen hohe Kaution kann sittenwidrig sein (§ 879 ABGB).",
+      "theorie": "Die Kaution sichert offene Forderungen des Vermieters, zum Beispiel fehlende Miete oder echte Schäden. Der Vermieter muss sie getrennt und verzinst anlegen. Nach dem Ende der Miete muss er sie unverzüglich samt Zinsen zurückzahlen, soweit er keine berechtigten Forderungen hat (§ 16b Abs 2 Mietrechtsgesetz [MRG]). Die Höhe ist gesetzlich nicht geregelt; üblich sind drei Monatsmieten; eine unangemessen hohe Kaution kann sittenwidrig sein (§ 879 Allgemeines bürgerliches Gesetzbuch [ABGB]).",
       "wiederholung": {
         "frage": "Was bekommt Leyla zur Kaution dazu zurück?",
         "optionen": [
@@ -154,7 +154,7 @@
         {
           "text": "Nein. Normale Abnützung durch Wohnen muss Leyla nicht ersetzen.",
           "richtig": true,
-          "feedback": "Richtig. Die Mieterin haftet nur für Beschädigung oder Missbrauch, nicht für gewöhnliche Abnützung (§ 1111 ABGB)."
+          "feedback": "Richtig. Die Mieterin haftet nur für Beschädigung oder Missbrauch, nicht für gewöhnliche Abnützung (§ 1111 Allgemeines bürgerliches Gesetzbuch [ABGB])."
         },
         {
           "text": "Ja. Die Wohnung muss wie neu sein.",
@@ -167,7 +167,7 @@
           "feedback": "Nein. Für normale Abnützung darf er gar nichts abziehen, schon gar nicht die ganze Kaution."
         }
       ],
-      "theorie": "Am Ende gibt die Mieterin die Wohnung zurück (§ 1109 ABGB). Sie haftet nur für Beschädigung oder Missbrauch, nicht für gewöhnliche Abnützung (§ 1111 ABGB). Gewöhnliche Abnützung sind zum Beispiel leicht vergilbte Wände oder Gebrauchsspuren am Boden. Ein Übergabeprotokoll mit Fotos hilft beim Beweis.",
+      "theorie": "Am Ende gibt die Mieterin die Wohnung zurück (§ 1109 Allgemeines bürgerliches Gesetzbuch [ABGB]). Sie haftet nur für Beschädigung oder Missbrauch, nicht für gewöhnliche Abnützung (§ 1111 ABGB). Gewöhnliche Abnützung sind zum Beispiel leicht vergilbte Wände oder Gebrauchsspuren am Boden. Ein Übergabeprotokoll mit Fotos hilft beim Beweis.",
       "wiederholung": {
         "frage": "Muss Leyla gewöhnliche Abnützung ersetzen?",
         "optionen": [
@@ -190,17 +190,17 @@
         {
           "text": "Einen Antrag bei der Schlichtungsstelle stellen, danach kann sie zum Bezirksgericht",
           "richtig": true,
-          "feedback": "Richtig. Sie stellt einen Antrag bei der Schlichtungsstelle; in Wien muss sie zuerst dorthin. Danach kann sie die Sache zum Bezirksgericht bringen (§ 37 Abs 1 Z 8b, §§ 39, 40 MRG)."
+          "feedback": "Richtig. Sie stellt einen Antrag bei der Schlichtungsstelle; in Wien muss sie zuerst dorthin. Danach kann sie die Sache zum Bezirksgericht bringen (§ 37 Abs 1 Z 8b, §§ 39, 40 Mietrechtsgesetz [MRG])."
         },
         {
           "text": "Sofort beim Bezirksgericht klagen",
           "richtig": false,
-          "feedback": "Nicht in Wien. Dort gibt es eine Schlichtungsstelle, und Leyla muss zuerst dorthin (§ 39 MRG)."
+          "feedback": "Nicht in Wien. Dort gibt es eine Schlichtungsstelle, und Leyla muss zuerst dorthin (§ 39 Mietrechtsgesetz [MRG])."
         },
         {
           "text": "Selbst Möbel von Herrn G. mitnehmen, bis er zahlt",
           "richtig": false,
-          "feedback": "Nein. Eigenmächtige Selbsthilfe ist verboten (§ 19 ABGB). Rechte setzt man über Behörden und Gerichte durch."
+          "feedback": "Nein. Eigenmächtige Selbsthilfe ist verboten (§ 19 Allgemeines bürgerliches Gesetzbuch [ABGB]). Rechte setzt man über Behörden und Gerichte durch."
         },
         {
           "text": "Nichts. Gegen Vermieter kann man nichts machen.",
@@ -208,7 +208,7 @@
           "feedback": "Nein. Auch Vermieter müssen sich an das Gesetz halten. Leyla kann ihr Geld einfordern."
         }
       ],
-      "theorie": "Wer sich im Recht fühlt, muss sich an Behörden oder Gerichte wenden. Eigenmächtige Selbsthilfe ist grundsätzlich verboten (§ 19 ABGB). Über die Rückzahlung der Kaution wird im wohnrechtlichen Verfahren entschieden (§ 37 Abs 1 Z 8b MRG). Gibt es in der Gemeinde eine Schlichtungsstelle, wie in Wien, muss der Antrag zuerst dort gestellt werden (§ 39 MRG). Ist man mit der Entscheidung nicht einverstanden, kann man die Sache zum Bezirksgericht bringen (§ 40 MRG). Beraten können zum Beispiel Mieterorganisationen oder die Arbeiterkammer.",
+      "theorie": "Wer sich im Recht fühlt, muss sich an Behörden oder Gerichte wenden. Eigenmächtige Selbsthilfe ist grundsätzlich verboten (§ 19 Allgemeines bürgerliches Gesetzbuch [ABGB]). Über die Rückzahlung der Kaution wird im wohnrechtlichen Verfahren entschieden (§ 37 Abs 1 Z 8b Mietrechtsgesetz [MRG]). Gibt es in der Gemeinde eine Schlichtungsstelle, wie in Wien, muss der Antrag zuerst dort gestellt werden (§ 39 MRG). Ist man mit der Entscheidung nicht einverstanden, kann man die Sache zum Bezirksgericht bringen (§ 40 MRG). Beraten können zum Beispiel Mieterorganisationen oder die Arbeiterkammer.",
       "wiederholung": {
         "frage": "Wohin muss Leyla in Wien zuerst?",
         "optionen": [
@@ -228,9 +228,9 @@
     "art": "Kaution samt Zinsen zurück",
     "inhalt": "Herr G. muss Leyla die drei Monatsmieten samt Zinsen zurückzahlen. Für normale Abnützung darf er nichts abziehen.",
     "begruendung": [
-      "Herr G. ist Eigentümer, Leyla war berechtigte Mieterin (§ 354, § 1090 ABGB).",
-      "Ohne wichtigen Grund durfte er die Wohnung nicht betreten, und er hätte den Besuch grundsätzlich ankündigen müssen (§ 8 Abs 2 MRG).",
-      "Die Kaution ist unverzüglich samt Zinsen zurückzuzahlen, für gewöhnliche Abnützung haftet Leyla nicht (§ 16b Abs 2 MRG, § 1111 ABGB)."
+      "Herr G. ist Eigentümer, Leyla war berechtigte Mieterin (§ 354, § 1090 Allgemeines bürgerliches Gesetzbuch [ABGB]).",
+      "Ohne wichtigen Grund durfte er die Wohnung nicht betreten, und er hätte den Besuch grundsätzlich ankündigen müssen (§ 8 Abs 2 Mietrechtsgesetz [MRG]).",
+      "Die Kaution ist unverzüglich samt Zinsen zurückzuzahlen, für gewöhnliche Abnützung haftet Leyla nicht (§ 16b Abs 2 Mietrechtsgesetz [MRG], § 1111 Allgemeines bürgerliches Gesetzbuch [ABGB])."
     ]
   },
   "reflexion": {

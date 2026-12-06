@@ -2,7 +2,7 @@ window.GLOSSAR = [
  {
   "begriff": "ABGB",
   "varianten": [],
-  "erklaerung": "Das ABGB ist das zentrale Gesetz für das tägliche Zivilrecht in Österreich. Es gilt z. B. für Verträge, Familie, Eigentum, Erbrecht und Schadenersatz."
+  "erklaerung": "Das Allgemeine bürgerliche Gesetzbuch (ABGB) ist das zentrale Gesetz für das tägliche Zivilrecht in Österreich. Es gilt z. B. für Verträge, Familie, Eigentum, Erbrecht und Schadenersatz."
  },
  {
   "begriff": "Abschöpfungsverfahren",
@@ -24,7 +24,7 @@ window.GLOSSAR = [
  {
   "begriff": "AEUV",
   "varianten": [],
-  "erklaerung": "Der AEUV ist ein wichtiger EU-Vertrag. Er regelt unter anderem den Binnenmarkt und das Recht, in einem anderen EU-Land zu arbeiten oder ein Unternehmen zu führen."
+  "erklaerung": "Der Vertrag über die Arbeitsweise der Europäischen Union (AEUV) ist ein wichtiger EU-Vertrag. Er regelt unter anderem den Binnenmarkt und das Recht, in einem anderen EU-Land zu arbeiten oder ein Unternehmen zu führen."
  },
  {
   "begriff": "AGB",
@@ -47,7 +47,7 @@ window.GLOSSAR = [
  {
   "begriff": "AKG",
   "varianten": [],
-  "erklaerung": "Das AKG ist das Gesetz über die Arbeiterkammern. Es regelt unter anderem die Mitgliedschaft und den Beitrag, die AK-Umlage."
+  "erklaerung": "Das Arbeiterkammergesetz (AKG) ist das Gesetz über die Arbeiterkammern. Es regelt unter anderem die Mitgliedschaft und den Beitrag, die AK-Umlage."
  },
  {
   "begriff": "Akkordarbeit",
@@ -59,12 +59,12 @@ window.GLOSSAR = [
  {
   "begriff": "AlVG",
   "varianten": [],
-  "erklaerung": "Das AlVG regelt das Arbeitslosengeld. Es bestimmt, wer die Leistung bekommt und welche Versicherungszeiten vorher nötig sind."
+  "erklaerung": "Das Arbeitslosenversicherungsgesetz (AlVG) regelt das Arbeitslosengeld. Es bestimmt, wer die Leistung bekommt und welche Versicherungszeiten vorher nötig sind."
  },
  {
   "begriff": "AngG",
   "varianten": [],
-  "erklaerung": "Das Angestelltengesetz gilt für Angestellte. Es enthält eigene Regeln zu Kündigung, Entlassung und Fristen."
+  "erklaerung": "Das Angestelltengesetz (AngG) gilt für Angestellte. Es enthält eigene Regeln zu Kündigung, Entlassung und Fristen."
  },
  {
   "begriff": "Anspruch",
@@ -116,22 +116,22 @@ window.GLOSSAR = [
  {
   "begriff": "ArbVG",
   "varianten": [],
-  "erklaerung": "Das ArbVG regelt die Mitbestimmung im Betrieb. Es sagt z. B., wann ein Betriebsrat zu wählen ist und was eine Betriebsvereinbarung ist."
+  "erklaerung": "Das Arbeitsverfassungsgesetz (ArbVG) regelt die Mitbestimmung im Betrieb. Es sagt z. B., wann ein Betriebsrat zu wählen ist und was eine Betriebsvereinbarung ist."
  },
  {
   "begriff": "ASGG",
   "varianten": [],
-  "erklaerung": "Das ASGG legt fest, wann das Arbeits- und Sozialgericht zuständig ist. Das betrifft vor allem Streit aus dem Job und Ansprüche auf Sozialleistungen."
+  "erklaerung": "Das Arbeits- und Sozialgerichtsgesetz (ASGG) legt fest, wann das Arbeits- und Sozialgericht zuständig ist. Das betrifft vor allem Streit aus dem Job und Ansprüche auf Sozialleistungen."
  },
  {
   "begriff": "ASVG",
   "varianten": [],
-  "erklaerung": "Das ASVG ist das zentrale Gesetz zur Sozialversicherung in Österreich. Es gilt vor allem für Kranken-, Unfall- und Pensionsversicherung."
+  "erklaerung": "Das Allgemeine Sozialversicherungsgesetz (ASVG) ist das zentrale Gesetz zur Sozialversicherung in Österreich. Es gilt vor allem für Kranken-, Unfall- und Pensionsversicherung."
  },
  {
   "begriff": "Ausbildungsverhältnis",
   "varianten": [],
-  "erklaerung": "Ein Ausbildungsverhältnis dient vor allem dem Lernen eines Berufs, z. B. die Lehre. Für Jugendliche gelten dabei oft die Schutzregeln des KJBG."
+  "erklaerung": "Ein Ausbildungsverhältnis dient vor allem dem Lernen eines Berufs, z. B. die Lehre. Für Jugendliche gelten dabei oft die Schutzregeln des Kinder- und Jugendlichen-Beschäftigungsgesetzes (KJBG)."
  },
  {
   "begriff": "Auskunftsrecht (Datenschutz)",
@@ -145,42 +145,42 @@ window.GLOSSAR = [
   "nur_klassen": [
    "Recht im Internet"
   ],
-  "erklaerung": "Jede Person darf von einem Unternehmen erfahren, ob und welche Daten über sie gespeichert sind, wofür sie verwendet werden und an wen sie weitergegeben werden (Art 15 DSGVO)."
+  "erklaerung": "Jede Person darf von einem Unternehmen erfahren, ob und welche Daten über sie gespeichert sind, wofür sie verwendet werden und an wen sie weitergegeben werden (Art 15 Datenschutz-Grundverordnung [DSGVO])."
  },
  {
   "begriff": "AußStrG",
   "varianten": [],
-  "erklaerung": "Das AußStrG gilt für viele Verfahren ohne klassischen Prozess mit Klage und Urteil. Dazu gehören z. B. Sorgerecht, Erbschaft oder bestimmte Unterhaltssachen."
+  "erklaerung": "Das Außerstreitgesetz (AußStrG) gilt für viele Verfahren ohne klassischen Prozess mit Klage und Urteil. Dazu gehören z. B. Sorgerecht, Erbschaft oder bestimmte Unterhaltssachen."
  },
  {
   "begriff": "AVG",
   "varianten": [],
-  "erklaerung": "Das AVG enthält die allgemeinen Regeln, nach denen Behörden ihre Verfahren führen. Es bestimmt z. B., in welcher Frist eine Behörde entscheiden muss."
+  "erklaerung": "Das Allgemeine Verwaltungsverfahrensgesetz (AVG) enthält die allgemeinen Regeln, nach denen Behörden ihre Verfahren führen. Es bestimmt z. B., in welcher Frist eine Behörde entscheiden muss."
  },
  {
   "begriff": "AVRAG",
   "varianten": [],
-  "erklaerung": "Das AVRAG ergänzt das Arbeitsvertragsrecht. Wichtig ist vor allem, dass der Arbeitgeber die wesentlichen Rechte und Pflichten schriftlich festhalten muss."
+  "erklaerung": "Das Arbeitsvertragsrechts-Anpassungsgesetz (AVRAG) ergänzt das Arbeitsvertragsrecht. Wichtig ist vor allem, dass der Arbeitgeber die wesentlichen Rechte und Pflichten schriftlich festhalten muss."
  },
  {
   "begriff": "AZG",
   "varianten": [],
-  "erklaerung": "Das AZG bestimmt, wie lange Erwachsene arbeiten dürfen und wann Pausen zustehen. Für Jugendliche gelten zusätzlich die strengeren Regeln des KJBG."
+  "erklaerung": "Das Arbeitszeitgesetz (AZG) bestimmt, wie lange Erwachsene arbeiten dürfen und wann Pausen zustehen. Für Jugendliche gelten zusätzlich die strengeren Regeln des Kinder- und Jugendlichen-Beschäftigungsgesetzes (KJBG)."
  },
  {
   "begriff": "B-KJHG",
   "varianten": [],
-  "erklaerung": "Das B-KJHG ist das Bundesgesetz zur Kinder- und Jugendhilfe. Es regelt, wann die Behörde ein Kind schützen und helfen muss."
+  "erklaerung": "Das Bundes-Kinder- und Jugendhilfegesetz (B-KJHG) ist das Bundesgesetz zur Kinder- und Jugendhilfe. Es regelt, wann die Behörde ein Kind schützen und helfen muss."
  },
  {
   "begriff": "B-VG",
   "varianten": [],
-  "erklaerung": "Das B-VG ist die zentrale Verfassung Österreichs. Es legt fest, wie der Staat aufgebaut ist und nach welchen Grundsätzen Gesetze erlassen werden."
+  "erklaerung": "Das Bundes-Verfassungsgesetz (B-VG) ist die zentrale Verfassung Österreichs. Es legt fest, wie der Staat aufgebaut ist und nach welchen Grundsätzen Gesetze erlassen werden."
  },
  {
   "begriff": "BAG",
   "varianten": [],
-  "erklaerung": "Das BAG regelt die Lehre. Es enthält Regeln zum Lehrvertrag, zur Berufsschule und dazu, wann ein Lehrverhältnis vorzeitig enden kann."
+  "erklaerung": "Das Berufsausbildungsgesetz (BAG) regelt die Lehre. Es enthält Regeln zum Lehrvertrag, zur Berufsschule und dazu, wann ein Lehrverhältnis vorzeitig enden kann."
  },
  {
   "begriff": "bedingt nachgesehen",
@@ -259,12 +259,12 @@ window.GLOSSAR = [
  {
   "begriff": "BGBlG",
   "varianten": [],
-  "erklaerung": "Das BGBlG regelt, wie Bundesgesetze im Bundesgesetzblatt veröffentlicht werden. Steht im Gesetz nichts anderes, gilt es ab dem auf die Veröffentlichung folgenden Tag."
+  "erklaerung": "Das Bundesgesetzblattgesetz (BGBlG) regelt, wie Bundesgesetze im Bundesgesetzblatt veröffentlicht werden. Steht im Gesetz nichts anderes, gilt es ab dem auf die Veröffentlichung folgenden Tag."
  },
  {
   "begriff": "BPGG",
   "varianten": [],
-  "erklaerung": "Das BPGG regelt das Pflegegeld. Die Höhe richtet sich nach dem monatlichen Pflegebedarf, eingeteilt in Stufen."
+  "erklaerung": "Das Bundespflegegeldgesetz (BPGG) regelt das Pflegegeld. Die Höhe richtet sich nach dem monatlichen Pflegebedarf, eingeteilt in Stufen."
  },
  {
   "begriff": "Bundesgesetzblatt",
@@ -292,7 +292,7 @@ window.GLOSSAR = [
  {
   "begriff": "DHG",
   "varianten": [],
-  "erklaerung": "Das DHG begrenzt, wann Beschäftigte für Schäden haften, die sie bei der Arbeit verursachen. Je nach Verschulden kann die Haftung sinken oder ganz entfallen."
+  "erklaerung": "Das Dienstnehmerhaftpflichtgesetz (DHG) begrenzt, wann Beschäftigte für Schäden haften, die sie bei der Arbeit verursachen. Je nach Verschulden kann die Haftung sinken oder ganz entfallen."
  },
  {
   "begriff": "Dienstleistungsfreiheit",
@@ -329,17 +329,17 @@ window.GLOSSAR = [
  {
   "begriff": "DSG",
   "varianten": [],
-  "erklaerung": "Das DSG ist das österreichische Datenschutzgesetz. Es ergänzt die europäischen Regeln zum Schutz persönlicher Daten."
+  "erklaerung": "Das österreichische Datenschutzgesetz (DSG) ergänzt die europäischen Regeln zum Schutz persönlicher Daten."
  },
  {
   "begriff": "DSGVO",
   "varianten": [],
-  "erklaerung": "Die DSGVO ist das EU-Datenschutzrecht und gilt in Österreich direkt. Sie regelt, wann persönliche Daten verarbeitet werden dürfen und welche Rechte Betroffene haben."
+  "erklaerung": "Die Datenschutz-Grundverordnung (DSGVO) ist das EU-Datenschutzrecht und gilt in Österreich direkt. Sie regelt, wann persönliche Daten verarbeitet werden dürfen und welche Rechte Betroffene haben."
  },
  {
   "begriff": "ECG",
   "varianten": [],
-  "erklaerung": "Das ECG enthält Regeln für Angebote im Internet. Wichtig ist vor allem, dass auf einer Website ein Impressum mit bestimmten Angaben stehen muss."
+  "erklaerung": "Das E-Commerce-Gesetz (ECG) enthält Regeln für Angebote im Internet. Wichtig ist vor allem, dass auf einer Website ein Impressum mit bestimmten Angaben stehen muss."
  },
  {
   "begriff": "Ehefähig",
@@ -349,7 +349,7 @@ window.GLOSSAR = [
  {
   "begriff": "EheG",
   "varianten": [],
-  "erklaerung": "Das Ehegesetz regelt, wie man heiratet, wann eine Ehe verboten ist und wie man sich scheiden lässt. Heiraten darf, wer 18 ist und die Entscheidung verstehen kann."
+  "erklaerung": "Das Ehegesetz (EheG) regelt, wie man heiratet, wann eine Ehe verboten ist und wie man sich scheiden lässt. Heiraten darf, wer 18 ist und die Entscheidung verstehen kann."
  },
  {
   "begriff": "Eigentum",
@@ -394,7 +394,7 @@ window.GLOSSAR = [
   "nur_klassen": [
    "Recht im Internet"
   ],
-  "erklaerung": "Eine Einwilligung ist die freiwillige, klare Zustimmung einer Person, dass ihre Daten für einen bestimmten Zweck verarbeitet werden dürfen. Sie kann jederzeit widerrufen werden (Art 6 Abs 1 lit a, Art 7 DSGVO)."
+  "erklaerung": "Eine Einwilligung ist die freiwillige, klare Zustimmung einer Person, dass ihre Daten für einen bestimmten Zweck verarbeitet werden dürfen. Sie kann jederzeit widerrufen werden (Art 6 Abs 1 lit a, Art 7 Datenschutz-Grundverordnung [DSGVO])."
  },
  {
   "begriff": "Einwilligung",
@@ -407,7 +407,7 @@ window.GLOSSAR = [
  {
   "begriff": "EKHG",
   "varianten": [],
-  "erklaerung": "Das EKHG macht die Halterin oder den Halter eines Autos in bestimmten Fällen schadenersatzpflichtig. Ein eigenes Verschulden ist dafür nicht nötig."
+  "erklaerung": "Das Eisenbahn- und Kraftfahrzeughaftpflichtgesetz (EKHG) macht die Halterin oder den Halter eines Autos in bestimmten Fällen schadenersatzpflichtig. Ein eigenes Verschulden ist dafür nicht nötig."
  },
  {
   "begriff": "Empfehlung",
@@ -419,7 +419,7 @@ window.GLOSSAR = [
  {
   "begriff": "EMRK",
   "varianten": [],
-  "erklaerung": "Die EMRK schützt Grundrechte, z. B. ein faires Verfahren oder die Freiheit. In Österreich gilt sie wie Verfassungsrecht; unter Bedingungen kann man nach Straßburg gehen."
+  "erklaerung": "Die Konvention zum Schutze der Menschenrechte und Grundfreiheiten (Europäische Menschenrechtskonvention, EMRK) schützt Grundrechte, z. B. ein faires Verfahren oder die Freiheit. In Österreich gilt sie wie Verfassungsrecht; unter Bedingungen kann man nach Straßburg gehen."
  },
  {
   "begriff": "Entgelt",
@@ -454,12 +454,12 @@ window.GLOSSAR = [
  {
   "begriff": "EO",
   "varianten": [],
-  "erklaerung": "Die EO regelt, wie man eine Forderung mit staatlicher Hilfe zwangsweise eintreibt, z. B. durch Pfändung. Dafür braucht man zuerst eine Grundlage wie ein Urteil."
+  "erklaerung": "Die Exekutionsordnung (EO) regelt, wie man eine Forderung mit staatlicher Hilfe zwangsweise eintreibt, z. B. durch Pfändung. Dafür braucht man zuerst eine Grundlage wie ein Urteil."
  },
  {
   "begriff": "EPG",
   "varianten": [],
-  "erklaerung": "Das EPG war das Gesetz über die eingetragene Partnerschaft gleichgeschlechtlicher Paare. Seit der Öffnung der Ehe können auch zwei Frauen oder zwei Männer heiraten."
+  "erklaerung": "Das Eingetragene Partnerschaft-Gesetz (EPG) war das Gesetz über die eingetragene Partnerschaft gleichgeschlechtlicher Paare. Seit der Öffnung der Ehe können auch zwei Frauen oder zwei Männer heiraten."
  },
  {
   "begriff": "Erbantrittserklärung",
@@ -500,7 +500,7 @@ window.GLOSSAR = [
   "varianten": [
    "Europäischen Gerichtshof für Menschenrechte"
   ],
-  "erklaerung": "Dieser Gerichtshof in Straßburg prüft, ob die EMRK verletzt wurde. Man kann ihn erst anrufen, wenn der Weg durch die österreichischen Gerichte ausgeschöpft ist."
+  "erklaerung": "Dieser Gerichtshof in Straßburg prüft, ob die Konvention zum Schutze der Menschenrechte und Grundfreiheiten (Europäische Menschenrechtskonvention, EMRK) verletzt wurde. Man kann ihn erst anrufen, wenn der Weg durch die österreichischen Gerichte ausgeschöpft ist."
  },
  {
   "begriff": "Exekution",
@@ -528,7 +528,7 @@ window.GLOSSAR = [
  {
   "begriff": "FAGG",
   "varianten": [],
-  "erklaerung": "Das FAGG schützt Verbraucher beim Online-Kauf und bei Verträgen außerhalb von Geschäften. Es regelt vor allem die Pflicht zur Information und das Rücktrittsrecht."
+  "erklaerung": "Das Fern- und Auswärtsgeschäfte-Gesetz (FAGG) schützt Verbraucher beim Online-Kauf und bei Verträgen außerhalb von Geschäften. Es regelt vor allem die Pflicht zur Information und das Rücktrittsrecht."
  },
  {
   "begriff": "Fahrlässigkeit",
@@ -567,7 +567,7 @@ window.GLOSSAR = [
  {
   "begriff": "FLAG",
   "varianten": [],
-  "erklaerung": "Das FLAG ist die Grundlage der Familienbeihilfe. Es bestimmt, für wen und unter welchen Bedingungen die Leistung gebührt, auch bei eigenem Einkommen der Kinder."
+  "erklaerung": "Das Familienlastenausgleichsgesetz (FLAG) ist die Grundlage der Familienbeihilfe. Es bestimmt, für wen und unter welchen Bedingungen die Leistung gebührt, auch bei eigenem Einkommen der Kinder."
  },
  {
   "begriff": "freie Trauung",
@@ -589,7 +589,7 @@ window.GLOSSAR = [
  {
   "begriff": "GBG",
   "varianten": [],
-  "erklaerung": "Das GBG regelt das Grundbuch. Rechte an Grundstücken, z. B. Eigentum oder Hypothek, entstehen in der Regel erst mit der Eintragung."
+  "erklaerung": "Das Allgemeine Grundbuchsgesetz (GBG) regelt das Grundbuch. Rechte an Grundstücken, z. B. Eigentum oder Hypothek, entstehen in der Regel erst mit der Eintragung."
  },
  {
   "begriff": "Geldstrafe",
@@ -619,7 +619,7 @@ window.GLOSSAR = [
    "geringfügigen Mangel",
    "nicht nur geringfügig"
   ],
-  "erklaerung": "Ein geringfügiger Mangel ist ein kleiner Fehler, der die Sache kaum beeinträchtigt. Zuerst kann man Verbesserung oder Austausch verlangen. Klappt das nicht, gibt es bei einem geringfügigen Mangel nur Preisminderung, aber keine Vertragsauflösung (§ 932 Abs 4 ABGB, § 12 Abs 5 VGG). Ist unklar, ob der Mangel geringfügig ist, geht das beim Verbraucherkauf zulasten des Unternehmers."
+  "erklaerung": "Ein geringfügiger Mangel ist ein kleiner Fehler, der die Sache kaum beeinträchtigt. Zuerst kann man Verbesserung oder Austausch verlangen. Klappt das nicht, gibt es bei einem geringfügigen Mangel nur Preisminderung, aber keine Vertragsauflösung (§ 932 Abs 4 Allgemeines bürgerliches Gesetzbuch [ABGB], § 12 Abs 5 Verbrauchergewährleistungsgesetz [VGG]). Ist unklar, ob der Mangel geringfügig ist, geht das beim Verbraucherkauf zulasten des Unternehmers."
  },
  {
   "begriff": "Geringfügigkeitsgrenze",
@@ -647,12 +647,12 @@ window.GLOSSAR = [
  {
   "begriff": "GKG",
   "varianten": [],
-  "erklaerung": "Das GKG bestimmt die Gebühren bei Gericht. Ohne die vorgesehenen Gebühren kann ein Antrag liegen bleiben."
+  "erklaerung": "Das Gerichtskommissärsgesetz (GKG) regelt, dass Notarinnen und Notare im Auftrag des Gerichts als Gerichtskommissäre arbeiten, vor allem im Verlassenschaftsverfahren. Stirbt jemand, erledigt daher meist eine Notarin oder ein Notar die Schritte bis zur Einantwortung."
  },
  {
   "begriff": "GlBG",
   "varianten": [],
-  "erklaerung": "Das GlBG schützt vor Diskriminierung, z. B. wegen Geschlecht, Herkunft oder Religion. Der Schutz gilt in der Arbeitswelt und in manchen Alltagssituationen."
+  "erklaerung": "Das Gleichbehandlungsgesetz (GlBG) schützt vor Diskriminierung, z. B. wegen Geschlecht, Herkunft oder Religion. Der Schutz gilt in der Arbeitswelt und in manchen Alltagssituationen."
  },
  {
   "begriff": "Gläubiger",
@@ -669,7 +669,7 @@ window.GLOSSAR = [
  {
   "begriff": "GmbHG",
   "varianten": [],
-  "erklaerung": "Das GmbHG enthält die Regeln zu Gründung, Vertretung und Haftung der GmbH. Es bestimmt z. B., wann die Gesellschaft entsteht und wer für frühere Schulden haftet."
+  "erklaerung": "Das Gesetz über Gesellschaften mit beschränkter Haftung (GmbHG) enthält die Regeln zu Gründung, Vertretung und Haftung der GmbH. Es bestimmt z. B., wann die Gesellschaft entsteht und wer für frühere Schulden haftet."
  },
  {
   "begriff": "Grundbuch",
@@ -720,7 +720,7 @@ window.GLOSSAR = [
  {
   "begriff": "IESG",
   "varianten": [],
-  "erklaerung": "Das IESG sichert offene Ansprüche aus dem Job, wenn der Arbeitgeber insolvent ist. Unter Bedingungen zahlt ein Fonds Lohn oder Gehalt für einen begrenzten Zeitraum."
+  "erklaerung": "Das Insolvenz-Entgeltsicherungsgesetz (IESG) sichert offene Ansprüche aus dem Job, wenn der Arbeitgeber insolvent ist. Unter Bedingungen zahlt ein Fonds Lohn oder Gehalt für einen begrenzten Zeitraum."
  },
  {
   "begriff": "Impressum",
@@ -771,7 +771,7 @@ window.GLOSSAR = [
  {
   "begriff": "IO",
   "varianten": [],
-  "erklaerung": "Die IO regelt das Verfahren bei Zahlungsunfähigkeit. Dazu gehören die Sanierung, die Verteilung an die Gläubiger und die Möglichkeit, von Restschulden befreit zu werden."
+  "erklaerung": "Die Insolvenzordnung (IO) regelt das Verfahren bei Zahlungsunfähigkeit. Dazu gehören die Sanierung, die Verteilung an die Gläubiger und die Möglichkeit, von Restschulden befreit zu werden."
  },
  {
   "begriff": "Irrtum",
@@ -786,12 +786,12 @@ window.GLOSSAR = [
   "varianten": [
    "Jugendgerichtsgesetzes"
   ],
-  "erklaerung": "Das JGG enthält Sonderregeln für Straftaten Jugendlicher und junger Erwachsener. Dazu gehören andere Strafrahmen und eigene Verfahrensregeln."
+  "erklaerung": "Das Jugendgerichtsgesetz (JGG) enthält Sonderregeln für Straftaten Jugendlicher und junger Erwachsener. Dazu gehören andere Strafrahmen und eigene Verfahrensregeln."
  },
  {
   "begriff": "JN",
   "varianten": [],
-  "erklaerung": "Die JN bestimmt, welches Gericht zuständig ist. Sie sagt z. B., ob das Bezirks- oder das Landesgericht entscheidet und an welchem Ort geklagt werden muss."
+  "erklaerung": "Die Jurisdiktionsnorm (JN) bestimmt, welches Gericht zuständig ist. Sie sagt z. B., ob das Bezirks- oder das Landesgericht entscheidet und an welchem Ort geklagt werden muss."
  },
  {
   "begriff": "Jugendliche",
@@ -799,7 +799,7 @@ window.GLOSSAR = [
    "Jugendlicher",
    "Jugendlichen"
   ],
-  "erklaerung": "Im Alltag meint man mit Jugendlichen oft Teenager; im Recht kommt es auf das Gesetz an. Im KJBG sind das meist Personen unter 18, im JGG 14- bis 17-Jährige."
+  "erklaerung": "Im Alltag meint man mit Jugendlichen oft Teenager; im Recht kommt es auf das Gesetz an. Im Kinder- und Jugendlichen-Beschäftigungsgesetz (KJBG) sind das meist Personen unter 18, im Jugendgerichtsgesetz (JGG) 14- bis 17-Jährige."
  },
  {
   "begriff": "Jugendversammlung",
@@ -838,7 +838,7 @@ window.GLOSSAR = [
   "varianten": [
    "Kinder- und Jugendlichen-Beschäftigungsgesetz"
   ],
-  "erklaerung": "Das KJBG schützt Jugendliche bei der Arbeit, etwa bei Arbeitszeit und Nachtruhe. Es gilt in der Regel bis zum 18. Geburtstag, auch im Pflichtpraktikum mit Arbeitsvertrag."
+  "erklaerung": "Das Kinder- und Jugendlichen-Beschäftigungsgesetz (KJBG) schützt Jugendliche bei der Arbeit, etwa bei Arbeitszeit und Nachtruhe. Es gilt in der Regel bis zum 18. Geburtstag, auch im Pflichtpraktikum mit Arbeitsvertrag."
  },
  {
   "begriff": "Klage",
@@ -873,12 +873,12 @@ window.GLOSSAR = [
  {
   "begriff": "KSchG",
   "varianten": [],
-  "erklaerung": "Das KSchG schützt Verbraucherinnen und Verbraucher gegenüber Unternehmen. Es enthält z. B. Regeln zu Vertragsklauseln und dazu, wo man klagen darf."
+  "erklaerung": "Das Konsumentenschutzgesetz (KSchG) schützt Verbraucherinnen und Verbraucher gegenüber Unternehmen. Es enthält z. B. Regeln zu Vertragsklauseln und dazu, wo man klagen darf."
  },
  {
   "begriff": "KSE-BVG",
   "varianten": [],
-  "erklaerung": "Das KSE-BVG ist ein Verfassungsgesetz über Einsätze im Ausland, z. B. Friedensmissionen. Dafür braucht es meist das Einvernehmen von Regierung und Hauptausschuss."
+  "erklaerung": "Das Bundesverfassungsgesetz über Kooperation und Solidarität bei der Entsendung von Einheiten und Einzelpersonen in das Ausland (KSE-BVG) ist ein Verfassungsgesetz über Einsätze im Ausland, z. B. Friedensmissionen. Dafür braucht es meist das Einvernehmen von Regierung und Hauptausschuss."
  },
  {
   "begriff": "Kundmachung",
@@ -960,7 +960,7 @@ window.GLOSSAR = [
  {
   "begriff": "MaklerG",
   "varianten": [],
-  "erklaerung": "Das MaklerG regelt, wann ein Immobilienmakler Provision verlangen darf. Wurde er zuerst nur vom Vermieter beauftragt, muss die suchende Seite sie meist nicht zahlen."
+  "erklaerung": "Das Maklergesetz (MaklerG) regelt, wann ein Immobilienmakler Provision verlangen darf. Wurde er zuerst nur vom Vermieter beauftragt, muss die suchende Seite sie meist nicht zahlen."
  },
  {
   "begriff": "Meinungsfreiheit",
@@ -975,12 +975,12 @@ window.GLOSSAR = [
  {
   "begriff": "MeldeG",
   "varianten": [],
-  "erklaerung": "Das MeldeG verpflichtet dazu, den Hauptwohnsitz an- und abzumelden. Dafür gibt es gesetzliche Fristen."
+  "erklaerung": "Das Meldegesetz (MeldeG) verpflichtet dazu, den Hauptwohnsitz an- und abzumelden. Dafür gibt es gesetzliche Fristen."
  },
  {
   "begriff": "Mietvertrag",
   "varianten": [],
-  "erklaerung": "Ein Mietvertrag erlaubt den Gebrauch einer Sache auf Zeit gegen Bezahlung, meist einer Wohnung. Für viele Wohnungsmieten gelten zusätzlich die Schutzregeln des MRG."
+  "erklaerung": "Ein Mietvertrag erlaubt den Gebrauch einer Sache auf Zeit gegen Bezahlung, meist einer Wohnung. Für viele Wohnungsmieten gelten zusätzlich die Schutzregeln des Mietrechtsgesetzes (MRG)."
  },
  {
   "begriff": "Mietzins",
@@ -1011,12 +1011,12 @@ window.GLOSSAR = [
  {
   "begriff": "MRG",
   "varianten": [],
-  "erklaerung": "Das MRG enthält besonderen Schutz für viele Wohnungsmieten. Es regelt z. B. Kündigung, Befristung und die Minderung des Mietzinses, wenn die Wohnung unbrauchbar ist."
+  "erklaerung": "Das Mietrechtsgesetz (MRG) enthält besonderen Schutz für viele Wohnungsmieten. Es regelt z. B. Kündigung, Befristung und die Minderung des Mietzinses, wenn die Wohnung unbrauchbar ist."
  },
  {
   "begriff": "MSchG",
   "varianten": [],
-  "erklaerung": "Das MSchG schützt schwangere Arbeitnehmerinnen. Eine Kündigung in der Schutzfrist gilt grundsätzlich nicht, auch wenn die Schwangerschaft erst kurz danach bekannt wird."
+  "erklaerung": "Das Mutterschutzgesetz (MSchG) schützt schwangere Arbeitnehmerinnen. Eine Kündigung in der Schutzfrist gilt grundsätzlich nicht, auch wenn die Schwangerschaft erst kurz danach bekannt wird."
  },
  {
   "begriff": "mündiger Minderjähriger",
@@ -1042,7 +1042,7 @@ window.GLOSSAR = [
  {
   "begriff": "Nachtruhe",
   "varianten": [],
-  "erklaerung": "Nachtruhe ist die Zeit, in der Jugendliche nicht arbeiten dürfen. Im KJBG dauert sie meist von 20 bis 6 Uhr; im Gastgewerbe gibt es abweichende Zeiten."
+  "erklaerung": "Nachtruhe ist die Zeit, in der Jugendliche nicht arbeiten dürfen. Im Kinder- und Jugendlichen-Beschäftigungsgesetz (KJBG) dauert sie meist von 20 bis 6 Uhr; im Gastgewerbe gibt es abweichende Zeiten."
  },
  {
   "begriff": "nichtig",
@@ -1099,12 +1099,12 @@ window.GLOSSAR = [
  {
   "begriff": "PatVG",
   "varianten": [],
-  "erklaerung": "Das PatVG regelt die verbindliche Patientenverfügung. Wird sie nicht rechtzeitig erneuert, gilt sie nach Ablauf der Frist nicht mehr als verbindlich."
+  "erklaerung": "Das Patientenverfügungs-Gesetz (PatVG) regelt die verbindliche Patientenverfügung. Wird sie nicht rechtzeitig erneuert, gilt sie nach Ablauf der Frist nicht mehr als verbindlich."
  },
  {
   "begriff": "PersFrG",
   "varianten": [],
-  "erklaerung": "Dieses Verfassungsgesetz schützt vor willkürlicher Festnahme und Anhaltung. Ohne richterlichen Befehl ist eine Festnahme nur in genannten Fällen und nur begrenzt erlaubt."
+  "erklaerung": "Das Bundesverfassungsgesetz über den Schutz der persönlichen Freiheit (PersFrG) schützt vor willkürlicher Festnahme und Anhaltung. Ohne richterlichen Befehl ist eine Festnahme nur in genannten Fällen und nur begrenzt erlaubt."
  },
  {
   "begriff": "Pfandrecht",
@@ -1265,12 +1265,12 @@ window.GLOSSAR = [
  {
   "begriff": "StGB",
   "varianten": [],
-  "erklaerung": "Das StGB bestimmt, welche Taten in Österreich vor Gericht strafbar sind und welche Strafen drohen. Es enthält auch Regeln zu Notwehr und Notstand."
+  "erklaerung": "Das Strafgesetzbuch (StGB) bestimmt, welche Taten in Österreich vor Gericht strafbar sind und welche Strafen drohen. Es enthält auch Regeln zu Notwehr und Notstand."
  },
  {
   "begriff": "StGG",
   "varianten": [],
-  "erklaerung": "Das StGG von 1867 enthält zentrale Grundrechte, z. B. die Meinungsfreiheit. Es gilt in Österreich weiter als Verfassungsrecht und wird durch die EMRK ergänzt."
+  "erklaerung": "Das Staatsgrundgesetz über die allgemeinen Rechte der Staatsbürger (StGG) von 1867 enthält zentrale Grundrechte, z. B. die Meinungsfreiheit. Es gilt in Österreich weiter als Verfassungsrecht und wird durch die Konvention zum Schutze der Menschenrechte und Grundfreiheiten (Europäische Menschenrechtskonvention, EMRK) ergänzt."
  },
  {
   "begriff": "stimmberechtigte",
@@ -1282,7 +1282,7 @@ window.GLOSSAR = [
  {
   "begriff": "StPO",
   "varianten": [],
-  "erklaerung": "Die StPO regelt das Verfahren in Strafsachen von der Ermittlung bis zum Urteil. Sie bestimmt auch die Rechte der beschuldigten Person."
+  "erklaerung": "Die Strafprozessordnung (StPO) regelt das Verfahren in Strafsachen von der Ermittlung bis zum Urteil. Sie bestimmt auch die Rechte der beschuldigten Person."
  },
  {
   "begriff": "Strafbescheid",
@@ -1304,7 +1304,7 @@ window.GLOSSAR = [
  {
   "begriff": "StVO",
   "varianten": [],
-  "erklaerung": "Die StVO enthält die Verkehrsregeln. Dazu gehört z. B. die Pflicht, den Gehsteig vor dem Haus bei Glätte zu streuen."
+  "erklaerung": "Die Straßenverkehrsordnung (StVO) enthält die Verkehrsregeln. Dazu gehört z. B. die Pflicht, den Gehsteig vor dem Haus bei Glätte zu streuen."
  },
  {
   "begriff": "Säumnisbeschwerde",
@@ -1338,7 +1338,7 @@ window.GLOSSAR = [
  {
   "begriff": "UbG",
   "varianten": [],
-  "erklaerung": "Das UbG regelt die Unterbringung gegen den Willen in der Psychiatrie. Das ist nur unter engen Voraussetzungen erlaubt und muss dem Gericht gemeldet werden."
+  "erklaerung": "Das Unterbringungsgesetz (UbG) regelt die Unterbringung gegen den Willen in der Psychiatrie. Das ist nur unter engen Voraussetzungen erlaubt und muss dem Gericht gemeldet werden."
  },
  {
   "begriff": "UN-Charta",
@@ -1401,12 +1401,12 @@ window.GLOSSAR = [
  {
   "begriff": "UrhG",
   "varianten": [],
-  "erklaerung": "Das UrhG schützt geistige Werke wie Texte, Fotos, Musik oder Filme. Es regelt, wer ein Werk nutzen darf und wann Ausnahmen wie Zitat oder Privatkopie greifen."
+  "erklaerung": "Das Urheberrechtsgesetz (UrhG) schützt geistige Werke wie Texte, Fotos, Musik oder Filme. Es regelt, wer ein Werk nutzen darf und wann Ausnahmen wie Zitat oder Privatkopie greifen."
  },
  {
   "begriff": "UrlG",
   "varianten": [],
-  "erklaerung": "Das UrlG regelt den bezahlten Urlaub und die Pflegefreistellung. Den Urlaubstermin darf der Arbeitgeber in der Regel nicht allein festlegen."
+  "erklaerung": "Das Urlaubsgesetz (UrlG) regelt den bezahlten Urlaub und die Pflegefreistellung. Den Urlaubstermin darf der Arbeitgeber in der Regel nicht allein festlegen."
  },
  {
   "begriff": "Urteil",
@@ -1418,7 +1418,7 @@ window.GLOSSAR = [
  {
   "begriff": "UVG",
   "varianten": [],
-  "erklaerung": "Das UVG ermöglicht, dass der Bund den Unterhalt für ein Kind vorstreckt, wenn ein Elternteil nicht zahlt. Dafür müssen gesetzliche Voraussetzungen erfüllt sein."
+  "erklaerung": "Das Unterhaltsvorschussgesetz (UVG) ermöglicht, dass der Bund den Unterhalt für ein Kind vorstreckt, wenn ein Elternteil nicht zahlt. Dafür müssen gesetzliche Voraussetzungen erfüllt sein."
  },
  {
   "begriff": "Vaterschaft",
@@ -1457,7 +1457,7 @@ window.GLOSSAR = [
  {
   "begriff": "VerG",
   "varianten": [],
-  "erklaerung": "Das VerG regelt, wie ein Verein entsteht. Nach der Anzeige entsteht er unter den gesetzlichen Bedingungen auch dann, wenn die Behörde in der Frist nicht untersagt."
+  "erklaerung": "Das Vereinsgesetz (VerG) regelt, wie ein Verein entsteht. Nach der Anzeige entsteht er unter den gesetzlichen Bedingungen auch dann, wenn die Behörde in der Frist nicht untersagt."
  },
  {
   "begriff": "Verkürzung",
@@ -1491,7 +1491,7 @@ window.GLOSSAR = [
  {
   "begriff": "VersG",
   "varianten": [],
-  "erklaerung": "Das VersG regelt Versammlungen und Demonstrationen. Eine behördliche Genehmigung ist meist nicht nötig, die Demo muss der Behörde aber rechtzeitig angezeigt werden."
+  "erklaerung": "Das Versammlungsgesetz (VersG) regelt Versammlungen und Demonstrationen. Eine behördliche Genehmigung ist meist nicht nötig, die Demo muss der Behörde aber rechtzeitig angezeigt werden."
  },
  {
   "begriff": "Versäumungsurteil",
@@ -1516,7 +1516,7 @@ window.GLOSSAR = [
  {
   "begriff": "VGG",
   "varianten": [],
-  "erklaerung": "Das VGG regelt die Gewährleistung beim Verkauf einer Ware an Verbraucher. Es bestimmt Fristen und Rechte auf Reparatur, Austausch, weniger zahlen oder Rücktritt."
+  "erklaerung": "Das Verbrauchergewährleistungsgesetz (VGG) regelt die Gewährleistung beim Verkauf einer Ware an Verbraucher. Es bestimmt Fristen und Rechte auf Reparatur, Austausch, weniger zahlen oder Rücktritt."
  },
  {
   "begriff": "volljährig",
@@ -1561,12 +1561,12 @@ window.GLOSSAR = [
  {
   "begriff": "VStG",
   "varianten": [],
-  "erklaerung": "Das VStG enthält die allgemeinen Regeln über Verwaltungsstrafen. Dazu gehören z. B. die Strafverfügung und der Einspruch dagegen."
+  "erklaerung": "Das Verwaltungsstrafgesetz (VStG) enthält die allgemeinen Regeln über Verwaltungsstrafen. Dazu gehören z. B. die Strafverfügung und der Einspruch dagegen."
  },
  {
   "begriff": "VwGVG",
   "varianten": [],
-  "erklaerung": "Das VwGVG regelt das Verfahren vor Verwaltungsgerichten. Es bestimmt, wie man gegen eine Behördenentscheidung vorgeht und was gilt, wenn die Behörde nicht entscheidet."
+  "erklaerung": "Das Verwaltungsgerichtsverfahrensgesetz (VwGVG) regelt das Verfahren vor Verwaltungsgerichten. Es bestimmt, wie man gegen eine Behördenentscheidung vorgeht und was gilt, wenn die Behörde nicht entscheidet."
  },
  {
   "begriff": "Wahleltern",
@@ -1601,7 +1601,7 @@ window.GLOSSAR = [
  {
   "begriff": "WKG",
   "varianten": [],
-  "erklaerung": "Das WKG begründet die Mitgliedschaft in der Wirtschaftskammer. Wer ein Gewerbe rechtmäßig selbständig betreibt, ist in der Regel automatisch Mitglied."
+  "erklaerung": "Das Wirtschaftskammergesetz (WKG) begründet die Mitgliedschaft in der Wirtschaftskammer. Wer ein Gewerbe rechtmäßig selbständig betreibt, ist in der Regel automatisch Mitglied."
  },
  {
   "begriff": "Zahlungsbefehl",
@@ -1637,7 +1637,7 @@ window.GLOSSAR = [
  {
   "begriff": "ZPO",
   "varianten": [],
-  "erklaerung": "Die ZPO regelt das Verfahren vor den Zivilgerichten. Dazu gehören z. B. Klage, schriftliche Antwort, Versäumungsurteil, Berufung und Revision."
+  "erklaerung": "Die Zivilprozessordnung (ZPO) regelt das Verfahren vor den Zivilgerichten. Dazu gehören z. B. Klage, schriftliche Antwort, Versäumungsurteil, Berufung und Revision."
  },
  {
   "begriff": "Zueignungsvorsatz",
@@ -1654,14 +1654,14 @@ window.GLOSSAR = [
  {
   "begriff": "ZustG",
   "varianten": [],
-  "erklaerung": "Das ZustG bestimmt, wann ein behördliches oder gerichtliches Schreiben als zugestellt gilt. Wird es hinterlegt, kann die Wirkung auch ohne sofortiges Abholen eintreten."
+  "erklaerung": "Das Zustellgesetz (ZustG) bestimmt, wann ein behördliches oder gerichtliches Schreiben als zugestellt gilt. Wird es hinterlegt, kann die Wirkung auch ohne sofortiges Abholen eintreten."
  },
  {
   "begriff": "ÄrzteG",
   "varianten": [
    "AerzteG"
   ],
-  "erklaerung": "Das Ärztegesetz enthält die Berufspflichten von Ärztinnen und Ärzten. Dazu gehört vor allem, über Patientinnen und Patienten zu schweigen."
+  "erklaerung": "Das Ärztegesetz (ÄrzteG) enthält die Berufspflichten von Ärztinnen und Ärzten. Dazu gehört vor allem, über Patientinnen und Patienten zu schweigen."
  },
  {
   "begriff": "Überstunden",

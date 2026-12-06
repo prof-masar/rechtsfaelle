@@ -130,7 +130,8 @@ try:
         assert toast(pg).count() == 0
         st = store(pg)
         assert st["items"] == alt["items"], "alte Einträge unverändert"
-        assert st["erfolge"]["xp"] == 100, st
+        assert st["erfolge"]["xp"] == 100 and st["erfolge"]["stufe"] == 2, st
+        assert pg.locator(".lv-back").count() == 0, "Stufe 2 darf nicht nachträglich gefeiert werden"
         assert "150 XP gesamt" in pg.locator(".progress-chip").inner_text()
         open_kurz(pg, KS[1])
         answer(pg, KS[1]["schritte"][0], True)
@@ -173,16 +174,55 @@ try:
         print("Serie ok, Auto-Schließen nach ~%.1f s" % dt)
         ctx.close()
 
-        # --- 4. XP-Schwelle (100) ---
+        # --- 4. Stufenaufstieg (100 XP = Stufe 2): Overlay mit Weiter, ersetzt die kleine XP-Meldung ---
         ctx, pg = newpage(b)
         pg.goto(URL); pg.wait_for_timeout(300)
         seed(pg, {"v": 1, "items": {"rq-unbekannt-alt": {"done": True, "bestXp": 95, "lastXp": 95}}})
+        assert store(pg)["erfolge"]["stufe"] == 1
+        open_kurz(pg, K2[0])
+        answer(pg, K2[0]["schritte"][0], True)
+        assert pg.locator(".lv-back").count() == 0, "Overlay erst nach kurzer Pause"
+        wait_until(pg, lambda: pg.locator(".lv-back").count() == 1, 2000)
+        pg.wait_for_timeout(1000)
+        lv = pg.locator(".lv-back")
+        assert lv.get_attribute("role") == "dialog" and lv.get_attribute("aria-modal") == "true"
+        assert "Stufe 2 erreicht!" in pg.locator("#lv-titel").inner_text()
+        assert "Spürnase" in pg.locator("#lv-text").inner_text() and "XP gesammelt" in pg.locator("#lv-text").inner_text()
+        assert "Noch 100 XP bis Stufe 3" in lv.inner_text()
+        assert pg.locator(".lv-konfetti").count() == 36
+        assert toast(pg).count() == 0, "keine zweite Meldung zugleich"
+        assert pg.evaluate("document.activeElement.classList.contains('lv-weiter')"), "Fokus auf Weiter"
+        names = pg.evaluate("[...document.querySelectorAll('.lv-card, .lv-badge, .lv-konfetti')].map(e => getComputedStyle(e).animationName)")
+        assert all(n != "none" for n in names), names
+        pg.screenshot(path=S + "m390_levelup.png")
+        stx = store(pg)["erfolge"]; assert stx["stufe"] == 2 and stx["xp"] == 100, stx
+        pg.keyboard.press("Tab"); assert pg.evaluate("document.activeElement.classList.contains('lv-weiter')"), "Fokus bleibt im Dialog"
+        pg.locator(".lv-weiter").click(); pg.wait_for_timeout(100)
+        assert pg.locator(".lv-back").count() == 0, "Weiter schließt"
+        pg.locator("button:visible").filter(has_text=WEITER).first.click(); pg.wait_for_timeout(150)   # Fall läuft normal weiter
+        pg.reload(); pg.wait_for_timeout(1200)
+        assert pg.locator(".lv-back").count() == 0 and toast(pg).count() == 0
+        # Esc schließt ebenfalls; kein Overlay innerhalb derselben Stufe
+        open_kurz(pg, K2[1]); answer(pg, K2[1]["schritte"][0], True); pg.wait_for_timeout(1200)
+        assert pg.locator(".lv-back").count() == 0, "gleiche Stufe: kein Overlay"
+        seed(pg, {"v": 1, "items": {"rq-unbekannt-alt": {"done": True, "bestXp": 195, "lastXp": 195}}, "erfolge": {"xp": 100, "stufe": 2}})
+        open_kurz(pg, K2[2]); answer(pg, K2[2]["schritte"][0], True)
+        wait_until(pg, lambda: pg.locator(".lv-back").count() == 1, 2000)
+        assert "Stufe 3 erreicht!" in pg.locator("#lv-titel").inner_text() and "Detektiv:in" in pg.locator("#lv-text").inner_text()
+        pg.keyboard.press("Escape"); pg.wait_for_timeout(100)
+        assert pg.locator(".lv-back").count() == 0, "Esc schließt"
+        ctx.close()
+
+        # --- 4b. XP-Schwelle 250 (ohne neue Stufe): kleine Meldung wie bisher ---
+        ctx, pg = newpage(b)
+        pg.goto(URL); pg.wait_for_timeout(300)
+        seed(pg, {"v": 1, "items": {"rq-unbekannt-alt": {"done": True, "bestXp": 245, "lastXp": 245}}, "erfolge": {"xp": 100, "stufe": 3}})
         open_kurz(pg, K2[0])
         answer(pg, K2[0]["schritte"][0], True)
         pg.wait_for_timeout(700)
-        assert "100 XP erreicht" in toast(pg).inner_text(), toast(pg).inner_text() if toast(pg).count() else "keine Meldung"
-        pg.screenshot(path=S + "m390_xp_schwelle.png")
-        assert store(pg)["erfolge"]["xp"] == 100
+        assert "250 XP erreicht" in toast(pg).inner_text(), toast(pg).inner_text() if toast(pg).count() else "keine Meldung"
+        assert pg.locator(".lv-back").count() == 0
+        assert store(pg)["erfolge"]["xp"] == 250 and store(pg)["erfolge"]["stufe"] == 3
         pg.reload(); pg.wait_for_timeout(300)
         assert toast(pg).count() == 0
         ctx.close()
@@ -218,14 +258,25 @@ try:
                 pg.locator("button:visible").filter(has_text=WEITER).first.click(); pg.wait_for_timeout(150)
         ctx.close()
 
-        # --- 7. reduced-motion: nur statische Meldung ---
+        # --- 7. reduced-motion: Stufen-Overlay ruhig (kein Konfetti, keine Bewegung), kleine Meldung statisch ---
         ctx, pg = newpage(b, reduced=True)
         pg.goto(URL); pg.wait_for_timeout(300)
         seed(pg, {"v": 1, "items": {"rq-unbekannt-alt": {"done": True, "bestXp": 95, "lastXp": 95}}})
         open_kurz(pg, K2[0])
         answer(pg, K2[0]["schritte"][0], True)
+        wait_until(pg, lambda: pg.locator(".lv-back").count() == 1, 2000)
+        assert "Stufe 2 erreicht!" in pg.locator("#lv-titel").inner_text()
+        assert pg.locator(".lv-fx").count() == 0 and pg.locator(".lv-konfetti").count() == 0, "kein Konfetti bei reduced-motion"
+        names = pg.evaluate("[...document.querySelectorAll('.lv-back, .lv-back *')].map(e => getComputedStyle(e).animationName)")
+        assert all(n == "none" for n in names), names
+        pg.screenshot(path=S + "m390_levelup_reduced.png")
+        pg.locator(".lv-weiter").click(); pg.wait_for_timeout(100)
+        assert pg.locator(".lv-back").count() == 0
+        seed(pg, {"v": 1, "items": {"rq-unbekannt-alt": {"done": True, "bestXp": 245, "lastXp": 245}}, "erfolge": {"xp": 100, "stufe": 3}})
+        open_kurz(pg, K2[1])
+        answer(pg, K2[1]["schritte"][0], True)
         pg.wait_for_timeout(300)
-        assert "100 XP erreicht" in toast(pg).inner_text()
+        assert "250 XP erreicht" in toast(pg).inner_text()
         assert pg.locator(".ef-fx *").count() == 0, "keine Partikel bei reduced-motion"
         names = pg.evaluate("[...document.querySelectorAll('.erfolg, .erfolg *')].map(e => getComputedStyle(e).animationName)")
         assert all(n == "none" for n in names), names

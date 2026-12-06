@@ -17,24 +17,24 @@
   "stand": "2026-11-24",
   "rechtsstand": "November 2026",
   "hauptnormen": [
-    "§ 4 StVO",
-    "§§ 1293–1295 ABGB",
-    "§ 125 StGB",
+    "§ 4 Straßenverkehrsordnung (StVO)",
+    "§§ 1293–1295 Allgemeines bürgerliches Gesetzbuch (ABGB)",
+    "§ 125 Strafgesetzbuch (StGB)",
     "§ 7 StGB"
   ],
   "quellen": [
-    "§ 4 StVO (Pflichten nach einem Unfall)",
+    "§ 4 Straßenverkehrsordnung [StVO] (Pflichten nach einem Unfall)",
     "§ 99 StVO (Strafen)",
-    "§ 176 ABGB (Deliktsfähigkeit ab Mündigkeit)",
+    "§ 176 Allgemeines bürgerliches Gesetzbuch [ABGB] (Deliktsfähigkeit ab Mündigkeit)",
     "§ 1293 ABGB (Schaden)",
     "§ 1294 ABGB (Verschulden)",
     "§ 1295 ABGB (Schadenersatz)",
     "§ 26 KHVG (Direktanspruch gegen die Versicherung)",
     "§ 5 Abs 1 Z 5 und § 7 Abs 1 KHVG (Regress bei Alkohol)",
-    "§ 7 Abs 1 StGB (Vorsatz als Regel)",
+    "§ 7 Abs 1 Strafgesetzbuch [StGB] (Vorsatz als Regel)",
     "§ 125 StGB (Sachbeschädigung)",
     "§ 88 StGB (fahrlässige Körperverletzung)",
-    "§ 4 JGG (Strafmündigkeit)",
+    "§ 4 Jugendgerichtsgesetz [JGG] (Strafmündigkeit)",
     "§ 18 Abs 5 FSG (0,1 Promille)",
     "§ 37 Abs 1 FSG (Strafe 36 bis 2.180 Euro)"
   ],
@@ -47,12 +47,12 @@
         {
           "text": "Anhalten, und wenn er die Besitzerin nicht erreicht, sofort die Polizei verständigen",
           "richtig": true,
-          "feedback": "Richtig. Kann er sich nicht mit der Geschädigten austauschen, muss er ohne unnötigen Aufschub die Polizei verständigen (§ 4 Abs 5 StVO)."
+          "feedback": "Richtig. Kann er sich nicht mit der Geschädigten austauschen, muss er ohne unnötigen Aufschub die Polizei verständigen (§ 4 Abs 5 Straßenverkehrsordnung [StVO])."
         },
         {
           "text": "Weiterfahren, es ist ja nur ein Spiegel",
           "richtig": false,
-          "feedback": "Nein. Das ist Fahrerflucht. Dafür gibt es eine Strafe nach der StVO und Ärger mit der Versicherung."
+          "feedback": "Nein. Das ist Fahrerflucht. Dafür gibt es eine Strafe nach der Straßenverkehrsordnung (StVO) und Ärger mit der Versicherung."
         },
         {
           "text": "Einen Zettel ohne Namen hinter den Scheibenwischer klemmen",
@@ -60,7 +60,7 @@
           "feedback": "Nein. Ein Zettel ohne Namen hilft niemandem. Er muss seine Daten austauschen oder die Polizei verständigen."
         }
       ],
-      "theorie": "Wer an einem Verkehrsunfall beteiligt ist, muss sofort anhalten und an der Klärung mitwirken (§ 4 Abs 1 StVO). Bei bloßem Sachschaden reicht es, mit der Geschädigten Name und Anschrift auszutauschen. Ist das nicht möglich, muss man ohne unnötigen Aufschub die nächste Polizeidienststelle verständigen (§ 4 Abs 5 StVO). Wer das nicht tut, begeht eine Verwaltungsübertretung (§ 99 StVO).",
+      "theorie": "Wer an einem Verkehrsunfall beteiligt ist, muss sofort anhalten und an der Klärung mitwirken (§ 4 Abs 1 Straßenverkehrsordnung [StVO]). Bei bloßem Sachschaden reicht es, mit der Geschädigten Name und Anschrift auszutauschen. Ist das nicht möglich, muss man ohne unnötigen Aufschub die nächste Polizeidienststelle verständigen (§ 4 Abs 5 StVO). Wer das nicht tut, begeht eine Verwaltungsübertretung (§ 99 StVO).",
       "wiederholung": {
         "frage": "Was muss Felix tun, wenn er die Besitzerin nicht erreicht?",
         "optionen": [
@@ -84,7 +84,7 @@
         {
           "text": "Ja. Er hat nicht aufgepasst und den Schaden schuldhaft verursacht.",
           "richtig": true,
-          "feedback": "Richtig. Auch wer fahrlässig handelt, muss Schadenersatz leisten (§ 1295 Abs 1 ABGB)."
+          "feedback": "Richtig. Auch wer fahrlässig handelt, muss Schadenersatz leisten (§ 1295 Abs 1 Allgemeines bürgerliches Gesetzbuch [ABGB])."
         },
         {
           "text": "Nein. Ersatz gibt es nur bei Absicht.",
@@ -94,10 +94,10 @@
         {
           "text": "Nein. Mit 17 haftet man nie selbst.",
           "richtig": false,
-          "feedback": "Nein. Ab 14 (Mündigkeit) haftet man selbst für Schäden, die man schuldhaft verursacht (§ 176 ABGB)."
+          "feedback": "Nein. Ab 14 (Mündigkeit) haftet man selbst für Schäden, die man schuldhaft verursacht (§ 176 Allgemeines bürgerliches Gesetzbuch [ABGB])."
         }
       ],
-      "theorie": "Schadenersatz braucht vier Voraussetzungen: einen Schaden, die Verursachung, Rechtswidrigkeit und Verschulden (§§ 1293 ff ABGB). Verschulden heißt Vorsatz oder Fahrlässigkeit (§ 1294 ABGB). Fahrlässig handelt, wer die nötige Sorgfalt nicht einhält. Ab der Mündigkeit, also ab 14, haftet man selbst (§ 176 ABGB).",
+      "theorie": "Schadenersatz braucht vier Voraussetzungen: einen Schaden, die Verursachung, Rechtswidrigkeit und Verschulden (§§ 1293 ff Allgemeines bürgerliches Gesetzbuch [ABGB]). Verschulden heißt Vorsatz oder Fahrlässigkeit (§ 1294 ABGB). Fahrlässig handelt, wer die nötige Sorgfalt nicht einhält. Ab der Mündigkeit, also ab 14, haftet man selbst (§ 176 ABGB).",
       "wiederholung": {
         "frage": "Reicht Fahrlässigkeit für Schadenersatz?",
         "optionen": [
@@ -156,7 +156,7 @@
         {
           "text": "Nein. Sachbeschädigung ist nur strafbar, wenn man sie absichtlich begeht.",
           "richtig": true,
-          "feedback": "Richtig. § 125 StGB verlangt Vorsatz. Eine fahrlässige Sachbeschädigung ist nicht strafbar (§ 7 Abs 1 StGB)."
+          "feedback": "Richtig. § 125 Strafgesetzbuch (StGB) verlangt Vorsatz. Eine fahrlässige Sachbeschädigung ist nicht strafbar (§ 7 Abs 1 StGB)."
         },
         {
           "text": "Ja. Jeder Schaden ist eine Straftat.",
@@ -166,10 +166,10 @@
         {
           "text": "Nein, weil er erst 17 ist.",
           "richtig": false,
-          "feedback": "Nein. Ab 14 ist man strafmündig (§ 4 JGG). Hier fehlt aber der Vorsatz."
+          "feedback": "Nein. Ab 14 ist man strafmündig (§ 4 Jugendgerichtsgesetz [JGG]). Hier fehlt aber der Vorsatz."
         }
       ],
-      "theorie": "Im Strafrecht ist nur vorsätzliches Handeln strafbar, außer das Gesetz bestraft ausdrücklich auch Fahrlässigkeit (§ 7 Abs 1 StGB). Die Sachbeschädigung (§ 125 StGB) setzt Vorsatz voraus. Jugendliche ab 14 sind strafmündig, für sie gilt das Jugendgerichtsgesetz. Wäre jemand verletzt worden, käme fahrlässige Körperverletzung in Frage (§ 88 StGB).",
+      "theorie": "Im Strafrecht ist nur vorsätzliches Handeln strafbar, außer das Gesetz bestraft ausdrücklich auch Fahrlässigkeit (§ 7 Abs 1 Strafgesetzbuch [StGB]). Die Sachbeschädigung (§ 125 StGB) setzt Vorsatz voraus. Jugendliche ab 14 sind strafmündig, für sie gilt das Jugendgerichtsgesetz. Wäre jemand verletzt worden, käme fahrlässige Körperverletzung in Frage (§ 88 StGB).",
       "wiederholung": {
         "frage": "Ist eine fahrlässige Sachbeschädigung strafbar?",
         "optionen": [
@@ -202,7 +202,7 @@
         {
           "text": "Er kommt deswegen sicher ins Gefängnis.",
           "richtig": false,
-          "feedback": "Nein. Mit Alkohol zu fahren ist hier, ohne Verletzte, eine Verwaltungsübertretung, keine Straftat nach dem StGB."
+          "feedback": "Nein. Mit Alkohol zu fahren ist hier, ohne Verletzte, eine Verwaltungsübertretung, keine Straftat nach dem Strafgesetzbuch (StGB)."
         }
       ],
       "theorie": "Neben Zivilrecht und Strafrecht gibt es das Verwaltungsrecht. Für Mopedlenker mit Klasse AM gilt bis zum 20. Geburtstag eine Alkoholgrenze von 0,1 Promille (§ 18 Abs 5 FSG), sonst meist 0,5 Promille. Wer darüber fährt, bekommt eine Verwaltungsstrafe von 36 bis 2.180 Euro (§ 37 Abs 1 FSG). Bei höheren Werten droht auch der Entzug der Lenkberechtigung.",
@@ -223,10 +223,10 @@
   ],
   "ergebnis": {
     "art": "Drei Rechtsbereiche, drei Ergebnisse",
-    "inhalt": "Felix muss den Schaden ersetzen, zuerst zahlt seine Haftpflichtversicherung. Nach dem StGB ist er nicht strafbar. Für das Fahren mit 0,3 Promille bekommt er eine Verwaltungsstrafe.",
+    "inhalt": "Felix muss den Schaden ersetzen, zuerst zahlt seine Haftpflichtversicherung. Nach dem Strafgesetzbuch (StGB) ist er nicht strafbar. Für das Fahren mit 0,3 Promille bekommt er eine Verwaltungsstrafe.",
     "begruendung": [
-      "Zivilrecht: Felix hat den Schaden fahrlässig verursacht und muss ihn ersetzen (§ 1295 ABGB, § 26 KHVG).",
-      "Strafrecht: Fahrlässige Sachbeschädigung ist nicht strafbar (§ 7 Abs 1, § 125 StGB).",
+      "Zivilrecht: Felix hat den Schaden fahrlässig verursacht und muss ihn ersetzen (§ 1295 Allgemeines bürgerliches Gesetzbuch [ABGB], § 26 KHVG).",
+      "Strafrecht: Fahrlässige Sachbeschädigung ist nicht strafbar (§ 7 Abs 1, § 125 Strafgesetzbuch [StGB]).",
       "Verwaltungsrecht: Weil er angehalten und die Polizei verständigt hat, gibt es keine Strafe wegen Fahrerflucht. Die Alkoholgrenze von 0,1 Promille hat er aber überschritten (§ 18 Abs 5, § 37 Abs 1 FSG)."
     ]
   },
@@ -245,5 +245,5 @@
       "emoji": "🛵"
     }
   },
-  "abschluss": "Gut gemacht! Ein kleiner Unfall kann drei Rechtsbereiche betreffen: Zivilrecht (Ersatz), Strafrecht (nur bei Vorsatz oder Verletzten) und Verwaltungsrecht (StVO, Führerschein)."
+  "abschluss": "Gut gemacht! Ein kleiner Unfall kann drei Rechtsbereiche betreffen: Zivilrecht (Ersatz), Strafrecht (nur bei Vorsatz oder Verletzten) und Verwaltungsrecht (Straßenverkehrsordnung [StVO], Führerschein)."
 }
