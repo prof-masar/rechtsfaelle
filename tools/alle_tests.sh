@@ -1,7 +1,7 @@
 #!/bin/bash
 # usage: alle_tests.sh <quest-dir>   (alle Tests muessen gruen sein, vor jedem Deploy)
 export QUEST_DIR=$(readlink -f "${1:-/workspace/recht_quest/wt_deploy/quest}"); export QUEST_SCREEN_DIR=/tmp/scr_all/; unset QUEST_EXPECT_FALLBILD
-mkdir -p $QUEST_SCREEN_DIR; T=$(dirname $(readlink -f $0)); P=8900; rc=0
+mkdir -p $QUEST_SCREEN_DIR; T=$(dirname $(readlink -f $0)); P=${QUEST_PORT_BASE:-8900}; rc=0
 for t in test_quest test_glossar_echt test_glossar_vorschau test_glossar_varianten test_langfaelle_vorschau test_bilder; do
   P=$((P+1)); QUEST_PORT=$P python3 $T/$t.py >/tmp/scr_all/$t.log 2>&1 && echo "OK   $t" || { echo "FAIL $t"; tail -4 /tmp/scr_all/$t.log; rc=1; }
 done

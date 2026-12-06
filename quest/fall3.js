@@ -6,9 +6,9 @@ window.FALL3 = {
   "titel": "Die Konsole, die nicht kam",
   "text_pro_schritt": true,
   "vorab_hinweis": "Fiktiver Lernfall. Personen und Geschehen sind erfunden. Es gilt österreichisches Recht.",
-  "einleitung": "Mira Ebner bestellt im Online-Shop von Ole Brandauer eine Spielkonsole um 480 Euro. Sie zahlt im Voraus. Nach fünf Wochen ist noch nichts da. Ole antwortet nicht auf ihre E-Mails. Mira zeigt ihn an. Du begleitest das Strafverfahren.",
+  "einleitung": "Mira E. bestellt im Online-Shop von Ole B. eine Spielkonsole um 480 Euro. Sie zahlt im Voraus. Nach fünf Wochen ist noch nichts da. Ole antwortet nicht auf ihre E-Mails. Mira zeigt ihn an. Du begleitest das Strafverfahren.",
   "figur": {
-    "name": "Richterin Okonkwo",
+    "name": "Richterin O.",
     "rolle": "Strafgericht",
     "emoji": "⚖️",
     "farbe": "#2f4f7f"
@@ -235,7 +235,7 @@ window.FALL3 = {
     }
   ],
   "urteil": {
-    "spruch": "Ole Brandauer wird vom Vorwurf des Betrugs freigesprochen.",
+    "spruch": "Ole B. wird vom Vorwurf des Betrugs freigesprochen.",
     "strafe": "Keine Strafe (Freispruch).",
     "begruendung": [
       "Ole hatte die Ware bestellt und bezahlt und wollte liefern. Er hat Mira nicht über Tatsachen getäuscht.",

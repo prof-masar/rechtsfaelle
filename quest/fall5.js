@@ -7,9 +7,9 @@ window.FALL5 = {
   "text_pro_schritt": true,
   "verfahrensart": "zivilrecht-ausserstreit",
   "vorab_hinweis": "Fiktiver Lernfall. Personen und Geschehen sind erfunden. Es gilt österreichisches Recht.",
-  "einleitung": "Joris ist 14. Seine Eltern, Saskia und Arvid Lindtner, haben sich getrennt. Joris wohnt bei seiner Mutter. Sein Vater möchte ihn jedes zweite Wochenende von Freitag bis Sonntag sehen. Die Mutter ist dagegen, weil Joris am Samstag Fußballtraining hat. Die Eltern einigen sich nicht.",
+  "einleitung": "Joris ist 14. Seine Eltern, Saskia und Arvid L., haben sich getrennt. Joris wohnt bei seiner Mutter. Sein Vater möchte ihn jedes zweite Wochenende von Freitag bis Sonntag sehen. Die Mutter ist dagegen, weil Joris am Samstag Fußballtraining hat. Die Eltern einigen sich nicht.",
   "figur": {
-    "name": "Richterin Kerschbaum",
+    "name": "Richterin K.",
     "rolle": "Bezirksgericht, Pflegschaft",
     "emoji": "⚖️",
     "farbe": "#2f4f7f"

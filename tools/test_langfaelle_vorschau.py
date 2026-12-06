@@ -106,7 +106,7 @@ with sync_playwright() as p:
     assert "Los geht" not in body(pg)
     assert pg.locator("button.opt").count() >= 2
     assert_new_view(pg, "start-fortschritt")
-    assert "Herr Kasimir Reiter" in body(pg)
+    assert "Herr Kasimir R." in body(pg)
     pg.screenshot(path=S + "02_fall_nach_tipp.png")
     print("02 ersetzt (Langfall Start)")
     # ← Übersicht geht zurück zur Liste

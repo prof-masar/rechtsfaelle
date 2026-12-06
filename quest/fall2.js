@@ -6,9 +6,9 @@ window.FALL2 = {
   "titel": "Das Fahrrad im Gras",
   "text_pro_schritt": true,
   "vorab_hinweis": "Fiktiver Lernfall. Personen und Geschehen sind erfunden. Es gilt österreichisches Recht.",
-  "einleitung": "Bastian Wöss ist 19. Im Park sieht er ein Fahrrad im Gras liegen, ohne Schloss. Niemand ist in der Nähe. Das Rad ist etwa 450 Euro wert. Bastian nimmt es mit und behält es. Zwei Wochen später erkennt die Besitzerin ihr Rad. Du begleitest das Strafverfahren.",
+  "einleitung": "Bastian W. ist 19. Im Park sieht er ein Fahrrad im Gras liegen, ohne Schloss. Niemand ist in der Nähe. Das Rad ist etwa 450 Euro wert. Bastian nimmt es mit und behält es. Zwei Wochen später erkennt die Besitzerin ihr Rad. Du begleitest das Strafverfahren.",
   "figur": {
-    "name": "Richter Haslinger",
+    "name": "Richter H.",
     "rolle": "Strafgericht",
     "emoji": "⚖️",
     "farbe": "#2f4f7f"
@@ -100,12 +100,12 @@ window.FALL2 = {
     },
     {
       "abschnitt": "Teil 2 – Die Verhandlung",
-      "zusatz": "In der Verhandlung sagt die Besitzerin, Frau Ilvy Hasenöhrl, aus: „Ich habe das Rad selbst ins Gras gelegt. Ich war 20 Minuten mit meinem Neffen am Spielplatz daneben. Ich wusste genau, wo es liegt.“ Ein Zeuge sagt: Bastian hat gesehen, wie sie das Rad hinlegte.",
+      "zusatz": "In der Verhandlung sagt die Besitzerin, Frau Ilvy H., aus: „Ich habe das Rad selbst ins Gras gelegt. Ich war 20 Minuten mit meinem Neffen am Spielplatz daneben. Ich wusste genau, wo es liegt.“ Ein Zeuge sagt: Bastian hat gesehen, wie sie das Rad hinlegte.",
       "text": "Was bedeutet das?",
       "hinweis": "Muss man direkt neben einer Sache stehen, damit sie noch einem gehört und man über sie verfügt?",
       "optionen": [
         {
-          "text": "Das Rad war nicht verloren. Frau Hasenöhrl hatte es noch in ihrer Gewalt.",
+          "text": "Das Rad war nicht verloren. Frau Ilvy H. hatte es noch in ihrer Gewalt.",
           "richtig": true,
           "feedback": "Richtig. Sie konnte jederzeit zurückkommen und darüber verfügen. Das Rad war nur abgestellt."
         },
@@ -235,10 +235,10 @@ window.FALL2 = {
     }
   ],
   "urteil": {
-    "spruch": "Bastian Wöss ist schuldig des Diebstahls nach § 127 StGB.",
+    "spruch": "Bastian W. ist schuldig des Diebstahls nach § 127 StGB.",
     "strafe": "Fiktiv: Geldstrafe von 60 Tagessätzen (Strafrahmen: bis 6 Monate Freiheitsstrafe oder Geldstrafe bis 360 Tagessätze).",
     "begruendung": [
-      "Das Rad war nicht verloren, sondern nur kurz abgestellt. Frau Hasenöhrl hatte noch Gewahrsam.",
+      "Das Rad war nicht verloren, sondern nur kurz abgestellt. Frau Ilvy H. hatte noch Gewahrsam.",
       "Bastian wusste das, weil er gesehen hat, wie sie das Rad hinlegte. Er hat es weggenommen und behalten, um sich zu bereichern. Das ist Diebstahl, keine Fundunterschlagung.",
       "Der Wert liegt unter 5.000 Euro, daher kein schwerer Diebstahl."
     ]

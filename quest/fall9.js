@@ -1,14 +1,14 @@
-/* Fall 9 unverändert aus recht_fall9.json (Inhalt nach JUSTIZIA Akte 04 „Herr Gruber und die Kaution“) */
+/* Fall 9 unverändert aus recht_fall9.json (Inhalt nach JUSTIZIA Akte 04 „Herr G. und die Kaution“) */
 window.FALL9 = {
  "id": "recht-fall9-kaution",
  "fach": "Recht",
  "gebiet": "Privatrecht im Alltag",
  "klasse": "Mietrecht",
- "titel": "Herr Gruber und die Kaution",
+ "titel": "Herr G. und die Kaution",
  "text_pro_schritt": true,
- "quelle_justizia": "Akte 04 „Herr Gruber und die Kaution“",
+ "quelle_justizia": "Akte 04 „Herr G. und die Kaution“",
  "vorab_hinweis": "Fiktiver Lernfall. Personen und Geschehen sind erfunden. Es gilt österreichisches Recht.",
- "einleitung": "Leyla hat eine Altbauwohnung in Wien gemietet. Das Mietrechtsgesetz gilt voll. Der Vermieter, Herr Gruber, kommt am Sonntag ohne Ankündigung mit seinem Schlüssel in die Wohnung. Nach einem Jahr zieht Leyla aus. Herr Gruber will die Kaution behalten, weil die Wände „nicht mehr ganz weiß“ sind.",
+ "einleitung": "Leyla hat eine Altbauwohnung in Wien gemietet. Das Mietrechtsgesetz gilt voll. Der Vermieter, Herr G., kommt am Sonntag ohne Ankündigung mit seinem Schlüssel in die Wohnung. Nach einem Jahr zieht Leyla aus. Herr G. will die Kaution behalten, weil die Wände „nicht mehr ganz weiß“ sind.",
  "figur": {
   "name": "Justizia",
   "rolle": "Rechtsberatung",
@@ -44,7 +44,7 @@ window.FALL9 = {
    "text": "Was stimmt?",
    "optionen": [
     {
-     "text": "Nein. Herr Gruber bleibt Eigentümer. Leyla darf die Wohnung als Mieterin benutzen.",
+     "text": "Nein. Herr G. bleibt Eigentümer. Leyla darf die Wohnung als Mieterin benutzen.",
      "richtig": true,
      "feedback": "Richtig. Eigentum und Miete sind verschieden. Aus dem Mietvertrag hat Leyla das Recht, die Wohnung zu benutzen (§ 1090 ABGB)."
     },
@@ -64,7 +64,7 @@ window.FALL9 = {
     "frage": "Wer steht im Grundbuch als Eigentümer?",
     "optionen": [
      {
-      "text": "Herr Gruber",
+      "text": "Herr G.",
       "richtig": true
      },
      {
@@ -76,7 +76,7 @@ window.FALL9 = {
   },
   {
    "abschnitt": "Teil 1 – Der Fall",
-   "zusatz": "Sonntag, 9 Uhr: Der Vermieter Herr Gruber steht ohne Ankündigung in der Küche seiner Mieterin Leyla. Er will „nur kontrollieren“. Es gibt keinen Notfall.",
+   "zusatz": "Sonntag, 9 Uhr: Herr G. steht ohne Ankündigung in der Küche seiner Mieterin Leyla. Er will „nur kontrollieren“. Es gibt keinen Notfall.",
    "text": "Darf er das?",
    "hinweis": "Ist eine Kontrolle ohne Anlass ein wichtiger Grund?",
    "optionen": [
@@ -114,7 +114,7 @@ window.FALL9 = {
   {
    "abschnitt": "Teil 2 – Weiterdenken",
    "zusatz": "Beim Einzug hat Leyla drei Monatsmieten Kaution bezahlt. Jetzt zieht sie aus.",
-   "text": "Was muss Herr Gruber mit der Kaution machen?",
+   "text": "Was muss Herr G. mit der Kaution machen?",
    "optionen": [
     {
      "text": "Er muss sie samt Zinsen zurückzahlen, abzüglich berechtigter Forderungen.",
@@ -149,7 +149,7 @@ window.FALL9 = {
   },
   {
    "abschnitt": "Teil 2 – Weiterdenken",
-   "zusatz": "Herr Gruber sagt: „Die Wände sind nicht mehr ganz weiß. Ich behalte die Kaution.“ Leyla hat ganz normal gewohnt, ohne Schäden.",
+   "zusatz": "Herr G. sagt: „Die Wände sind nicht mehr ganz weiß. Ich behalte die Kaution.“ Leyla hat ganz normal gewohnt, ohne Schäden.",
    "text": "Darf er dafür etwas abziehen?",
    "optionen": [
     {
@@ -185,7 +185,7 @@ window.FALL9 = {
   },
   {
    "abschnitt": "Teil 2 – Weiterdenken",
-   "zusatz": "Leyla hat eine Mietwohnung in Wien gehabt; das Mietrechtsgesetz gilt voll. Vermieter Herr Gruber zahlt die Kaution trotzdem nicht zurück.",
+   "zusatz": "Leyla hat eine Mietwohnung in Wien gehabt; das Mietrechtsgesetz gilt voll. Herr G. zahlt die Kaution trotzdem nicht zurück.",
    "text": "Was kann sie tun?",
    "optionen": [
     {
@@ -199,7 +199,7 @@ window.FALL9 = {
      "feedback": "Nicht in Wien. Dort gibt es eine Schlichtungsstelle, und Leyla muss zuerst dorthin (§ 39 MRG)."
     },
     {
-     "text": "Selbst Möbel von Herrn Gruber mitnehmen, bis er zahlt",
+     "text": "Selbst Möbel von Herrn G. mitnehmen, bis er zahlt",
      "richtig": false,
      "feedback": "Nein. Eigenmächtige Selbsthilfe ist verboten (§ 19 ABGB). Rechte setzt man über Behörden und Gerichte durch."
     },
@@ -227,9 +227,9 @@ window.FALL9 = {
  ],
  "ergebnis": {
   "art": "Kaution samt Zinsen zurück",
-  "inhalt": "Herr Gruber muss Leyla die drei Monatsmieten samt Zinsen zurückzahlen. Für normale Abnützung darf er nichts abziehen.",
+  "inhalt": "Herr G. muss Leyla die drei Monatsmieten samt Zinsen zurückzahlen. Für normale Abnützung darf er nichts abziehen.",
   "begruendung": [
-   "Herr Gruber ist Eigentümer, Leyla war berechtigte Mieterin (§ 354, § 1090 ABGB).",
+   "Herr G. ist Eigentümer, Leyla war berechtigte Mieterin (§ 354, § 1090 ABGB).",
    "Ohne wichtigen Grund durfte er die Wohnung nicht betreten, und er hätte den Besuch grundsätzlich ankündigen müssen (§ 8 Abs 2 MRG).",
    "Die Kaution ist unverzüglich samt Zinsen zurückzuzahlen, für gewöhnliche Abnützung haftet Leyla nicht (§ 16b Abs 2 MRG, § 1111 ABGB)."
   ]

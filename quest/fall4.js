@@ -6,9 +6,9 @@ window.FALL4 = {
   "titel": "Rache am Auto",
   "text_pro_schritt": true,
   "vorab_hinweis": "Fiktiver Lernfall. Personen und Geschehen sind erfunden. Es gilt österreichisches Recht.",
-  "einleitung": "Cornelius Pichler ist 34. Seine Nachbarin, Frau Yasmin Tauber, hat ihn bei der Hausverwaltung wegen Lärm gemeldet. Aus Rache zerkratzt er in der Nacht ihr Auto. Eine Kamera in der Garage filmt ihn. Du begleitest das Strafverfahren.",
+  "einleitung": "Cornelius P. ist 34. Seine Nachbarin, Frau Yasmin T., hat ihn bei der Hausverwaltung wegen Lärm gemeldet. Aus Rache zerkratzt er in der Nacht ihr Auto. Eine Kamera in der Garage filmt ihn. Du begleitest das Strafverfahren.",
   "figur": {
-    "name": "Richter Stojanović",
+    "name": "Richter S.",
     "rolle": "Strafgericht",
     "emoji": "⚖️",
     "farbe": "#2f4f7f"
@@ -38,7 +38,7 @@ window.FALL4 = {
           "feedback": "Nein. Cornelius hat nichts weggenommen. Er hat das Auto beschädigt."
         },
         {
-          "text": "Keine. Frau Tauber hat ja angefangen.",
+          "text": "Keine. Frau T. hat ja angefangen.",
           "richtig": false,
           "feedback": "Nein. Eine Meldung bei der Hausverwaltung erlaubt keine Rache. Die Beschädigung bleibt strafbar."
         }
@@ -168,7 +168,7 @@ window.FALL4 = {
     },
     {
       "abschnitt": "Teil 2 – Die Verhandlung",
-      "zusatz": "Der Verteidiger sagt: „Frau Tauber hat ihn zuerst gemeldet. Er hat sich nur gewehrt.“",
+      "zusatz": "Der Verteidiger sagt: „Frau T. hat ihn zuerst gemeldet. Er hat sich nur gewehrt.“",
       "text": "Ändert der Rache-Grund etwas daran, ob die Tat strafbar ist?",
       "optionen": [
         {
@@ -235,7 +235,7 @@ window.FALL4 = {
     }
   ],
   "urteil": {
-    "spruch": "Cornelius Pichler ist schuldig der schweren Sachbeschädigung nach § 126 Abs 1 Z 7 StGB.",
+    "spruch": "Cornelius P. ist schuldig der schweren Sachbeschädigung nach § 126 Abs 1 Z 7 StGB.",
     "strafe": "Fiktiv: 4 Monate Freiheitsstrafe, bedingt nachgesehen mit 3 Jahren Probezeit (§ 43 StGB; Strafrahmen bis 2 Jahre).",
     "begruendung": [
       "Er hat das Auto der Nachbarin vorsätzlich zerkratzt.",
@@ -248,7 +248,7 @@ window.FALL4 = {
     "titel": "Reflexion (optional, zum Diskutieren)",
     "fragen": [
       "Eine bedingte Strafe für 6.300 Euro Schaden: zu mild, zu streng oder passend?",
-      "Bei einem Nachbarschaftsstreit: Wäre ein Ausgleich zwischen Cornelius und Frau Tauber sinnvoller als eine Strafe? Welche Wege kennt das österreichische Recht dafür?"
+      "Bei einem Nachbarschaftsstreit: Wäre ein Ausgleich zwischen Cornelius und Frau T. sinnvoller als eine Strafe? Welche Wege kennt das österreichische Recht dafür?"
     ]
   },
   "belohnung": {

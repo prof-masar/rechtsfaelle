@@ -8,9 +8,9 @@ window.BAUSTEIN21 = {
   "typ": "ergaenzungskarte",
   "bezug_fall": "recht_fall1",
   "vorab_hinweis": "Fiktive Variante zu Fall 1 „Dreimal das falsche Getränk“. Es gilt österreichisches Recht.",
-  "einleitung": "Wir spielen Fall 1 anders weiter: In der Verhandlung gegen Herrn Reiter legt eine Psychiaterin ein Gutachten vor. Sie stellt fest: Herr Reiter hat eine schwerwiegende und nachhaltige psychische Störung. Die Tat geschah unter ihrem maßgeblichen Einfluss. Was bedeutet das rechtlich?",
+  "einleitung": "Wir spielen Fall 1 anders weiter: In der Verhandlung gegen Herrn R. legt eine Psychiaterin ein Gutachten vor. Sie stellt fest: Herr R. hat eine schwerwiegende und nachhaltige psychische Störung. Die Tat geschah unter ihrem maßgeblichen Einfluss. Was bedeutet das rechtlich?",
   "figur": {
-    "name": "Richterin Brandl",
+    "name": "Richterin B.",
     "rolle": "Landesgericht, Strafsachen",
     "emoji": "⚖️",
     "farbe": "#2f4f7f"
@@ -25,7 +25,7 @@ window.BAUSTEIN21 = {
   "schritte": [
     {
       "abschnitt": "Was wäre, wenn …? – Das Gutachten",
-      "zusatz": "Variante A: Laut Gutachten konnte Herr Reiter wegen der Störung zur Tatzeit nicht einsehen, dass sein Handeln Unrecht war.",
+      "zusatz": "Variante A: Laut Gutachten konnte Herr R. wegen der Störung zur Tatzeit nicht einsehen, dass sein Handeln Unrecht war.",
       "text": "Kann er bestraft werden?",
       "hinweis": "Strafe setzt Schuld voraus. Was sagt § 11 StGB über die Schuld?",
       "optionen": [
@@ -62,7 +62,7 @@ window.BAUSTEIN21 = {
     },
     {
       "abschnitt": "Was wäre, wenn …? – Das Gutachten",
-      "zusatz": "Variante B: Laut Gutachten war Herr Reiter zurechnungsfähig. Er wusste, dass er Unrecht tut. Die Tat geschah aber unter dem maßgeblichen Einfluss seiner Störung. Es besteht hohe Gefahr weiterer schwerer Taten.",
+      "zusatz": "Variante B: Laut Gutachten war Herr R. zurechnungsfähig. Er wusste, dass er Unrecht tut. Die Tat geschah aber unter dem maßgeblichen Einfluss seiner Störung. Es besteht hohe Gefahr weiterer schwerer Taten.",
       "text": "Was ordnet das Gericht an?",
       "optionen": [
         {
@@ -134,7 +134,7 @@ window.BAUSTEIN21 = {
     },
     {
       "abschnitt": "Was wäre, wenn …? – Das Gutachten",
-      "zusatz": "Herr Reiter wird untergebracht.",
+      "zusatz": "Herr R. wird untergebracht.",
       "text": "Wie lange dauert das?",
       "optionen": [
         {

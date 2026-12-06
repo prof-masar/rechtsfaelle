@@ -7,7 +7,7 @@
   "text_pro_schritt": true,
   "quelle_justizia": "Akte 06 „Moped, Lack, Pech“",
   "vorab_hinweis": "Fiktiver Lernfall. Personen und Geschehen sind erfunden. Es gilt österreichisches Recht.",
-  "einleitung": "Felix ist 17 und fährt Moped. Nach einem Bier im Gasthaus streift er auf dem Heimweg den Außenspiegel eines geparkten Autos. Niemand ist verletzt. Die Besitzerin, Frau Novak, verlangt 1.400 Euro für die Reparatur. Felix meint: „Das zahlt doch eh die Versicherung.“",
+  "einleitung": "Felix ist 17 und fährt Moped. Nach einem Bier im Gasthaus streift er auf dem Heimweg den Außenspiegel eines geparkten Autos. Niemand ist verletzt. Die Besitzerin, Frau N., verlangt 1.400 Euro für die Reparatur. Felix meint: „Das zahlt doch eh die Versicherung.“",
   "figur": {
     "name": "Justizia",
     "rolle": "Rechtsberatung",
@@ -41,7 +41,7 @@
   "schritte": [
     {
       "abschnitt": "Teil 1 – Der Fall",
-      "zusatz": "Felix bemerkt den kaputten Spiegel. Frau Novak ist nicht da.",
+      "zusatz": "Felix bemerkt den kaputten Spiegel. Frau N. ist nicht da.",
       "text": "Was muss er jetzt tun?",
       "optionen": [
         {
@@ -77,7 +77,7 @@
     },
     {
       "abschnitt": "Teil 1 – Der Fall",
-      "zusatz": "Felix hat den Außenspiegel von Frau Novaks Auto beschädigt. Er wollte den Spiegel ja nicht beschädigen.",
+      "zusatz": "Felix hat den Außenspiegel von dem Auto von Frau N. beschädigt. Er wollte den Spiegel ja nicht beschädigen.",
       "text": "Muss Felix den Schaden ersetzen?",
       "hinweis": "Hätte Felix besser aufpassen können?",
       "optionen": [
@@ -114,13 +114,13 @@
     },
     {
       "abschnitt": "Teil 1 – Der Fall",
-      "zusatz": "Felix hat nach einem Bier im Gasthaus mit dem Moped den Außenspiegel von Frau Novaks Auto gestreift. Frau Novak verlangt 1.400 Euro für die Reparatur.",
+      "zusatz": "Felix hat nach einem Bier im Gasthaus mit dem Moped den Außenspiegel von dem Auto von Frau N. gestreift. Frau N. verlangt 1.400 Euro für die Reparatur.",
       "text": "Felix fragt: „Zahlt das wirklich die Versicherung?“",
       "optionen": [
         {
-          "text": "Ja, die Haftpflichtversicherung zahlt Frau Novak. Wegen des Alkohols kann sie sich unter Umständen Geld von Felix zurückholen.",
+          "text": "Ja, die Haftpflichtversicherung zahlt Frau N. Wegen des Alkohols kann sie sich unter Umständen Geld von Felix zurückholen.",
           "richtig": true,
-          "feedback": "Richtig. Frau Novak kann sich direkt an die Haftpflichtversicherung wenden (§ 26 KHVG). Bei Alkohol kann sich die Versicherung unter Umständen bis zu 11.000 € von Felix zurückholen."
+          "feedback": "Richtig. Frau N. kann sich direkt an die Haftpflichtversicherung wenden (§ 26 KHVG). Bei Alkohol kann sich die Versicherung unter Umständen bis zu 11.000 € von Felix zurückholen."
         },
         {
           "text": "Nein. Für Mopeds gibt es keine Versicherung.",
@@ -135,7 +135,7 @@
       ],
       "theorie": "Jedes Moped braucht eine Kfz-Haftpflichtversicherung. Die Geschädigte kann ihren Anspruch direkt gegen die Versicherung richten (§ 26 KHVG). Bei Alkohol kann sich die Versicherung unter Umständen bis zu 11.000 € von Felix zurückholen (§ 5 Abs 1 Z 5, § 7 Abs 1 KHVG).",
       "wiederholung": {
-        "frage": "An wen kann sich Frau Novak direkt wenden?",
+        "frage": "An wen kann sich Frau N. direkt wenden?",
         "optionen": [
           {
             "text": "An die Haftpflichtversicherung",
@@ -150,7 +150,7 @@
     },
     {
       "abschnitt": "Teil 2 – Weiterdenken",
-      "zusatz": "Frau Novak droht mit einer Anzeige wegen Sachbeschädigung.",
+      "zusatz": "Frau N. droht mit einer Anzeige wegen Sachbeschädigung.",
       "text": "Ist Felix wegen des Spiegels nach dem Strafgesetzbuch strafbar?",
       "optionen": [
         {

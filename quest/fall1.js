@@ -6,9 +6,9 @@ window.FALL = {
   "titel": "Dreimal das falsche Getränk",
   "text_pro_schritt": true,
   "vorab_hinweis": "Fiktiver Lernfall. Personen und Geschehen sind erfunden. Es gilt österreichisches Recht.",
-  "einleitung": "Herr Kasimir Reiter sitzt in einem Wiener Lokal. Dreimal bringt ihm der Kellner, Herr Jovan Marić, das falsche Getränk. Herr Reiter wird sehr wütend. Kurz danach kommt es zu einem Zwischenfall. Herr Marić stirbt. Du begleitest das Strafverfahren.",
+  "einleitung": "Herr Kasimir R. sitzt in einem Wiener Lokal. Dreimal bringt ihm der Kellner, Herr Jovan M., das falsche Getränk. Herr R. wird sehr wütend. Kurz danach kommt es zu einem Zwischenfall. Herr M. stirbt. Du begleitest das Strafverfahren.",
   "figur": {
-    "name": "Richterin Brandl",
+    "name": "Richterin B.",
     "rolle": "Landesgericht, Strafsachen",
     "emoji": "⚖️",
     "farbe": "#2f4f7f"
@@ -29,9 +29,9 @@ window.FALL = {
   "schritte": [
     {
       "abschnitt": "Teil 1 – Erste Einschätzung",
-      "zusatz": "Bei der Polizei sagt Herr Reiter: „Ich bin wütend aufgesprungen und gestolpert. Dabei habe ich den Kellner umgestoßen. Er ist mit dem Kopf gegen die Theke gefallen. Das wollte ich nicht.“",
+      "zusatz": "Bei der Polizei sagt Herr R.: „Ich bin wütend aufgesprungen und gestolpert. Dabei habe ich den Kellner umgestoßen. Er ist mit dem Kopf gegen die Theke gefallen. Das wollte ich nicht.“",
       "text": "Angenommen, das stimmt: Welche Straftat kommt in Frage?",
-      "hinweis": "Wollte Herr Reiter den Tod? Oder ist etwas aus Unachtsamkeit passiert?",
+      "hinweis": "Wollte Herr R. den Tod? Oder ist etwas aus Unachtsamkeit passiert?",
       "optionen": [
         {
           "text": "Fahrlässige Tötung (§ 80 StGB)",
@@ -41,7 +41,7 @@ window.FALL = {
         {
           "text": "Mord (§ 75 StGB)",
           "richtig": false,
-          "feedback": "Nein. Mord verlangt Vorsatz. Nach dieser Version wollte Herr Reiter niemanden töten."
+          "feedback": "Nein. Mord verlangt Vorsatz. Nach dieser Version wollte Herr R. niemanden töten."
         },
         {
           "text": "Totschlag (§ 76 StGB)",
@@ -102,7 +102,7 @@ window.FALL = {
     },
     {
       "abschnitt": "Teil 2 – Die Verhandlung",
-      "zusatz": "In der Hauptverhandlung zeigt die Staatsanwältin ein Video aus dem Lokal. Zwei Gäste sagen als Zeugen aus. Alles passt zusammen: Herr Reiter ist nicht gestolpert. Er ging gezielt auf den Kellner los, rief „Dich bring ich um!“ und griff ihn mehrmals heftig an.",
+      "zusatz": "In der Hauptverhandlung zeigt die Staatsanwältin ein Video aus dem Lokal. Zwei Gäste sagen als Zeugen aus. Alles passt zusammen: Herr R. ist nicht gestolpert. Er ging gezielt auf den Kellner los, rief „Dich bring ich um!“ und griff ihn mehrmals heftig an.",
       "text": "Was ändert sich?",
       "hinweis": "Was zeigen der Satz „Dich bring ich um!“ und die gezielten Angriffe über seinen Willen?",
       "optionen": [
@@ -171,7 +171,7 @@ window.FALL = {
     },
     {
       "abschnitt": "Teil 2 – Die Verhandlung",
-      "zusatz": "Jetzt die Kernfrage: Herr Reiter bekam dreimal das falsche Getränk.",
+      "zusatz": "Jetzt die Kernfrage: Herr R. bekam dreimal das falsche Getränk.",
       "text": "Ist seine heftige Wut darüber „allgemein begreiflich“?",
       "hinweis": "Stell dir einen durchschnittlichen, rechtstreuen Menschen in derselben Lage vor. Wäre er auch in einen solchen Ausnahmezustand geraten?",
       "optionen": [
@@ -224,7 +224,7 @@ window.FALL = {
       ],
       "theorie": "Mord ist jede vorsätzliche Tötung, wenn kein milderer Sondertatbestand wie Totschlag greift. Heftige Wut allein macht aus Mord keinen Totschlag. Entscheidend ist, ob die Gemütsbewegung allgemein begreiflich war.",
       "wiederholung": {
-        "frage": "Herr Reiter tötete vorsätzlich, aber aus übersteigerter Wut. Welcher Tatbestand?",
+        "frage": "Herr R. tötete vorsätzlich, aber aus übersteigerter Wut. Welcher Tatbestand?",
         "optionen": [
           {
             "text": "Mord (§ 75 StGB)",
@@ -239,7 +239,7 @@ window.FALL = {
     }
   ],
   "urteil": {
-    "spruch": "Herr Kasimir Reiter ist schuldig des Mordes nach § 75 StGB.",
+    "spruch": "Herr Kasimir R. ist schuldig des Mordes nach § 75 StGB.",
     "strafe": "Fiktiv: 15 Jahre Freiheitsstrafe (Strafrahmen: 10 bis 20 Jahre oder lebenslang).",
     "begruendung": [
       "Video und Zeugen zeigen: Er griff gezielt an und wollte töten. Das ist Vorsatz (§ 5 Abs 1 StGB), keine Fahrlässigkeit.",
