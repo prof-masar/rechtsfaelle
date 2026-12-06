@@ -609,3 +609,24 @@ footer { margin-top: 24px; text-align: center; }
 }
 
 .fussnote { margin: 28px 0 8px; text-align: center; font-size: 0.9rem; color: #555c6b; }
+
+/* Vorschau: Paragraphen-Popup – antippbare Zitate und Wortlaut im Bottom-Sheet (gleicher Stil wie das Glossar) */
+.para {
+  display: inline; cursor: pointer; padding: 0; margin: 0;
+  color: #3b5bb5; text-decoration: underline dotted; text-underline-offset: 3px;
+  -webkit-tap-highlight-color: transparent;
+}
+.para:focus-visible { outline: 3px solid #1f2430; outline-offset: 1px; border-radius: 4px; box-shadow: 0 0 0 2px #f2b705; }
+.para-sheet { max-height: 82vh; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+.para-name { margin: -4px 0 12px; color: #4a5368; font-size: .98rem; }
+.para-body { font-size: 1rem; line-height: 1.5; }
+.para-abs { margin: 0 0 10px; }
+.para-abs p { margin: 0 0 6px; }
+.para-hi { background: #fff6d6; border-left: 4px solid #f2b705; border-radius: 8px; padding: 10px 12px; }
+.para-li-hi { background: #ffe9a3; border-radius: 4px; }
+.para-sym { font-weight: 700; }
+.para-rest { margin: 6px 0 10px; }
+.para-rest > summary { cursor: pointer; color: #3b5bb5; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+.para-rest[open] > summary { margin-bottom: 6px; }
+.para-stand { margin: 12px 0 0; font-size: .92rem; color: #4a5368; }
+.para-stand a { color: #3b5bb5; font-weight: 700; }

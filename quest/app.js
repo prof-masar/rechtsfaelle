@@ -151,37 +151,152 @@
       }
     } catch (err) { glossIndex = { map: {}, entries: [] }; glossRe = null; }
   }
-  function setRich(node, text) {
+  /* ---------- Paragraphen-Popup (Vorschau) ----------
+     Zitate wie „§ 879 Abs 1 ABGB“ werden antippbar, wenn das Gesetz direkt beim Zitat steht und der Wortlaut
+     in paragraphen_daten.js liegt (einmalig aus RIS/EUR-Lex geholt, tools/paragraphen_holen.py). Nie in Antwortbuttons.
+     Kein Netzwerk zur Laufzeit, kein Tracking. */
+  var paraGes = null;
+  function paraData() { return window.PARAGRAPHEN && window.PARAGRAPHEN.p ? window.PARAGRAPHEN : null; }
+  function paraMarks(text) {
+    var D = paraData();
+    if (!D || !window.RQParagraphen) return [];
+    if (!paraGes) {
+      paraGes = {};
+      Object.keys(D.formen || {}).forEach(function (k) { paraGes[k] = { formen: D.formen[k] }; });
+    }
+    try {
+      return window.RQParagraphen.parse(text, paraGes).filter(function (it) { return it.gesetz && D.p[window.RQParagraphen.key(it)]; });
+    } catch (e) { return []; }
+  }
+  function setRich(node, text, opts) {
     node.textContent = "";
     text = String(text == null ? "" : text);
+    var marks = paraMarks(text).map(function (it) { return { start: it.start, end: it.end, para: it }; });
+    function overlaps(a, b) { return marks.some(function (mk) { return a < mk.end && b > mk.start; }); }
     buildGlossar();
-    if (!glossRe) { node.textContent = text; return node; }
-    var used = {}, last = 0, m;
-    glossRe.lastIndex = 0;
-    while ((m = glossRe.exec(text)) !== null) {
-      var cands = glossIndex.map[m[2].toLowerCase()];
-      if (!cands || !cands.length) continue;
-      var idx = undefined;
-      for (var ci = 0; ci < cands.length; ci++) {
-        var cand = cands[ci];
-        if (used[cand]) continue;
-        var en = glossIndex.entries[cand];
-        /* ausser_klassen: Begriff gilt in diesem Rechtsgebiet nicht. nur_klassen / nur_faelle: nur dort markieren. */
-        if (q && q.klasse && en.ausser.indexOf(q.klasse) >= 0) continue;
-        if (en.nurKlassen.length && !(q && q.klasse && en.nurKlassen.indexOf(q.klasse) >= 0)) continue;
-        if (en.nurFaelle.length && !(q && q.id && en.nurFaelle.indexOf(q.id) >= 0)) continue;
-        idx = cand;
-        break;
+    if (glossRe && !(opts && opts.nurParagraphen)) {
+      var used = {}, m, gl = [];
+      glossRe.lastIndex = 0;
+      while ((m = glossRe.exec(text)) !== null) {
+        var cands = glossIndex.map[m[2].toLowerCase()];
+        if (!cands || !cands.length) continue;
+        var start = m.index + m[1].length;
+        if (overlaps(start, start + m[2].length)) continue;
+        var idx = undefined;
+        for (var ci = 0; ci < cands.length; ci++) {
+          var cand = cands[ci];
+          if (used[cand]) continue;
+          var en = glossIndex.entries[cand];
+          /* ausser_klassen: Begriff gilt in diesem Rechtsgebiet nicht. nur_klassen / nur_faelle: nur dort markieren. */
+          if (q && q.klasse && en.ausser.indexOf(q.klasse) >= 0) continue;
+          if (en.nurKlassen.length && !(q && q.klasse && en.nurKlassen.indexOf(q.klasse) >= 0)) continue;
+          if (en.nurFaelle.length && !(q && q.id && en.nurFaelle.indexOf(q.id) >= 0)) continue;
+          idx = cand;
+          break;
+        }
+        if (idx === undefined) continue;
+        used[idx] = true;
+        gl.push({ start: start, end: start + m[2].length, gloss: idx, word: m[2] });
       }
-      if (idx === undefined) continue;
-      used[idx] = true;
-      var start = m.index + m[1].length;
-      if (start > last) node.appendChild(document.createTextNode(text.slice(last, start)));
-      node.appendChild(glossButton(m[2], idx));
-      last = start + m[2].length;
+      marks = marks.concat(gl);
     }
+    marks.sort(function (a, b) { return a.start - b.start; });
+    var last = 0;
+    marks.forEach(function (mk) {
+      if (mk.start < last) return;
+      if (mk.start > last) node.appendChild(document.createTextNode(text.slice(last, mk.start)));
+      node.appendChild(mk.para ? paraButton(text.slice(mk.start, mk.end), mk.para) : glossButton(mk.word, mk.gloss));
+      last = mk.end;
+    });
     if (last < text.length) node.appendChild(document.createTextNode(text.slice(last)));
     return node;
+  }
+  function paraTitel(it) { return (it.typ === "§" ? "§ " : "Art. ") + it.nr + " " + it.gesetz; }
+  function paraButton(label, it) {
+    var b = document.createElement("span");
+    b.className = "para";
+    b.textContent = label;
+    b.setAttribute("role", "button");
+    b.setAttribute("tabindex", "0");
+    b.setAttribute("aria-haspopup", "dialog");
+    b.setAttribute("aria-label", paraTitel(it) + ", Wortlaut öffnen");
+    b.addEventListener("click", function () { openPara(it, b); });
+    b.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" || ev.key === " " || ev.key === "Spacebar") { ev.preventDefault(); openPara(it, b); }
+    });
+    return b;
+  }
+  function paraAbsatz(a, hi) {
+    var box = el("div", { class: "para-abs" + (hi ? " para-hi" : "") });
+    (a.b || []).forEach(function (bl, i) {
+      var pre = i === 0 && a.n && !a.u ? "(" + a.n + ") " : "";
+      if (bl.length === 1) {
+        var zm = /^(\d+[a-z]?)\.\s/.exec(bl[0]);
+        var pHi = hi && hi.z && zm && hi.z.indexOf(zm[1]) >= 0;
+        box.appendChild(el("p", { class: "para-p" + (pHi ? " para-li-hi" : ""), text: pre + bl[0] }));
+      } else {
+        var sym = String(bl[0] || ""), lvl = Math.min(Number(bl[2]) || 1, 4);
+        var zHi = hi && hi.z && lvl === 1 && hi.z.indexOf(sym.replace(/[.)]$/, "")) >= 0;
+        var litHi = hi && hi.lit && lvl === 2 && hi.lit.indexOf(sym.replace(/[.)]$/, "")) >= 0;
+        if (pre) box.appendChild(el("p", { class: "para-p", text: pre.trim() }));
+        box.appendChild(el("p", { class: "para-li" + (zHi || litHi ? " para-li-hi" : ""), style: "padding-left:" + (lvl * 1.4) + "em;text-indent:-1.4em" },
+          [sym ? el("span", { class: "para-sym", text: sym + " " }) : null, bl[1]]));
+      }
+    });
+    if (!(a.b || []).length && a.n) box.appendChild(el("p", { class: "para-p", text: "(" + a.n + ")" }));
+    return box;
+  }
+  function openPara(it, opener) {
+    closeGloss(true);
+    var D = paraData(), d = D && D.p[window.RQParagraphen.key(it)];
+    if (!d) return;
+    var g = (D.gesetze || {})[it.gesetz] || {};
+    var close = el("button", { class: "gloss-close", type: "button", "aria-label": "Schließen", text: "✕", onclick: function () { closeGloss(); } });
+    var abs = d.a || [];
+    var zit = abs.filter(function (a) { return a.n && it.abs.indexOf(a.n) >= 0; });
+    /* Absatz nicht gefunden (z. B. „Art 2 Abs 4“ bei Ziffern ohne Absätze): als Ziffer hervorheben */
+    var hiInfo = { z: (it.z || []).concat(zit.length ? [] : (it.abs || [])), lit: it.lit || [] };
+    var body = [];
+    if (zit.length) {
+      zit.forEach(function (a) { body.push(paraAbsatz(a, hiInfo)); });
+      var rest = abs.filter(function (a) { return zit.indexOf(a) < 0; });
+      if (rest.length) {
+        var lbl = rest.length === 1 ? "Restlichen Absatz" : "Restliche " + rest.length + " Absätze";
+        var sum = el("summary", { text: lbl + " anzeigen" });
+        var det = el("details", { class: "para-rest" }, [sum].concat(rest.map(function (a) { return paraAbsatz(a, null); })));
+        det.addEventListener("toggle", function () { sum.textContent = lbl + (det.open ? " ausblenden" : " anzeigen"); });
+        body.push(det);
+      }
+    } else {
+      abs.forEach(function (a) { body.push(paraAbsatz(a, (hiInfo.z.length || hiInfo.lit.length) ? hiInfo : null)); });
+    }
+    var quelleRis = d.q !== "EUR-Lex";
+    var sheet = el("div", { class: "gloss-sheet para-sheet", role: "dialog", "aria-modal": "true", "aria-labelledby": "gloss-t" }, [
+      el("div", { class: "gloss-head" }, [el("h2", { id: "gloss-t", text: paraTitel(it) }), close]),
+      el("p", { class: "para-name", text: (g.name || it.gesetz) + (d.t ? " – " + d.t : "") }),
+      el("div", { class: "para-body" }, body),
+      el("p", { class: "para-stand" }, [
+        "Stand: " + D.stand + " · ",
+        el("a", { href: d.l, target: "_blank", rel: "noopener noreferrer", text: quelleRis ? "Im RIS ansehen" : "In EUR-Lex ansehen" })
+      ])
+    ]);
+    var root = el("div", { class: "gloss-root" }, [
+      el("div", { class: "gloss-backdrop", onclick: function () { closeGloss(); } }),
+      sheet
+    ]);
+    function onKey(ev) {
+      if (ev.key === "Escape" || ev.key === "Esc") { ev.preventDefault(); ev.stopPropagation(); closeGloss(); }
+      else if (ev.key === "Tab") {
+        var f = Array.prototype.slice.call(sheet.querySelectorAll("button, a[href], summary"));
+        var i = f.indexOf(document.activeElement);
+        ev.preventDefault();
+        f[(i + (ev.shiftKey ? f.length - 1 : 1)) % f.length].focus();
+      }
+    }
+    document.addEventListener("keydown", onKey, true);
+    document.body.appendChild(root);
+    glossOpen = { root: root, onKey: onKey, opener: opener };
+    try { close.focus({ preventScroll: true }); } catch (err) { close.focus(); }
   }
   function glossButton(word, idx) {
     /* span statt button, damit die Zeilenhöhe gleich bleibt; ohne Extra-Padding, damit Nachbarmarken sich nicht überlappen */
@@ -794,7 +909,7 @@
         app.appendChild(el("p", { class: "muted small rechtsstand" }, [
           q.rechtsstand ? "Rechtsstand: " + q.rechtsstand : null,
           q.rechtsstand && q.hauptnormen && q.hauptnormen.length ? " · " : null,
-          q.hauptnormen && q.hauptnormen.length ? "Hauptnormen: " + q.hauptnormen.join(", ") : null
+          q.hauptnormen && q.hauptnormen.length ? setRich(el("span"), "Hauptnormen: " + q.hauptnormen.join(", "), { nurParagraphen: true }) : null
         ]));
       }
       if (isKurzfall(q) && q.vorab_hinweis && q.vorab_hinweis !== STANDARD_HINWEIS) {
@@ -1173,7 +1288,7 @@
       el("div", { class: "xpgain", text: "+" + run.xp + " XP" }),
       el("div", { class: "panel" }, [
         setRich(el("p"), q.abschluss),
-        (quellen || stand) ? el("p", { class: "sources", style: "margin:0", text: (quellen + stand).trim() }) : null
+        (quellen || stand) ? setRich(el("p", { class: "sources", style: "margin:0" }), (quellen + stand).trim(), { nurParagraphen: true }) : null
       ]),
       hasRefl ? el("p", { class: "finish-refl" }, [
         el("button", { class: "btn ghost", type: "button", text: "Zur Reflexion", onclick: function () { renderReflexion(); focusTop(); } })
