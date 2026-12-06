@@ -140,7 +140,7 @@ window.FALL5 = {
     },
     {
       "abschnitt": "Teil 2 – Das Verfahren",
-      "zusatz": "Die Richterin spricht mit Joris persönlich. Joris sagt: „Ich will Papa sehen. Aber Samstag habe ich Training. Lieber den ganzen Sonntag und einmal unter der Woche nach der Schule.“",
+      "zusatz": "Joris ist 14. Die Richterin spricht mit ihm persönlich. Joris sagt: „Ich will Papa sehen. Aber Samstag habe ich Training. Lieber den ganzen Sonntag und einmal unter der Woche nach der Schule.“",
       "text": "Wie zählt seine Meinung?",
       "optionen": [
         {

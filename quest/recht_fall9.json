@@ -75,7 +75,7 @@
     },
     {
       "abschnitt": "Teil 1 – Der Fall",
-      "zusatz": "Sonntag, 9 Uhr: Herr Gruber steht in Leylas Küche. Er will „nur kontrollieren“. Es gibt keinen Notfall.",
+      "zusatz": "Sonntag, 9 Uhr: Der Vermieter Herr Gruber steht ohne Ankündigung in der Küche seiner Mieterin Leyla. Er will „nur kontrollieren“. Es gibt keinen Notfall.",
       "text": "Darf er das?",
       "hinweis": "Ist eine Kontrolle ohne Anlass ein wichtiger Grund?",
       "optionen": [
@@ -184,7 +184,7 @@
     },
     {
       "abschnitt": "Teil 2 – Weiterdenken",
-      "zusatz": "Herr Gruber zahlt trotzdem nicht. Leyla wohnte in Wien.",
+      "zusatz": "Leyla hat eine Mietwohnung in Wien gehabt; das Mietrechtsgesetz gilt voll. Vermieter Herr Gruber zahlt die Kaution trotzdem nicht zurück.",
       "text": "Was kann sie tun?",
       "optionen": [
         {

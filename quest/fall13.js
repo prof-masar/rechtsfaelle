@@ -79,7 +79,7 @@ window.FALL13 = {
   },
   {
    "abschnitt": "Teil 1 – Der Fall",
-   "zusatz": "Franz ist ohne Testament gestorben. Seine Erben sind Hilde, Werner und Sophie.",
+   "zusatz": "Franz ist ohne Testament gestorben. Erben sind seine Ehefrau Hilde, sein Sohn Werner und seine Enkelin Sophie, die für die bereits verstorbene Tochter Petra eintritt.",
    "text": "Wie viel vom Nachlass bekommt jede Person?",
    "hinweis": "Zuerst den Anteil der Ehefrau abziehen, dann den Rest aufteilen.",
    "optionen": [

@@ -78,7 +78,7 @@ window.FALL8 = {
   },
   {
    "abschnitt": "Teil 1 – Der Fall",
-   "zusatz": "Der Lautsprecher ist seit 6 Tagen da. Max gefällt der Klang nicht.",
+   "zusatz": "Max hat den Lautsprecher als Verbraucher in einem Online-Shop bestellt. Der Lautsprecher ist seit 6 Tagen da. Max gefällt der Klang nicht.",
    "text": "Darf er ohne Grund vom Vertrag zurücktreten?",
    "hinweis": "Max kauft privat, der Shop ist ein Unternehmen.",
    "optionen": [
@@ -187,7 +187,7 @@ window.FALL8 = {
   },
   {
    "abschnitt": "Teil 2 – Weiterdenken",
-   "zusatz": "In den AGB des Shops steht: „Jede Gewährleistung ist ausgeschlossen.“",
+   "zusatz": "Max hat den Lautsprecher als Verbraucher im Online-Shop gekauft. In den AGB des Shops steht: „Jede Gewährleistung ist ausgeschlossen.“",
    "text": "Gilt das für Max?",
    "optionen": [
     {
