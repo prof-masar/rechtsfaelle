@@ -32,7 +32,7 @@ window.BAUSTEIN21 = {
         {
           "text": "Nein. Er handelte nicht schuldhaft. Bei hoher Gefahr weiterer schwerer Taten wird er aber untergebracht.",
           "richtig": true,
-          "feedback": "Richtig. Er ist zurechnungsunfähig (§ 11 Strafgesetzbuch [StGB]). Statt Strafe kommt die Unterbringung in einem forensisch-therapeutischen Zentrum (§ 21 Abs 1)."
+          "feedback": "Richtig. Er ist zurechnungsunfähig (§ 11 Strafgesetzbuch [StGB]). Statt Strafe kommt die Unterbringung in einem forensisch-therapeutischen Zentrum (§ 21 Abs 1 StGB)."
         },
         {
           "text": "Ja. Er wird ganz normal wegen Mordes bestraft.",
@@ -117,7 +117,7 @@ window.BAUSTEIN21 = {
           "feedback": "Nein. Anlass können nur Taten sein, die mit mehr als einem Jahr Freiheitsstrafe bedroht sind (§ 21 Abs 3 Strafgesetzbuch [StGB])."
         }
       ],
-      "theorie": "§ 21 Abs 3 Strafgesetzbuch (StGB): Anlass sind nur Taten, die mit mehr als einem Jahr Freiheitsstrafe bedroht sind. Dazu muss nach Person, Zustand und Art der Tat mit hoher Wahrscheinlichkeit zu befürchten sein, dass in absehbarer Zukunft eine Tat mit schweren Folgen begangen wird (§ 21 Abs 1).",
+      "theorie": "§ 21 Abs 3 Strafgesetzbuch (StGB): Anlass sind nur Taten, die mit mehr als einem Jahr Freiheitsstrafe bedroht sind. Dazu muss nach Person, Zustand und Art der Tat mit hoher Wahrscheinlichkeit zu befürchten sein, dass in absehbarer Zukunft eine Tat mit schweren Folgen begangen wird (§ 21 Abs 1 StGB).",
       "wiederholung": {
         "frage": "Reicht eine psychische Störung allein für eine Unterbringung?",
         "optionen": [
@@ -145,12 +145,12 @@ window.BAUSTEIN21 = {
         {
           "text": "Genau so lange, wie die Strafe für Mord wäre",
           "richtig": false,
-          "feedback": "Nein. Die Unterbringung ist auf unbestimmte Zeit angeordnet. Sie dauert, solange ihr Zweck es erfordert (§ 25 Abs 1)."
+          "feedback": "Nein. Die Unterbringung ist auf unbestimmte Zeit angeordnet. Sie dauert, solange ihr Zweck es erfordert (§ 25 Abs 1 Strafgesetzbuch [StGB])."
         },
         {
           "text": "Für immer, ohne Überprüfung",
           "richtig": false,
-          "feedback": "Nein. Das Gericht muss mindestens alljährlich von Amts wegen entscheiden, ob sie noch notwendig ist (§ 25 Abs 3)."
+          "feedback": "Nein. Das Gericht muss mindestens alljährlich von Amts wegen entscheiden, ob sie noch notwendig ist (§ 25 Abs 3 Strafgesetzbuch [StGB])."
         }
       ],
       "theorie": "§ 25 Strafgesetzbuch (StGB): Die Unterbringung gilt auf unbestimmte Zeit, solange ihr Zweck es erfordert. Das Gericht prüft mindestens alljährlich, ob sie noch notwendig ist. Nach § 47 StGB wird bedingt mit Probezeit entlassen, wenn die Gefährlichkeit nicht mehr besteht.",

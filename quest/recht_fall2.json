@@ -74,7 +74,7 @@
         {
           "text": "Freiheitsstrafe bis zu 2 Jahren",
           "richtig": false,
-          "feedback": "Nein. Das gilt erst, wenn das Gut mehr als 5.000 Euro wert ist (§ 134 Abs 3)."
+          "feedback": "Nein. Das gilt erst, wenn das Gut mehr als 5.000 Euro wert ist (§ 134 Abs 3 Strafgesetzbuch [StGB])."
         },
         {
           "text": "Freiheitsstrafe von 1 bis zu 10 Jahren",
@@ -217,7 +217,7 @@
           "feedback": "Nein. Der Wert von 450 Euro liegt unter der Grenze von 5.000 Euro."
         }
       ],
-      "theorie": "Ob Diebstahl oder Fundunterschlagung, hängt am Gewahrsam: Hatte jemand die Sache noch in seiner Gewalt? Die Strafrahmen von § 127 und § 134 Abs 1 sind übrigens gleich hoch. Der Unterschied liegt im Unrecht: Wegnehmen oder Behalten.",
+      "theorie": "Ob Diebstahl oder Fundunterschlagung, hängt am Gewahrsam: Hatte jemand die Sache noch in seiner Gewalt? Die Strafrahmen von § 127 Strafgesetzbuch (StGB) und § 134 Abs 1 StGB sind übrigens gleich hoch. Der Unterschied liegt im Unrecht: Wegnehmen oder Behalten.",
       "wiederholung": {
         "frage": "Was entscheidet zwischen Diebstahl und Fundunterschlagung?",
         "optionen": [

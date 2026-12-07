@@ -116,7 +116,7 @@ window.FALL3 = {
       ],
       "theorie": "Der Grundstrafrahmen für Betrug ist bis 6 Monate oder Geldstrafe. Bei einem Schaden über 5.000 Euro wird es schwerer Betrug mit bis zu 3 Jahren (§ 147 Abs 2 Strafgesetzbuch [StGB]).",
       "wiederholung": {
-        "frage": "Ab welchem Schaden ist es schwerer Betrug (§ 147 Abs 2)?",
+        "frage": "Ab welchem Schaden ist es schwerer Betrug (§ 147 Abs 2 Strafgesetzbuch [StGB])?",
         "optionen": [
           {
             "text": "Über 5.000 Euro",
