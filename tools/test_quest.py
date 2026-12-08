@@ -1,5 +1,7 @@
 import json, sys, os, subprocess, time
 from playwright.sync_api import sync_playwright
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from rq_nav import oeffne_fall, oeffne_bereich, oeffne_thema
 
 Q = os.environ.get("QUEST_DIR", "/workspace/rechtsfaelle_repo/quest")
 S = os.environ.get("QUEST_SCREEN_DIR", "/workspace/recht_quest/screens_v6/")
@@ -36,14 +38,15 @@ try:
         pg.evaluate("s => localStorage.setItem('rechtsquest_v1', s)", json.dumps(v4_progress))
         pg.reload()
         pg.wait_for_timeout(600)
-        nkap = pg.locator("button.card:has-text('Kapitel ')").count()
-        assert nkap == 14, nkap
+        nber = pg.locator("button.g-card[aria-label^='Bereich ']").count()
+        assert nber == 7, nber
         chip = pg.locator(".progress-chip").inner_text()
         print("v4-localStorage Chip:", chip)
         assert "XP" in chip
         # App bleibt bedienbar
-        pg.locator("button.card:has-text('Kapitel ')").first.click()
-        pg.locator("button.card").first.click()
+        pg.locator("button.g-card[aria-label^='Bereich ']").first.click()
+        pg.locator("button.g-card[aria-label^='Thema: ']").first.click()
+        pg.locator("[data-fall]").first.click()
         assert "Los geht" not in pg.inner_text("#app")
         assert pg.locator("button.opt").count() == 3
         pg.screenshot(path=S + "m390_mit_v4_fortschritt.png")
@@ -59,31 +62,20 @@ try:
             pg.on("response", lambda r: bad.append(r.url) if r.status >= 400 and "favicon" not in r.url else None)
             pg.goto(URL)
             pg.wait_for_timeout(500)
-            cards = pg.locator("button.card:has-text('Kapitel ')")
-            assert cards.count() == 14, cards.count()
-            # alte Fälle stehen unter den Kapiteln
-            order = pg.evaluate(
-                """() => {
-                  const cards=[...document.querySelectorAll('button.card')];
-                  const mus=cards.map((c,i)=>c.textContent.includes('Muster M')?i:-1).filter(i=>i>=0);
-                  const kap=cards.map((c,i)=>c.textContent.includes('Kapitel ')?i:-1).filter(i=>i>=0);
-                  const alt=cards.map((c,i)=>(c.textContent.includes('Kapitel ')||c.textContent.includes('Muster M'))?-1:i).filter(i=>i>=0);
-                  return {nMus:mus.length, lastMus:mus.at(-1), nKap:kap.length, firstKap:kap[0], nAlt:alt.length, lastKap:kap.at(-1), firstAlt:alt[0]};
-                }"""
-            )
-            print(name, "Reihenfolge", order)
-            assert order["nKap"] == 14 and order["nAlt"] >= 14 and order["nMus"] == 3
-            assert order["lastMus"] < order["firstKap"], order  # Musterfälle stehen oben
-            assert order["lastKap"] < order["firstAlt"], order
+            cards = pg.locator("button.g-card[aria-label^='Bereich ']")
+            assert cards.count() == 7, cards.count()
+            # Startseite zeigt nur die Bereichskarten, keine Fall- oder Kapitelkarten
+            assert pg.locator("button.card, [data-fall]").count() == 0
+            assert pg.locator("button.g-card").count() == 7
             pg.evaluate("document.querySelectorAll('img').forEach(i=>i.loading='eager')")
             pg.wait_for_timeout(800)
             ok = pg.evaluate(
-                "Array.from(document.querySelectorAll('img.card-img')).filter(i=>i.src.includes('kapitel_')).every(i=>i.complete&&i.naturalWidth>0)"
+                "Array.from(document.querySelectorAll('.g-card img')).every(i=>i.src.includes('kapitel_')&&i.complete&&i.naturalWidth>0)"
             )
-            print(name, "kapitelbilder geladen", ok, "anzahl 14 erwartet")
+            print(name, "Bereichsbilder geladen", ok, "anzahl 7 erwartet")
             assert ok
-            nimg = pg.evaluate("document.querySelectorAll('img.card-img').length")
-            assert nimg >= 14
+            nimg = pg.evaluate("document.querySelectorAll('.g-card img').length")
+            assert nimg == 7
             ov = pg.evaluate("document.documentElement.scrollWidth-document.documentElement.clientWidth")
             print(name, "overflowX", ov)
             assert ov == 0, ov
@@ -92,18 +84,21 @@ try:
             assert pg.evaluate("(()=>{const f=document.querySelector('.fussnote');const a=document.querySelector('.progress-chip');return !!f && f.getBoundingClientRect().top>a.getBoundingClientRect().top+400 && f.nextElementSibling===null})()"), "Hinweis nicht ganz unten"
             pg.screenshot(path=S + name + "_uebersicht.png")
             pg.screenshot(path=S + name + "_uebersicht_voll.png", full_page=True)
-            # Kapitel 11, 12, 13 Stichprobe
-            for ki, label in ((10, "11"), (11, "12"), (12, "13")):
-                pg.locator("button.card:has-text('Kapitel ')").nth(ki).click()
-                pg.wait_for_timeout(250)
-                pg.screenshot(path=S + name + "_kapitel" + label + ".png")
-                pg.get_by_text("← Übersicht").click()
-                pg.wait_for_timeout(200)
-            cards.nth(6).click()
-            pg.wait_for_timeout(250)
-            print(name, "Fälle in Kap 7:", pg.locator("button.card").count())
-            t7 = pg.evaluate("window.KURZFAELLE.find(f => f.thema_nr === 7 && f.schritte.length === 1).titel")
-            pg.locator("button.card").filter(has_text=t7).first.click()
+            # Bereich 5 (Arbeit und Soziales): Themen-Stichprobe mit Zurück-Wegen
+            oeffne_bereich(pg, 5)
+            pg.screenshot(path=S + name + "_bereich5.png")
+            themen = pg.evaluate("[...document.querySelectorAll('button.g-card')].map(b=>b.getAttribute('aria-label').split(',')[0].replace('Thema: ',''))")
+            assert len(themen) == 7, themen
+            for tn in themen[:3]:
+                oeffne_thema(pg, tn)
+                assert pg.locator("[data-fall]").count() >= 5
+                pg.screenshot(path=S + name + "_thema_" + str(themen.index(tn)) + ".png")
+                pg.get_by_text("← Arbeit und Soziales").click()
+                pg.wait_for_timeout(150)
+            pg.get_by_text("← Alle Bereiche").click()
+            pg.wait_for_timeout(200)
+            t7 = pg.evaluate("window.KURZFAELLE.find(f => f.thema_nr === 7 && f.schritte.length === 1).id")
+            oeffne_fall(pg, t7)
             pg.wait_for_timeout(250)
             pg.screenshot(path=S + name + "_fall_start.png")
             opts = pg.locator("button.opt")
@@ -131,7 +126,7 @@ try:
             assert "lehrer" not in pg.content().lower()
             pg.goto(URL)
             pg.wait_for_timeout(300)
-            pg.locator("button.card:not(:has-text('Kapitel '))").first.click()
+            oeffne_fall(pg, "recht-fall1-getraenk")
             assert "Los geht" not in pg.inner_text("#app")
             assert pg.locator("button.opt").count() >= 2
             pg.screenshot(path=S + name + "_altfall.png")
@@ -145,8 +140,7 @@ try:
             pg.on("pageerror", lambda e: errs.append("bildtest " + str(e)))
             pg.goto(URL)
             pg.wait_for_timeout(400)
-            pg.locator("button.card[aria-label^='Kapitel 8:']").click()
-            pg.locator("button.card:has-text('Eine Runde auf dem Moped')").click()
+            oeffne_fall(pg, "rq-8.15")
             pg.wait_for_timeout(400)
             img = pg.locator("#app img.quest-img-step")
             assert img.count() == 1, "rq-8.15 ohne Fallbild"
@@ -163,12 +157,10 @@ try:
             # Fall ohne eigenes Bild (Kapitel 14 noch nicht bebildert oder Kapitel mit Lücke): Kapitelbild
             nobild = pg.evaluate("""(() => {
               const f = window.KURZFAELLE.find(f => !f.bild && !(f.schritte || []).some(s => s.bild));
-              return f ? [f.thema_nr, f.titel] : null;
+              return f ? [f.thema_nr, f.id] : null;
             })()""")
             if nobild:
-                pg.locator("button.card[aria-label^='Kapitel %d:']" % nobild[0]).click()
-                pg.wait_for_timeout(200)
-                pg.locator("button.card:has-text(%s)" % json.dumps(nobild[1], ensure_ascii=False)).first.click()
+                oeffne_fall(pg, nobild[1])
                 pg.wait_for_timeout(300)
                 src1 = pg.locator("#app img").first.get_attribute("src") or ""
                 assert "kapitel_%02d" % nobild[0] in src1, src1
@@ -186,8 +178,7 @@ try:
         pg.wait_for_timeout(300)
         f = pg.evaluate("() => window.KURZFAELLE.find(x => x.id === 'rq-11.17')")
         assert f and f["titel"] == "Lehrling im dritten Monat", f and f["titel"]
-        pg.locator("button.card[aria-label^='Kapitel 11:']").click()
-        pg.locator("button.card").filter(has_text=f["titel"]).first.click()
+        oeffne_fall(pg, f["id"])
         pg.wait_for_selector("button.opt")
         body = pg.inner_text("#app .falltext")
         assert "Nur für diese Frage" not in body and "Neue Annahme" not in body
@@ -206,7 +197,7 @@ try:
         print("Annahme-Zusätze rq-11.17 ok")
         ctx.close()
 
-        # alle 221 Fälle bei 390 px
+        # alle Kurzfälle bei 390 px über die Gliederung durchspielen (219 nach Wegfall von 4.1 und 12.1)
 
         ctx = b.new_context(viewport={"width": 390, "height": 844})
         pg = ctx.new_page()
@@ -215,32 +206,42 @@ try:
         pg.goto(URL)
         pg.wait_for_timeout(300)
         tot = 0; totst = 0
-        for k in range(14):
-            pg.locator("button.card:has-text('Kapitel ')").nth(k).click()
-            n = pg.locator("button.card").count()
-            for i in range(n):
-                pg.locator("button.card").nth(i).click()
-                for stp in range(4):                      # 1 bis 3 Schritte je Fall
-                    assert pg.locator("button.opt").count() == 3
-                    assert "Los geht" not in pg.inner_text("#app")
-                    for j in range(3):
-                        pg.locator("button.opt:not([disabled])").nth(0).click()
-                        if pg.locator("button.opt.right").count():
+        kurz_ids = set(pg.evaluate("window.KURZFAELLE.filter(f => !window.RQ_GLIEDERUNG.entfallen.includes(f.kennung)).map(f => f.id)"))
+        G = pg.evaluate("window.RQ_GLIEDERUNG.bereiche.map(b => b.themen.map(t => t.name))")
+        for bi, themen in enumerate(G):
+            for tn in themen:
+                oeffne_bereich(pg, bi + 1)
+                if len(themen) > 1:
+                    oeffne_thema(pg, tn)
+                ids = pg.evaluate("[...document.querySelectorAll('[data-fall]')].map(e => e.dataset.fall)")
+                for fid in ids:
+                    if fid not in kurz_ids:
+                        continue
+                    pg.locator("[data-fall='%s']" % fid).click()
+                    for stp in range(4):                      # 1 bis 3 Schritte je Fall
+                        assert pg.locator("button.opt").count() == 3
+                        assert "Los geht" not in pg.inner_text("#app")
+                        for j in range(3):
+                            pg.locator("button.opt:not([disabled])").nth(0).click()
+                            if pg.locator("button.opt.right").count():
+                                break
+                        assert pg.locator("button.opt.right").count() == 1
+                        totst += 1
+                        if pg.locator("button:visible:has-text('Zum Abschluss')").count():
                             break
-                    assert pg.locator("button.opt.right").count() == 1
-                    totst += 1
-                    if pg.locator("button:visible:has-text('Zum Abschluss')").count():
-                        break
-                    pg.locator("button.btn:visible:has-text('Weiter →')").first.click()
-                else:
-                    raise AssertionError("mehr als 3 Schritte")
-                pg.locator("button:has-text('Zum Abschluss')").first.click()
-                pg.get_by_text("Zum Kapitel").click()
-                tot += 1
-            pg.get_by_text("← Übersicht").click()
+                        pg.locator("button.btn:visible:has-text('Weiter →')").first.click()
+                    else:
+                        raise AssertionError("mehr als 3 Schritte")
+                    pg.locator("button:has-text('Zum Abschluss')").first.click()
+                    pg.get_by_text("Zum Bereich" if len(themen) == 1 else "Zum Thema", exact=True).click()
+                    assert pg.locator("[data-fall='%s'].is-done" % fid).count() == 1, fid
+                    tot += 1
+                pg.get_by_text("← Alle Bereiche" if len(themen) == 1 else "← " + pg.evaluate("i => window.RQ_GLIEDERUNG.bereiche[i].name", bi), exact=True).click()
+                if len(themen) > 1:
+                    pg.get_by_text("← Alle Bereiche", exact=True).click()
         print("Fälle durchgespielt:", tot, "Schritte:", totst)
-        assert tot == 221, tot
-        assert totst == pg.evaluate("window.KURZFAELLE.reduce((a, f) => a + f.schritte.length, 0)"), totst
+        assert tot == 219 == len(kurz_ids), tot
+        assert totst == pg.evaluate("window.KURZFAELLE.filter(f => !window.RQ_GLIEDERUNG.entfallen.includes(f.kennung)).reduce((a, f) => a + f.schritte.length, 0)"), totst
         pg.screenshot(path=S + "m390_nach_durchlauf.png")
         ctx.close()
         b.close()

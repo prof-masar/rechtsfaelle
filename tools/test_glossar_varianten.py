@@ -1,6 +1,9 @@
 """Glossar-Varianten: keine Doppelbelegung (außer disjunkte Gebiete), keine Fehltreffer, nur_klassen/ausser_klassen."""
 import json, os, re, subprocess, time
 from playwright.sync_api import sync_playwright
+import sys, os as _os
+sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from rq_nav import oeffne_fall, oeffne_fall_titel, zur_liste, id_zu_titel, oeffne_bereich, oeffne_thema
 Q = os.environ.get("QUEST_DIR", "/workspace/recht_quest/wt_deploy/quest")
 PORT = os.environ.get("QUEST_PORT", "8991")
 
@@ -103,12 +106,7 @@ def play(pg, visit):
 def open_case(pg, kap, title):
     pg.goto(URL)
     pg.wait_for_timeout(300)
-    if kap == "M":
-        pg.locator("button.card:has-text(%s)" % json.dumps(title, ensure_ascii=False)).first.click()
-    else:
-        pg.locator("button.card[aria-label^='Kapitel %s:']" % kap).click()
-        pg.wait_for_timeout(150)
-        pg.locator("button.card:has-text(%s)" % json.dumps(title, ensure_ascii=False)).first.click()
+    oeffne_fall_titel(pg, title)
     pg.wait_for_timeout(200)
 
 def click_gloss(pg, word, expect_title):

@@ -272,7 +272,7 @@
     },
     stufe: function (info) { stufeZeigen(info); },
     kapitel: function (name) {
-      zeige("kapitel", "🏆", "Kapitel geschafft!", "Du hast alle Fälle in „" + name + "“ gelöst.");
+      zeige("kapitel", "🏆", "Thema geschafft!", "Du hast alle Fälle in „" + name + "“ gelöst.");
     },
     muster: function () {
       zeige("muster", "⚖️", "Musterfall geschafft!", "Du hast alle Schritte durchgespielt.");

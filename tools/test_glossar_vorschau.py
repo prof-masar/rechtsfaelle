@@ -1,5 +1,8 @@
 import json, os, subprocess, time
 from playwright.sync_api import sync_playwright
+import sys, os as _os
+sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from rq_nav import oeffne_fall, oeffne_fall_titel, zur_liste, id_zu_titel, oeffne_bereich, oeffne_thema
 Q=os.environ.get("QUEST_DIR","/workspace/rechtsfaelle_repo/quest"); S=os.environ.get("QUEST_SCREEN_DIR","/workspace/recht_quest/screens_vorschau_glossar/")
 os.makedirs(S,exist_ok=True)
 PORT=os.environ.get("QUEST_PORT","8769")
@@ -21,8 +24,7 @@ def newpage(b,gl=None,missing=False):
     pg.goto(URL); pg.evaluate("s=>localStorage.setItem('rechtsquest_v1',s)",json.dumps(prog)); pg.reload(); pg.wait_for_timeout(500)
     return ctx,pg
 def to_case(pg,kap,title):
-    pg.locator("button.card[aria-label^='Kapitel %d:']"%kap).click()
-    pg.locator("button.card:has-text('%s')"%title).first.click()
+    oeffne_fall_titel(pg,title)
     pg.wait_for_timeout(250)
 def answer(pg):
     for i in range(3):
@@ -64,18 +66,18 @@ with sync_playwright() as p:
         c=pg.locator(".fortschritt-card").nth(i); tt=c.locator(".cardtitle").inner_text(); c.click(); pg.wait_for_timeout(100)
         assert pg.locator("#app h2").first.inner_text()==tt,(tt,)
     print("alle 15 Karten führen zum richtigen Fall")
-    # Kapitelübersicht ohne Hinweis
-    pg.goto(URL); pg.locator("button.card[aria-label^='Kapitel 1:']").click()
+    # Themenliste ohne Hinweis
+    pg.goto(URL); pg.wait_for_timeout(200); zur_liste(pg,id_zu_titel(pg,"Zigarette"))
     assert pg.locator(".notice").count()==0
     # Fall-Screen ohne Hinweis
-    pg.locator("button.card:has-text('Zigarette')").first.click(); assert pg.locator(".notice").count()==0
+    pg.locator("[data-fall='%s']"%id_zu_titel(pg,"Zigarette")).click(); assert pg.locator(".notice").count()==0
     pg.wait_for_timeout(300)
     assert pg.locator(".notice").count()==0
     pg.screenshot(path=S+"04_fall_screen_ohne_hinweis.png")
     # Fall geschafft, Buttons
     answer(pg); to_finish(pg)
     txt=pg.locator(".finish-nav button").all_inner_texts(); print("Buttons",txt)
-    assert txt==["Zum Kapitel","Nächster Fall →"],txt
+    assert txt==["Zum Thema","Nächster Fall →"],txt
     assert pg.locator(".notice").count()==0
     pg.screenshot(path=S+"03_fall_geschafft_buttons.png")
     ctx.close()

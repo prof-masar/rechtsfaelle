@@ -9,8 +9,12 @@
     return f && f.id && f.typ === "ergaenzungskarte" && Array.isArray(f.schritte) && f.schritte.length;
   });
   var kurzThemen = Array.isArray(window.KURZ_THEMEN) ? window.KURZ_THEMEN : [];
+  /* Gliederung Bereiche → Themen → Fälle (gliederung.js). Entfallene Kurzfälle (Dubletten der Musterfälle) werden nicht angezeigt;
+     ihr gespeicherter Fortschritt bleibt in localStorage unverändert und zählt weiter zu den XP. */
+  var GLIEDERUNG = window.RQ_GLIEDERUNG && Array.isArray(window.RQ_GLIEDERUNG.bereiche) ? window.RQ_GLIEDERUNG : { entfallen: [], bereiche: [] };
+  var ENTFALLEN = Array.isArray(GLIEDERUNG.entfallen) ? GLIEDERUNG.entfallen : [];
   var kurzfaelle = (Array.isArray(window.KURZFAELLE) ? window.KURZFAELLE : []).filter(function (f) {
-    return f && f.id && f.typ === "kurzfall" && Array.isArray(f.schritte) && f.schritte.length;
+    return f && f.id && f.typ === "kurzfall" && Array.isArray(f.schritte) && f.schritte.length && ENTFALLEN.indexOf(f.kennung) === -1;
   });
   var musterfaelle = (Array.isArray(window.MUSTERFAELLE) ? window.MUSTERFAELLE : []).filter(function (f) {
     return f && f.id && f.typ === "kurzfall" && Array.isArray(f.schritte) && f.schritte.length;
@@ -39,7 +43,7 @@
   function setAppView() {
     stopFloatWatch();
     closeGloss(true);
-    app.classList.remove("view-urteil", "view-ergebnis", "view-step", "has-step-actions", "view-abschluss");
+    app.classList.remove("view-urteil", "view-ergebnis", "view-step", "has-step-actions", "view-abschluss", "view-wide", "view-thema");
     for (var i = 0; i < arguments.length; i++) {
       if (arguments[i]) app.classList.add(arguments[i]);
     }
@@ -435,11 +439,52 @@
 
   var run = null;
 
-  /* Übersicht nach Rechtsgebieten. Neue Fälle tragen "gebiet", Fälle 1–5 werden über "klasse" zugeordnet. */
-  var GEBIETE = ["Rechtsordnung und Staat", "Privatrecht im Alltag", "Arbeit und Unternehmen", "Familie und Erbe", "Strafrecht"];
-  var GEBIET_AUS_KLASSE = { "Strafrecht": "Strafrecht", "Familienrecht": "Familie und Erbe" };
-  function gebietVon(fall) {
-    return fall.gebiet || GEBIET_AUS_KLASSE[fall.klasse] || fall.klasse || "Weitere Fälle";
+  /* Bereiche und Themen aus gliederung.js. ortVon[id] = Thema des Falls (Ergänzungskarten: Thema ihres Bezugsfalls). */
+  var bereiche = [], ortVon = {};
+  function fallZuCode(code) {
+    var i, m = /^F(\d+)$/.exec(code);
+    if (m) { for (i = 0; i < faelle.length; i++) if (faelle[i].id.indexOf("recht-fall" + m[1] + "-") === 0) return faelle[i]; return null; }
+    var list = /^M\d+$/.test(code) ? musterfaelle : kurzfaelle;
+    for (i = 0; i < list.length; i++) if (list[i].kennung === code) return list[i];
+    return null;
+  }
+  function baueGliederung() {
+    GLIEDERUNG.bereiche.forEach(function (b, bi) {
+      var B = { nr: bi + 1, name: b.name, zeile: b.zeile, bild: b.bild, themen: [] };
+      (b.themen || []).forEach(function (t, ti) {
+        var T = { nr: ti + 1, name: t.name, sub: t.sub, bild: t.bild, bereich: B, gross: [], kurz: [], alle: [] };
+        (t.faelle || []).forEach(function (code) {
+          var f = fallZuCode(code);
+          if (!f || ortVon[f.id]) return;
+          if (isKurzfall(f) && !f.muster) T.kurz.push(f); else T.gross.push(f);
+          ortVon[f.id] = T;
+        });
+        T.alle = T.gross.concat(T.kurz);
+        if (T.alle.length) B.themen.push(T);
+      });
+      B.alle = [];
+      B.themen.forEach(function (T) { B.alle = B.alle.concat(T.alle); });
+      if (B.themen.length) bereiche.push(B);
+    });
+    faelle.forEach(function (f) { var b = bausteinForFall(f); if (b && ortVon[f.id] && !ortVon[b.id]) ortVon[b.id] = ortVon[f.id]; });
+  }
+  function einThema(T) { return !!(T && T.bereich.themen.length === 1); }
+  function zaehle(list) { var d = 0; list.forEach(function (f) { if (itemState(f.id).done) d++; }); return d; }
+  function ortZurueckLabel(fall) {
+    var T = ortVon[(fall || q).id];
+    return T ? (einThema(T) ? "← Bereich" : "← Thema") : "← Übersicht";
+  }
+  function zurueckZumOrt(fall) {
+    var T = ortVon[(fall || q).id];
+    if (!T) renderAuswahl();
+    else if (einThema(T)) renderBereich(T.bereich);
+    else renderThema(T);
+    focusTop();
+  }
+  function fallBild(f) {
+    var b = BILDER[f.id] && BILDER[f.id].start;
+    if (b) return { src: b.src, alt: b.alt };
+    return stepImageData(f, 0);
   }
 
   /* Bildzuordnung nur im Prototyp, nicht in den Fall-JSONs. Fälle 6–14: Szenenbilder im Stil der Fälle 1–5. */
@@ -562,10 +607,9 @@
   function playHeader() {
     var step = run ? run.step : -1;
     var head = el("div", { class: "playhead" }, [
-      el("button", { class: "btn ghost", type: "button", text: (isKurzfall(q) && !q.muster) ? "← Kapitel" : "← Übersicht", onclick: function () {
+      el("button", { class: "btn ghost", type: "button", text: openedFromFortschritt() ? "← Übersicht" : ortZurueckLabel(), onclick: function () {
         if (openedFromFortschritt()) { renderFortschritt(); focusTop(); }
-        else if (isKurzfall(q) && !q.muster) { renderKapitel(q.thema_nr); focusTop(); }
-        else { renderAuswahl(); focusTop(); }
+        else zurueckZumOrt();
       } }),
       el("span", { class: "headright" }, [
         el("span", { class: "xpcount", id: "xpcount", "aria-label": "XP gesamt", text: headerXpLabel() }),
@@ -626,143 +670,172 @@
     return frage;
   }
 
+  function gBar(d, n) {
+    return el("div", { class: "g-bar" + (n && d === n ? " voll" : ""), "aria-hidden": "true" }, [el("span", { style: "width:" + (n ? Math.round(100 * d / n) : 0) + "%" })]);
+  }
+  function gCount(d, n, rechts) {
+    return el("div", { class: "g-count" }, [el("span", {}, [el("b", { text: d + " von " + n }), " geschafft"]), rechts ? el("span", { text: rechts }) : null]);
+  }
+  function kopfMitFortschritt() {
+    var xpNow = totalXp(), ordenItems = allOrdenItems(), ordenGot = 0, ordenMax = 0;
+    ordenItems.forEach(function (it) { if (itemState(it.id).done && it.belohnung && it.belohnung.abzeichen) ordenGot++; });
+    ordenItems.forEach(function (it) { if (it.belohnung && it.belohnung.abzeichen) ordenMax++; });
+    return el("header", { class: "top g-top" }, [
+      el("h1", {}, [el("span", { class: "logo", "aria-hidden": "true", text: "⚖️ " }), "Rechts-Quest"]),
+      el("button", { class: "progress-chip", type: "button",
+        "aria-label": "Mein Fortschritt: " + xpNow + " Erfahrungspunkte, " + ordenGot + " von " + ordenMax + " Orden",
+        onclick: function () { renderFortschritt(); focusTop(); } }, [
+        el("span", { text: "⭐ " + xpNow + " XP gesamt" }),
+        el("span", { class: "chip-dot", "aria-hidden": "true", text: "·" }),
+        el("span", { text: "🏅 Orden " + ordenGot + "/" + ordenMax })
+      ])
+    ]);
+  }
+  /* Karte für Bereich oder Thema (Bild, Name, Untertitel, Fortschritt) */
+  function gKarte(opt) {
+    var d = zaehle(opt.faelle), n = opt.faelle.length;
+    return el("button", { class: "g-card" + (opt.extra || ""), type: "button", onclick: opt.onclick,
+      "aria-label": opt.label + ", " + n + " Fälle, " + d + " von " + n + " geschafft" }, [
+      el("span", { class: "g-img" }, [
+        el("img", { src: opt.bild, alt: "", "aria-hidden": "true", loading: "lazy", width: "1280", height: "720" }),
+        opt.nr ? el("span", { class: "g-num", "aria-hidden": "true", text: String(opt.nr) }) : null
+      ]),
+      el("span", { class: "g-body" }, [
+        el("span", { class: "g-name", text: opt.name }),
+        el("span", { class: "g-zeile", text: opt.zeile }),
+        el("span", { class: "g-meta" }, [gBar(d, n), gCount(d, n, opt.rechts)])
+      ])
+    ]);
+  }
+  function gTitel(nr, titel, zeile, list) {
+    var d = zaehle(list), n = list.length;
+    return el("div", { class: "g-tblock" }, [
+      el("div", { class: "g-tbtop" }, [
+        nr ? el("span", { class: "g-num gross", "aria-hidden": "true", text: String(nr) }) : null,
+        el("div", {}, [el("h1", { text: titel }), zeile ? el("p", { class: "g-tline", text: zeile }) : null])
+      ]),
+      el("div", { class: "g-tprog" }, [gBar(d, n), gCount(d, n, n + " Fälle")])
+    ]);
+  }
+  function wideKlasse(n, k, cols) {
+    var c = "";
+    if (n % 2 === 1 && k === n - 1) c += " wide-m";
+    if (cols === 3 && n % 3 === 1 && k === n - 1) c += " wide-d";
+    return c;
+  }
+
+  /* Startseite: 7 Bereichskarten */
   function renderAuswahl() {
     q = null;
     run = null;
     clear(app);
-    setAppView();
-    app.appendChild(el("header", { class: "top" }, [
-      el("h1", {}, [el("span", { class: "logo", "aria-hidden": "true", text: "⚖️ " }), "Rechts-Quest"])
+    setAppView("view-wide");
+    app.appendChild(kopfMitFortschritt());
+    if (!bereiche.length) { app.appendChild(el("p", { class: "note", text: "Keine Fälle gefunden." })); return; }
+    var total = 0;
+    bereiche.forEach(function (B) { total += B.alle.length; });
+    app.appendChild(el("div", { class: "g-intro" }, [
+      el("h2", { text: "Wähle einen Bereich" }),
+      el("p", { class: "muted", text: total + " Fälle aus dem Recht-Unterricht, nach Bereichen und Themen geordnet." })
     ]));
-    var xpNow = totalXp();
-    var ordenItems = allOrdenItems();
-    var ordenGot = 0;
-    ordenItems.forEach(function (it) { if (itemState(it.id).done && it.belohnung && it.belohnung.abzeichen) ordenGot++; });
-    var ordenMax = 0;
-    ordenItems.forEach(function (it) { if (it.belohnung && it.belohnung.abzeichen) ordenMax++; });
-    app.appendChild(el("button", { class: "progress-chip", type: "button",
-      "aria-label": "Mein Fortschritt: " + xpNow + " Erfahrungspunkte, " + ordenGot + " von " + ordenMax + " Orden",
-      onclick: function () { renderFortschritt(); focusTop(); } }, [
-      el("span", { text: "⭐ " + xpNow + " XP gesamt" }),
-      el("span", { class: "chip-dot", "aria-hidden": "true", text: "·" }),
-      el("span", { text: "🏅 Orden " + ordenGot + "/" + ordenMax })
-    ]));
-    app.appendChild(el("p", { class: "muted", text: "Wähle einen Lernfall." }));
-    if (!faelle.length) app.appendChild(el("p", { class: "note", text: "Keine Fälle gefunden." }));
-    if (musterfaelle.length) {
-      var md = 0;
-      musterfaelle.forEach(function (f) { if (itemState(f.id).done) md++; });
-      var ml = el("div", { class: "list" });
-      musterfaelle.forEach(function (f) { ml.appendChild(musterKarte(f)); });
-      app.appendChild(el("section", { class: "gebiet", "aria-labelledby": "muster-h" }, [
-        el("h2", { class: "gebiet-titel", id: "muster-h", text: "Musterfälle mit mehreren Schritten (" + musterfaelle.length + " Fälle, " + md + " geschafft)" }),
-        ml
-      ]));
-    }
-    if (kurzfaelle.length && kurzThemen.length) {
-      var kd = 0;
-      kurzfaelle.forEach(function (f) { if (itemState(f.id).done) kd++; });
-      var kl = el("div", { class: "list" });
-      kurzThemen.forEach(function (t) { kl.appendChild(kapitelKarte(t)); });
-      app.appendChild(el("section", { class: "gebiet", "aria-labelledby": "kap-h" }, [
-        el("h2", { class: "gebiet-titel", id: "kap-h", text: "Kurzfälle nach Kapiteln (" + kurzfaelle.length + " Fälle, " + kd + " geschafft)" }),
-        kl
-      ]));
-    }
-    var namen = GEBIETE.slice();
-    faelle.forEach(function (f) { var g = gebietVon(f); if (namen.indexOf(g) === -1) namen.push(g); });
-    namen.forEach(function (name, gi) {
-      var inGebiet = faelle.filter(function (f) { return gebietVon(f) === name; });
-      if (!inGebiet.length) return;
-      var hid = "gebiet-" + gi;
-      var list = el("div", { class: "list" });
-      inGebiet.forEach(function (fall) { list.appendChild(fallKarte(fall)); });
-      app.appendChild(el("section", { class: "gebiet", "aria-labelledby": hid }, [
-        el("h2", { class: "gebiet-titel", id: hid, text: name + " (" + inGebiet.length + (inGebiet.length === 1 ? " Fall)" : " Fälle)") }),
-        list
-      ]));
+    var grid = el("div", { class: "g-grid" });
+    bereiche.forEach(function (B, i) {
+      grid.appendChild(gKarte({ nr: B.nr, name: B.name, zeile: B.zeile, bild: B.bild, faelle: B.alle,
+        label: "Bereich " + B.nr + ": " + B.name, rechts: B.themen.length === 1 ? null : B.themen.length + " Themen",
+        extra: i === bereiche.length - 1 && bereiche.length % 3 === 1 ? " wide" : "",
+        onclick: function () { renderBereich(B); focusTop(); } }));
     });
+    app.appendChild(grid);
     app.appendChild(standardHinweis());
   }
 
-  function musterKarte(f) {
-    var st = itemState(f.id), b = stepImageData(f, 0);
-    return el("button", { class: "card fade", type: "button", onclick: function () { openFall(f); },
-      "aria-label": "Musterfall " + f.kennung + " " + f.titel + ", " + f.schritte.length + " Schritte" + (st.done ? ", geschafft" : "") }, [
-      b ? el("img", { class: "card-img", src: b.src, alt: "", "aria-hidden": "true", loading: "lazy", width: "1280", height: "720" }) : null,
-      el("div", { class: "cardhead" }, [
-        el("span", { class: "tag recht", text: "Muster " + f.kennung }),
-        el("span", { class: "muted small", text: f.schritte.length + " Schritte" })
-      ]),
-      el("div", { class: "cardtitle", text: f.titel }),
-      el("div", { class: "cardmeta" }, [
-        el("span", { text: f.belohnung.xp + " XP" }),
-        el("span", { text: st.done ? "✓ geschafft" : "offen" })
-      ])
-    ]);
-  }
-
-  function kapitelKarte(t) {
-    var fs = kurzImKapitel(t.nr), done = 0;
-    fs.forEach(function (f) { if (itemState(f.id).done) done++; });
-    return el("button", { class: "card fade", type: "button", onclick: function () { renderKapitel(t.nr); focusTop(); },
-      "aria-label": "Kapitel " + t.nr + ": " + t.name + ", " + done + " von " + fs.length + " geschafft" }, [
-      el("img", { class: "card-img", src: t.bild, alt: "", "aria-hidden": "true", loading: "lazy", width: "1280", height: "720" }),
-      el("div", { class: "cardhead" }, [
-        el("span", { class: "tag recht", text: "Kapitel " + t.nr })
-      ]),
-      el("div", { class: "cardtitle", text: t.name }),
-      el("div", { class: "cardmeta" }, [el("span", { text: fs.length + " Fälle · " + done + " geschafft" })])
-    ]);
-  }
-
-  function renderKapitel(nr) {
-    var t = kapitelBild(nr);
-    if (!t) { renderAuswahl(); return; }
+  /* Bereichsseite: Themenkarten; Bereich mit nur einem Thema zeigt die Fälle direkt als Bildkarten */
+  function renderBereich(B) {
     q = null; run = null;
     clear(app);
-    setAppView();
+    var eins = B.themen.length === 1;
+    setAppView(eins ? "view-thema" : "view-wide");
     app.appendChild(el("div", { class: "playhead" }, [
-      el("button", { class: "btn ghost", type: "button", text: "← Übersicht", onclick: function () { renderAuswahl(); focusTop(); } })
+      el("button", { class: "btn ghost", type: "button", text: "← Alle Bereiche", onclick: function () { renderAuswahl(); focusTop(); } })
     ]));
-    app.appendChild(el("h1", { text: t.name }));
-    app.appendChild(el("img", { class: "quest-img", src: t.bild, alt: t.alt, width: "1280", height: "720" }));
-    app.appendChild(el("p", { class: "muted", text: "Stufe 1 bis 3 zeigt, wie anspruchsvoll ein Fall ist." }));
-    var list = el("div", { class: "list" });
-    kurzImKapitel(nr).forEach(function (f) {
-      var st = itemState(f.id);
-      list.appendChild(el("button", { class: "card fade", type: "button", onclick: function () { openFall(f); },
-        "aria-label": f.kennung + " " + f.titel + ", Stufe " + f.stufe + (st.done ? ", geschafft" : "") }, [
-        el("div", { class: "cardhead" }, [
-          el("span", { class: "tag recht", text: f.kennung }),
-          el("span", { class: "muted small", text: "Stufe " + f.stufe })
-        ]),
-        el("div", { class: "cardtitle", text: f.titel }),
-        el("div", { class: "cardmeta" }, [
-          el("span", { text: f.belohnung.xp + " XP" }),
-          el("span", { text: st.done ? "✓ geschafft" : "offen" })
-        ])
-      ]));
+    app.appendChild(gTitel(B.nr, B.name, B.zeile, B.alle));
+    if (eins) {
+      var g = el("div", { class: "g-feat g-feat-alle" });
+      B.alle.forEach(function (f) { g.appendChild(fallBildKarte(f)); });
+      app.appendChild(g);
+      app.appendChild(standardHinweis());
+      return;
+    }
+    var n = B.themen.length, cols = (n === 2 || n === 4) ? 2 : 3;
+    var grid = el("div", { class: "g-grid g-themen c" + cols });
+    B.themen.forEach(function (T, k) {
+      grid.appendChild(gKarte({ name: T.name, zeile: T.sub, bild: T.bild, faelle: T.alle,
+        label: "Thema: " + T.name, rechts: T.alle.length + " Fälle", extra: wideKlasse(n, k, cols),
+        onclick: function () { renderThema(T); focusTop(); } }));
     });
-    app.appendChild(list);
+    app.appendChild(grid);
+    app.appendChild(standardHinweis());
   }
 
-  function fallKarte(fall) {
-    var thumb = (BILDER[fall.id] || {}).start;
-    var badge = fall.belohnung && fall.belohnung.abzeichen;
-    return el("button", { class: "card fade", type: "button", onclick: function () { openFall(fall); },
-      "aria-label": fall.titel + ", " + fall.fach + ", " + fall.klasse }, [
-      thumb ? el("img", { class: "card-img", src: thumb.src, alt: "", "aria-hidden": "true", loading: "lazy", width: "1280", height: "720" }) : null,
-      el("div", { class: "cardhead" }, [
-        el("span", { class: "tag recht", text: fall.fach }),
-        el("span", { class: "muted small", text: fall.klasse })
+  /* Bildkarte für Musterfall, großen Fall oder (Bereich mit einem Thema) jeden Fall */
+  function fallBildKarte(f) {
+    var st = itemState(f.id), b = fallBild(f);
+    var art = f.muster ? "Musterfall" : (isKurzfall(f) ? "Fall " + f.kennung : "Großer Fall");
+    var badge = f.belohnung && f.belohnung.abzeichen;
+    var xp = (f.belohnung && f.belohnung.xp) || 0;
+    var meta = isKurzfall(f) && !f.muster ? "Stufe " + f.stufe + " · " + xp + " XP" : f.schritte.length + " Schritte · " + xp + " XP";
+    return el("button", { class: "g-fcard" + (st.done ? " is-done" : ""), type: "button", "data-fall": f.id, onclick: function () { openFall(f); },
+      "aria-label": art + ": " + f.titel + ", " + meta + (st.done ? ", geschafft" : "") }, [
+      el("span", { class: "g-fimg" }, [
+        b ? el("img", { src: b.src, alt: "", "aria-hidden": "true", loading: "lazy", width: "1280", height: "720" }) : null,
+        el("span", { class: "g-ftag " + (f.muster ? "muster" : isKurzfall(f) ? "kurz" : "gross"), text: f.muster ? "Musterfall" : isKurzfall(f) ? f.kennung : "Großer Fall" })
       ]),
-      el("div", { class: "cardtitle", text: fall.titel }),
-      el("div", { class: "cardmeta" }, [
-        el("span", { text: fall.schritte.length + " Schritte · " + ((fall.belohnung && fall.belohnung.xp) || 0) + " XP" }),
-        badge ? el("span", { text: badge.emoji + " " + badge.name }) : null
+      el("span", { class: "g-fbody" }, [
+        el("span", { class: "g-ftitle", text: f.titel }),
+        el("span", { class: "g-fmeta" }, [
+          el("span", { text: meta }),
+          st.done ? el("span", { class: "g-ok", text: "✓ geschafft" }) : (badge ? el("span", { text: badge.emoji + " Orden" }) : null)
+        ])
       ])
     ]);
+  }
+
+  /* Themenseite: Musterfall und großer Fall als Bildkarten, darunter Kurzfälle als ruhige Liste */
+  function renderThema(T) {
+    q = null; run = null;
+    clear(app);
+    setAppView("view-thema");
+    var B = T.bereich;
+    app.appendChild(el("div", { class: "playhead" }, [
+      el("button", { class: "btn ghost", type: "button", text: "← " + B.name, onclick: function () { renderBereich(B); focusTop(); } })
+    ]));
+    app.appendChild(gTitel(null, T.name, T.sub, T.alle));
+    if (T.gross.length) {
+      var f = el("div", { class: "g-feat" + (T.gross.length > 1 ? " zwei" : "") });
+      T.gross.forEach(function (g) { f.appendChild(fallBildKarte(g)); });
+      app.appendChild(f);
+    }
+    if (T.kurz.length) {
+      var rows = el("ul", { class: "g-rows" });
+      T.kurz.forEach(function (k) {
+        var st = itemState(k.id), xp = (k.belohnung && k.belohnung.xp) || 0;
+        var dots = el("span", { class: "g-stufe", "aria-hidden": "true" });
+        for (var i = 1; i <= 3; i++) dots.appendChild(el("i", { class: i <= k.stufe ? "on" : "" }));
+        rows.appendChild(el("li", {}, [el("button", { class: "g-row" + (st.done ? " is-done" : ""), type: "button", "data-fall": k.id,
+          onclick: function () { openFall(k); },
+          "aria-label": k.kennung + " " + k.titel + ", Stufe " + k.stufe + ", " + xp + " XP" + (st.done ? ", geschafft" : "") }, [
+          el("span", { class: "g-rk", text: k.kennung }),
+          el("span", { class: "g-rt", text: k.titel }),
+          dots,
+          el("span", { class: "g-chk" + (st.done ? "" : " leer"), "aria-hidden": "true", text: st.done ? "✓" : "" })
+        ])]));
+      });
+      app.appendChild(el("section", { class: "g-kurz", "aria-labelledby": "kurz-h" }, [
+        el("div", { class: "g-khead" }, [el("h2", { id: "kurz-h", text: "Kurzfälle" }), el("span", { class: "muted", text: T.kurz.length + " Fälle · Stufe 1 bis 3" })]),
+        rows
+      ]));
+    }
+    app.appendChild(standardHinweis());
   }
 
   function renderFortschritt() {
@@ -844,9 +917,8 @@
     return !!(run && run.from === "fortschritt");
   }
   function goUebersicht() {
-    if (openedFromFortschritt()) renderFortschritt();
-    else renderAuswahl();
-    focusTop();
+    if (openedFromFortschritt()) { renderFortschritt(); focusTop(); }
+    else zurueckZumOrt();
   }
   function langListe() {
     return faelle.concat(bausteine);
@@ -1261,21 +1333,25 @@
     var hasRefl = q.reflexion && q.reflexion.optional;
 
     if (run && q) recordProgress(q, run.xp);
-    var kurz = isKurzfall(q) && !q.muster, nextFall = null;
-    if (kurz || q.muster) {
-      var imK = q.muster ? musterfaelle : kurzImKapitel(q.thema_nr), pos = imK.indexOf(q);
-      for (var ni = 1; ni <= imK.length; ni++) {
-        var cand = imK[(pos + ni) % imK.length];
+    var ort = ortVon[q.id], nextFall = null;
+    if (openedFromFortschritt() || !ort) {
+      nextFall = nextLangfall();
+    } else {
+      /* Nächster offener Fall im selben Thema, danach in den folgenden Themen des Bereichs */
+      var tl = ort.alle, p = tl.indexOf(q);
+      for (var ni = 1; ni <= tl.length; ni++) {
+        var cand = tl[(p + ni) % tl.length];
         if (cand !== q && !itemState(cand.id).done) { nextFall = cand; break; }
       }
-    } else {
-      nextFall = nextLangfall();
+      if (!nextFall) {
+        var reihe = ort.bereich.alle;
+        for (var nj = reihe.indexOf(tl[tl.length - 1]) + 1; nj > 0 && nj < reihe.length; nj++) {
+          if (reihe[nj] !== q && !itemState(reihe[nj].id).done) { nextFall = reihe[nj]; break; }
+        }
+      }
     }
-    var leftLabel = kurz ? "Zum Kapitel" : "← Übersicht";
-    function goLeft() {
-      if (kurz) { renderKapitel(q.thema_nr); focusTop(); }
-      else goUebersicht();
-    }
+    var leftLabel = openedFromFortschritt() ? "← Übersicht" : (ort ? (einThema(ort) ? "Zum Bereich" : "Zum Thema") : "← Übersicht");
+    function goLeft() { goUebersicht(); }
     clear(app);
     setAppView("view-abschluss");
     run.view = "abschluss";
@@ -1303,11 +1379,7 @@
     if (window.RQErfolge && !run.vorher && !run.gefeiert) {
       run.gefeiert = true;
       if (q.muster) RQErfolge.muster();
-      else if (kurz) {
-        var kap = kurzImKapitel(q.thema_nr), alle = kap.every(function (f) { return itemState(f.id).done; });
-        var kb = kapitelBild(q.thema_nr);
-        if (alle && kb) RQErfolge.kapitel(kb.name);
-      }
+      else if (ort && ort.alle.indexOf(q) >= 0 && ort.alle.every(function (f) { return itemState(f.id).done; })) RQErfolge.kapitel(ort.name);
     }
   }
 
@@ -1335,5 +1407,6 @@
     return;
   }
   if (window.RQErfolge) RQErfolge.init({ load: loadProgress, save: saveProgress, total: totalXp, level: levelInfo });
+  baueGliederung();
   renderAuswahl();
 })();

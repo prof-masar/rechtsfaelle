@@ -1,5 +1,8 @@
 import json, os, subprocess, time
 from playwright.sync_api import sync_playwright
+import sys, os as _os
+sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from rq_nav import oeffne_fall
 
 Q = os.environ.get("QUEST_DIR", "/workspace/rechtsfaelle_repo/quest")
 S = os.environ.get("QUEST_SCREEN_DIR", "/workspace/recht_quest/screens_vorschau_glossar/")
@@ -119,13 +122,16 @@ with sync_playwright() as p:
     # --- auch über die Startübersicht erreichbar ---
     pg.get_by_text("← Übersicht").click()
     pg.wait_for_timeout(200)
-    pg.locator("button.card:has-text('Dreimal das falsche Getränk')").click()
-    pg.wait_for_timeout(200)
+    oeffne_fall(pg, "recht-fall1-getraenk")
     assert_new_view(pg, "start-uebersicht")
-    pg.get_by_text("← Übersicht").click()
+    pg.get_by_text("← Thema", exact=True).click()
     pg.wait_for_timeout(200)
-    assert pg.locator("h1", has_text="Rechts-Quest").count() == 1 or "Wähle einen Lernfall" in body(pg)
-    print("Langfall auch über Startübersicht, zurück zur Übersicht")
+    assert pg.locator("h1", has_text="Straftaten gegen Person").count() == 1, body(pg)[:200]
+    assert pg.locator("[data-fall='recht-fall1-getraenk']").count() == 1
+    pg.get_by_text("← Strafrecht", exact=True).click(); pg.wait_for_timeout(150)
+    pg.get_by_text("← Alle Bereiche", exact=True).click(); pg.wait_for_timeout(150)
+    assert pg.locator("h1", has_text="Rechts-Quest").count() == 1 and "Wähle einen Bereich" in body(pg)
+    print("Langfall auch über Bereich/Thema, zurück zum Thema")
 
     # --- Schritt 2 + geschafft, von Fortschritt ---
     open_from_fortschritt(pg, "Dreimal das falsche Getränk")

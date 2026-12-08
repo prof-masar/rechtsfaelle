@@ -1,5 +1,8 @@
 import os, sys, subprocess, time
 from playwright.sync_api import sync_playwright
+import sys as _sys
+_sys.path.insert(0, "@@TOOLS@@")
+from rq_nav import oeffne_fall
 Q="/workspace/recht_quest/wt_muster/quest"; S=sys.argv[2] if len(sys.argv)>2 else "/workspace/recht_quest/screens_vorschau_muster/"
 os.makedirs(S,exist_ok=True)
 LIVE=sys.argv[1] if len(sys.argv)>1 and sys.argv[1]!="local" else None
@@ -17,10 +20,11 @@ try:
     pg.on("console",lambda m:errs.append(m.text+str(m.location.get("url"))) if m.type=="error" and "favicon" not in str(m.location.get("url")) else None)
     pg.on("response",lambda r:bad.append(r.url) if r.status>=400 else None)
     pg.goto(URL); pg.wait_for_timeout(600)
-    print(pg.locator("button.card:has-text('Muster M')").count(), pg.locator('button.card').count()); assert pg.locator("button.card:has-text('Muster M')").count()==3
+    assert pg.evaluate("window.MUSTERFAELLE.map(f=>f.kennung).join()")=="M1,M2,M3"
+    assert pg.locator("button.g-card[aria-label^='Bereich ']").count()==7
     for k in range(3):
         pg.goto(URL); pg.wait_for_timeout(300)
-        pg.locator("button.card:has-text('Muster M')").nth(k).click(); pg.wait_for_timeout(300)
+        oeffne_fall(pg, "rq-M%d"%(k+1)); pg.wait_for_timeout(100)
         name="M%d"%(k+1)
         assert "Los geht" not in pg.inner_text("#app")
         prevbox=None; srcs=[]
@@ -51,7 +55,7 @@ try:
             pg.locator("button.btn:visible:has-text('%s')"%lab).first.click(); pg.wait_for_timeout(250)
         assert len(set(srcs))==3
         assert pg.locator("#fin-h").count()==1
-        assert pg.locator(".finish-nav button").all_inner_texts()[0]=="← Übersicht"
+        assert pg.locator(".finish-nav button").all_inner_texts()[0]=="Zum Thema"
         print(name,"Fall geschafft",srcs)
     b.close()
 finally:

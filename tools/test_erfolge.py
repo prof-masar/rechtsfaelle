@@ -1,6 +1,9 @@
 """XP über alle Fälle, Persistenz, Migration, Erfolgs-Animationen, reduced-motion. Aufruf: QUEST_DIR=<quest> python3 test_erfolge.py"""
 import json, os, re, subprocess, time
 from playwright.sync_api import sync_playwright
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from rq_nav import oeffne_fall, zur_startseite
 
 Q = os.environ.get("QUEST_DIR", "/workspace/recht_quest/wt_xp/quest")
 S = os.environ.get("QUEST_SCREEN_DIR_XP", "/workspace/recht_quest/screens_xp/")
@@ -34,17 +37,10 @@ def seed(pg, obj):
     pg.wait_for_timeout(400)
 
 def open_kurz(pg, f):
-    ue = pg.locator("button:visible", has_text="← Übersicht")
-    if pg.locator(".progress-chip").count() == 0 and ue.count():
-        ue.first.click()
-    elif pg.locator(".progress-chip").count() == 0 and pg.get_by_text("Zum Kapitel").count():
-        pg.get_by_text("Zum Kapitel").click(); pg.locator("button:visible", has_text="← Übersicht").first.click()
-    elif pg.locator(".progress-chip").count() == 0:
+    if not zur_startseite(pg):
         pg.goto(URL)
     pg.wait_for_timeout(200)
-    pg.locator("button.card[aria-label^='Kapitel %d:']" % f["thema_nr"]).click()
-    pg.locator("button.card").filter(has_text=f["titel"]).first.click()
-    pg.wait_for_timeout(200)
+    oeffne_fall(pg, f["id"])
 
 def answer(pg, step, richtig=True):
     texts = [o["text"] for o in step["optionen"] if bool(o.get("richtig")) == richtig]
@@ -98,26 +94,30 @@ try:
         assert x1 > 0, x1
         pg.locator("button:visible").filter(has_text=WEITER).first.click()
         pg.wait_for_timeout(150)
-        pg.get_by_text("Zum Kapitel").click()
-        pg.locator("button.card").filter(has_text=K2[1]["titel"]).first.click()
+        pg.get_by_text("Zum Thema", exact=True).click(); pg.wait_for_timeout(150)
+        assert pg.locator("[data-fall='%s'].is-done" % K2[0]["id"]).count() == 1, "geschaffter Fall in der Themenliste markiert"
+        ids = pg.eval_on_selector_all("button.g-row[data-fall]:not(.is-done)", "els => els.map(e => e.dataset.fall)")
+        K2b = next(f for f in D["k"] if f["id"] in ids and len(f["schritte"]) == 1)
+        pg.locator("[data-fall='%s']" % K2b["id"]).click()
         pg.wait_for_timeout(200)
         assert header_xp(pg) == x1, ("Neuer Fall startet nicht bei 0", header_xp(pg), x1)
         assert "XP gesamt" in pg.locator("#xpcount").inner_text()
-        answer(pg, K2[1]["schritte"][0], True)
+        answer(pg, K2b["schritte"][0], True)
         x2 = header_xp(pg)
         assert x2 > x1
         pg.reload(); pg.wait_for_timeout(400)           # Neuladen mitten im Fall
         assert "%d XP gesamt" % x2 in pg.locator(".progress-chip").inner_text(), pg.locator(".progress-chip").inner_text()
         st = store(pg)
         assert st["v"] == 1 and st["items"][K2[0]["id"]]["done"] is True
-        assert st["items"][K2[1]["id"]].get("done") is not True, "Teil-XP darf den Fall nicht als geschafft markieren"
+        assert st["items"][K2b["id"]].get("done") is not True, "Teil-XP darf den Fall nicht als geschafft markieren"
         print("XP bleiben:", x1, x2)
         # Zurücksetzen
         pg.locator(".progress-chip").click()
         pg.get_by_text("Fortschritt zurücksetzen").click()
         pg.get_by_text("Ja, löschen").click()
         pg.wait_for_timeout(200)
-        pg.locator("button:has-text('Übersicht')").first.click()
+        pg.locator("button:visible:has-text('Übersicht')").first.click(); pg.wait_for_timeout(150)
+        zur_startseite(pg)
         assert "0 XP gesamt" in pg.locator(".progress-chip").inner_text()
         assert pg.evaluate("k => localStorage.getItem(k)", KEY) is None
         ctx.close()
@@ -227,26 +227,36 @@ try:
         assert toast(pg).count() == 0
         ctx.close()
 
-        # --- 5. Kapitel abgeschlossen ---
+        # --- 5. Thema abgeschlossen ---
         ctx, pg = newpage(b)
         pg.goto(URL); pg.wait_for_timeout(300)
-        items = {f["id"]: {"done": True, "bestXp": 1, "lastXp": 1} for f in K1[:-1]}
+        TH = pg.evaluate("window.RQ_GLIEDERUNG.bereiche[0].themen[0]")
+        TF = [next(f for f in D["k"] if f["kennung"] == c) for c in TH["faelle"]]
+        assert len(TF) >= 3
+        items = {f["id"]: {"done": True, "bestXp": 1, "lastXp": 1} for f in TF[:-1]}
         seed(pg, {"v": 1, "items": items})
-        open_kurz(pg, K1[-1])
-        play(pg, K1[-1], shot=("m390_kapitel.png", 600))
-        assert "Kapitel geschafft" in toast(pg).inner_text()
+        open_kurz(pg, TF[-1])
+        play(pg, TF[-1], shot=("m390_kapitel.png", 600))
+        assert "Thema geschafft" in toast(pg).inner_text() and TH["name"] in toast(pg).inner_text()
+        ctx.close()
+        # ohne alle Fälle des Themas: keine Thema-Meldung
+        ctx, pg = newpage(b)
+        pg.goto(URL); pg.wait_for_timeout(300)
+        seed(pg, {"v": 1, "items": {f["id"]: {"done": True, "bestXp": 1, "lastXp": 1} for f in TF[:-2]}})
+        play(pg, TF[-1]); pg.wait_for_timeout(600)
+        assert toast(pg).count() == 0 or "Thema geschafft" not in toast(pg).inner_text()
         ctx.close()
 
         # --- 6. Musterfall fertig, XP bleiben bei Neuladen mitten im Musterfall ---
         ctx, pg = newpage(b)
         pg.goto(URL); pg.wait_for_timeout(300)
-        pg.locator("button.card:has-text('Muster M')").first.click(); pg.wait_for_timeout(200)
+        oeffne_fall(pg, M[0]["id"])
         m = M[0]
         answer(pg, m["schritte"][0], True)
         xm = header_xp(pg); assert xm > 0
         pg.reload(); pg.wait_for_timeout(400)
         assert "%d XP gesamt" % xm in pg.locator(".progress-chip").inner_text()
-        pg.locator("button.card:has-text('Muster M')").first.click(); pg.wait_for_timeout(200)
+        oeffne_fall(pg, M[0]["id"])
         for i, st in enumerate(m["schritte"]):
             answer(pg, st, True)
             if i == len(m["schritte"]) - 1:

@@ -1,5 +1,8 @@
 import json, os, subprocess, time
 from playwright.sync_api import sync_playwright
+import sys, os as _os
+sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from rq_nav import oeffne_fall, oeffne_fall_titel, zur_liste, id_zu_titel, oeffne_bereich, oeffne_thema
 
 Q = os.environ.get("QUEST_DIR", "/workspace/recht_quest/wt_deploy/quest")
 S = os.environ.get("QUEST_SCREEN_DIR", "/workspace/recht_quest/screens_vorschau_glossar/")
@@ -87,8 +90,7 @@ with sync_playwright() as p:
     assert got["res"]["akkord_compound"] == ["Akkord-=>Akkordarbeit"], got["res"]["akkord_compound"]
 
     # Fall rq-1.1: Markierungen im Feedback, keine in Optionen
-    pg.locator("button.card[aria-label^='Kapitel 1:']").click()
-    pg.locator("button.card:has-text('Zigarette')").first.click()
+    oeffne_fall_titel(pg, "Zigarette")
     pg.wait_for_timeout(250)
     assert pg.locator("button.opt .gloss, button.opt .gloss").count() == 0
     # falsche Option zuerst, dann richtige – Feedback mit mehreren Begriffen
@@ -165,8 +167,7 @@ with sync_playwright() as p:
     # rq-12.13 Akkord- / Prämienarbeit
     pg.goto(URL)
     pg.wait_for_timeout(300)
-    pg.locator("button.card[aria-label^='Kapitel 12:']").click()
-    pg.locator("button.card:has-text('Prämie für jedes Paket')").first.click()
+    oeffne_fall_titel(pg, "Prämie für jedes Paket")
     pg.wait_for_timeout(250)
     pg.locator("button.opt:has-text('Prämien fürs Tempo verboten')").click()
     pg.wait_for_timeout(300)
