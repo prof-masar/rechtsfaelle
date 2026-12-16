@@ -374,6 +374,7 @@
     if (!storageOk) { progressMem = s; return; }
     try { window.localStorage.setItem(STORE_KEY, JSON.stringify(s)); }
     catch (e) { storageOk = false; progressMem = s; }
+    try { window.dispatchEvent(new Event("rq-fortschritt")); } catch (e) {}   // Lizenz (lizenz.js): nur Klassensumme melden, wenn eine Klasse verbunden ist
   }
   function resetProgress() {
     progressMem = emptyProgress();
@@ -439,6 +440,32 @@
 
   var run = null;
 
+  /* ---------- Demo ohne Code (16.12.2026, nach dem Muster des Buchungstrainers) ----------
+     Ohne gültigen Klassencode bzw. gültige Freischaltung sind nur die ersten 4 Themen offen (Bereich „Recht und Staat“).
+     Alle übrigen Bereiche, Themen und Fälle bleiben sichtbar, aber mit Schloss gesperrt; ein Klick darauf führt zur Code-Eingabe.
+     Wirkt nur, wenn die Lizenz eingerichtet ist (Server und öffentlicher Prüfschlüssel in konfig.js). Sonst bleibt alles offen wie bisher.
+     Grenze wie beim Buchungstrainer: Die Sperre läuft nur im Browser (statische Seite); die Fallinhalte selbst sind nicht geheim. */
+  var DEMO_THEMEN = 4, demoThemen = [];
+  var LZ = window.RQ_LIZENZ;
+  var ansicht = { f: null, a: [] }, sperrGrund = "";
+  function demoAn() { return !!(LZ && LZ.demoAktiv && !LZ.frei()); }
+  function themaZu(T) { return demoAn() && demoThemen.indexOf(T) < 0; }
+  function bereichZu(B) { return demoAn() && !B.themen.some(function (T) { return demoThemen.indexOf(T) >= 0; }); }
+  function fallZu(f) { if (!demoAn() || !f) return false; var T = ortVon[f.id]; return !T || demoThemen.indexOf(T) < 0; }
+  var SCHLOSS_PFAD = "M5 7V5a3 3 0 0 1 6 0v2h.5A1.5 1.5 0 0 1 13 8.5v5a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 3 13.5v-5A1.5 1.5 0 0 1 4.5 7H5Zm1.5 0h3V5a1.5 1.5 0 0 0-3 0v2Z";
+  function schlossSymbol(cls) {
+    var s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    s.setAttribute("viewBox", "0 0 16 16"); s.setAttribute("aria-hidden", "true"); s.setAttribute("focusable", "false"); s.setAttribute("class", cls || "rq-schloss");
+    var p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("fill", "currentColor"); p.setAttribute("d", SCHLOSS_PFAD);
+    s.appendChild(p); return s;
+  }
+  function schlossZeile(text) { return el("span", { class: "rq-zu" }, [schlossSymbol(), el("span", { text: text || "Gesperrt · mit Klassencode" })]); }
+  function zurCodeEingabe(was) {
+    try { sessionStorage.setItem("rq_demo_hinweis", was || "Das"); } catch (e) { }
+    location.href = "freischalten.html";
+  }
+  function bildschirm(f, a) { ansicht = { f: f, a: a || [] }; }
+
   /* Bereiche und Themen aus gliederung.js. ortVon[id] = Thema des Falls (Ergänzungskarten: Thema ihres Bezugsfalls). */
   var bereiche = [], ortVon = {};
   function fallZuCode(code) {
@@ -467,6 +494,10 @@
       if (B.themen.length) bereiche.push(B);
     });
     faelle.forEach(function (f) { var b = bausteinForFall(f); if (b && ortVon[f.id] && !ortVon[b.id]) ortVon[b.id] = ortVon[f.id]; });
+  }
+  function merkeDemoThemen() {
+    demoThemen = [];
+    bereiche.forEach(function (B) { B.themen.forEach(function (T) { if (demoThemen.length < DEMO_THEMEN) demoThemen.push(T); }); });
   }
   function einThema(T) { return !!(T && T.bereich.themen.length === 1); }
   function zaehle(list) { var d = 0; list.forEach(function (f) { if (itemState(f.id).done) d++; }); return d; }
@@ -694,8 +725,8 @@
   /* Karte für Bereich oder Thema (Bild, Name, Untertitel, Fortschritt) */
   function gKarte(opt) {
     var d = zaehle(opt.faelle), n = opt.faelle.length;
-    return el("button", { class: "g-card" + (opt.extra || ""), type: "button", onclick: opt.onclick,
-      "aria-label": opt.label + ", " + n + " Fälle, " + d + " von " + n + " geschafft" }, [
+    return el("button", { class: "g-card" + (opt.extra || "") + (opt.zu ? " rq-gesperrt" : ""), type: "button", onclick: opt.onclick,
+      "aria-label": opt.label + ", " + n + " Fälle, " + (opt.zu ? "gesperrt, führt zur Code-Eingabe" : d + " von " + n + " geschafft") }, [
       el("span", { class: "g-img" }, [
         el("img", { src: opt.bild, alt: "", "aria-hidden": "true", loading: "lazy", width: "1280", height: "720" }),
         opt.nr ? el("span", { class: "g-num", "aria-hidden": "true", text: String(opt.nr) }) : null
@@ -703,8 +734,9 @@
       el("span", { class: "g-body" }, [
         el("span", { class: "g-name", text: opt.name }),
         el("span", { class: "g-zeile", text: opt.zeile }),
-        el("span", { class: "g-meta" }, [gBar(d, n), gCount(d, n, opt.rechts)])
-      ])
+        opt.zu ? schlossZeile() : el("span", { class: "g-meta" }, [gBar(d, n), gCount(d, n, opt.rechts)])
+      ]),
+      opt.zu ? el("span", { class: "rq-schloss-bild", "aria-hidden": "true" }, [schlossSymbol("rq-schloss gross")]) : null
     ]);
   }
   function gTitel(nr, titel, zeile, list) {
@@ -728,6 +760,7 @@
   function renderAuswahl() {
     q = null;
     run = null;
+    bildschirm(renderAuswahl);
     clear(app);
     setAppView("view-wide");
     app.appendChild(kopfMitFortschritt());
@@ -738,11 +771,16 @@
       el("h2", { text: "Wähle einen Bereich" }),
       el("p", { class: "muted", text: total + " Fälle aus dem Recht-Unterricht, nach Bereichen und Themen geordnet." })
     ]));
+    if (demoAn()) app.appendChild(el("section", { class: "rq-demo-box", "aria-labelledby": "rq-demo-h" }, [
+      el("h2", { id: "rq-demo-h", text: "Demo" }),
+      el("p", { text: "Gib den Klassencode deiner Lehrkraft ein. Ohne Code kannst du gleich die ersten 4 Themen üben: " + demoThemen.map(function (T) { return T.name; }).join(", ") + "." }),
+      el("a", { class: "rq-demo-btn", href: "freischalten.html", text: "Klassencode eingeben" })
+    ]));
     var grid = el("div", { class: "g-grid" });
     bereiche.forEach(function (B, i) {
       grid.appendChild(gKarte({ nr: B.nr, name: B.name, zeile: B.zeile, bild: B.bild, faelle: B.alle,
         label: "Bereich " + B.nr + ": " + B.name, rechts: B.themen.length === 1 ? null : B.themen.length + " Themen",
-        extra: i === bereiche.length - 1 && bereiche.length % 3 === 1 ? " wide" : "",
+        extra: i === bereiche.length - 1 && bereiche.length % 3 === 1 ? " wide" : "", zu: bereichZu(B),
         onclick: function () { renderBereich(B); focusTop(); } }));
     });
     app.appendChild(grid);
@@ -752,6 +790,7 @@
   /* Bereichsseite: Themenkarten; Bereich mit nur einem Thema zeigt die Fälle direkt als Bildkarten */
   function renderBereich(B) {
     q = null; run = null;
+    bildschirm(renderBereich, [B]);
     clear(app);
     var eins = B.themen.length === 1;
     setAppView(eins ? "view-thema" : "view-wide");
@@ -763,6 +802,7 @@
       var g = el("div", { class: "g-feat g-feat-alle" });
       B.alle.forEach(function (f) { g.appendChild(fallBildKarte(f)); });
       app.appendChild(g);
+      if (bereichZu(B)) app.appendChild(codeKnopf());
       app.appendChild(standardHinweis());
       return;
     }
@@ -770,11 +810,19 @@
     var grid = el("div", { class: "g-grid g-themen c" + cols });
     B.themen.forEach(function (T, k) {
       grid.appendChild(gKarte({ name: T.name, zeile: T.sub, bild: T.bild, faelle: T.alle,
-        label: "Thema: " + T.name, rechts: T.alle.length + " Fälle", extra: wideKlasse(n, k, cols),
-        onclick: function () { renderThema(T); focusTop(); } }));
+        label: "Thema: " + T.name, rechts: T.alle.length + " Fälle", extra: wideKlasse(n, k, cols), zu: themaZu(T),
+        onclick: themaZu(T) ? function () { zurCodeEingabe("Dieses Thema"); } : function () { renderThema(T); focusTop(); } }));
     });
     app.appendChild(grid);
+    if (bereichZu(B)) app.appendChild(codeKnopf());
     app.appendChild(standardHinweis());
+  }
+
+  function codeKnopf() {
+    return el("p", { class: "rq-code-hinweis" }, [
+      el("span", { text: "Diese Fälle sind in der Demo gesperrt. " }),
+      el("a", { class: "rq-demo-btn", href: "freischalten.html", text: "Klassencode eingeben" })
+    ]);
   }
 
   /* Bildkarte für Musterfall, großen Fall oder (Bereich mit einem Thema) jeden Fall */
@@ -784,8 +832,10 @@
     var badge = f.belohnung && f.belohnung.abzeichen;
     var xp = (f.belohnung && f.belohnung.xp) || 0;
     var meta = isKurzfall(f) && !f.muster ? "Stufe " + f.stufe + " · " + xp + " XP" : f.schritte.length + " Schritte · " + xp + " XP";
-    return el("button", { class: "g-fcard" + (st.done ? " is-done" : ""), type: "button", "data-fall": f.id, onclick: function () { openFall(f); },
-      "aria-label": art + ": " + f.titel + ", " + meta + (st.done ? ", geschafft" : "") }, [
+    var zu = fallZu(f);
+    return el("button", { class: "g-fcard" + (st.done ? " is-done" : "") + (zu ? " rq-gesperrt" : ""), type: "button", "data-fall": f.id,
+      onclick: zu ? function () { zurCodeEingabe("Dieser Fall"); } : function () { openFall(f); },
+      "aria-label": art + ": " + f.titel + ", " + meta + (st.done ? ", geschafft" : "") + (zu ? ", gesperrt, führt zur Code-Eingabe" : "") }, [
       el("span", { class: "g-fimg" }, [
         b ? el("img", { src: b.src, alt: "", "aria-hidden": "true", loading: "lazy", width: "1280", height: "720" }) : null,
         el("span", { class: "g-ftag " + (f.muster ? "muster" : isKurzfall(f) ? "kurz" : "gross"), text: f.muster ? "Musterfall" : isKurzfall(f) ? f.kennung : "Großer Fall" })
@@ -794,15 +844,18 @@
         el("span", { class: "g-ftitle", text: f.titel }),
         el("span", { class: "g-fmeta" }, [
           el("span", { text: meta }),
-          st.done ? el("span", { class: "g-ok", text: "✓ geschafft" }) : (badge ? el("span", { text: badge.emoji + " Orden" }) : null)
+          zu ? schlossZeile() : st.done ? el("span", { class: "g-ok", text: "✓ geschafft" }) : (badge ? el("span", { text: badge.emoji + " Orden" }) : null)
         ])
-      ])
+      ]),
+      zu ? el("span", { class: "rq-schloss-bild", "aria-hidden": "true" }, [schlossSymbol("rq-schloss gross")]) : null
     ]);
   }
 
   /* Themenseite: Musterfall und großer Fall als Bildkarten, darunter Kurzfälle als ruhige Liste */
   function renderThema(T) {
+    if (themaZu(T)) { renderGesperrt("Dieses Thema", T.bereich); return; }
     q = null; run = null;
+    bildschirm(renderThema, [T]);
     clear(app);
     setAppView("view-thema");
     var B = T.bereich;
@@ -821,13 +874,14 @@
         var st = itemState(k.id), xp = (k.belohnung && k.belohnung.xp) || 0;
         var dots = el("span", { class: "g-stufe", "aria-hidden": "true" });
         for (var i = 1; i <= 3; i++) dots.appendChild(el("i", { class: i <= k.stufe ? "on" : "" }));
-        rows.appendChild(el("li", {}, [el("button", { class: "g-row" + (st.done ? " is-done" : ""), type: "button", "data-fall": k.id,
-          onclick: function () { openFall(k); },
-          "aria-label": k.kennung + " " + k.titel + ", Stufe " + k.stufe + ", " + xp + " XP" + (st.done ? ", geschafft" : "") }, [
+        var zu = fallZu(k);
+        rows.appendChild(el("li", {}, [el("button", { class: "g-row" + (st.done ? " is-done" : "") + (zu ? " rq-gesperrt" : ""), type: "button", "data-fall": k.id,
+          onclick: zu ? function () { zurCodeEingabe("Dieser Fall"); } : function () { openFall(k); },
+          "aria-label": k.kennung + " " + k.titel + ", Stufe " + k.stufe + ", " + xp + " XP" + (st.done ? ", geschafft" : "") + (zu ? ", gesperrt" : "") }, [
           el("span", { class: "g-rk", text: k.kennung }),
           el("span", { class: "g-rt", text: k.titel }),
           dots,
-          el("span", { class: "g-chk" + (st.done ? "" : " leer"), "aria-hidden": "true", text: st.done ? "✓" : "" })
+          zu ? schlossSymbol("rq-schloss zeile") : el("span", { class: "g-chk" + (st.done ? "" : " leer"), "aria-hidden": "true", text: st.done ? "✓" : "" })
         ])]));
       });
       app.appendChild(el("section", { class: "g-kurz", "aria-labelledby": "kurz-h" }, [
@@ -838,7 +892,25 @@
     app.appendChild(standardHinweis());
   }
 
+  function renderGesperrt(was, B) {
+    q = null; run = null;
+    bildschirm(renderAuswahl);
+    clear(app);
+    setAppView();
+    app.appendChild(el("div", { class: "playhead" }, [
+      el("button", { class: "btn ghost", type: "button", text: B ? "← " + B.name : "← Alle Bereiche", onclick: function () { if (B) renderBereich(B); else renderAuswahl(); focusTop(); } })
+    ]));
+    app.appendChild(el("section", { class: "rq-gesperrt-seite fade" }, [
+      schlossSymbol("rq-schloss riesig"),
+      el("h1", { text: "Gesperrt" }),
+      el("p", { text: (was || "Das") + " ist in der Demo gesperrt. Gib den Klassencode deiner Lehrkraft ein, dann sind alle Fälle offen." }),
+      el("a", { class: "rq-demo-btn", href: "freischalten.html", text: "Klassencode eingeben" }),
+      el("p", {}, [el("button", { class: "btn ghost", type: "button", text: "Zurück zur Übersicht", onclick: function () { renderAuswahl(); focusTop(); } })])
+    ]));
+  }
+
   function renderFortschritt() {
+    bildschirm(renderFortschritt);
     var xp = totalXp();
     var info = levelInfo(xp);
     var pct = Math.round(info.inLevel / XP_PER_LEVEL * 100);
@@ -867,12 +939,13 @@
       var st = itemState(fall.id);
       var done = !!st.done;
       var art = isBaustein(fall) ? "Ergänzung" : "Fall";
-      list.appendChild(el("button", { class: "card fortschritt-card", type: "button",
-        "aria-label": art + ": " + fall.titel + ", " + (done ? "geschafft" : "offen") + ". Öffnen.",
-        onclick: function () { openFall(fall, "fortschritt"); } }, [
+      var zu = fallZu(fall);
+      list.appendChild(el("button", { class: "card fortschritt-card" + (zu ? " rq-gesperrt" : ""), type: "button",
+        "aria-label": art + ": " + fall.titel + ", " + (done ? "geschafft" : "offen") + (zu ? ", gesperrt, führt zur Code-Eingabe." : ". Öffnen."),
+        onclick: zu ? function () { zurCodeEingabe("Dieser Fall"); } : function () { openFall(fall, "fortschritt"); } }, [
         el("div", { class: "cardhead" }, [
           el("span", { class: "tag recht", text: art }),
-          el("span", { class: "status " + (done ? "done" : "neu"), text: done ? "✓ geschafft" : "offen" })
+          zu ? schlossZeile("Gesperrt") : el("span", { class: "status " + (done ? "done" : "neu"), text: done ? "✓ geschafft" : "offen" })
         ]),
         el("div", { class: "cardtitle", text: fall.titel }),
         el("div", { class: "cardmeta" }, [
@@ -929,12 +1002,14 @@
     if (pos < 0) return null;
     for (ni = 1; ni <= list.length; ni++) {
       cand = list[(pos + ni) % list.length];
-      if (cand.id !== q.id && !itemState(cand.id).done) return cand;
+      if (cand.id !== q.id && !itemState(cand.id).done && !fallZu(cand)) return cand;
     }
     return null;
   }
 
   function openFall(fall, from) {
+    if (fallZu(fall)) { renderGesperrt("Dieser Fall", ortVon[fall.id] ? ortVon[fall.id].bereich : null); focusTop(); return; }
+    bildschirm(null);
     q = fall;
     run = { step: 0, xp: 0, stepXp: stepXpList(q), view: "step", from: from || null, vorher: !!itemState(fall.id).done, doneSteps: [] };
     renderStep();
@@ -1341,12 +1416,12 @@
       var tl = ort.alle, p = tl.indexOf(q);
       for (var ni = 1; ni <= tl.length; ni++) {
         var cand = tl[(p + ni) % tl.length];
-        if (cand !== q && !itemState(cand.id).done) { nextFall = cand; break; }
+        if (cand !== q && !itemState(cand.id).done && !fallZu(cand)) { nextFall = cand; break; }
       }
       if (!nextFall) {
         var reihe = ort.bereich.alle;
         for (var nj = reihe.indexOf(tl[tl.length - 1]) + 1; nj > 0 && nj < reihe.length; nj++) {
-          if (reihe[nj] !== q && !itemState(reihe[nj].id).done) { nextFall = reihe[nj]; break; }
+          if (reihe[nj] !== q && !itemState(reihe[nj].id).done && !fallZu(reihe[nj])) { nextFall = reihe[nj]; break; }
         }
       }
     }
@@ -1408,5 +1483,12 @@
   }
   if (window.RQErfolge) RQErfolge.init({ load: loadProgress, save: saveProgress, total: totalXp, level: levelInfo });
   baueGliederung();
-  renderAuswahl();
+  merkeDemoThemen();
+  function neuWennAnders() {
+    if (q && fallZu(q)) { renderGesperrt("Dieser Fall", ortVon[q.id] ? ortVon[q.id].bereich : null); focusTop(); }
+    else if (!q && ansicht.f) { ansicht.f.apply(null, ansicht.a); }
+  }
+  window.addEventListener("rq-lizenz-geaendert", neuWennAnders);
+  if (LZ && LZ.demoAktiv) LZ.laden().then(renderAuswahl, renderAuswahl);
+  else renderAuswahl();
 })();

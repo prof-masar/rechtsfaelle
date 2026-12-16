@@ -1,0 +1,36 @@
+/* Schul-Übersicht der Recht Quest (Vorschau 16.12.2026), nach dem Muster der Schul-Übersicht des Buchungstrainers. */
+.su-plaetze{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 0}
+.su-plaetze .zahl{font-size:1.9rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.su-balken{height:10px;border-radius:99px;background:#ece8df;overflow:hidden;margin:6px 0 4px}
+.su-balken i{display:block;height:100%;background:#5b45c4}
+.su-balken.voll i{background:#a12121}
+.su-app{border-top:4px solid #5b45c4}
+.su-app h2{margin-top:0}
+.su-tab{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.su-tab th,.su-tab td{text-align:left;padding:7px 6px;border-bottom:1px solid #ece8df;vertical-align:top}
+.su-tab td.z,.su-tab th.z{text-align:right;font-variant-numeric:tabular-nums}
+.su-tab .knoepfe{display:flex;flex-wrap:wrap;gap:2px 12px}
+.su-link{background:none;border:0;padding:4px 0;color:#3b2c8f;font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
+.su-link.rot{color:#a12121}
+.su-gesperrt{color:#a12121;font-weight:700}
+.su-aktiv{color:#1b5e2b;font-weight:600}
+.su-voll{margin:8px 0 0;padding:8px 12px;border-left:4px solid #a12121;background:#fdf1f0;border-radius:6px}
+.su-tabwrap{overflow-x:auto}
+dl.su-fakten{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:8px 0}
+dl.su-fakten dt{color:#5b6170}
+dl.su-fakten dd{margin:0;font-weight:600}
+/* Handy: Tabelle je Zugang als Karten untereinander, damit nichts seitlich abgeschnitten ist */
+@media (max-width: 600px) {
+  .su-zug, .su-zug tbody, .su-zug tr, .su-zug th, .su-zug td { display: block; }
+  .su-zug thead { display: none; }
+  .su-zug caption { display: block; }
+  .su-zug tr { border: 1px solid #ece8df; border-radius: 10px; padding: 8px 10px; margin: 8px 0; }
+  .su-zug tr > th { font-size: 16px; border: 0; padding: 2px 0 4px; }
+  .su-zug td { border: 0; padding: 2px 0; text-align: left !important; }
+  .su-zug td:nth-child(2)::before { content: "Code-Ende: "; color: #5b6170; }
+  .su-zug td:nth-child(3)::before { content: "Status: "; color: #5b6170; }
+  .su-zug td:nth-child(4)::before { content: "Klassen: "; color: #5b6170; }
+  .su-zug td:nth-child(5)::before { content: "Plätze belegt: "; color: #5b6170; }
+  .su-zug td:nth-child(6)::before { content: "Lehrkraft-Geräte: "; color: #5b6170; }
+  .su-zug td.su-aktionen { padding-top: 4px; }
+}

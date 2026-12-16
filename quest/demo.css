@@ -1,0 +1,20 @@
+/* Demo ohne Code (Vorschau 16.12.2026): gesperrte Bereiche, Themen und Fälle bleiben sichtbar, mit Schloss. Ein Klick führt zur Code-Eingabe. */
+.rq-demo-box{background:#f3f0ff;border:2px solid #d9d0f7;border-radius:14px;padding:14px 16px;margin:0 0 18px}
+.rq-demo-box h2{margin:0 0 4px;font-size:1.15rem;color:#3b2c8f}
+.rq-demo-box p{margin:0 0 10px}
+.rq-demo-btn{display:inline-block;background:#5b45c4;color:#fff;font-weight:700;text-decoration:none;border-radius:12px;padding:10px 16px}
+.rq-demo-btn:focus-visible{outline:3px solid #1f2430;outline-offset:2px}
+.rq-zu{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-weight:700;font-size:.92rem;color:#4b2c94}
+.rq-schloss{width:16px;height:16px;flex:0 0 auto}
+.rq-schloss.gross{width:34px;height:34px;color:#fff}
+.rq-schloss.zeile{width:22px;height:22px;flex:0 0 26px;color:#4b2c94}
+.rq-schloss.riesig{width:56px;height:56px;color:#4b2c94}
+.rq-gesperrt{position:relative}
+.rq-gesperrt .g-img img,.rq-gesperrt .g-fimg img{filter:grayscale(.85);opacity:.6}
+.rq-schloss-bild{position:absolute;right:10px;top:10px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(43,33,84,.82);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.rq-gesperrt .g-row .g-rk,.rq-gesperrt .g-rt{color:#5b6170}
+.rq-code-hinweis{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#f3f0ff;border-radius:12px;padding:12px 14px;margin:6px 0 16px}
+.rq-gesperrt-seite{text-align:center;background:#fff;border-radius:16px;padding:28px 18px;margin:10px 0;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.rq-gesperrt-seite h1{margin:10px 0 6px}
+.rq-gesperrt-seite p{margin:8px 0 14px}
+.fortschritt-card .rq-zu{margin-top:0}
