@@ -1,0 +1,116 @@
+/* Lehrerversion der Recht Quest (Vorschau): Themenauswahl, Beamer-Ansicht, Lösungsansicht. Farben wie Recht Quest / Seite für Lehrkräfte. */
+:root{--lv-bg:#f5f3ee;--lv-karte:#fff;--lv-ink:#1d2433;--lv-muted:#555c6b;--lv-linie:#e2ddd2;--lv-violett:#5b45c4;--lv-violett-d:#3b2c8f;--lv-hell:#ece8fb;--lv-ok:#1b6e35;--lv-ok-bg:#e6f5ea}
+*{box-sizing:border-box}
+body.lv-seite{margin:0;font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--lv-ink);background:var(--lv-bg)}
+.lv-kopf{background:#2f2a4a;color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.lv-kopf b{font-size:18px}.lv-kopf small{opacity:.85;font-size:14px}
+.lv-kopf a{color:#fff;margin-left:auto;font-size:15px}
+.lv-wrap{max-width:760px;margin:0 auto;padding:14px 14px 40px}
+.lv-titel h1{font-size:24px;margin:4px 0 4px}
+.lv-muted{color:var(--lv-muted);font-size:15px;margin:2px 0 6px}
+.lv-frei{display:inline-block;background:var(--lv-ok-bg);color:var(--lv-ok);font-weight:700;border-radius:10px;padding:6px 12px;margin:4px 0 10px}
+.lv-bereich{margin:18px 0 8px}
+.lv-bereich h2{font-size:20px;margin:0 0 2px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.lv-thema{background:var(--lv-karte);border:1px solid var(--lv-linie);border-radius:14px;padding:12px 14px;margin:10px 0}
+.lv-thema h3{font-size:18px;margin:0 0 2px}
+.lv-anzahl{font-size:14px;color:var(--lv-muted);margin:2px 0 4px}
+.lv-knoepfe{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.lv-btn{display:inline-block;border:0;border-radius:12px;background:var(--lv-violett);color:#fff;font:inherit;font-weight:700;padding:11px 16px;text-decoration:none;cursor:pointer;min-height:44px;text-align:center}
+.lv-btn.hell{background:var(--lv-hell);color:var(--lv-violett-d)}
+.lv-btn.gross{font-size:1.3em;padding:14px 28px}
+.lv-btn:focus-visible,.bm-pm:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #1f2430;outline-offset:2px}
+.lv-thema-zu{display:inline-block;text-decoration:none;margin-top:4px}
+.lv-fuss{color:var(--lv-muted);font-size:14px;margin-top:22px;text-align:center}
+.lv-fuss a,.lv-zurueck a,.lv-gesperrt a{color:var(--lv-violett-d)}
+.lv-zurueck{margin:0 0 6px}
+.lv-gesperrt{text-align:center;background:#fff;border-radius:16px;padding:28px 18px;margin:10px 0}
+.rq-schloss.riesig{color:var(--lv-violett-d)}
+
+/* Gesetzestexte */
+.lv-gesetz{margin:6px 0 10px}
+.lv-gesetz-quelle{font-weight:600;margin:0 0 4px}
+.lv-para{border:1px solid var(--lv-linie);border-radius:10px;background:#faf9f6;margin:4px 0}
+.lv-para summary{cursor:pointer;padding:8px 12px;font-weight:600;color:var(--lv-violett-d);min-height:40px}
+.lv-para-inhalt{padding:0 12px 10px}
+.lv-para-name{font-weight:700;margin:4px 0}
+.lv-para-nr{font-weight:700;margin:8px 0 2px}
+.lv-para-p,.lv-para-li{margin:3px 0}
+.lv-lvl1{padding-left:1.6em;text-indent:-1.6em}.lv-lvl2{padding-left:3.2em;text-indent:-1.6em}.lv-lvl3,.lv-lvl4{padding-left:4.8em;text-indent:-1.6em}
+.lv-para-stand{font-size:.85em;color:var(--lv-muted);margin:8px 0 0}
+
+/* ---------- Beamer ---------- */
+body.bm{background:#0f1420;color:#fff;font-size:20px}
+body.bm .lv-kopf{background:#0a0e18;border-bottom:1px solid #2a3246}
+.bm-wrap{max-width:1500px;margin:0 auto;padding:6px 22px 24px}
+.bm-kopf{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 8px;font-size:.9em}
+.bm-zurueck{color:#cfd6ea;text-decoration:none;padding:8px 10px;border-radius:10px;border:1px solid #3a4560}
+.bm-ort{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:center;color:#cfd6ea;text-align:center}
+.bm-pos{font-weight:700;color:#fff}
+.bm-fall{background:#182033;border:1px solid #2c3650;border-radius:18px;padding:14px 24px}
+.bm-art{color:#b9c2da;font-size:.8em;margin:0 0 2px;font-weight:600;letter-spacing:.02em}
+.bm-titel{font-size:1.7em;line-height:1.2;margin:0 0 10px}
+.bm-inhalt{display:block}
+.bm-inhalt.mit-bild{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,30%);gap:20px;align-items:start}
+.bm-bild{width:100%;max-height:230px;object-fit:cover;border-radius:14px;display:block}
+.bm-sachverhalt{font-size:1.2em;line-height:1.4;margin:0 0 8px}
+.bm-zusatz{border-left:5px solid #6f7fb8;padding-left:12px}
+.bm-abschnitt{color:#b9c2da;font-weight:700;margin:0 0 4px}
+.bm-frage{font-size:1.45em;font-weight:800;line-height:1.3;margin:4px 0 10px;color:#ffe38a}
+.bm-optionen{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.bm-opt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;background:#232d47;border:2px solid #3a4768;border-radius:14px;padding:8px 14px}
+.bm-buchstabe{display:grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:#fff;color:#182033;font-weight:800;font-size:1.1em}
+.bm-opt-text{font-size:1.2em;line-height:1.35}
+.bm-zaehler{display:flex;align-items:center;gap:6px}
+.bm-pm{width:44px;height:44px;border-radius:10px;border:2px solid #6f7fb8;background:#182033;color:#fff;font-size:1.3em;font-weight:800;cursor:pointer}
+.bm-zahl{min-width:2em;text-align:center;font-size:1.3em;font-weight:800}
+.bm-opt.richtig{background:#123d24;border-color:#3fc06f}
+.bm-opt.falsch{opacity:.55}
+.bm-marke{grid-column:2;justify-self:start;background:#3fc06f;color:#06240f;font-weight:800;border-radius:8px;padding:2px 10px;font-size:.85em}
+.bm-hinweis{color:#cfd6ea;font-size:.9em;margin:12px 0 6px}
+.bm-aktion{text-align:center;margin:8px 0 4px}
+.bm-loesung{margin-top:16px;background:#fff;color:#1d2433;border-radius:16px;padding:16px 20px;border:4px solid #3fc06f}
+.bm-loesung:focus{outline:none}
+.bm-loesung h2{font-size:1.4em;margin:0 0 6px;color:#1b6e35}
+.bm-loesung h3{font-size:1.05em;margin:14px 0 4px;color:#3b2c8f}
+.bm-richtig{font-size:1.25em;font-weight:800;margin:0 0 8px}
+.bm-begruendung{font-size:1.1em;line-height:1.45;margin:0 0 8px}
+.bm-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin:16px 0}
+body.bm .lv-btn.hell{background:#2a3450;color:#fff;border:1px solid #4a5780}
+body.bm .lv-gesperrt{color:#1d2433}
+@media (max-width:760px){
+  body.bm{font-size:17px}
+  .bm-wrap{padding:8px 10px 24px}
+  .bm-fall{padding:12px 12px}
+  .bm-inhalt.mit-bild{grid-template-columns:1fr}
+  .bm-bild{max-height:220px;object-fit:cover}
+  .bm-opt{grid-template-columns:auto minmax(0,1fr);gap:8px 10px}
+  .bm-zaehler{grid-column:2;justify-self:start}
+  .bm-titel{font-size:1.4em}
+}
+
+/* ---------- Lösungsansicht ---------- */
+.ls-sprung{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.ls-sprung a{display:inline-block;min-width:44px;text-align:center;padding:8px 10px;border-radius:10px;background:var(--lv-hell);color:var(--lv-violett-d);text-decoration:none;font-weight:700;font-size:15px}
+.ls-fall{background:#fff;border:1px solid var(--lv-linie);border-radius:14px;padding:14px 16px;margin:0 0 16px;scroll-margin-top:8px}
+.ls-fall h2{font-size:21px;margin:0 0 8px}
+.ls-fall h3{font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:var(--lv-violett-d);margin:14px 0 4px}
+.ls-fall h4{font-size:16px;margin:10px 0 4px}
+.ls-fall .bm-art{color:var(--lv-muted)}
+.ls-text{margin:0 0 6px}
+.ls-frage{font-weight:800;font-size:18px;margin:0 0 6px}
+.ls-schritt{border-top:1px solid var(--lv-linie);margin-top:10px;padding-top:2px}
+.ls-schritt-nr{font-weight:700;color:var(--lv-muted);margin:8px 0 0;font-size:15px}
+.ls-optionen{margin:0 0 6px;padding:0;list-style:none}
+.ls-optionen li{padding:6px 10px;border-radius:8px;margin:4px 0;background:#f7f5f0;display:flex;justify-content:space-between;gap:8px}
+.ls-optionen li.richtig{background:var(--lv-ok-bg)}
+.ls-marke{color:var(--lv-ok);font-weight:700;font-size:14px;flex:0 0 auto}
+.ls-richtig{font-weight:800;margin:0 0 6px;color:var(--lv-ok)}
+.ls-reflexion{margin:0 0 6px;padding-left:20px}
+.ls-beamer{margin:10px 0 0}
+.ls-beamer a{color:var(--lv-violett-d);font-weight:700}
+
+/* Einstieg auf der Seite für Lehrkräfte */
+.lv-einstieg{max-width:560px;margin:12px auto 0;padding:0 14px}
+.lv-einstieg a{display:block;background:#fff;border:2px solid #5b45c4;border-radius:14px;padding:12px 16px;text-decoration:none;color:#3b2c8f}
+.lv-einstieg b{display:block;font-size:17px}
+.lv-einstieg span{display:block;color:#555c6b;font-size:14px;margin-top:2px}
