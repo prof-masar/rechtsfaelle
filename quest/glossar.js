@@ -5,6 +5,13 @@ window.GLOSSAR = [
   "erklaerung": "Das Allgemeine bürgerliche Gesetzbuch (ABGB) ist das zentrale Gesetz für das tägliche Zivilrecht in Österreich. Es gilt z. B. für Verträge, Familie, Eigentum, Erbrecht und Schadenersatz."
  },
  {
+  "begriff": "Abnützung",
+  "varianten": [
+   "Gebrauchsspuren"
+  ],
+  "erklaerung": "Normale Abnützung entsteht durch gewöhnliches Wohnen oder Benützen einer Sache. Dafür muss die Mieterin oder der Mieter beim Auszug nicht extra zahlen."
+ },
+ {
   "begriff": "Abschöpfungsverfahren",
   "varianten": [],
   "erklaerung": "Im Abschöpfungsverfahren zahlt man in der Insolvenz eine Zeit lang einen festgelegten Teil des Einkommens. Danach können Restschulden erlassen werden."
@@ -119,6 +126,16 @@ window.GLOSSAR = [
   "erklaerung": "Das Arbeitsverfassungsgesetz (ArbVG) regelt die Mitbestimmung im Betrieb. Es sagt z. B., wann ein Betriebsrat zu wählen ist und was eine Betriebsvereinbarung ist."
  },
  {
+  "begriff": "arglistig",
+  "varianten": [
+   "arglistige",
+   "arglistigem",
+   "arglistiges",
+   "Arglist"
+  ],
+  "erklaerung": "Arglistig handelt, wer jemanden absichtlich täuscht – etwa indem ein bekannter Mangel beim Verkauf bewusst verschwiegen wird."
+ },
+ {
   "begriff": "ASGG",
   "varianten": [],
   "erklaerung": "Das Arbeits- und Sozialgerichtsgesetz (ASGG) legt fest, wann das Arbeits- und Sozialgericht zuständig ist. Das betrifft vor allem Streit aus dem Job und Ansprüche auf Sozialleistungen."
@@ -127,6 +144,15 @@ window.GLOSSAR = [
   "begriff": "ASVG",
   "varianten": [],
   "erklaerung": "Das Allgemeine Sozialversicherungsgesetz (ASVG) ist das zentrale Gesetz zur Sozialversicherung in Österreich. Es gilt vor allem für Kranken-, Unfall- und Pensionsversicherung."
+ },
+ {
+  "begriff": "Aufsichtspflicht",
+  "varianten": [
+   "aufsichtspflichtig",
+   "aufsichtspflichtige",
+   "aufsichtspflichtigen"
+  ],
+  "erklaerung": "Wer für kleine Kinder oder schutzbedürftige Menschen verantwortlich ist, muss aufpassen, dass sie niemanden verletzen oder beschädigen."
  },
  {
   "begriff": "Ausbildungsverhältnis",
@@ -151,6 +177,11 @@ window.GLOSSAR = [
   "begriff": "AußStrG",
   "varianten": [],
   "erklaerung": "Das Außerstreitgesetz (AußStrG) gilt für viele Verfahren ohne klassischen Prozess mit Klage und Urteil. Dazu gehören z. B. Sorgerecht, Erbschaft oder bestimmte Unterhaltssachen."
+ },
+ {
+  "begriff": "Austausch",
+  "varianten": [],
+  "erklaerung": "Austausch heißt im Gewährleistungsrecht, dass eine mangelhafte Sache durch eine neue, einwandfreie Sache ersetzt wird."
  },
  {
   "begriff": "AVG",
@@ -220,6 +251,13 @@ window.GLOSSAR = [
   "erklaerung": "Mit einer Beschwerde wehrt man sich gegen eine schriftliche Entscheidung einer Behörde oder gegen ihr Nichtentscheiden. Darüber entscheidet das Verwaltungsgericht."
  },
  {
+  "begriff": "Beschwerdefrist",
+  "varianten": [
+   "Bescheidbeschwerde"
+  ],
+  "erklaerung": "Die Beschwerdefrist ist die Zeitspanne, in der man gegen einen Bescheid einer Behörde Beschwerde beim Verwaltungsgericht erheben kann (in Österreich meist vier Wochen)."
+ },
+ {
   "begriff": "Besitz",
   "varianten": [],
   "erklaerung": "Besitz heißt: Man hat eine Sache tatsächlich bei sich. Eigentum heißt: Die Sache gehört einem rechtlich."
@@ -262,6 +300,15 @@ window.GLOSSAR = [
   "erklaerung": "Das Bundesgesetzblattgesetz (BGBlG) regelt, wie Bundesgesetze im Bundesgesetzblatt veröffentlicht werden. Steht im Gesetz nichts anderes, gilt es ab dem auf die Veröffentlichung folgenden Tag."
  },
  {
+  "begriff": "Bindung",
+  "varianten": [
+   "Erstbindung",
+   "Bindungsfrist",
+   "Vertragsbindung"
+  ],
+  "erklaerung": "Bindung bedeutet, dass ein Vertrag für eine bestimmte Mindestdauer gilt und vorher nicht einfach ordentlich gekündigt werden kann."
+ },
+ {
   "begriff": "BPGG",
   "varianten": [],
   "erklaerung": "Das Bundespflegegeldgesetz (BPGG) regelt das Pflegegeld. Die Höhe richtet sich nach dem monatlichen Pflegebedarf, eingeteilt in Stufen."
@@ -290,6 +337,16 @@ window.GLOSSAR = [
   "erklaerung": "Ein Delikt ist eine verbotene Schädigung, für die man oft Schadenersatz zahlen muss. Im Strafrecht meint das Wort auch eine Tat, die vor Gericht bestraft wird."
  },
  {
+  "begriff": "deliktsfähig",
+  "varianten": [
+   "Deliktsfähigkeit",
+   "deliktsunfähig",
+   "deliktsunfähige",
+   "Deliktsunfähigkeit"
+  ],
+  "erklaerung": "Deliktsfähig ist, wer für einen selbst verursachten Schaden rechtlich verantwortlich gemacht werden kann. In Österreich gilt man ab 14 Jahren grundsätzlich als deliktsfähig."
+ },
+ {
   "begriff": "DHG",
   "varianten": [],
   "erklaerung": "Das Dienstnehmerhaftpflichtgesetz (DHG) begrenzt, wann Beschäftigte für Schäden haften, die sie bei der Arbeit verursachen. Je nach Verschulden kann die Haftung sinken oder ganz entfallen."
@@ -309,7 +366,7 @@ window.GLOSSAR = [
  {
   "begriff": "Dienstvertrag",
   "varianten": [],
-  "erklaerung": "Beim Dienstvertrag arbeitet man nach Anweisungen für andere. Wurde über Geld nichts ausgemacht, steht angemessene Bezahlung zu, außer man hat Gratisarbeit vereinbart."
+  "erklaerung": "Beim Dienstvertrag arbeitet man nach Anweisungen für andere. Wurde über Geld nichts ausgemacht, steht angemessene Bezahlung zu, außer man hat unentgeltliche Arbeit vereinbart."
  },
  {
   "begriff": "Dienstzettel",
@@ -325,6 +382,11 @@ window.GLOSSAR = [
   "begriff": "Diversion",
   "varianten": [],
   "erklaerung": "Diversion beendet ein Strafverfahren ohne Urteil und ohne Vorstrafe, z. B. gegen gemeinnützige Arbeit. Das geht nur unter Bedingungen, etwa bei nicht schwerer Schuld."
+ },
+ {
+  "begriff": "Doppelverkauf",
+  "varianten": [],
+  "erklaerung": "Beim Doppelverkauf verkauft jemand dieselbe Sache an zwei verschiedene Personen. Bei beweglichen Sachen wird jene Person Eigentümer, der die Sache zuerst übergeben wird."
  },
  {
   "begriff": "DSG",
@@ -352,12 +414,29 @@ window.GLOSSAR = [
   "erklaerung": "Das Ehegesetz (EheG) regelt, wie man heiratet, wann eine Ehe verboten ist und wie man sich scheiden lässt. Heiraten darf, wer 18 ist und die Entscheidung verstehen kann."
  },
  {
+  "begriff": "Eigenmacht",
+  "varianten": [
+   "eigenmächtig",
+   "eigenmächtige",
+   "Selbsthilfe"
+  ],
+  "erklaerung": "Verbotene Eigenmacht liegt vor, wenn jemand sein Recht mit Gewalt oder ohne Gericht selbst durchsetzt – etwa wenn ein Vermieter einfach das Schloss tauscht."
+ },
+ {
   "begriff": "Eigentum",
   "varianten": [
    "Eigentümer",
    "Eigentümerin"
   ],
   "erklaerung": "Eigentum bedeutet: Eine Sache gehört einem rechtlich. Man darf sie in den Grenzen des Gesetzes nutzen, verkaufen und von anderen zurückverlangen."
+ },
+ {
+  "begriff": "Eigentumserwerb",
+  "varianten": [
+   "erwirbt",
+   "erworben"
+  ],
+  "erklaerung": "Eigentumserwerb bedeutet, dass man rechtlich Eigentümerin oder Eigentümer einer Sache wird – meist durch Vertrag (Titel) und Übergabe (Modus)."
  },
  {
   "begriff": "Eigenverwaltung",
@@ -385,6 +464,14 @@ window.GLOSSAR = [
   "erklaerung": "Einverleibung heißt: ein Recht wird ins Grundbuch eingetragen, z. B. Eigentum oder eine Hypothek. Bei Grundstücken entsteht dieses Recht meist erst mit der Eintragung."
  },
  {
+  "begriff": "Einwilligung",
+  "varianten": [],
+  "ausser_klassen": [
+   "Recht im Internet"
+  ],
+  "erklaerung": "Einwilligung heißt: Man stimmt einem sonst unzulässigen Eingriff zu, z. B. einer Behandlung oder einem Tattoo. Sie gilt nur, wenn man die Entscheidung verstehen kann."
+ },
+ {
   "begriff": "Einwilligung (Datenschutz)",
   "varianten": [
    "Einwilligung",
@@ -395,14 +482,6 @@ window.GLOSSAR = [
    "Recht im Internet"
   ],
   "erklaerung": "Eine Einwilligung ist die freiwillige, klare Zustimmung einer Person, dass ihre Daten für einen bestimmten Zweck verarbeitet werden dürfen. Sie kann jederzeit widerrufen werden (Art 6 Abs 1 lit a, Art 7 Datenschutz-Grundverordnung [DSGVO])."
- },
- {
-  "begriff": "Einwilligung",
-  "varianten": [],
-  "ausser_klassen": [
-   "Recht im Internet"
-  ],
-  "erklaerung": "Einwilligung heißt: Man stimmt einem sonst unzulässigen Eingriff zu, z. B. einer Behandlung oder einem Tattoo. Sie gilt nur, wenn man die Entscheidung verstehen kann."
  },
  {
   "begriff": "EKHG",
@@ -432,6 +511,11 @@ window.GLOSSAR = [
    "Recht im Internet"
   ],
   "erklaerung": "Entgelt ist die Bezahlung für Arbeit, also Lohn oder Gehalt. Steht im Vertrag nichts zur Höhe und ist unbezahlt nicht vereinbart, gebührt angemessene Bezahlung."
+ },
+ {
+  "begriff": "Entgeltfortzahlung",
+  "varianten": [],
+  "erklaerung": "Entgeltfortzahlung bedeutet, dass Arbeitnehmerinnen und Arbeitnehmer auch im Krankenstand für eine bestimmte Zeit weiter ihren Lohn oder ihr Gehalt bekommen."
  },
  {
   "begriff": "Entlassung",
@@ -474,6 +558,11 @@ window.GLOSSAR = [
   "erklaerung": "Erbunwürdig ist, wer z. B. eine vorsätzliche schwere Straftat gegen die verstorbene Person begangen hat. Dann erbt man nicht, auch wenn ein Testament etwas anderes sagt."
  },
  {
+  "begriff": "Erklärungsfiktion",
+  "varianten": [],
+  "erklaerung": "Eine Erklärungsfiktion bedeutet: Schweigen wird rechtlich wie eine Erklärung behandelt. Beim Abo gilt das nur, wenn vorher deutlich auf die Folgen hingewiesen wurde."
+ },
+ {
   "begriff": "Erpressung",
   "varianten": [],
   "erklaerung": "Erpressung liegt vor, wenn jemand mit einem ernsthaften Nachteil droht, um unrechtmäßig an Geld oder einen Vorteil zu kommen. Das ist vor Gericht strafbar."
@@ -489,6 +578,13 @@ window.GLOSSAR = [
    "Erwachsenenvertreterin"
   ],
   "erklaerung": "Ein Erwachsenenvertreter handelt für eine erwachsene Person, die Dinge nicht mehr selbst entscheiden kann. Die Vertretung gilt nur für festgelegte Angelegenheiten."
+ },
+ {
+  "begriff": "Erwerbseinkommen",
+  "varianten": [
+   "Lehrlingseinkommen"
+  ],
+  "erklaerung": "Erwerbseinkommen ist Geld, das jemand durch eigene Arbeit verdient – etwa als Lehrling oder im Ferialjob. Ab 14 Jahren darf man darüber frei verfügen, solange der Unterhalt gesichert ist."
  },
  {
   "begriff": "EU-Verordnung",
@@ -570,6 +666,13 @@ window.GLOSSAR = [
   "erklaerung": "Das Familienlastenausgleichsgesetz (FLAG) ist die Grundlage der Familienbeihilfe. Es bestimmt, für wen und unter welchen Bedingungen die Leistung gebührt, auch bei eigenem Einkommen der Kinder."
  },
  {
+  "begriff": "Formfreiheit",
+  "varianten": [
+   "formfrei"
+  ],
+  "erklaerung": "Formfreiheit heißt, dass Verträge in Österreich grundsätzlich auch mündlich, per Handschlag oder per Chat gültig sind – außer ein Gesetz verlangt ausdrücklich Schriftform."
+ },
+ {
   "begriff": "freie Trauung",
   "varianten": [],
   "erklaerung": "Eine freie Trauung ist eine Feier ohne Standesbeamtin oder Standesbeamten. Sie begründet in Österreich keine Ehe; die Ehe entsteht nur vor dem Standesamt."
@@ -581,10 +684,17 @@ window.GLOSSAR = [
  },
  {
   "begriff": "Friedensmission",
-  "varianten": [
-   "UN-Friedensmission"
-  ],
+  "varianten": [],
   "erklaerung": "Eine Friedensmission ist ein internationaler Einsatz zur Friedenssicherung, oft der UNO. Ob Österreich teilnimmt, richtet sich nach besonderen Verfassungsregeln."
+ },
+ {
+  "begriff": "Frist",
+  "varianten": [
+   "Fristen",
+   "fristgerecht",
+   "Rechtsmittelfrist"
+  ],
+  "erklaerung": "Eine Frist ist der festgelegte Zeitraum, innerhalb dessen etwas getan werden muss – zum Beispiel eine Beschwerde einbringen oder einen Vertrag kündigen."
  },
  {
   "begriff": "GBG",
@@ -603,9 +713,7 @@ window.GLOSSAR = [
  },
  {
   "begriff": "Generalversammlung",
-  "varianten": [
-   "UN-Generalversammlung"
-  ],
+  "varianten": [],
   "erklaerung": "Die Generalversammlung ist die Versammlung aller UN-Mitgliedstaaten. Ihre Beschlüsse sind in der Regel nur Empfehlungen und wirken nicht wie ein Gesetz."
  },
  {
@@ -628,6 +736,14 @@ window.GLOSSAR = [
    "jobbt nur geringfügig"
   ],
   "erklaerung": "Die Geringfügigkeitsgrenze ist der gesetzliche Verdienst, bis zu dem ein Job als geringfügig gilt. Dann ist man meist unfallversichert, aber nicht voll versichert."
+ },
+ {
+  "begriff": "Geschäftsfähigkeit",
+  "varianten": [
+   "geschäftsfähig",
+   "geschäftsunfähig"
+  ],
+  "erklaerung": "Geschäftsfähigkeit ist die rechtliche Fähigkeit, selbst wirksame Verträge abzuschließen. Sie steigt in Österreich mit dem Alter (7, 14 und 18 Jahre)."
  },
  {
   "begriff": "Gewerbe",
@@ -683,6 +799,15 @@ window.GLOSSAR = [
    "gutgläubiger"
   ],
   "erklaerung": "Gutgläubig handelt, wer den Fehler weder kennt noch kennen muss. So kann man oft Eigentum erwerben, auch wenn es dem Verkäufer nicht gehörte; bei Diebesgut meist nicht."
+ },
+ {
+  "begriff": "Haftung",
+  "varianten": [
+   "haften",
+   "haftet",
+   "haftest"
+  ],
+  "erklaerung": "Haftung bedeutet, dass jemand rechtlich für einen Schaden oder eine Pflicht einstehen und zahlen muss."
  },
  {
   "begriff": "Halter",
@@ -824,9 +949,23 @@ window.GLOSSAR = [
   "erklaerung": "Kapitalverkehrsfreiheit heißt: Geld und Kapital dürfen zwischen EU-Ländern grundsätzlich frei fließen. Eine behördliche Genehmigung dafür ist in der Regel nicht nötig."
  },
  {
+  "begriff": "Kaufpreis",
+  "varianten": [
+   "Kaufpreises"
+  ],
+  "erklaerung": "Der Kaufpreis ist der vereinbarte Geldbetrag, den die Käuferin oder der Käufer für eine Sache zahlen muss."
+ },
+ {
   "begriff": "Kaufvertrag",
   "varianten": [],
   "erklaerung": "Beim Kaufvertrag tauscht eine Seite eine Sache gegen Geld. Das Eigentum geht meist über, wenn die Sache übergeben wird."
+ },
+ {
+  "begriff": "Kaution",
+  "varianten": [
+   "Mietkaution"
+  ],
+  "erklaerung": "Die Kaution ist ein Geldbetrag zur Sicherheit bei der Miete. Am Ende des Mietvertrags muss der Vermieter sie samt Zinsen zurückzahlen, wenn es keine Schäden oder offenen Schulden gibt."
  },
  {
   "begriff": "Kinder- und Jugendhilfe",
@@ -852,6 +991,15 @@ window.GLOSSAR = [
   "begriff": "Klagebeantwortung",
   "varianten": [],
   "erklaerung": "Die Klagebeantwortung ist die schriftliche Gegendarstellung der beklagten Person. Kommt sie zu spät, kann das Gericht den Anspruch ohne volle Verhandlung zusprechen."
+ },
+ {
+  "begriff": "Klausel",
+  "varianten": [
+   "Klauseln",
+   "AGB-Klausel",
+   "Vertragsklausel"
+  ],
+  "erklaerung": "Eine Klausel ist eine einzelne Bestimmung in einem Vertrag oder in Allgemeinen Geschäftsbedingungen (AGB)."
  },
  {
   "begriff": "Kollektivvertrag",
@@ -938,7 +1086,7 @@ window.GLOSSAR = [
  {
   "begriff": "Leihe",
   "varianten": [],
-  "erklaerung": "Leihe ist das kostenlose Überlassen einer Sache zum Gebrauch; dieselbe Sache muss zurück. Beim Darlehen gibt man später nur die gleiche Art zurück, etwa denselben Betrag."
+  "erklaerung": "Leihe ist das unentgeltliche Überlassen einer Sache zum Gebrauch; dieselbe Sache muss zurück. Beim Darlehen gibt man später nur die gleiche Art zurück, etwa denselben Betrag."
  },
  {
   "begriff": "Liegenschaft",
@@ -951,6 +1099,23 @@ window.GLOSSAR = [
   "erklaerung": "List bedeutet hier eine bewusste Täuschung, durch die jemand zu einem Vertrag gebracht wird. Wer so in den Vertrag gelockt wurde, ist in der Regel nicht daran gebunden."
  },
  {
+  "begriff": "Mahnspesen",
+  "varianten": [
+   "Mahngebühren",
+   "Mahngebühr"
+  ],
+  "erklaerung": "Mahnspesen sind Kosten für das Eintreiben einer offenen Forderung. Sie dürfen nur verlangt werden, wenn sie angemessen und tatsächlich entstanden sind."
+ },
+ {
+  "begriff": "Mahnung",
+  "varianten": [
+   "Mahnschreiben",
+   "mahnen",
+   "gemahnt"
+  ],
+  "erklaerung": "Eine Mahnung ist die Erinnerung, eine offene und fällige Rechnung zu bezahlen."
+ },
+ {
   "begriff": "Makler",
   "varianten": [
    "Maklerprovisionen"
@@ -961,6 +1126,16 @@ window.GLOSSAR = [
   "begriff": "MaklerG",
   "varianten": [],
   "erklaerung": "Das Maklergesetz (MaklerG) regelt, wann ein Immobilienmakler Provision verlangen darf. Wurde er zuerst nur vom Vermieter beauftragt, muss die suchende Seite sie meist nicht zahlen."
+ },
+ {
+  "begriff": "Mangel",
+  "varianten": [
+   "Mängel",
+   "mangelhaft",
+   "mangelfrei",
+   "mangelfreien"
+  ],
+  "erklaerung": "Ein Mangel liegt vor, wenn eine gekaufte Sache oder Leistung nicht dem Vertrag entspricht – zum Beispiel wenn ein Gerät defekt ist."
  },
  {
   "begriff": "Meinungsfreiheit",
@@ -1043,6 +1218,11 @@ window.GLOSSAR = [
   "begriff": "Nachtruhe",
   "varianten": [],
   "erklaerung": "Nachtruhe ist die Zeit, in der Jugendliche nicht arbeiten dürfen. Im Kinder- und Jugendlichen-Beschäftigungsgesetz (KJBG) dauert sie meist von 20 bis 6 Uhr; im Gastgewerbe gibt es abweichende Zeiten."
+ },
+ {
+  "begriff": "Nichterfüllung",
+  "varianten": [],
+  "erklaerung": "Nichterfüllung liegt vor, wenn eine Vertragspartei ihre versprochene Leistung überhaupt nicht erbringt – etwa weil die Ware an jemand anderen verkauft wurde."
  },
  {
   "begriff": "nichtig",
@@ -1156,9 +1336,19 @@ window.GLOSSAR = [
   "erklaerung": "Pfändung heißt: Das Gericht greift auf Vermögen zu, etwa auf Gehalt oder Sachen. Bestimmte Dinge und ein Teil des Einkommens dürfen nicht gepfändet werden."
  },
  {
+  "begriff": "Preisminderung",
+  "varianten": [],
+  "erklaerung": "Bei der Preisminderung behält man die mangelhafte Sache, zahlt aber weniger Geld bzw. bekommt einen Teil des Kaufpreises zurück."
+ },
+ {
   "begriff": "Privatkopie",
   "varianten": [],
   "erklaerung": "Die Privatkopie erlaubt unter engen Bedingungen, ein Werk für den eigenen Gebrauch zu kopieren. Das Laden aus offensichtlich illegalen Quellen deckt sie meist nicht."
+ },
+ {
+  "begriff": "Privatverkauf",
+  "varianten": [],
+  "erklaerung": "Bei einem Privatverkauf verkaufen Privatpersonen untereinander. Auch hier gilt grundsätzlich Gewährleistung, sie darf aber ausdrücklich ausgeschlossen werden – außer bei Arglist."
  },
  {
   "begriff": "Probezeit",
@@ -1176,6 +1366,13 @@ window.GLOSSAR = [
   "erklaerung": "Die Quote ist in der Insolvenz der Anteil, den Gläubiger auf ihre Forderungen bekommen. Für bestimmte Sanierungen gibt es gesetzliche Mindestquoten."
  },
  {
+  "begriff": "Rechtskraft",
+  "varianten": [
+   "rechtskräftiges"
+  ],
+  "erklaerung": "Rechtskraft bedeutet, dass ein Urteil oder Bescheid nicht mehr mit einem ordentlichen Rechtsmittel bekämpft werden kann und endgültig gilt."
+ },
+ {
   "begriff": "rechtskräftig",
   "varianten": [],
   "erklaerung": "Rechtskräftig ist eine Entscheidung, wenn man dagegen nicht mehr auf dem normalen Weg vorgehen kann. Ein solches Urteil kann als Grundlage für eine Pfändung dienen."
@@ -1184,6 +1381,11 @@ window.GLOSSAR = [
   "begriff": "Rechtsmittel",
   "varianten": [],
   "erklaerung": "Rechtsmittel sind förmliche Wege, gegen eine Entscheidung von Gericht oder Behörde vorzugehen, z. B. Berufung oder Beschwerde. Dafür gibt es Fristen und Formvorschriften."
+ },
+ {
+  "begriff": "Rechtsmittelbelehrung",
+  "varianten": [],
+  "erklaerung": "Die Rechtsmittelbelehrung am Ende eines Bescheids erklärt, ob, wo und innerhalb welcher Frist man sich dagegen wehren kann."
  },
  {
   "begriff": "Resolution",
@@ -1212,6 +1414,13 @@ window.GLOSSAR = [
   "erklaerung": "Eine EU-Richtlinie verpflichtet die Staaten zu einem Ziel, lässt ihnen aber Spielraum bei der Umsetzung. In Österreich gilt sie meist erst nach einem nationalen Gesetz."
  },
  {
+  "begriff": "Räumungsklage",
+  "varianten": [
+   "Räumung"
+  ],
+  "erklaerung": "Mit einer Räumungsklage verlangt ein Vermieter über das Gericht, dass eine Wohnung geräumt und zurückgegeben wird."
+ },
+ {
   "begriff": "Rücktritt",
   "varianten": [
    "Rücktrittsrecht",
@@ -1238,6 +1447,13 @@ window.GLOSSAR = [
   "erklaerung": "Ein Sanierungsverfahren ist ein Insolvenzverfahren mit dem Ziel, das Unternehmen zu retten. Den Gläubigern muss dafür ein gesetzlich bestimmter Anteil angeboten werden."
  },
  {
+  "begriff": "Schaden",
+  "varianten": [
+   "Schäden"
+  ],
+  "erklaerung": "Ein Schaden ist jeder Nachteil am Vermögen, an Rechten oder an der Person – zum Beispiel ein zerkratzter Autolack."
+ },
+ {
   "begriff": "Schadenersatz",
   "varianten": [
    "Schadenersatzansprüche"
@@ -1247,10 +1463,18 @@ window.GLOSSAR = [
  {
   "begriff": "Sicherheitsrat",
   "varianten": [
-   "Sicherheitsrats",
-   "UN-Sicherheitsrat"
+   "Sicherheitsrats"
   ],
   "erklaerung": "Der Sicherheitsrat ist das wichtigste Friedensorgan der UNO. Ein ausdrückliches Nein eines ständigen Mitglieds kann einen Beschluss verhindern; das nennt man Veto."
+ },
+ {
+  "begriff": "Sittenwidrigkeit",
+  "varianten": [
+   "sittenwidrig",
+   "sittenwidrige",
+   "sittenwidrigen"
+  ],
+  "erklaerung": "Sittenwidrig ist eine Vereinbarung, die grob gegen das allgemeine Rechts- und Anstandsgefühl verstößt. Solche Verträge oder Klauseln sind nichtig."
  },
  {
   "begriff": "Sozialversicherung",
@@ -1271,6 +1495,13 @@ window.GLOSSAR = [
   "begriff": "StGG",
   "varianten": [],
   "erklaerung": "Das Staatsgrundgesetz über die allgemeinen Rechte der Staatsbürger (StGG) von 1867 enthält zentrale Grundrechte, z. B. die Meinungsfreiheit. Es gilt in Österreich weiter als Verfassungsrecht und wird durch die Konvention zum Schutze der Menschenrechte und Grundfreiheiten (Europäische Menschenrechtskonvention, EMRK) ergänzt."
+ },
+ {
+  "begriff": "stillschweigende Vertragsverlängerung",
+  "varianten": [
+   "stillschweigende Verlängerung"
+  ],
+  "erklaerung": "Eine stillschweigende Vertragsverlängerung heißt: Der Vertrag läuft weiter, wenn niemand rechtzeitig kündigt. Bei Verbraucherinnen und Verbrauchern braucht es dafür einen klaren Hinweis."
  },
  {
   "begriff": "stimmberechtigte",
@@ -1300,6 +1531,11 @@ window.GLOSSAR = [
    "Streitwerts"
   ],
   "erklaerung": "Der Streitwert ist der Geldwert dessen, worum gestritten wird. Er entscheidet z. B. über das zuständige Gericht, die Anwaltspflicht und weitere Schritte."
+ },
+ {
+  "begriff": "Stufenbau",
+  "varianten": [],
+  "erklaerung": "Der Stufenbau der Rechtsordnung ordnet Gesetze von oben nach unten: Verfassung steht über einfachen Gesetzen, diese über Verordnungen, und ganz unten stehen Bescheide und Urteile."
  },
  {
   "begriff": "StVO",
@@ -1341,9 +1577,18 @@ window.GLOSSAR = [
   "erklaerung": "Das Unterbringungsgesetz (UbG) regelt die Unterbringung gegen den Willen in der Psychiatrie. Das ist nur unter engen Voraussetzungen erlaubt und muss dem Gericht gemeldet werden."
  },
  {
+  "begriff": "UN",
+  "varianten": [
+   "UNO",
+   "Vereinte Nationen"
+  ],
+  "erklaerung": "UN (Vereinte Nationen / United Nations) – Internationaler Zusammenschluss fast aller Staaten der Welt (193 Mitgliedstaaten), der sich für Frieden, Menschenrechte und weltweite Zusammenarbeit einsetzt."
+ },
+ {
   "begriff": "UN-Charta",
   "varianten": [
-   "Satzung der Vereinten Nationen"
+   "Satzung der Vereinten Nationen",
+   "Charta"
   ],
   "erklaerung": "Die UN-Charta ist der Gründungsvertrag der UNO; amtlich heißt sie Satzung der Vereinten Nationen. Beschlüsse der Generalversammlung sind in der Regel nur Empfehlungen."
  },
@@ -1367,6 +1612,15 @@ window.GLOSSAR = [
   "begriff": "unmündig",
   "varianten": [],
   "erklaerung": "Unmündig ist, wer noch nicht 14 Jahre alt ist. Unmündige Kinder sind in der Regel nicht selbst strafbar und dürfen nur sehr beschränkt allein handeln."
+ },
+ {
+  "begriff": "Unmündige",
+  "varianten": [
+   "unmündige",
+   "unmündigen",
+   "unmündiger"
+  ],
+  "erklaerung": "Unmündige sind im österreichischen Recht Kinder unter 14 Jahren (ab 7 Jahren: unmündige Minderjährige). Sie dürfen nur kleine altersübliche Alltagsgeschäfte allein abschließen."
  },
  {
   "begriff": "unpfändbar",
@@ -1424,6 +1678,11 @@ window.GLOSSAR = [
   "begriff": "Vaterschaft",
   "varianten": [],
   "erklaerung": "Vaterschaft ordnet ein Kind rechtlich einem Vater zu. Sie entsteht nicht durch eine private Nachricht, sondern durch gesetzliche Vermutung, Anerkennung oder ein Gericht."
+ },
+ {
+  "begriff": "Verbesserung",
+  "varianten": [],
+  "erklaerung": "Verbesserung heißt im Gewährleistungsrecht, dass eine mangelhafte Sache repariert oder nachgebessert wird."
  },
  {
   "begriff": "Verbraucher",
@@ -1509,6 +1768,30 @@ window.GLOSSAR = [
   "erklaerung": "Eine Verwaltungsstrafe verhängt eine Behörde, nicht das Strafgericht, z. B. wegen Verkehrsübertretung. Dagegen kann man sich wehren, oft mit Einspruch oder Beschwerde."
  },
  {
+  "begriff": "Verzug",
+  "varianten": [
+   "Zahlungsverzug",
+   "Lieferverzug"
+  ],
+  "erklaerung": "Verzug liegt vor, wenn jemand eine fällige Leistung – etwa eine Zahlung oder Lieferung – nicht rechtzeitig erbringt."
+ },
+ {
+  "begriff": "Verzugszinsen",
+  "varianten": [
+   "Verzugszins"
+  ],
+  "erklaerung": "Verzugszinsen sind Zinsen, die man zahlen muss, wenn man eine fällige Geldschuld zu spät bezahlt."
+ },
+ {
+  "begriff": "Veräußerer",
+  "varianten": [
+   "Veräußerin",
+   "veräußern",
+   "veräußert"
+  ],
+  "erklaerung": "Veräußerer ist die Person, die eine Sache an jemand anderen weitergibt – meist die Verkäuferin oder der Verkäufer."
+ },
+ {
   "begriff": "Veto",
   "varianten": [],
   "erklaerung": "Ein Veto ist das Recht, einen Beschluss zu verhindern. Im UN-Sicherheitsrat reicht dafür das ausdrückliche Nein eines ständigen Mitglieds."
@@ -1525,6 +1808,14 @@ window.GLOSSAR = [
    "Volljährigkeit"
   ],
   "erklaerung": "Volljährig ist, wer 18 geworden ist. Damit darf man in der Regel allein Verträge schließen; einzelne Rechte und Pflichten, z. B. der Unterhalt, können weiterbestehen."
+ },
+ {
+  "begriff": "Vollmacht",
+  "varianten": [
+   "bevollmächtigt",
+   "Bevollmächtigte"
+  ],
+  "erklaerung": "Mit einer Vollmacht erlaubt man einer anderen Person, im eigenen Namen rechtsgültige Geschäfte abzuschließen."
  },
  {
   "begriff": "Vollversicherung",
@@ -1576,6 +1867,13 @@ window.GLOSSAR = [
   "erklaerung": "Wahleltern sind die Personen, die ein Kind adoptieren; das Kind heißt dann Wahlkind. Wahleltern müssen ein gesetzliches Mindestalter haben und älter sein als das Kind."
  },
  {
+  "begriff": "Wandlung",
+  "varianten": [
+   "Vertragsauflösung"
+  ],
+  "erklaerung": "Wandlung (Vertragsauflösung) heißt, dass der Vertrag wegen eines nicht bloß geringfügigen Mangels rückgängig gemacht wird: Ware zurück, Geld zurück."
+ },
+ {
   "begriff": "Wegunfall",
   "varianten": [],
   "erklaerung": "Ein Wegunfall ist ein Unfall auf dem direkten Weg zur Arbeit, zur Schule oder zurück. Er kann wie ein Arbeitsunfall in der Unfallversicherung geschützt sein."
@@ -1592,6 +1890,16 @@ window.GLOSSAR = [
   "begriff": "Werkvertrag",
   "varianten": [],
   "erklaerung": "Beim Werkvertrag wird ein bestimmter Erfolg geschuldet, z. B. eine fertige Website, nicht nur bemühtes Arbeiten. Beim Dienstvertrag zählt die Arbeitsleistung selbst."
+ },
+ {
+  "begriff": "wirksam",
+  "varianten": [
+   "wirksame",
+   "wirksamen",
+   "wirksamer",
+   "Wirksamkeit"
+  ],
+  "erklaerung": "Wirksam heißt im Recht, dass ein Vertrag, eine Klausel oder eine Erklärung gültig ist und rechtliche Folgen hat."
  },
  {
   "begriff": "Wirtschaftskammer",
@@ -1657,11 +1965,26 @@ window.GLOSSAR = [
   "erklaerung": "Das Zustellgesetz (ZustG) bestimmt, wann ein behördliches oder gerichtliches Schreiben als zugestellt gilt. Wird es hinterlegt, kann die Wirkung auch ohne sofortiges Abholen eintreten."
  },
  {
+  "begriff": "Zwangsvollstreckung",
+  "varianten": [
+   "Zwangsvollstreckungen"
+  ],
+  "erklaerung": "Zwangsvollstreckung (Exekution) ist die gerichtliche Durchsetzung einer offenen Forderung, zum Beispiel durch Lohn- oder Sachpfändung."
+ },
+ {
   "begriff": "ÄrzteG",
   "varianten": [
    "AerzteG"
   ],
   "erklaerung": "Das Ärztegesetz (ÄrzteG) enthält die Berufspflichten von Ärztinnen und Ärzten. Dazu gehört vor allem, über Patientinnen und Patienten zu schweigen."
+ },
+ {
+  "begriff": "Übergabe",
+  "varianten": [
+   "übergeben",
+   "übergibt"
+  ],
+  "erklaerung": "Übergabe bedeutet, dass eine Sache tatsächlich an die neue Besitzerin oder den neuen Besitzer ausgehändigt wird. Bei beweglichen Sachen geht erst dadurch das Eigentum über."
  },
  {
   "begriff": "Überstunden",

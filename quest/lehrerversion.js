@@ -199,7 +199,7 @@
       art.appendChild(el("div", { class: "bm-aktion" }, [el("button", { type: "button", class: "lv-btn gross", id: "bm-loesung", text: "Lösung zeigen", onclick: function () { bm.geloest = true; bmZeichnen(); var l = document.getElementById("bm-lsg"); if (l) l.focus(); } })]));
     } else {
       var lsg = el("section", { class: "bm-loesung", id: "bm-lsg", tabindex: "-1", "aria-labelledby": "bm-lsg-h" });
-      lsg.appendChild(el("h2", { id: "bm-lsg-h", text: "Lösung" }));
+      lsg.appendChild(el("div", { class: "bm-aktion" }, [el("h2", { id: "bm-lsg-h", text: "Lösung" }), el("button", { type: "button", class: "lv-btn hell", id: "bm-loesung-zu", text: "Lösung ausblenden", onclick: function () { bm.geloest = false; bmZeichnen(); } })]));
       var r = S.optionen[richtigIdx];
       lsg.appendChild(el("p", { class: "bm-richtig", text: String.fromCharCode(65 + richtigIdx) + ": " + r.text }));
       if (r.feedback) lsg.appendChild(el("p", { class: "bm-begruendung", text: r.feedback }));

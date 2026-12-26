@@ -1,0 +1,405 @@
+/* Recht Quest – Kanzlei-Vorschau (26.12.2026). Ergänzt style.css harmonisch. */
+
+/* Barrierefreiheit: Schriftgröße, Kontrast, Ruhig-Modus */
+html.kz-schrift-gross body { font-size: 20px; }
+html.kz-schrift-sehrgross body { font-size: 22px; }
+html.kz-kontrast-hoch {
+  --bg: #ffffff;
+  --card: #ffffff;
+  --ink: #000000;
+  --muted: #1f2430;
+  --line: #1f2430;
+  --accent: #0b3a9c;
+  --ok: #0a5c2d;
+  --warn: #8a2400;
+}
+html.kz-kontrast-hoch .kz-karte,
+html.kz-kontrast-hoch .kz-rang,
+html.kz-kontrast-hoch .kz-modus,
+html.kz-kontrast-hoch .kz-gegner,
+html.kz-kontrast-hoch .kz-dok-wahl,
+html.kz-kontrast-hoch .kz-dokument,
+html.kz-kontrast-hoch .g-card { border: 2px solid #000 !important; box-shadow: none !important; }
+
+html.kz-ruhig *, html.kz-ruhig *::before, html.kz-ruhig *::after,
+html.kz-ruhig .kz-stempel, html.kz-ruhig .kz-funke, html.kz-ruhig .kz-krone,
+html.kz-ruhig .kz-s-stern, html.kz-ruhig .kz-hb-links, html.kz-ruhig .kz-hb-rechts,
+html.kz-ruhig .kz-hb-splitter, html.kz-ruhig .kz-kreis-sterne {
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kz-stempel, .kz-funke, .kz-krone, .kz-s-stern, .kz-hb-links, .kz-hb-rechts, .kz-hb-splitter,
+  .kz-kreis-sterne, .kz-ende, .kz-ende-figur, .kz-beweis, .kz-duell-bild, .kz-aufstieg {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Kopfzeile: Werkzeuge */
+.top.g-top { flex-wrap: wrap; gap: 10px; }
+.kz-kopf-werkzeuge { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.kz-tour-pille {
+  background: var(--ok); color: #fff; border: 0; border-radius: 99px;
+  padding: 7px 14px; font-weight: 700; font-size: .92rem; line-height: 1.2;
+}
+.kz-tour-pille:hover { filter: brightness(1.06); }
+.kz-bf-pille, .kz-bf-mini {
+  background: var(--card); color: var(--ink); border: 1.5px solid var(--line); border-radius: 99px;
+  padding: 6px 12px; font-weight: 600; font-size: .9rem; line-height: 1.2;
+}
+.kz-bf-mini { margin-left: auto; }
+.kz-lehrer-link {
+  display: inline-flex; align-items: center; background: #eef1fb; color: var(--accent);
+  border: 1.5px solid #cbd4f0; border-radius: 99px; padding: 6px 12px;
+  font-weight: 700; font-size: .9rem; text-decoration: none; line-height: 1.2;
+}
+.kz-lehrer-link:hover { border-color: var(--accent); }
+
+/* Startseite: Kanzlei-Karriere & 4 Modi */
+.kz-start { margin: 6px 0 20px; }
+.kz-aufstieg {
+  background: #e3f4ea; border: 2px solid var(--ok); color: var(--ok);
+  border-radius: 14px; padding: 10px 14px; margin-bottom: 10px; font-weight: 700;
+  animation: kz-pop .45s ease;
+}
+.kz-rang {
+  display: flex; align-items: center; gap: 14px; background: var(--card);
+  border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 12px 16px;
+}
+.kz-avatar-knopf { display: flex; flex-direction: column; align-items: center; gap: 2px; background: none; border: 0; padding: 0; color: var(--accent); flex: 0 0 auto; }
+.kz-avatar { width: 62px; height: 62px; display: block; border-radius: 50%; }
+.kz-avatar.klein { width: 46px; height: 46px; }
+.kz-avatar-hint { font-size: .78rem; font-weight: 700; }
+.kz-rang-text { flex: 1; min-width: 0; }
+.kz-rang-name { margin: 0 0 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.kz-stufe-badge { background: #3b2c8f; color: #fff; font-size: .86rem; font-weight: 700; border-radius: 99px; padding: 2px 10px; }
+.kz-pfad { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+.kz-etappe { font-size: .8rem; padding: 2px 8px; border-radius: 99px; background: #f0ede6; color: var(--muted); font-weight: 600; }
+.kz-etappe.aktiv { background: #eef1fb; color: var(--accent); border: 1px solid var(--accent); font-weight: 700; }
+.kz-etappe.geschafft { background: var(--ok-bg); color: var(--ok); }
+.kz-rang-bar { height: 8px; background: #ece8df; border-radius: 99px; overflow: hidden; }
+.kz-rang-bar > span { display: block; height: 100%; background: var(--gold); border-radius: 99px; transition: width .3s ease; }
+.kz-rang-xp { margin: 6px 0 0; font-size: .9rem; color: var(--muted); }
+
+.kz-avatarwahl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
+.kz-avatarwahl-k { display: flex; flex-direction: column; align-items: center; gap: 4px; background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 8px 4px; font-size: .9rem; color: var(--ink); }
+.kz-avatarwahl-k.aktiv { border-color: var(--accent); background: #eef1fb; }
+
+.kz-start-h { margin: 16px 0 8px; font-size: 1.15rem; }
+.kz-modi { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.kz-modus {
+  display: flex; align-items: center; gap: 12px; text-align: left; background: var(--card);
+  border: 2px solid var(--line); border-left: 6px solid var(--accent); border-radius: 14px;
+  padding: 12px 14px; color: var(--ink); box-shadow: var(--shadow);
+}
+.kz-modus-duell { border-left-color: #6b4fb3; }
+.kz-modus-einspruch { border-left-color: #c2413b; }
+.kz-modus-blitz { border-left-color: var(--gold); }
+.kz-modus-muster { border-left-color: var(--ok); }
+.kz-modus:hover { border-color: var(--accent); }
+.kz-modus-icon { font-size: 1.6rem; line-height: 1; flex: 0 0 auto; }
+.kz-modus-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.kz-modus-kopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+.kz-modus-titel { font-weight: 700; }
+.kz-modus-badge { font-size: .78rem; font-weight: 700; background: #f2efe8; color: var(--muted); border-radius: 99px; padding: 2px 8px; }
+.kz-modus-sub { color: var(--muted); font-size: .92rem; margin-top: 2px; }
+
+/* Kanzlei-Dezernate (7 bestehende Bereiche mit Sternen & Verhandlungs-Knopf) */
+.kz-dez-wrap { display: flex; flex-direction: column; gap: 6px; }
+.kz-dez-wrap.wide { grid-column: 1 / -1; }
+.kz-dez-wrap > .g-card { flex: 1; }
+.kz-dez-sterne { display: inline-flex; gap: 2px; font-size: 1rem; color: #d6d1c6; margin-bottom: 2px; }
+.kz-dez-sterne .voll { color: var(--gold); }
+.kz-dez-duell {
+  background: var(--card); color: #3b2c8f; border: 1.5px solid #d9d0f7; border-radius: 12px;
+  padding: 7px 10px; font-weight: 700; font-size: .88rem; text-align: center;
+}
+.kz-dez-duell:hover { background: #f3f0ff; border-color: #6b4fb3; }
+
+/* Allgemeine Unteransichten */
+.kz-kopf { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 12px; }
+.kz-kopf .kz-titel { margin: 0; font-size: 1.2rem; }
+.kz-lead { margin: 0 0 14px; }
+.kz-karte { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px 16px; }
+.kz-fallzeile { margin: 0 0 6px; font-size: .88rem; color: var(--muted); font-weight: 600; }
+.kz-lage { margin: 0 0 8px; }
+.kz-frage { margin: 0 0 10px; }
+.kz-opts { display: grid; gap: 8px; }
+.kz-opt { text-align: left; }
+.kz-opt.wrong, .kz-zwei-knopf.wrong { border-color: #c2413b !important; background: #fbe9e7 !important; }
+
+.kz-feedback { margin-top: 10px; }
+.kz-feedback.ok, .kz-feedback.nok, .kz-feedback.hinweis { border-radius: 12px; padding: 10px 12px; }
+.kz-feedback.ok { background: var(--ok-bg); border: 1px solid #b9dfc8; }
+.kz-feedback.nok { background: var(--warn-bg); border: 1px solid #f0cfaa; }
+.kz-feedback.hinweis { background: #eef1fb; border: 1px solid #cbd4f0; }
+.kz-fb-kopf { font-weight: 700; margin: 0 0 4px; }
+.kz-feedback.ok .kz-fb-kopf { color: var(--ok); }
+.kz-feedback.nok .kz-fb-kopf { color: var(--warn); }
+.kz-fb-text { margin: 0 0 10px; }
+.kz-weiter { margin-top: 2px; }
+
+/* A. Gerichtsverhandlung (7 Gegner + Sieg-/Niederlage-Finale) */
+.kz-gegner-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.kz-gegner {
+  display: grid; grid-template-columns: 70px 1fr; grid-template-areas: "bild name" "bild bereich" "bild spruch" "bild los";
+  column-gap: 12px; text-align: left; align-items: center; background: var(--card);
+  border: 2px solid var(--line); border-radius: var(--radius); padding: 12px; color: var(--ink); box-shadow: var(--shadow);
+}
+.kz-gegner:hover { border-color: var(--accent); }
+.kz-gegner-bild { grid-area: bild; width: 70px; height: 70px; }
+.kz-gegner-name { grid-area: name; font-weight: 700; font-size: 1.04rem; }
+.kz-gegner-bereich { grid-area: bereich; color: var(--muted); font-size: .88rem; }
+.kz-gegner-spruch { grid-area: spruch; font-size: .92rem; margin-top: 2px; }
+.kz-gegner-los { grid-area: los; color: var(--accent); font-weight: 700; margin-top: 4px; font-size: .92rem; }
+
+.kz-duell {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 8px 12px; margin: 0 0 10px;
+}
+.kz-duell-seite { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.kz-duell-seite.rechts { justify-content: flex-end; text-align: right; }
+.kz-duell-bild { width: 50px; height: 50px; flex: 0 0 auto; }
+.kz-duell-name { margin: 0; font-weight: 700; font-size: .94rem; line-height: 1.2; }
+.kz-herzen { display: inline-block; letter-spacing: 1px; font-size: 1.12rem; line-height: 1.2; color: #c2413b; white-space: nowrap; }
+.kz-herz.leer { color: #b8b3a8; }
+.kz-glaub { display: block; font-size: .74rem; color: var(--muted); line-height: 1; }
+.kz-vs { font-weight: 800; color: var(--muted); }
+.kz-duell.treffer-gegner .kz-duell-seite.rechts .kz-duell-bild,
+.kz-duell.treffer-spieler .kz-duell-seite:not(.rechts) .kz-duell-bild { animation: kz-wackeln .45s ease; }
+@keyframes kz-wackeln { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px) rotate(-6deg); } 75% { transform: translateX(6px) rotate(6deg); } }
+
+/* Sieg- & Niederlage-Finale */
+.kz-ende {
+  position: relative; overflow: hidden; background: var(--card); border: 2px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px 16px; text-align: center;
+}
+.kz-ende.sieg { border-top: 6px solid var(--ok); }
+.kz-ende.niederlage { border: 3px solid #c2413b; animation: kz-ruetteln .55s ease; }
+@keyframes kz-ruetteln {
+  0%,100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(4px); }
+}
+.kz-ende-bilder { display: flex; justify-content: center; gap: 36px; margin: 22px 0 10px; position: relative; z-index: 1; }
+.kz-ende-figur { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.kz-ende-bild { width: 92px; height: 92px; }
+.kz-krone { width: 46px; height: 26px; position: absolute; top: -20px; left: 50%; transform: translateX(-50%); animation: kz-krone .6s ease both; }
+@keyframes kz-krone { 0% { transform: translate(-50%, -18px) scale(.5); opacity: 0; } 100% { transform: translate(-50%, 0) scale(1); opacity: 1; } }
+.kz-ende-figur.spieler-sieg .kz-ende-bild { animation: kz-jubel .85s ease 2; }
+.kz-ende-figur.gegner-ko .kz-ende-bild { filter: grayscale(.75); transform: rotate(24deg) translateY(8px); transition: transform .5s ease; }
+.kz-ende-figur.gegner-sieg .kz-ende-bild { animation: kz-jubel .75s ease 2; }
+.kz-ende-figur.spieler-ko .kz-ende-bild { filter: grayscale(.55); transform: rotate(-18deg) translateY(6px); }
+.kz-kreis-sterne { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; color: var(--gold); font-size: 1.05rem; animation: kz-kreisen 1.6s linear infinite; }
+@keyframes kz-kreisen { 0% { transform: translateX(-50%) rotate(0deg); } 100% { transform: translateX(-50%) rotate(360deg); } }
+@keyframes kz-jubel { 0%,100% { transform: translateY(0) scale(1); } 45% { transform: translateY(-14px) scale(1.07); } }
+
+.kz-sieges-sterne { display: flex; justify-content: center; gap: 10px; margin: 4px 0 8px; }
+.kz-s-stern { width: 42px; height: 42px; }
+.kz-s-stern.voll { animation: kz-pop .5s ease both; }
+.kz-s-stern.voll:nth-child(2) { animation-delay: .15s; }
+.kz-s-stern.voll:nth-child(3) { animation-delay: .3s; }
+@keyframes kz-pop { 0% { transform: scale(.45); opacity: 0; } 70% { transform: scale(1.12); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+
+/* Gold-Funken/Konfetti bei Sieg */
+.kz-funken { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.kz-funke { position: absolute; top: -10px; width: 10px; height: 10px; border-radius: 2px; background: #e5a91a; opacity: .9; animation: kz-fall 1.8s ease-out forwards; }
+.kz-funke.f0 { left: 8%; background: #e5a91a; animation-delay: .05s; }
+.kz-funke.f1 { left: 18%; background: #1d7a46; animation-delay: .18s; }
+.kz-funke.f2 { left: 28%; background: #3b5bb5; animation-delay: .1s; }
+.kz-funke.f3 { left: 38%; background: #e5a91a; animation-delay: .26s; }
+.kz-funke.f4 { left: 48%; background: #d97706; animation-delay: .08s; }
+.kz-funke.f5 { left: 58%; background: #1d7a46; animation-delay: .22s; }
+.kz-funke.f6 { left: 68%; background: #e5a91a; animation-delay: .14s; }
+.kz-funke.f7 { left: 78%; background: #3b5bb5; animation-delay: .3s; }
+.kz-funke.f8 { left: 88%; background: #e5a91a; animation-delay: .12s; }
+.kz-funke.f9 { left: 93%; background: #d97706; animation-delay: .24s; }
+@keyframes kz-fall { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(220px) rotate(320deg); opacity: 0; } }
+
+/* Zersplitterndes letztes Herz bei Niederlage */
+.kz-herz-bruch { position: relative; height: 42px; display: flex; justify-content: center; align-items: center; margin: 2px 0 6px; }
+.kz-hb-links, .kz-hb-rechts { font-size: 2.1rem; color: #c2413b; display: inline-block; line-height: 1; }
+.kz-hb-links { clip-path: inset(0 50% 0 0); animation: kz-bruch-l .75s ease forwards; }
+.kz-hb-rechts { clip-path: inset(0 0 0 50%); margin-left: -1.2rem; animation: kz-bruch-r .75s ease forwards; }
+@keyframes kz-bruch-l { 0% { transform: scale(1.25); } 100% { transform: translate(-12px, 6px) rotate(-22deg); opacity: .75; } }
+@keyframes kz-bruch-r { 0% { transform: scale(1.25); } 100% { transform: translate(12px, 8px) rotate(24deg); opacity: .75; } }
+.kz-hb-splitter { position: absolute; width: 6px; height: 6px; background: #c2413b; border-radius: 1px; animation: kz-split .7s ease-out forwards; }
+.kz-hb-splitter.s1 { animation-name: kz-split1; }
+.kz-hb-splitter.s2 { animation-name: kz-split2; }
+.kz-hb-splitter.s3 { animation-name: kz-split3; }
+@keyframes kz-split1 { 0% { transform: translate(0,0); opacity: 1; } 100% { transform: translate(-26px,-18px) rotate(90deg); opacity: 0; } }
+@keyframes kz-split2 { 0% { transform: translate(0,0); opacity: 1; } 100% { transform: translate(28px,-14px) rotate(-110deg); opacity: 0; } }
+@keyframes kz-split3 { 0% { transform: translate(0,0); opacity: 1; } 100% { transform: translate(4px,22px) rotate(140deg); opacity: 0; } }
+
+.kz-ende-titel { margin: 4px 0 8px; font-size: 1.4rem; }
+.kz-ende.sieg .kz-ende-titel { color: var(--ok); }
+.kz-ende.niederlage .kz-ende-titel { color: #b42318; }
+.kz-xp-pille {
+  display: inline-block; background: #fff6dc; border: 1.5px solid var(--gold); color: #8c5c00;
+  font-weight: 800; border-radius: 99px; padding: 5px 16px; margin: 4px 0 12px;
+}
+.kz-xp-klein { font-weight: 700; color: #8c5c00; margin: 0 0 8px; }
+.kz-ende-knoepfe { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 6px; }
+
+/* B. Einspruch – 6 Akten & Stempel */
+.kz-dok-liste { display: grid; gap: 10px; }
+.kz-dok-wahl {
+  display: flex; align-items: center; gap: 12px; text-align: left; background: var(--card);
+  border: 2px solid var(--line); border-radius: 14px; padding: 12px 14px; color: var(--ink); box-shadow: var(--shadow);
+}
+.kz-dok-wahl.erledigt { border-color: #b9dfc8; }
+.kz-dok-wahl:hover { border-color: var(--accent); }
+.kz-dok-info { display: flex; flex-direction: column; min-width: 0; }
+.kz-dok-nr { flex: 0 0 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: #fbe9e7; color: #c2413b; font-weight: 800; }
+.kz-dok-wahl.erledigt .kz-dok-nr { background: var(--ok-bg); color: var(--ok); }
+.kz-dok-nr.muster { background: #e3f4ea; color: var(--ok); }
+.kz-auftrag { margin: 0 0 10px; }
+.kz-einspruch-grid { display: grid; gap: 12px; }
+
+.kz-dokument {
+  background: #fffdf8; border: 1px solid #d9d2c3; border-radius: 6px; padding: 14px 14px 10px;
+  box-shadow: 0 3px 12px rgba(30,36,48,.10); font-family: Georgia, "Times New Roman", serif;
+}
+.kz-dokument.chat { background: #e9f0e6; font-family: inherit; border-radius: 14px; }
+.kz-dokument.vertrag { background: #fdfdff; border-left: 5px solid var(--accent); }
+.kz-dokument.mahnung { background: #fff9f7; border-top: 5px solid #c2413b; }
+.kz-dokument.bescheid { background: #fbfbf8; border: 2px solid #5a606c; }
+.kz-dok-kopf { text-align: center; font-weight: 700; border-bottom: 1px solid #d9d2c3; padding-bottom: 6px; margin: 0 0 8px; }
+.kz-teil {
+  display: block; width: 100%; text-align: left; background: transparent; border: 2px dashed transparent;
+  border-radius: 8px; padding: 7px 8px; margin: 0 0 4px; color: var(--ink); font: inherit; line-height: 1.4;
+}
+.kz-teil:hover:not(:disabled) { border-color: #b9b1a0; background: #fff; }
+.kz-dokument.chat .kz-teil { width: 88%; background: #fff; border-radius: 12px 12px 12px 4px; box-shadow: 0 1px 2px rgba(0,0,0,.08); margin-bottom: 8px; border-style: solid; border-color: transparent; }
+.kz-dokument.chat .kz-teil.ich { margin-left: auto; background: #d9fdd3; border-radius: 12px 12px 4px 12px; }
+.kz-chat-von { display: block; font-size: .8rem; font-weight: 700; color: var(--muted); }
+.kz-teil.geprueft { border-color: #9aa6d6; background: #eef1fb; }
+.kz-teil.gefunden { border: 2px solid var(--ok); background: var(--ok-bg); }
+.kz-teil:disabled { cursor: default; }
+.kz-einspruch-fb { margin-top: 0; align-self: start; background: var(--card); border: 1px dashed var(--line); border-radius: 12px; padding: 12px; }
+.kz-einspruch-fb.ok, .kz-einspruch-fb.hinweis { border-style: solid; }
+.kz-stempel {
+  display: inline-block; border: 3px solid var(--ok); color: var(--ok); font-weight: 900;
+  letter-spacing: .05em; padding: 4px 12px; border-radius: 6px; margin: 0 0 8px;
+  transform: rotate(-3deg); animation: kz-stempel .38s cubic-bezier(.2,1.4,.4,1) both;
+}
+@keyframes kz-stempel { 0% { transform: scale(1.9) rotate(-10deg); opacity: 0; } 100% { transform: scale(1) rotate(-3deg); opacity: 1; } }
+
+/* C. Blitz-Runde mit Serien-Zähler */
+.kz-fortschritt { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; }
+.kz-fortschritt .kz-rang-bar { flex: 1; }
+.kz-fort-text { font-weight: 700; white-space: nowrap; }
+.kz-serie {
+  font-weight: 700; font-size: .9rem; background: #f2efe8; color: var(--muted);
+  border-radius: 99px; padding: 3px 10px; white-space: nowrap;
+}
+.kz-serie.heiss { background: #fff0e0; color: #9a4a00; border: 1px solid #f0b67d; }
+.kz-zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.kz-zwei-knopf { min-height: 62px; font-size: 1.12rem; font-weight: 700; border-radius: 14px; border: 2px solid var(--accent); background: #eef1fb; color: var(--accent); }
+.kz-zwei-knopf.right { border-color: var(--ok) !important; background: var(--ok-bg) !important; color: var(--ok); }
+.kz-zwei-knopf:disabled { cursor: default; }
+.kz-sterne { margin: 0 0 4px; font-size: 2.3rem; line-height: 1; letter-spacing: 4px; }
+.kz-stern { color: #d6d1c6; display: inline-block; }
+.kz-stern.voll { color: var(--gold); animation: kz-pop .45s ease both; }
+
+/* D. Story-Musterfälle */
+.kz-rollen { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 10px; }
+.kz-schritt { font-weight: 700; color: var(--muted); }
+.kz-rolle { background: #3b2c8f; color: #fff; font-weight: 700; border-radius: 99px; padding: 4px 12px; font-size: .92rem; }
+.kz-beweis { background: #fff6dc; border: 2px solid var(--gold); border-radius: 12px; padding: 9px 12px; margin: 0 0 10px; animation: kz-beweis .45s ease; }
+.kz-beweis-marke { display: inline-block; background: var(--gold); color: #fff; font-weight: 800; border-radius: 8px; padding: 2px 8px; margin: 0 8px 3px 0; }
+@keyframes kz-beweis { 0% { transform: translateY(-8px) scale(.97); opacity: 0; } 100% { transform: none; opacity: 1; } }
+
+/* Dialoge: Barrierefreiheit & Tour */
+.kz-overlay { position: fixed; inset: 0; background: rgba(20, 24, 34, .52); display: grid; place-items: center; padding: 16px; z-index: 900; }
+.kz-dialog { background: var(--card); color: var(--ink); border-radius: 18px; max-width: 480px; width: 100%; padding: 18px; box-shadow: 0 14px 40px rgba(0,0,0,.25); }
+.kz-dlg-kopf { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.kz-dlg-kopf h2 { margin: 0; }
+.kz-bf-gruppe { margin-bottom: 14px; }
+.kz-bf-label { font-weight: 700; margin: 0 0 6px; }
+.kz-bf-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.kz-bf-opt { background: #f4f2ec; color: var(--ink); border: 2px solid var(--line); border-radius: 10px; padding: 7px 12px; font-weight: 600; }
+.kz-bf-opt.aktiv { background: #eef1fb; border-color: var(--accent); color: var(--accent); }
+
+.kz-tour-wrap { position: fixed; left: 12px; right: 12px; bottom: 14px; z-index: 910; display: flex; justify-content: center; pointer-events: none; }
+.kz-tour-box {
+  pointer-events: auto; background: var(--card); color: var(--ink); border: 2.5px solid var(--ok);
+  border-radius: 16px; max-width: 520px; width: 100%; padding: 14px 16px; box-shadow: 0 12px 34px rgba(0,0,0,.22);
+}
+.kz-tour-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.kz-tour-nr { font-size: .86rem; font-weight: 700; color: var(--ok); }
+.kz-tour-knoepfe { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+.kz-tour-ziel { outline: 3px solid var(--ok) !important; outline-offset: 4px; border-radius: 14px; }
+
+/* Responsive */
+@media (min-width: 700px) {
+  .kz-avatarwahl { grid-template-columns: repeat(4, 1fr); }
+  .kz-modi { grid-template-columns: 1fr 1fr; }
+  .kz-gegner-grid { grid-template-columns: repeat(3, 1fr); }
+  .kz-gegner { grid-template-columns: 1fr; grid-template-areas: "bild" "name" "bereich" "spruch" "los"; justify-items: center; text-align: center; }
+  .kz-gegner-bild { width: 84px; height: 84px; }
+  .kz-dok-liste { grid-template-columns: 1fr 1fr; }
+  .kz-einspruch-grid { grid-template-columns: 1.25fr 1fr; align-items: start; }
+}
+
+/* Laptop 1280x800: Weiter-Button ohne Scrollen im Viewport */
+@media (min-width: 1000px) and (max-height: 860px) {
+  .kz-view { padding-top: 12px; padding-bottom: 16px; }
+  .kz-kopf { margin-bottom: 8px; }
+  .kz-rollen { margin-bottom: 6px; }
+  .kz-duell { padding: 6px 12px; margin-bottom: 8px; }
+  .kz-duell-bild { width: 42px; height: 42px; }
+  .kz-karte { padding: 10px 14px; }
+  .kz-lage, .kz-fb-text { line-height: 1.36; font-size: .96rem; margin-bottom: 6px; }
+  .kz-frage { margin-bottom: 8px; }
+  .kz-opts { gap: 6px; }
+  .kz-opt { padding: 7px 12px; font-size: .96rem; }
+  .kz-feedback { margin-top: 8px; }
+  .kz-feedback.ok, .kz-feedback.nok { padding: 8px 10px; }
+  .kz-beweis { padding: 7px 10px; margin-bottom: 8px; font-size: .95rem; }
+}
+
+
+/* iPhone Safe-Area & ruhiges Mitscrollen der Duell-Leiste (nie hinter iOS-Statusleiste) */
+.app, .kz-view { padding-top: calc(16px + env(safe-area-inset-top, 0px)); }
+.kz-duell {
+  position: sticky;
+  top: calc(env(safe-area-inset-top, 0px) + 8px);
+  z-index: 30;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(20, 30, 50, .16);
+}
+html.bf-kontrast .kz-duell { background: #fff !important; box-shadow: 0 4px 14px rgba(0, 0, 0, .28) !important; }
+.kz-herz.kz-herz-weg { display: inline-block; animation: kz-herz-weg .55s ease; }
+@keyframes kz-herz-weg {
+  0% { transform: scale(1); opacity: 1; color: #c2413b; }
+  35% { transform: scale(1.55); opacity: 1; color: #c2413b; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kz-herz.kz-herz-weg { animation: none !important; }
+}
+html.bf-ruhig .kz-herz.kz-herz-weg { animation: none !important; }
+
+/* Sprachstufen-Umschalter (Einfache Sprache | Fachsprache) */
+.rq-sprache-gruppe {
+  display: inline-flex; flex-wrap: nowrap; align-items: stretch; max-width: 100%;
+  border: 1.5px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--card);
+}
+.rq-sprache-btn {
+  min-height: 44px; padding: 6px 11px; border: 0; background: transparent; color: var(--ink);
+  font: 600 .86rem/1.2 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  cursor: pointer; white-space: nowrap;
+}
+.rq-sprache-btn + .rq-sprache-btn { border-left: 1px solid var(--line); }
+.rq-sprache-btn.aktiv { background: var(--accent); color: #fff; }
+.rq-play-sprache { margin: 6px 0 10px; display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 420px) {
+  .rq-sprache-btn { padding: 6px 9px; font-size: .82rem; }
+}
+
+.kz-einspruch-fb:empty { display: none; }

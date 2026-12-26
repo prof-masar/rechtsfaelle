@@ -141,8 +141,12 @@
         var vs = [e.begriff].concat(Array.isArray(e.varianten) ? e.varianten : []);
         vs.forEach(function (v) {
           if (typeof v !== "string" || !v.trim()) return;
-          var k = v.trim().toLowerCase();
-          if (glossIndex.map[k] === undefined) { glossIndex.map[k] = []; forms.push(v.trim()); }
+          var form = v.trim();
+          /* Zusammensetzungen mit „UN-“ nicht als ein Wort markieren: UN und der zweite Teil bleiben getrennt anklickbar. */
+          if (/^UN-/.test(form)) form = form.slice(3);
+          if (!form) return;
+          var k = form.toLowerCase();
+          if (glossIndex.map[k] === undefined) { glossIndex.map[k] = []; forms.push(form); }
           if (glossIndex.map[k].indexOf(idx) < 0) glossIndex.map[k].push(idx);
         });
       });
@@ -184,6 +188,8 @@
       while ((m = glossRe.exec(text)) !== null) {
         var cands = glossIndex.map[m[2].toLowerCase()];
         if (!cands || !cands.length) continue;
+        /* UN und UNO nur in genau dieser Schreibweise, nie in „und“, „uns“ oder „unser“. */
+        if (/^(un|uno)$/i.test(m[2]) && m[2] !== "UN" && m[2] !== "UNO") continue;
         var start = m.index + m[1].length;
         if (overlaps(start, start + m[2].length)) continue;
         var idx = undefined;
@@ -192,9 +198,10 @@
           if (used[cand]) continue;
           var en = glossIndex.entries[cand];
           /* ausser_klassen: Begriff gilt in diesem Rechtsgebiet nicht. nur_klassen / nur_faelle: nur dort markieren. */
-          if (q && q.klasse && en.ausser.indexOf(q.klasse) >= 0) continue;
-          if (en.nurKlassen.length && !(q && q.klasse && en.nurKlassen.indexOf(q.klasse) >= 0)) continue;
-          if (en.nurFaelle.length && !(q && q.id && en.nurFaelle.indexOf(q.id) >= 0)) continue;
+          var ctx = (opts && opts.frei) ? null : q;
+          if (ctx && ctx.klasse && en.ausser.indexOf(ctx.klasse) >= 0) continue;
+          if (en.nurKlassen.length && !(ctx && ctx.klasse && en.nurKlassen.indexOf(ctx.klasse) >= 0)) continue;
+          if (en.nurFaelle.length && !(ctx && ctx.id && en.nurFaelle.indexOf(ctx.id) >= 0)) continue;
           idx = cand;
           break;
         }
@@ -224,9 +231,9 @@
     b.setAttribute("tabindex", "0");
     b.setAttribute("aria-haspopup", "dialog");
     b.setAttribute("aria-label", paraTitel(it) + ", Wortlaut öffnen");
-    b.addEventListener("click", function () { openPara(it, b); });
+    b.addEventListener("click", function (ev) { ev.stopPropagation(); openPara(it, b); });
     b.addEventListener("keydown", function (ev) {
-      if (ev.key === "Enter" || ev.key === " " || ev.key === "Spacebar") { ev.preventDefault(); openPara(it, b); }
+      if (ev.key === "Enter" || ev.key === " " || ev.key === "Spacebar") { ev.preventDefault(); ev.stopPropagation(); openPara(it, b); }
     });
     return b;
   }
@@ -311,9 +318,9 @@
     b.setAttribute("tabindex", "0");
     b.setAttribute("aria-haspopup", "dialog");
     b.setAttribute("aria-label", word + ", Erklärung öffnen");
-    b.addEventListener("click", function () { openGloss(idx, b); });
+    b.addEventListener("click", function (ev) { ev.stopPropagation(); openGloss(idx, b); });
     b.addEventListener("keydown", function (ev) {
-      if (ev.key === "Enter" || ev.key === " " || ev.key === "Spacebar") { ev.preventDefault(); openGloss(idx, b); }
+      if (ev.key === "Enter" || ev.key === " " || ev.key === "Spacebar") { ev.preventDefault(); ev.stopPropagation(); openGloss(idx, b); }
     });
     return b;
   }
@@ -654,9 +661,10 @@
     q.schritte.forEach(function (_, i) {
       dots.appendChild(el("span", { class: "dot" + (step > i || step >= q.schritte.length ? " ok" : step === i ? " now" : "") }));
     });
-    if (view === "urteil" || view === "ergebnis") return [head];
-    if (isSingleStep()) return [head, el("h2", { text: q.titel })];
-    return [head, el("h2", { text: q.titel }), dots];
+    var spr = (window.RQSprache && typeof window.RQSprache.umschalter === "function") ? el("div", { class: "rq-play-sprache" }, [window.RQSprache.umschalter()]) : null;
+    if (view === "urteil" || view === "ergebnis") return spr ? [head, spr] : [head];
+    if (isSingleStep()) return spr ? [head, spr, el("h2", { text: q.titel })] : [head, el("h2", { text: q.titel })];
+    return spr ? [head, spr, el("h2", { text: q.titel }), dots] : [head, el("h2", { text: q.titel }), dots];
   }
 
   function isSingleStep() {
@@ -667,11 +675,14 @@
   function isHypotheseZusatz(z) {
     return !!(z && HYPOTHESE_ZUSATZ.test(z));
   }
+  function spText(feld, orig, stepIdx, optIdx) {
+    return (window.RQSprache && q && q.kennung) ? window.RQSprache.fallText(q.kennung, stepIdx, feld, orig, optIdx) : orig;
+  }
   function buildFalltext() {
     var box = el("div", { class: "falltext" });
     var has = false;
     if (q.einleitung) {
-      box.appendChild(setRich(el("p", { class: "sach-text", style: "margin:0" }), q.einleitung));
+      box.appendChild(setRich(el("p", { class: "sach-text", style: "margin:0" }), spText("einleitung", q.einleitung, 0)));
       has = true;
     }
     var i;
@@ -680,14 +691,14 @@
          Hat der Schritt keinen eigenen Text, bleibt der Kasten weg; die fette Frage steht dann allein. */
       var own = q.schritte[run.step] && q.schritte[run.step].zusatz;
       if (!own) return null;
-      return el("div", { class: "falltext" }, [setRich(el("p", { class: "sach-text", style: "margin:0" }), own)]);
+      return el("div", { class: "falltext" }, [setRich(el("p", { class: "sach-text", style: "margin:0" }), spText("zusatz", own, run.step))]);
     }
     for (i = 0; i <= run.step; i++) {
       var z = q.schritte[i] && q.schritte[i].zusatz;
       if (!z) continue;
       /* Hypothetische Varianten nur im eigenen Schritt, nicht in Folgeschritte kumulieren. */
       if (isHypotheseZusatz(z) && i !== run.step) continue;
-      box.appendChild(setRich(el("p", { class: "zusatz-text", style: has ? "margin:1em 0 0" : "margin:0" }), z));
+      box.appendChild(setRich(el("p", { class: "zusatz-text", style: has ? "margin:1em 0 0" : "margin:0" }), spText("zusatz", z, i)));
       has = true;
     }
     return has ? box : null;
@@ -696,7 +707,7 @@
     var s = q.schritte[run.step];
     var frage = el("p", { class: "step-frage" });
     var strong = el("strong");
-    setRich(strong, s.text);
+    setRich(strong, spText("text", s.text, run.step));
     frage.appendChild(strong);
     return frage;
   }
@@ -785,6 +796,7 @@
     });
     app.appendChild(grid);
     app.appendChild(standardHinweis());
+    if (window.RQKanzlei) RQKanzlei.nachStart();
   }
 
   /* Bereichsseite: Themenkarten; Bereich mit nur einem Thema zeigt die Fälle direkt als Bildkarten */
@@ -1236,7 +1248,9 @@
       opts = shuffle(opts);
     }
     opts.forEach(function (opt) {
-      var b = el("button", { class: "opt", type: "button", "data-opt": opt.text }, [opt.text]);
+      var origIdx = (s.optionen || []).indexOf(opt);
+      var optLabel = spText("opt_text", opt.text, run.step, origIdx);
+      var b = el("button", { class: "opt", type: "button", "data-opt": opt.text }, [optLabel]);
       b.addEventListener("click", function () {
         if (solved) return;
         if (s.wiederholung && !reviewDone && tries > 0) return;
@@ -1256,7 +1270,7 @@
           if (window.RQErfolge) RQErfolge.antwort(true, tries === 1);
           setMainDisabled(true);
           feedback.className = "feedback ok";
-          setRich(feedback, "✓ " + (opt.feedback || "Richtig!") + " (+" + gained + " XP)");
+          setRich(feedback, "✓ " + spText("opt_feedback", opt.feedback || "Richtig!", run.step, origIdx) + " (+" + gained + " XP)");
           if (hintBtn) hintBtn.hidden = true;
           revealNext();
         } else {
@@ -1265,7 +1279,7 @@
           if (window.RQErfolge) RQErfolge.antwort(false);
           b.insertBefore(el("span", { class: "mark", "aria-hidden": "true", text: "↺" }), b.firstChild);
           feedback.className = "feedback warn";
-          setRich(feedback, "↺ " + (opt.feedback || "Noch nicht ganz.") + " Versuch es nochmal (dann gibt es die halben XP).");
+          setRich(feedback, "↺ " + spText("opt_feedback", opt.feedback || "Noch nicht ganz.", run.step, origIdx) + " Versuch es nochmal (dann gibt es die halben XP).");
           saveStepProgress(run.step, Object.assign({ solved: false, tries: tries }, collectOptMeta()));
           if (!reviewDone || !s.wiederholung) showTheoryThenReview();
         }
@@ -1438,7 +1452,7 @@
       badge ? el("p", {}, [el("strong", { text: "Abzeichen: " + badge.name })]) : null,
       el("div", { class: "xpgain", text: "+" + run.xp + " XP" }),
       el("div", { class: "panel" }, [
-        setRich(el("p"), q.abschluss),
+        setRich(el("p"), spText("abschluss", q.abschluss, 0)),
         (quellen || stand) ? setRich(el("p", { class: "sources", style: "margin:0" }), (quellen + stand).trim(), { nurParagraphen: true }) : null
       ]),
       hasRefl ? el("p", { class: "finish-refl" }, [
@@ -1488,6 +1502,14 @@
     if (q && fallZu(q)) { renderGesperrt("Dieser Fall", ortVon[q.id] ? ortVon[q.id].bereich : null); focusTop(); }
     else if (!q && ansicht.f) { ansicht.f.apply(null, ansicht.a); }
   }
+  window.RQZurStartseite = function () { renderAuswahl(); focusTop(); };
+  window.RQRich = { set: setRich, openPara: openPara, openGloss: openGloss };
+  window.addEventListener("rq-sprache-geaendert", function () {
+    if (q && run) {
+      if (run.view === "step") renderStep();
+      else if (run.view === "abschluss") renderAbschluss();
+    }
+  });
   window.addEventListener("rq-lizenz-geaendert", neuWennAnders);
   if (LZ && LZ.demoAktiv) LZ.laden().then(renderAuswahl, renderAuswahl);
   else renderAuswahl();
