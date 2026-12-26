@@ -329,11 +329,6 @@
 
     /* Kanzlei-Karriere-Karte */
     var anteil = st.next ? Math.min(100, Math.round(100 * (s.xp - st.ab) / (st.next.ab - st.ab))) : 100;
-    var pfad = el("div", { class: "kz-pfad", "aria-label": "Kanzlei-Karriereweg" });
-    STUFEN.forEach(function (et, idx) {
-      var aktiv = idx + 1 === st.nr, geschafft = idx + 1 < st.nr;
-      pfad.appendChild(el("span", { class: "kz-etappe" + (aktiv ? " aktiv" : geschafft ? " geschafft" : ""), text: (geschafft ? "✓ " : "") + et.name }));
-    });
     var siege = gesamtSiege(s);
     var karte = el("div", { class: "kz-rang" }, [
       el("button", { class: "kz-avatar-knopf", type: "button", "aria-expanded": wahlOffen ? "true" : "false", "aria-controls": "kz-avatarwahl",
@@ -341,9 +336,8 @@
         [svgAus(av.svg, "kz-avatar"), el("span", { class: "kz-avatar-hint", text: "wechseln" })]),
       el("div", { class: "kz-rang-text" }, [
         el("p", { class: "kz-rang-name" }, [el("b", { text: av.name }), " · ", el("span", { class: "kz-stufe-badge", text: st.name })]),
-        pfad,
         el("div", { class: "kz-rang-bar", "aria-hidden": "true" }, [el("span", { style: "width:" + anteil + "%" })]),
-        el("p", { class: "kz-rang-xp", text: s.xp + " Kanzlei-XP" + (st.next ? " · noch " + (st.next.ab - s.xp) + " XP bis " + st.next.name : " · höchste Kanzlei-Stufe erreicht") + (siege ? " · " + siege + (siege === 1 ? " Verhandlung gewonnen" : " Verhandlungen gewonnen") : "") })
+        el("p", { class: "kz-rang-xp", text: s.xp + " XP" + (st.next ? " · noch " + (st.next.ab - s.xp) + " bis " + st.next.name : " · Höchster Rang erreicht") })
       ])
     ]);
     box.appendChild(karte);

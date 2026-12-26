@@ -78,7 +78,7 @@ html.kz-ruhig .kz-hb-splitter, html.kz-ruhig .kz-kreis-sterne {
 .kz-etappe { font-size: .8rem; padding: 2px 8px; border-radius: 99px; background: #f0ede6; color: var(--muted); font-weight: 600; }
 .kz-etappe.aktiv { background: #eef1fb; color: var(--accent); border: 1px solid var(--accent); font-weight: 700; }
 .kz-etappe.geschafft { background: var(--ok-bg); color: var(--ok); }
-.kz-rang-bar { height: 8px; background: #ece8df; border-radius: 99px; overflow: hidden; }
+.kz-rang-bar { height: 6px; margin: 8px 0; background: #ece8df; border-radius: 99px; overflow: hidden; }
 .kz-rang-bar > span { display: block; height: 100%; background: var(--gold); border-radius: 99px; transition: width .3s ease; }
 .kz-rang-xp { margin: 6px 0 0; font-size: .9rem; color: var(--muted); }
 
@@ -291,7 +291,7 @@ html.kz-ruhig .kz-hb-splitter, html.kz-ruhig .kz-kreis-sterne {
 
 /* C. Blitz-Runde mit Serien-Zähler */
 .kz-fortschritt { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; }
-.kz-fortschritt .kz-rang-bar { flex: 1; }
+.kz-fortschritt .kz-rang-bar { flex: 1; margin: 0; }
 .kz-fort-text { font-weight: 700; white-space: nowrap; }
 .kz-serie {
   font-weight: 700; font-size: .9rem; background: #f2efe8; color: var(--muted);
