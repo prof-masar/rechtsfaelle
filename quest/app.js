@@ -1595,6 +1595,7 @@
     openFall: function (fall) { openFall(fall); },
     erledigt: function (fall) { return !!(fall && itemState(fall.id).done); },
     gesperrt: function (fall) { return fallZu(fall); },
+    themaGesperrt: function (T) { return themaZu(T); },
     kurz: function (fall) { return isKurzfall(fall) && !fall.muster; }
   };
   window.RQRich = { set: setRich, openPara: openPara, openGloss: openGloss };

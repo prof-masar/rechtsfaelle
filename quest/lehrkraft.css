@@ -752,3 +752,13 @@ html.bf-gross body.lk-seite { font-size: 1.12rem; }
   border: 1px solid #b7e0c4;
 }
 .lk-lw-fuss { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+
+@media (max-width: 520px) {
+  .lk-kopf-in { padding: 6px 12px 8px; gap: 6px 8px; }
+  .lk-marke { flex-wrap: nowrap; gap: 8px; align-items: center; }
+  .lk-sub { display: none; }
+  .lk-titel { font-size: 1.02rem; white-space: nowrap; }
+  .lk-kopf-in > .bf-knopf { width: 40px; height: 40px; min-width: 40px; min-height: 40px; }
+  .lk-nav { flex-wrap: nowrap; gap: 6px; width: 100%; }
+  .lk-nav-link { min-height: 32px; padding: 4px 10px; font-size: .78rem; white-space: nowrap; }
+}

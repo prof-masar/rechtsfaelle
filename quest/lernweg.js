@@ -676,7 +676,7 @@
     if (!window.RQQuest) return [];
     var B = window.RQQuest.bereiche()[idx];
     if (!B) return [];
-    return B.themen.map(function (T) { return { name: T.name, faelle: T.alle }; });
+    return B.themen.map(function (T) { return { name: T.name, faelle: T.alle, thema: T }; });
   }
 
   function fortschrittGebaeude(idx) {
@@ -804,16 +804,29 @@
     kapitelFaelle(idx).forEach(function (T) {
       var det = document.createElement("details");
       det.className = "lw-raum-thema";
+      var themaZu = !!(window.RQQuest && RQQuest.themaGesperrt && T.thema && RQQuest.themaGesperrt(T.thema));
+      if (!themaZu && window.RQQuest && RQQuest.gesperrt && T.faelle.length) {
+        themaZu = T.faelle.every(function (f) { return RQQuest.gesperrt(f); });
+      }
+      if (themaZu) det.classList.add("lw-thema-zu");
       var sum = document.createElement("summary");
       sum.textContent = T.name + " · " + T.faelle.length + " Fälle";
+      if (themaZu) {
+        var zm = document.createElement("span");
+        zm.className = "lw-thema-zu-marke";
+        zm.textContent = "🔒 Gesperrt";
+        sum.appendChild(zm);
+      }
       det.appendChild(sum);
       T.faelle.forEach(function (fall) {
         var done = window.RQQuest && RQQuest.erledigt(fall);
+        var zu = !!(window.RQQuest && RQQuest.gesperrt && RQQuest.gesperrt(fall));
         var b = document.createElement("button");
         b.type = "button";
-        b.className = "lw-akte" + (done ? " erledigt" : "");
+        b.className = "lw-akte" + (done ? " erledigt" : "") + (zu ? " lw-akte-zu" : "");
         var kenn = kennungVon(fall);
-        b.setAttribute("aria-label", kenn + " " + fall.titel + ", " + (done ? "Erledigt" : "Offen"));
+        var stand = done ? "Erledigt" : (zu ? "Gesperrt" : "Offen");
+        b.setAttribute("aria-label", kenn + " " + fall.titel + ", " + stand);
         var k = document.createElement("span");
         k.className = "lw-akte-k";
         k.textContent = kenn;
@@ -822,7 +835,7 @@
         t.textContent = fall.titel;
         var st = document.createElement("span");
         st.className = "lw-akte-s";
-        st.textContent = done ? "Erledigt" : "Offen";
+        st.textContent = zu && !done ? "🔒 Gesperrt" : stand;
         b.appendChild(k); b.appendChild(t); b.appendChild(st);
         b.addEventListener("click", function () {
           schliesseRaumSheet();
@@ -970,13 +983,6 @@
     kopf.appendChild(txt);
     app.appendChild(kopf);
 
-    if (window.RQSprache && typeof window.RQSprache.umschalter === "function") {
-      var spr = document.createElement("div");
-      spr.className = "lw-innen-sprache";
-      spr.appendChild(window.RQSprache.umschalter());
-      app.appendChild(spr);
-    }
-
     var raum = document.createElement("div");
     raum.className = "lw-raum lw-szene-" + (RAEUME[idx] || "staat");
     var szene = document.createElement("img");
@@ -1073,13 +1079,6 @@
     kopf.appendChild(img);
     kopf.appendChild(txt);
     app.appendChild(kopf);
-
-    if (window.RQSprache && typeof window.RQSprache.umschalter === "function") {
-      var spr = document.createElement("div");
-      spr.className = "lw-innen-sprache";
-      spr.appendChild(window.RQSprache.umschalter());
-      app.appendChild(spr);
-    }
 
     var raum = document.createElement("div");
     raum.className = "lw-raum lw-szene-zentrale";

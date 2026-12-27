@@ -32,7 +32,8 @@
     root.classList.toggle("bf-kontrast", aktiv("kontrast"));
     root.classList.toggle("bf-ruhig", aktiv("bewegung"));
     document.querySelectorAll(".bf-knopf").forEach(function (b) {
-      b.setAttribute("aria-label", "Barrierefreiheit: " + (E.an ? "an" : "aus") + ". Einstellungen öffnen");
+      b.setAttribute("aria-label", "Barrierefreiheit");
+    b.setAttribute("title", "Barrierefreiheit");
       b.classList.toggle("an", !!E.an);
     });
   }
@@ -173,7 +174,8 @@
     var b = document.createElement("button");
     b.type = "button"; b.className = "bf-knopf bf-im-kopf" + (E.an ? " an" : "");
     b.setAttribute("aria-haspopup", "dialog");
-    b.setAttribute("aria-label", "Barrierefreiheit: " + (E.an ? "an" : "aus") + ". Einstellungen öffnen");
+    b.setAttribute("aria-label", "Barrierefreiheit");
+    b.setAttribute("title", "Barrierefreiheit");
     b.innerHTML = ICON + '<span class="bf-knopf-txt">Barrierefreiheit</span>';
     b.onclick = function () { dialogOeffnen(b); };
     return b;
@@ -211,7 +213,8 @@
       || document.querySelector("header.bm-kopf")
       || document.querySelector("header.top")
       || document.querySelector(".kz-kopf")
-      || document.querySelector("header.lz-kopf");
+      || document.querySelector("header.lz-kopf")
+      || document.querySelector(".lw-innen-kopf");
     if (ziel) {
       var vorhanden = document.querySelector(".bf-knopf");
       if (!vorhanden) ziel.appendChild(knopf());

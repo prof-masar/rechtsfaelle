@@ -645,3 +645,32 @@ html.bf-gross body.lv-seite { font-size: 1.12rem; }
   .kopf-logo { height: 18px; width: 72px; }
   .lv-marke-s, .lk-sub { font-size: .82rem; }
 }
+
+@media (max-width: 520px) {
+  .lv-kopf-in { padding: 6px 12px 8px; gap: 6px 8px; }
+  .lv-marke { flex-wrap: nowrap; gap: 8px; align-items: center; }
+  .lv-marke-t { font-size: 1.02rem; white-space: nowrap; }
+  .lv-marke-s { font-size: .78rem; white-space: nowrap; }
+  .lv-kopf-in > .bf-knopf { width: 40px; height: 40px; min-width: 40px; min-height: 40px; }
+  .lv-kopf-nav { flex-wrap: nowrap; gap: 6px; width: 100%; }
+  .lv-kopf-link { min-height: 32px; padding: 3px 8px; font-size: .74rem; white-space: nowrap; }
+  .lv-kopf-nav .rq-sprache-btn { min-height: 32px; padding: 3px 8px; font-size: .74rem; }
+  .bm-kopf { padding: 6px 10px; gap: 6px; margin-bottom: 8px; }
+  .bm-kopf > .lv-kopf-link { min-height: 32px; padding: 3px 8px; font-size: .78rem; }
+  .bm-kopf > .bf-knopf { width: 40px; height: 40px; min-width: 40px; min-height: 40px; }
+  .bm-ort { grid-column: 1 / -1; grid-row: 2; flex-wrap: nowrap; gap: 6px; font-size: .78rem; }
+  .bm-ort > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bm-kopf-rechts { grid-column: 1 / -1; grid-row: 2; justify-self: end; flex-wrap: nowrap; gap: 4px; }
+  .bm-kopf-rechts .rq-sprache-btn { min-height: 30px; padding: 2px 7px; font-size: .72rem; }
+  .bm-kopf-rechts .lv-kopf-link { min-height: 30px; padding: 2px 7px; font-size: .72rem; }
+}
+
+@media (max-width: 520px) {
+  .lv-kopf-nav .rq-sprache-gruppe, .bm-kopf-rechts .rq-sprache-gruppe { display: inline-flex; flex-wrap: nowrap; align-items: center; }
+  .lv-kopf-nav .rq-sprache-btn { font-size: .66rem; padding: 2px 5px; }
+  .lv-kopf-nav .lv-kopf-link { font-size: .66rem; padding: 2px 6px; }
+}
+
+@media (max-width: 520px) {
+  .lv-kopf-nav .rq-sprache-btn { white-space: nowrap; }
+}

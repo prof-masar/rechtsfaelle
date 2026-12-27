@@ -408,3 +408,19 @@ html.bf-ruhig .kz-herz.kz-herz-weg { animation: none !important; }
 
 /* Stempel-Drehung darf die mobile Layoutbreite nicht vergrößern */
 .kz-einspruch-view { overflow-x: clip; }
+
+.kz-energie { display: inline-block; letter-spacing: 1px; font-size: 1.12rem; line-height: 1.2; white-space: nowrap; vertical-align: baseline; }
+.kz-para-pkt {
+  display: inline;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  color: #1e3a6e;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.kz-para-pkt.leer { background: none; border: 0; color: rgba(30, 58, 110, 0.22); }
+.kz-para-pkt.kz-para-weg { opacity: 1; }

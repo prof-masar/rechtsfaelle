@@ -60,6 +60,54 @@
         abschluss: "Beim Doppelverkauf gebührt die bewegliche Sache dem Erwerber mit der früheren Übergabe; der Veräußerer haftet dem verletzten Teil (§ 430 Allgemeines bürgerliches Gesetzbuch [ABGB])."
       }
     },
+    "12.9": {
+      einfach: {
+        einleitung: "Leonie macht ein Praktikum im Handel. Dort gilt ein Kollektivvertrag. Der Chef sagt, Praktikantinnen und Praktikanten bekommen weniger.",
+        schritte: [
+          {
+            text: "Darf der Chef weniger zahlen als im Kollektivvertrag steht?",
+            optionen: [
+              { text: "Ja, wenn Leonie unterschreibt.", feedback: "Nein. Auf den Lohn aus dem Kollektivvertrag kann sie nicht verzichten (§ 12 Arbeitsverfassungsgesetz [ArbVG])." },
+              { text: "Ja, bei Praktikanten darf man immer weniger zahlen.", feedback: "Nein. Ohne Sonderregel gilt der Kollektivvertrag auch für sie (§ 12 Arbeitsverfassungsgesetz [ArbVG])." },
+              { text: "Nein, darunter darf der Chef nie bezahlen.", feedback: "Richtig. Der Chef darf nicht weniger zahlen, als der Kollektivvertrag vorsieht (§ 11 Abs 1, § 3 und § 12 Arbeitsverfassungsgesetz [ArbVG])." }
+            ]
+          },
+          {
+            zusatz: "Leonie macht ein Praktikum im Handel. Dort gilt ein Kollektivvertrag. Ihr Chef lässt sie unterschreiben, dass sie mit weniger Gehalt als im Kollektivvertrag einverstanden ist.",
+            text: "Muss der Chef trotzdem den vollen Kollektivvertragslohn zahlen?",
+            optionen: [
+              { text: "Ja, schlechtere Abmachungen sind ungültig.", feedback: "Richtig. Eine Abmachung gilt nur, wenn sie für Leonie besser ist als der Kollektivvertrag (§ 3 Abs 1 Arbeitsverfassungsgesetz [ArbVG])." },
+              { text: "Nein, sie hat freiwillig unterschrieben.", feedback: "Nein. Eine Unterschrift darf den Lohn aus dem Kollektivvertrag nicht verschlechtern (§ 3 Abs 1 Arbeitsverfassungsgesetz [ArbVG])." },
+              { text: "Nein, bei Minderjährigen gilt der Kollektivvertrag nicht.", feedback: "Nein. Der Kollektivvertrag gilt für alle Arbeitnehmerinnen und Arbeitnehmer im Betrieb (§ 12 Arbeitsverfassungsgesetz [ArbVG]). Ungünstigere Abmachungen sind ungültig (§ 3 Abs 1 ArbVG)." }
+            ]
+          }
+        ],
+        abschluss: "Richtig. Eine Abmachung gilt nur, wenn sie für Leonie besser ist als der Kollektivvertrag (§ 3 Abs 1 Arbeitsverfassungsgesetz [ArbVG])."
+      },
+      fach: {
+        einleitung: "Leonie absolviert ein Praktikum im Handel. Für den Betrieb gilt ein Kollektivvertrag ohne Sonderregel für Praktikantinnen und Praktikanten. Der Arbeitgeber behauptet, Praktikantinnen und Praktikanten erhielten ein geringeres Entgelt.",
+        schritte: [
+          {
+            text: "Darf der Arbeitgeber ein geringeres Entgelt als das kollektivvertragliche Entgelt zahlen?",
+            optionen: [
+              { text: "Ja, wenn Leonie unterschreibt.", feedback: "Nein. Auf Ansprüche aus dem Kollektivvertrag kann nicht verzichtet werden (§ 12 Arbeitsverfassungsgesetz [ArbVG])." },
+              { text: "Ja, bei Praktikanten darf man immer weniger zahlen.", feedback: "Nein. Ohne Sonderregel gilt der Kollektivvertrag auch für Praktikantinnen und Praktikanten (§ 12 Arbeitsverfassungsgesetz [ArbVG])." },
+              { text: "Nein, darunter darf der Chef nie bezahlen.", feedback: "Richtig. Der Arbeitsvertrag darf das kollektivvertragliche Entgelt nicht unterschreiten (§ 11 Abs 1, § 3 und § 12 Arbeitsverfassungsgesetz [ArbVG])." }
+            ]
+          },
+          {
+            zusatz: "Leonie absolviert ein Praktikum im Handel. Im Betrieb gilt ein Kollektivvertrag. Der Arbeitgeber lässt sie schriftlich zustimmen, mit einem geringeren Entgelt als dem kollektivvertraglichen Entgelt einverstanden zu sein.",
+            text: "Muss der Arbeitgeber dennoch das volle kollektivvertragliche Entgelt zahlen?",
+            optionen: [
+              { text: "Ja, schlechtere Abmachungen sind ungültig.", feedback: "Richtig. Sondervereinbarungen sind nur gültig, soweit sie für die Arbeitnehmerin günstiger sind (§ 3 Abs 1 Arbeitsverfassungsgesetz [ArbVG])." },
+              { text: "Nein, sie hat freiwillig unterschrieben.", feedback: "Nein. Der Kollektivvertrag kann durch Einzelvereinbarung nicht zum Nachteil der Arbeitnehmerin beschränkt werden (§ 3 Abs 1 Arbeitsverfassungsgesetz [ArbVG])." },
+              { text: "Nein, bei Minderjährigen gilt der Kollektivvertrag nicht.", feedback: "Nein. Der Kollektivvertrag gilt für alle Arbeitnehmerinnen und Arbeitnehmer des Betriebs (§ 12 Arbeitsverfassungsgesetz [ArbVG]); ungünstigere Abmachungen sind ungültig (§ 3 Abs 1 ArbVG)." }
+            ]
+          }
+        ],
+        abschluss: "Richtig. Sondervereinbarungen sind nur gültig, soweit sie für die Arbeitnehmerin günstiger sind (§ 3 Abs 1 Arbeitsverfassungsgesetz [ArbVG])."
+      }
+    },
     "7.27": {
       einfach: {
         einleitung: "Der vierjährige Anton spielt allein an einer stark befahrenen Straße. Seine Mutter telefoniert im Haus und passt nicht auf ihn auf. Anton wirft einen Stein auf ein parkendes Auto und zerkratzt den Lack.",
@@ -116,6 +164,28 @@
     try {
       window.dispatchEvent(new CustomEvent("rq-sprache-geaendert", { detail: { modus: modus } }));
     } catch (e) {}
+    spracheFeedback(modus);
+  }
+
+  function spracheFeedback(modus) {
+    var ziel = document.querySelector(".falltext, .step-copy, .step-frage, .kz-view, .bm-fall, main.lv-wrap");
+    if (ziel) {
+      ziel.classList.remove("rq-sprache-puls");
+      void ziel.offsetWidth;
+      ziel.classList.add("rq-sprache-puls");
+    }
+    var live = document.getElementById("rq-sprache-live");
+    if (!live) {
+      live = document.createElement("p");
+      live.id = "rq-sprache-live";
+      live.className = "rq-sprache-live";
+      live.setAttribute("aria-live", "polite");
+      live.setAttribute("role", "status");
+      document.body.appendChild(live);
+    }
+    live.textContent = "";
+    var text = "Ansicht: " + (modus === "fach" ? "Fachsprache" : "Einfache Sprache");
+    window.setTimeout(function () { live.textContent = text; }, 40);
   }
 
   function umschalter() {
@@ -182,6 +252,10 @@
     istFach: istFach,
     umschalter: umschalter,
     fallText: fallText,
+    hatZweiFassungen: function (kennung) {
+      var e = kennung && FAELLE[String(kennung)];
+      return !!(e && e.einfach && e.fach);
+    },
     waehle: waehle,
     aktualisiereKnoepfe: aktualisiereKnoepfe
   };

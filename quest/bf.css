@@ -113,3 +113,17 @@ header.top.g-top > .kz-kopf-werkzeuge { grid-column: 1 / -1; grid-row: 2; }
 @media (max-width: 520px) {
   .kopf-logo { height: 18px; width: 72px; }
 }
+
+.rq-sprache-live { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.rq-sprache-puls { animation: rq-sprache-puls .7s ease-out; }
+@keyframes rq-sprache-puls {
+  0% { background-color: #fff3c4; }
+  100% { background-color: transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rq-sprache-puls { animation: none; background-color: #fff3c4; }
+}
+html.bf-ruhig .rq-sprache-puls { animation: none; background-color: #fff3c4; }
+
+.lw-innen-kopf { position: relative; }
+.lw-innen-kopf > .bf-knopf { position: absolute; right: 8px; top: 8px; z-index: 2; }
