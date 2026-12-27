@@ -10,6 +10,7 @@
   var K = window.RQ_KONFIG || {};
   var APP = "rq";
   var P_ = "rechtsquest:lizenz:", K_GER = P_ + "geraet", K_TOK = P_ + "token", K_CHK = P_ + "checkin", K_KS = P_ + "ks", K_FORT = P_ + "fort", K_KL = P_ + "klasse";
+  var L_ = "rechtsquest:lehrkraft:", K_LGER = L_ + "geraet", K_LTOK = L_ + "token", K_LCHK = L_ + "checkin";
   var ZEICHEN = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   var ls = {
     get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -113,12 +114,27 @@
   }
   function vergessen() { [K_TOK, K_CHK, K_KS, K_FORT, K_KL].forEach(ls.del); zustand = null; }
   async function laden() {
+    var lt = ls.get(K_LTOK), lehrerAbg = null;
+    if (lt) {
+      var lp = await tokenLesen(lt);
+      if (lp && lp.rol === "lehrer") {
+        var lzZ = ausToken(lp);
+        lzZ.quelle = "lehrkraft";
+        if (Date.now() / 1000 > lp.exp) { lzZ.abgelaufen = true; lehrerAbg = lzZ; }
+        else { zustand = lzZ; return zustand; }
+      }
+    }
     var t = ls.get(K_TOK);
-    if (!t) { zustand = null; return null; }
-    var p = await tokenLesen(t);
-    if (!p) { zustand = null; return null; }
-    zustand = ausToken(p);
-    if (Date.now() / 1000 > p.exp) zustand.abgelaufen = true;
+    if (t) {
+      var p = await tokenLesen(t);
+      if (p) {
+        zustand = ausToken(p);
+        zustand.quelle = "lizenz";
+        if (Date.now() / 1000 > p.exp) zustand.abgelaufen = true;
+        return zustand;
+      }
+    }
+    zustand = lehrerAbg;
     return zustand;
   }
   function norm(eingabe) {
@@ -208,6 +224,26 @@
     return { ok: false, text: fehlerText(j.fehler), fehler: j.fehler };
   }
   async function checkin(erzwingen) {
+    if (zustand && zustand.quelle === "lehrkraft") {
+      var lt = ls.get(K_LTOK), lg = ls.get(K_LGER);
+      if (!lt || !lg) return null;
+      if (!erzwingen && Date.now() - (+ls.get(K_LCHK) || 0) < 6 * 3600 * 1000) return true;
+      var lj = await post("/api/refresh.php", { token: lt, geraet: lg });
+      if (lj.ok && lj.token) {
+        var lp = await tokenLesen(lj.token);
+        if (lp && lp.rol === "lehrer") {
+          ls.set(K_LTOK, lj.token); ls.set(K_LCHK, String(Date.now()));
+          zustand = ausToken(lp); zustand.quelle = "lehrkraft";
+          return true;
+        }
+      }
+      if (["freigegeben", "inaktiv", "abgelaufen", "token_ungueltig", "ungueltig", "falsche_app"].indexOf(lj.fehler) >= 0) {
+        ls.del(K_LTOK); ls.del(K_LCHK);
+        await laden();
+        return false;
+      }
+      return null;
+    }
     var t = ls.get(K_TOK); if (!t) return null;
     if (!erzwingen && Date.now() - (+ls.get(K_CHK) || 0) < 6 * 3600 * 1000) return true;
     var j = await post("/api/refresh.php", { token: t, geraet: geraet() });
@@ -228,15 +264,20 @@
 
   /* ---------- kleine Leiste auf der Quest-Startseite ---------- */
   function leiste() {
-    if (!document.body || document.body.getAttribute("data-rq-seite")) return;   // nicht auf den Lizenzseiten selbst
+    if (!document.body || document.body.getAttribute("data-rq-seite") || document.body.getAttribute("data-lv-seite")) return;   // nicht auf Lizenz- oder Lehrerseiten
     var el = document.getElementById("rq-lz-leiste");
     if (!el) { el = document.createElement("div"); el.id = "rq-lz-leiste"; el.className = "rq-lz-leiste"; document.body.insertBefore(el, document.body.firstChild); }
     el.textContent = "";
     var txt = document.createElement("span"), a = document.createElement("a");
     a.href = "freischalten.html";
-    if (zustand && zustand.klasse) { txt.textContent = "Klasse „" + zustand.klasse.name + "“ verbunden"; a.textContent = "ändern"; }
-    else if (zustand) { txt.textContent = "Freigeschaltet"; a.textContent = "Details"; }
-    else if (zustand) { txt.textContent = "Deine Freischaltung ist abgelaufen"; a.textContent = "Code eingeben"; }
+    if (zustand && !zustand.abgelaufen && zustand.rol === "lehrer") {
+      txt.textContent = "Lehrkraft angemeldet · alle Bereiche offen";
+      a.href = "lehrkraft.html";
+      a.textContent = "Lehrkraft-Seite";
+    }
+    else if (zustand && !zustand.abgelaufen && zustand.klasse) { txt.textContent = "Klasse „" + zustand.klasse.name + "“ verbunden"; a.textContent = "ändern"; }
+    else if (zustand && !zustand.abgelaufen) { txt.textContent = "Freigeschaltet"; a.textContent = "Details"; }
+    else if (zustand && zustand.abgelaufen) { txt.textContent = "Deine Freischaltung ist abgelaufen"; a.textContent = "Code eingeben"; }
     else if (demoAktiv) { txt.textContent = "Demo · nur die ersten 4 Themen"; a.textContent = "Klassencode eingeben"; }
     else { txt.textContent = "Von deiner Lehrkraft?"; a.textContent = "Klassencode eingeben"; }
     el.appendChild(txt); el.appendChild(a);
@@ -256,7 +297,8 @@
     gemeldet = f;
   }
 
-  window.RQ_LIZENZ = { frei: frei, demoAktiv: demoAktiv, geraet: geraet, post: post, tokenLesen: tokenLesen, laden: laden, status: function () { return zustand; }, einloesen: einloesen, checkin: checkin,
+  function istLehrkraft() { return !!(frei() && zustand && zustand.rol === "lehrer"); }
+  window.RQ_LIZENZ = { frei: frei, istLehrkraft: istLehrkraft, demoAktiv: demoAktiv, geraet: geraet, post: post, tokenLesen: tokenLesen, laden: laden, status: function () { return zustand; }, einloesen: einloesen, checkin: checkin,
     abmelden: abmelden, kennzahlen: kennzahlen, fortschrittGeaendert: fortschrittGeaendert, fehlerText: fehlerText, norm: norm, aktiv: !!(K.lizenzServer && K.lizenzSchluessel) };
 
   // Start: Token lokal prüfen, Leiste zeigen, ab und zu Check-in, Fortschritt melden (nur mit Klasse)

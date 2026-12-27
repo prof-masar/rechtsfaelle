@@ -1,0 +1,693 @@
+/* Recht Quest – Seite für Lehrkräfte (warm, ruhig, ohne Sackgasse) */
+:root {
+  --lk-bg: #faf6ee;
+  --lk-karte: #fffdf8;
+  --lk-rand: #e5d8c3;
+  --lk-text: #222933;
+  --lk-muted: #5d564c;
+  --lk-akzent: #245f64;
+  --lk-akzent-d: #1b4b4f;
+  --lk-akzent-hell: #eaf3f3;
+  --lk-gold: #c69b53;
+  --lk-gold-hell: #fbf4e6;
+  --lk-ok: #25683b;
+  --lk-ok-hell: #e7f4ea;
+  --lk-err: #9e2a2b;
+  --lk-err-hell: #fcebeb;
+  --lk-schatten: 0 10px 26px rgba(68, 52, 28, .08);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body.lk-seite {
+  background: var(--lk-bg);
+  color: var(--lk-text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Kopfzeile */
+.lk-kopf {
+  background: var(--lk-karte);
+  border-bottom: 1px solid var(--lk-rand);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+.lk-kopf-in {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.lk-marke { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.lk-titel { font-size: 1.2rem; font-weight: 850; color: var(--lk-akzent); letter-spacing: -.01em; }
+.lk-sub { font-size: .92rem; font-weight: 650; color: var(--lk-muted); }
+.lk-nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.lk-nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--lk-rand);
+  background: #fff;
+  color: var(--lk-text);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: .9rem;
+}
+.lk-nav-link.primary {
+  background: var(--lk-akzent);
+  border-color: var(--lk-akzent);
+  color: #fff;
+}
+
+/* Hauptbereich */
+.lk-wrap {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 20px 18px 44px;
+}
+
+.lk-meldung {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-weight: 650;
+  border: 1px solid transparent;
+}
+.lk-meldung.ok { background: var(--lk-ok-hell); color: var(--lk-ok); border-color: #b7dfc1; }
+.lk-meldung.err { background: var(--lk-err-hell); color: var(--lk-err); border-color: #f1bcbc; }
+.lk-meldung.info { background: var(--lk-gold-hell); color: #694c19; border-color: #e6d1a4; }
+
+.lk-karte {
+  background: var(--lk-karte);
+  border: 1px solid var(--lk-rand);
+  border-radius: 20px;
+  padding: 20px 22px;
+  box-shadow: var(--lk-schatten);
+  margin-bottom: 18px;
+}
+.lk-karte h1 { margin: 0 0 6px; font-size: 1.55rem; line-height: 1.2; }
+.lk-karte h2 { margin: 0 0 8px; font-size: 1.25rem; line-height: 1.25; }
+.lk-karte h3 { margin: 0 0 6px; font-size: 1rem; line-height: 1.3; }
+.lk-muted { color: var(--lk-muted); font-size: .94rem; margin: 4px 0 0; }
+
+/* Buttons & Eingaben */
+.lk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 9px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--lk-akzent);
+  background: var(--lk-akzent);
+  color: #fff;
+  font: inherit;
+  font-weight: 750;
+  font-size: .94rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.lk-btn.hell {
+  background: #fff;
+  color: var(--lk-text);
+  border-color: var(--lk-rand);
+}
+.lk-btn.gold {
+  background: var(--lk-gold-hell);
+  color: #5b4011;
+  border-color: #dfc38d;
+}
+.lk-btn.gefahr {
+  background: #fff;
+  color: var(--lk-err);
+  border-color: #e8bcbc;
+}
+.lk-btn.klein {
+  min-height: 38px;
+  padding: 6px 12px;
+  font-size: .86rem;
+  border-radius: 10px;
+}
+.lk-btn.voll { width: 100%; }
+.lk-btn[disabled] { opacity: .6; cursor: wait; }
+
+.lk-feld { display: block; font-weight: 750; font-size: .92rem; margin: 12px 0 6px; }
+.lk-eingabe, .lk-select {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid #cbbba1;
+  background: #fff;
+  color: var(--lk-text);
+  font: inherit;
+  font-size: 1rem;
+}
+.lk-eingabe.code-in {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1.08rem;
+  letter-spacing: .04em;
+}
+
+/* Login-Ansicht */
+.lk-login-grid {
+  display: grid;
+  grid-template-columns: 1.25fr .95fr;
+  gap: 18px;
+  align-items: start;
+}
+.lk-schritte {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: grid;
+  gap: 10px;
+}
+.lk-schritte li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: var(--lk-akzent-hell);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: .94rem;
+}
+.lk-schritte b {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--lk-akzent);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .88rem;
+}
+
+/* Lizenz- & Schnellstart-Leiste */
+.lk-status-karte {
+  border-top: 5px solid var(--lk-akzent);
+  display: grid;
+  grid-template-columns: 1.2fr auto;
+  gap: 18px;
+  align-items: center;
+}
+.lk-status-zeile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.lk-punkt {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--lk-ok);
+  box-shadow: 0 0 0 4px var(--lk-ok-hell);
+}
+.lk-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--lk-akzent-hell);
+  color: var(--lk-akzent-d);
+  font-weight: 750;
+  font-size: .84rem;
+}
+.lk-plaetze {
+  margin-top: 10px;
+  max-width: 420px;
+}
+.lk-plaetze-text {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: .9rem;
+  font-weight: 650;
+  color: var(--lk-muted);
+}
+.lk-balken {
+  height: 8px;
+  border-radius: 999px;
+  background: #ece2d0;
+  overflow: hidden;
+  margin-top: 5px;
+}
+.lk-balken > span {
+  display: block;
+  height: 100%;
+  background: var(--lk-akzent);
+  border-radius: 999px;
+}
+.lk-schnell {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 250px;
+}
+
+/* Klassenkarte */
+.lk-klasse-kopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #efe5d4;
+  margin-bottom: 16px;
+}
+.lk-klasse-titel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.lk-klasse-grid {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 20px;
+  align-items: start;
+}
+.lk-code-box {
+  background: var(--lk-gold-hell);
+  border: 1px solid #e4cca0;
+  border-radius: 16px;
+  padding: 14px 16px;
+}
+.lk-code-label {
+  font-size: .82rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: #775a24;
+}
+.lk-code-zeile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.lk-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1.9rem;
+  font-weight: 850;
+  letter-spacing: .08em;
+  color: var(--lk-text);
+}
+.lk-link-box {
+  margin-top: 12px;
+}
+.lk-link-zeile {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+  margin-top: 4px;
+}
+.lk-link-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 40px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--lk-rand);
+  background: #faf6ee;
+  color: var(--lk-text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .83rem;
+}
+.lk-aktionen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+/* QR-Spalte */
+.lk-qr-spalte {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 1px solid var(--lk-rand);
+  border-radius: 16px;
+  padding: 12px;
+}
+.lk-qr-box {
+  width: 176px;
+  height: 176px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lk-qr-box svg { width: 100%; height: 100%; display: block; }
+.lk-qr-hinweis {
+  font-size: .8rem;
+  color: var(--lk-muted);
+  text-align: center;
+  margin: 0;
+}
+
+/* Schlanker einzeiliger Lernweg-Konfigurator in der Klassenkarte */
+.lk-lw-box {
+  margin-top: 16px;
+  border: 1px solid var(--lk-rand);
+  border-radius: 16px;
+  background: #fcfaf4;
+  padding: 10px 14px;
+}
+.lk-lw-box summary {
+  cursor: pointer;
+  font-weight: 800;
+  color: var(--lk-akzent-d);
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.lk-lw-tag {
+  font-size: .78rem;
+  font-weight: 750;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--lk-akzent-hell);
+  color: var(--lk-akzent-d);
+}
+.lk-lw-inhalt { margin-top: 10px; }
+.lk-lw-liste {
+  display: grid;
+  gap: 5px;
+  margin: 8px 0 10px;
+}
+.lk-lw-zeile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 46px;
+  padding: 5px 10px 5px 8px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid #eadfce;
+  transition: background-color .15s ease, border-color .15s ease, opacity .15s ease;
+}
+.lk-lw-zeile.aus { opacity: .52; background: #f4efe5; }
+.lk-lw-zeile.drag-ueber { border-color: var(--lk-akzent); background: var(--lk-akzent-hell); }
+.lk-lw-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.lk-lw-griff {
+  flex: 0 0 auto;
+  color: #a69882;
+  font-size: .95rem;
+  line-height: 1;
+  cursor: grab;
+  padding: 4px 2px;
+  user-select: none;
+}
+.lk-lw-thumb {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  border-radius: 7px;
+  background: #f5efe2;
+}
+.lk-lw-nr {
+  flex: 0 0 auto;
+  font-size: .8rem;
+  font-weight: 800;
+  color: var(--lk-muted);
+  width: 16px;
+  text-align: center;
+}
+.lk-lw-name {
+  font-weight: 750;
+  font-size: .9rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lk-lw-start {
+  flex: 0 0 auto;
+  font-size: .72rem;
+  font-weight: 850;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #f7e7c2;
+  color: #6b490c;
+  border: 1px solid #e2c588;
+}
+.lk-lw-rechts {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: 0 0 auto;
+}
+.lk-icon-btn {
+  width: 32px;
+  height: 32px;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 8px;
+  border: 1px solid #e2d5bf;
+  background: #fff;
+  color: var(--lk-text);
+  font-size: .95rem;
+  font-weight: 800;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+.lk-icon-btn:disabled { opacity: .35; cursor: default; }
+.lk-icon-btn:focus-visible, .lk-switch:focus-visible { outline: 3px solid #1d5f63; outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .lk-icon-btn:hover:not(:disabled) { background: var(--lk-akzent-hell); border-color: var(--lk-akzent); color: var(--lk-akzent-d); }
+}
+.lk-switch {
+  position: relative;
+  width: 42px;
+  height: 24px;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 999px;
+  border: 0;
+  background: #cfc3af;
+  cursor: pointer;
+  padding: 0;
+  margin-left: 3px;
+  transition: background-color .18s ease;
+}
+.lk-switch[aria-checked="true"] { background: var(--lk-akzent); }
+.lk-switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,.22);
+  transition: transform .18s ease;
+}
+.lk-switch[aria-checked="true"]::after { transform: translateX(18px); }
+.lk-switch:disabled { opacity: .5; cursor: default; }
+@media (max-width: 480px) {
+  .lk-wrap { padding: 14px 10px 36px; }
+  .lk-karte { padding: 14px 12px; }
+  .lk-lw-box { padding: 8px 8px; }
+  .lk-lw-zeile { padding: 4px 6px; gap: 4px; min-height: 42px; }
+  .lk-lw-links { gap: 5px; }
+  .lk-lw-griff { display: none; }
+  .lk-lw-thumb { width: 26px; height: 26px; }
+  .lk-lw-nr { width: 14px; font-size: .76rem; }
+  .lk-lw-name { font-size: .82rem; }
+  .lk-lw-start { font-size: .68rem; padding: 1px 6px; }
+  .lk-lw-rechts { gap: 4px; }
+  .lk-icon-btn { width: 28px; height: 28px; font-size: .84rem; }
+  .lk-switch { width: 36px; height: 22px; margin-left: 2px; }
+  .lk-switch::after { width: 16px; height: 16px; }
+  .lk-switch[aria-checked="true"]::after { transform: translateX(14px); }
+}
+
+/* Klassensummen */
+.lk-summen {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #efe5d4;
+}
+.lk-summen dl {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 8px 0 0;
+}
+.lk-summen dl > div {
+  background: #faf6ee;
+  border: 1px solid #eadfce;
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.lk-summen dt { font-size: .8rem; color: var(--lk-muted); font-weight: 650; }
+.lk-summen dd { margin: 2px 0 0; font-size: 1.15rem; font-weight: 850; }
+
+/* Weitere Optionen */
+.lk-mehr {
+  margin-top: 12px;
+  font-size: .9rem;
+}
+.lk-mehr summary {
+  cursor: pointer;
+  color: var(--lk-muted);
+  font-weight: 700;
+  padding: 4px 0;
+}
+.lk-mehr-reihe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* Sekundärer Fußbereich (Weitere Klasse & Abmelden) */
+.lk-unten-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: end;
+}
+.lk-neu-form {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.lk-neu-form .lk-eingabe { flex: 1 1 240px; max-width: 360px; }
+
+.lk-fuss {
+  margin-top: 22px;
+  text-align: center;
+  color: var(--lk-muted);
+  font-size: .88rem;
+}
+.lk-fuss a { color: var(--lk-akzent-d); font-weight: 650; }
+
+/* QR-Beamer-Großansicht */
+.lk-beamer-hg {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(20, 26, 32, .82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.lk-beamer-karte {
+  position: relative;
+  width: min(760px, 100%);
+  max-height: 94vh;
+  overflow: auto;
+  background: #fffdf8;
+  border-radius: 24px;
+  padding: 28px 30px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
+}
+.lk-beamer-zu {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--lk-rand);
+  background: #fff;
+  color: var(--lk-text);
+  font-size: 1.2rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.lk-beamer-klasse { margin: 0; font-size: 1.55rem; color: var(--lk-akzent-d); }
+.lk-beamer-qr {
+  width: min(320px, 68vw);
+  height: min(320px, 68vw);
+  margin: 16px auto;
+  background: #fff;
+  padding: 12px;
+  border-radius: 18px;
+  border: 1px solid var(--lk-rand);
+}
+.lk-beamer-qr svg { width: 100%; height: 100%; display: block; }
+.lk-beamer-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 900;
+  letter-spacing: .12em;
+  color: var(--lk-text);
+  background: var(--lk-gold-hell);
+  border: 2px solid #e1c693;
+  border-radius: 16px;
+  padding: 10px 20px;
+  display: inline-block;
+  margin: 6px 0 10px;
+}
+.lk-beamer-text { margin: 6px auto 0; max-width: 520px; font-size: 1.05rem; color: var(--lk-muted); }
+
+/* Fokus & Hover */
+.lk-btn:focus-visible, .lk-nav-link:focus-visible, .lk-eingabe:focus-visible, .lk-select:focus-visible, .lk-link-input:focus-visible, .lk-beamer-zu:focus-visible, summary:focus-visible {
+  outline: 3px solid #1d5f63;
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .lk-btn:hover:not(.hell):not(.gold):not(.gefahr) { background: var(--lk-akzent-d); }
+  .lk-btn.hell:hover { border-color: #bfa882; background: #faf6ee; }
+  .lk-btn.gold:hover { background: #f5e8cc; }
+  .lk-nav-link:hover:not(.primary) { background: #faf6ee; }
+  .lk-nav-link.primary:hover { background: var(--lk-akzent-d); }
+}
+
+/* Mobil */
+@media (max-width: 820px) {
+  .lk-login-grid, .lk-status-karte, .lk-klasse-grid, .lk-unten-grid { grid-template-columns: 1fr; }
+  .lk-qr-spalte { align-items: center; }
+  .lk-summen dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lk-code { font-size: 1.55rem; }
+  .lk-schnell { min-width: 0; }
+}
+
+/* Barrierefreiheit */
+html.bf-kontrast body.lk-seite { background: #fff; color: #000; }
+html.bf-kontrast .lk-karte, html.bf-kontrast .lk-kopf, html.bf-kontrast .lk-code-box, html.bf-kontrast .lk-qr-spalte, html.bf-kontrast .lk-lw-box {
+  background: #fff;
+  color: #000;
+  border: 2px solid #000;
+  box-shadow: none;
+}
+html.bf-gross body.lk-seite { font-size: 1.12rem; }

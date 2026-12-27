@@ -2,22 +2,33 @@
 <html lang="de-AT">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://api.profmasar.at/lizenz/; font-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'">
-<title>Recht Quest – Seite für Lehrkräfte</title>
-<link rel="stylesheet" href="lizenz.css?v=2026121601">
-<link rel="stylesheet" href="lehrerversion.css?v=2026121603">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src https://api.profmasar.at/lizenz/; font-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Seite für Lehrkräfte – Recht Quest</title>
+<link rel="stylesheet" href="bf.css?v=2026122606">
+<link rel="stylesheet" href="lehrkraft.css?v=2026122709">
 </head>
-<body class="lz-seite" data-rq-seite="lehrkraft">
-<header class="lz-kopf"><b>Recht Quest</b><small>Seite für Lehrkräfte</small></header>
-<div class="lv-einstieg"><a href="lehrerversion.html"><b>Lehrerversion: Themen, Beamer und Lösungen</b><span>Fälle am Beamer mit der Klasse besprechen und die Lösungen nachlesen.</span></a></div>
-<main class="lz-wrap" id="lz">
-  <noscript><p>Bitte JavaScript aktivieren.</p></noscript>
-</main>
+<body class="lk-seite" data-rq-seite="lehrkraft">
+<a class="bf-skip" href="#lz">Zum Inhalt springen</a>
+<header class="lk-kopf">
+  <div class="lk-kopf-in">
+    <div class="lk-marke">
+      <span class="lk-titel">Recht Quest</span>
+      <span class="lk-sub">Seite für Lehrkräfte</span>
+    </div>
+    <nav class="lk-nav" aria-label="Navigation">
+      <a class="lk-nav-link primary" href="lehrerversion.html">Lehrerversion (Beamer &amp; Lösungen)</a>
+      <a class="lk-nav-link" href="index.html">← Schüler-App</a>
+    </nav>
+  </div>
+</header>
+<main class="lk-wrap" id="lz" tabindex="-1"></main>
+<noscript><p class="lk-wrap">Diese Seite braucht JavaScript.</p></noscript>
 <script src="konfig.js?v=2026121601"></script>
-<script src="lizenz.js?v=2026121601"></script>
-<script src="lehrkraft.js?v=2026121601"></script>
+<script src="lizenz.js?v=2026122709"></script>
+<script src="qr.js?v=2026122701"></script>
+<script src="lehrkraft.js?v=2026122709"></script>
+<script src="bf.js?v=2026122604"></script>
 </body>
 </html>

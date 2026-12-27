@@ -257,12 +257,7 @@
     h.id = "lw-h";
     h.textContent = "Stadt des Rechts";
     kopf.appendChild(h);
-    var anpassen = document.createElement("button");
-    anpassen.type = "button";
-    anpassen.className = "lw-anpassen";
-    anpassen.textContent = "Lernweg anpassen";
-    anpassen.addEventListener("click", oeffneDialog);
-    kopf.appendChild(anpassen);
+
     block.appendChild(kopf);
 
     if (s.titel) {
@@ -271,22 +266,7 @@
       titel.textContent = s.titel;
       block.appendChild(titel);
     }
-    if (!istStandard(s)) {
-      var reset = document.createElement("button");
-      reset.type = "button";
-      reset.className = "lw-reset";
-      reset.textContent = "Standard-Lernweg wiederherstellen";
-      reset.addEventListener("click", function () {
-        zustand = standard();
-        speichern(zustand);
-        try { sessionStorage.removeItem(STORE); } catch (e) {}
-        history.replaceState(null, "", location.pathname);
-        var alt = document.querySelector(".lw-block");
-        if (alt) alt.remove();
-        baueLernweg();
-      });
-      block.appendChild(reset);
-    }
+
 
     var wrap = document.createElement("div");
     wrap.className = "lw-pfad-wrap lw-karte-land";
@@ -348,6 +328,40 @@
       liste.appendChild(li);
     });
     wrap.appendChild(liste);
+
+    var zp = document.createElement("div");
+    zp.className = "lw-zentrale-platz";
+    var zb = document.createElement("button");
+    zb.type = "button";
+    zb.className = "lw-ort lw-zentrale";
+    zb.setAttribute("aria-label", "Kanzlei-Zentrale: Alle Sonder-Modi (Story-Musterfälle, Blitz-Runde, Einspruch!, Gerichtsverhandlung). Öffnen.");
+    var zImg = document.createElement("img");
+    zImg.className = "lw-haus";
+    zImg.src = "bilder/lernweg/zentrale.webp";
+    zImg.alt = "";
+    zImg.width = 148;
+    zImg.height = 148;
+    var zBadge = document.createElement("span");
+    zBadge.className = "lw-zentrale-badge";
+    zBadge.setAttribute("aria-hidden", "true");
+    zBadge.textContent = "★";
+    var zSchild = document.createElement("span");
+    zSchild.className = "lw-schild";
+    var zName = document.createElement("span");
+    zName.className = "lw-name";
+    zName.textContent = "Kanzlei-Zentrale";
+    var zSub = document.createElement("span");
+    zSub.className = "lw-status";
+    zSub.textContent = "Alle Sonder-Modi";
+    zSchild.appendChild(zName);
+    zSchild.appendChild(zSub);
+    zb.appendChild(zImg);
+    zb.appendChild(zBadge);
+    zb.appendChild(zSchild);
+    zb.addEventListener("click", function () { betreteZentrale(); });
+    zp.appendChild(zb);
+    wrap.appendChild(zp);
+
     block.appendChild(wrap);
 
     intro.parentNode.insertBefore(block, intro);
@@ -695,10 +709,19 @@
     window.scrollTo(0, 0);
   }
 
+  function betreteZentrale() {
+    zeichneZentrale();
+    window.scrollTo(0, 0);
+  }
+
   window.RQLernwegGebaeudeZurueck = function () {
+    if (window.RQ_GEBAEUDE === "zentrale") {
+      zeichneZentrale();
+      window.scrollTo(0, 0);
+      return true;
+    }
     if (window.RQ_GEBAEUDE == null) return false;
-    var idx = window.RQ_GEBAEUDE;
-    zeichneGebaeude(idx);
+    zeichneGebaeude(window.RQ_GEBAEUDE);
     window.scrollTo(0, 0);
     return true;
   };
@@ -991,6 +1014,111 @@
     try { zurueck.focus({ preventScroll: true }); } catch (e) {}
   }
 
+
+  function zeichneZentrale() {
+    var app = document.getElementById("app");
+    if (!app) return;
+    merkeGebaeude("zentrale");
+    app.className = "app view-wide lw-innen-view";
+    while (app.firstChild) app.removeChild(app.firstChild);
+
+    var zurueck = document.createElement("button");
+    zurueck.type = "button";
+    zurueck.className = "lw-innen-zurueck";
+    zurueck.textContent = "← Zurück zur Stadt";
+    zurueck.addEventListener("click", zurStadt);
+    app.appendChild(zurueck);
+
+    var st = (window.RQKanzlei && RQKanzlei.zentraleStand) ? RQKanzlei.zentraleStand() : {
+      musterDone: 0, musterTotal: 3, blitzBest: 0, blitzTotal: 14, einspruchDone: 0, einspruchTotal: 6, siege: 0, gegnerTotal: 7
+    };
+    var gesD = st.musterDone + st.einspruchDone + (st.blitzBest > 0 ? 1 : 0);
+    var gesN = st.musterTotal + st.einspruchTotal + 1;
+
+    var kopf = document.createElement("header");
+    kopf.className = "lw-innen-kopf";
+    var img = document.createElement("img");
+    img.src = "bilder/lernweg/zentrale.webp";
+    img.alt = "";
+    img.className = "lw-innen-haus";
+    var txt = document.createElement("div");
+    txt.className = "lw-innen-titel";
+    var et = document.createElement("p");
+    et.className = "lw-innen-etappe";
+    et.textContent = "Alle Sonder-Modi";
+    var h = document.createElement("h1");
+    h.textContent = "Kanzlei-Zentrale";
+    var prog = document.createElement("p");
+    prog.className = "lw-innen-progtext";
+    prog.textContent = st.musterDone + " Musterfälle · " + st.einspruchDone + " Akten · " + (st.siege ? (st.siege === 1 ? "1 Sieg" : st.siege + " Siege") : st.gegnerTotal + " Gegner");
+    var bar = document.createElement("div");
+    bar.className = "lw-innen-bar";
+    bar.setAttribute("role", "progressbar");
+    bar.setAttribute("aria-valuemin", "0");
+    bar.setAttribute("aria-valuemax", String(gesN));
+    bar.setAttribute("aria-valuenow", String(gesD));
+    bar.setAttribute("aria-label", gesD + " von " + gesN + " Sonder-Aufgaben erledigt");
+    var fill = document.createElement("span");
+    fill.style.width = (gesN ? Math.round(100 * gesD / gesN) : 0) + "%";
+    bar.appendChild(fill);
+    txt.appendChild(et);
+    txt.appendChild(h);
+    txt.appendChild(prog);
+    txt.appendChild(bar);
+    kopf.appendChild(img);
+    kopf.appendChild(txt);
+    app.appendChild(kopf);
+
+    if (window.RQSprache && typeof window.RQSprache.umschalter === "function") {
+      var spr = document.createElement("div");
+      spr.className = "lw-innen-sprache";
+      spr.appendChild(window.RQSprache.umschalter());
+      app.appendChild(spr);
+    }
+
+    var raum = document.createElement("div");
+    raum.className = "lw-raum lw-szene-zentrale";
+    var szene = document.createElement("img");
+    szene.className = "lw-raum-bild";
+    szene.src = "bilder/raeume/zentrale.webp";
+    szene.alt = "Innenraum: Kanzlei-Zentrale";
+    raum.appendChild(szene);
+
+    var musterSub = st.musterDone + " von " + st.musterTotal + " gelöst";
+    raum.appendChild(raumPin("muster", "Story-Musterfälle", musterSub, "Story-Musterfälle, " + musterSub, function () {
+      merkeGebaeude("zentrale");
+      if (window.RQKanzlei) RQKanzlei.musterWahl();
+    }));
+
+    var blitzSub = st.blitzBest ? "Bestwert: " + st.blitzBest + "/" + st.blitzTotal + " · Mix" : st.blitzTotal + " Fälle · Mix";
+    raum.appendChild(raumPin("blitz", "Blitz-Runde", blitzSub, "Blitz-Runde, " + blitzSub, function () {
+      merkeGebaeude("zentrale");
+      if (window.RQKanzlei) RQKanzlei.blitzMixStart();
+    }));
+
+    var einspruchSub = st.einspruchDone + " von " + st.einspruchTotal + " gelöst";
+    raum.appendChild(raumPin("einspruch", "Einspruch!", einspruchSub, "Einspruch!, " + einspruchSub, function () {
+      merkeGebaeude("zentrale");
+      if (window.RQKanzlei) RQKanzlei.einspruchWahl();
+    }));
+
+    var duellSub = st.siege ? (st.siege === 1 ? "1 Sieg" : st.siege + " Siege") : st.gegnerTotal + " Gegner";
+    raum.appendChild(raumPin("duell", "Gerichtsverhandlung", duellSub, "Gerichtsverhandlung, " + duellSub, function () {
+      merkeGebaeude("zentrale");
+      if (window.RQKanzlei) RQKanzlei.duellWahl();
+    }));
+
+    app.appendChild(raum);
+
+    var fuss = document.createElement("button");
+    fuss.type = "button";
+    fuss.className = "lw-innen-zurueck unten";
+    fuss.textContent = "← Zurück zur Stadt";
+    fuss.addEventListener("click", zurStadt);
+    app.appendChild(fuss);
+    try { zurueck.focus({ preventScroll: true }); } catch (e) {}
+  }
+
   function startBeobachten() {
     baueLernweg();
     var app = document.getElementById("app");
@@ -1001,7 +1129,8 @@
     });
     mo.observe(app, { childList: true, subtree: true });
     window.addEventListener("rq-sprache-geaendert", function () {
-      if (window.RQ_GEBAEUDE != null && document.querySelector(".lw-innen-view")) zeichneGebaeude(window.RQ_GEBAEUDE);
+      if (window.RQ_GEBAEUDE === "zentrale" && document.querySelector(".lw-innen-view")) zeichneZentrale();
+      else if (window.RQ_GEBAEUDE != null && document.querySelector(".lw-innen-view")) zeichneGebaeude(window.RQ_GEBAEUDE);
     });
     window.addEventListener("resize", function () {
       var wrap = document.querySelector(".lw-pfad-wrap");

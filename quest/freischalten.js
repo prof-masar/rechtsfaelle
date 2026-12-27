@@ -5,6 +5,14 @@
   var L = window.RQ_LIZENZ, app = document.getElementById("lz"), meldung = null, laeuft = false;
   // Kommt jemand über ein Schloss in der Demo hierher, steht oben, was gesperrt ist.
   var hinweisGesperrt = "";
+  var questZiel = "index.html";
+  try {
+    var usp = new URLSearchParams(location.search);
+    var qParts = [];
+    if (usp.get("lw")) qParts.push("lw=" + encodeURIComponent(usp.get("lw")));
+    if (usp.get("lt")) qParts.push("lt=" + encodeURIComponent(usp.get("lt")));
+    if (qParts.length) questZiel = "index.html?" + qParts.join("&");
+  } catch (e) { }
   try { var hg = sessionStorage.getItem("rq_demo_hinweis"); if (hg) { sessionStorage.removeItem("rq_demo_hinweis"); hinweisGesperrt = hg + " ist gesperrt. "; } } catch (e) { }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function datum(ymd) { var t = String(ymd || "").split("-"); return t.length === 3 ? t[2] + "." + t[1] + "." + t[0] : ""; }
@@ -16,7 +24,7 @@
       h += '<section class="lz-karte"><div class="lz-status"><span class="lz-punkt" aria-hidden="true"></span><h1>' + (z.klasse ? "Verbunden mit „" + esc(z.klasse.name) + "“" : "Freigeschaltet") + "</h1></div>"
         + "<p>Gültig bis " + esc(datum(z.bis)) + "." + (z.klasse && z.klasse.platz ? " Dein Gerät hat Platz " + (z.klasse.platz | 0) + "." : "") + "</p>"
         + '<p class="lz-muted">Deine Lehrkraft sieht nur Summen der ganzen Klasse, und erst ab 5 Geräten. Deine eigenen Ergebnisse bleiben auf diesem Gerät.</p>'
-        + '<a class="lz-btn voll" href="index.html">Zur Recht Quest</a>'
+        + '<a class="lz-btn voll" href="' + esc(questZiel) + '">Zur Recht Quest</a>'
         + '<button type="button" class="lz-btn hell voll" id="lz-ab">Abmelden und Platz freigeben</button></section>'
         + '<section class="lz-karte"><h2>Anderen Code eingeben</h2>' + formular("Neuer Klassencode") + "</section>";
     } else {
@@ -24,8 +32,8 @@
       h += '<section class="lz-karte"><h1>Klassencode eingeben</h1><p>Den Code bekommst du von deiner Lehrkraft. Er hat 8 Zeichen (Buchstaben und Ziffern).</p>'
         + formular("Klassencode oder Schlüssel") + "</section>"
         + '<section class="lz-karte"><h2>Ohne Code?</h2>' + (L.demoAktiv
-          ? '<p>' + hinweisGesperrt + 'Ohne Code kannst du die Demo spielen: die ersten 4 Themen sind offen. Mit dem Klassencode sind alle Fälle offen.</p><a class="lz-btn hell voll" href="index.html">Demo spielen</a>'
-          : '<p>Die Recht Quest kannst du auch ohne Code spielen. Mit Code ist dein Gerät mit deiner Klasse verbunden.</p><a class="lz-btn hell voll" href="index.html">Ohne Code weiterspielen</a>') + "</section>";
+          ? '<p>' + hinweisGesperrt + 'Ohne Code kannst du die Demo spielen: die ersten 4 Themen sind offen. Mit dem Klassencode sind alle Fälle offen.</p><a class="lz-btn hell voll" href="' + esc(questZiel) + '">Demo spielen</a>'
+          : '<p>Die Recht Quest kannst du auch ohne Code spielen. Mit Code ist dein Gerät mit deiner Klasse verbunden.</p><a class="lz-btn hell voll" href="' + esc(questZiel) + '">Ohne Code weiterspielen</a>') + "</section>";
     }
     h += '<p class="lz-fuss">Gespeichert wird nur auf diesem Gerät: eine zufällige Geräte-Kennung und die Freischaltung. Keine Namen, kein Tracking. <a href="lehrkraft.html">Seite für Lehrkräfte</a></p>';
     app.innerHTML = h;

@@ -125,6 +125,9 @@
     return s;
   }
   function oben() { try { app.focus({ preventScroll: true }); } catch (e) { } window.scrollTo(0, 0); }
+  function istKapitelGebaeude() { return typeof window.RQ_GEBAEUDE === "number"; }
+  function istZentrale() { return window.RQ_GEBAEUDE === "zentrale"; }
+  function siegeText(n) { return n === 1 ? "1 Sieg" : n + " Siege"; }
   function gebaeudeZurueck() {
     return typeof window.RQLernwegGebaeudeZurueck === "function" && window.RQLernwegGebaeudeZurueck();
   }
@@ -138,8 +141,9 @@
     app.className = "app view-wide kz-view" + (cls ? " " + cls : "");
   }
   function kopf(titel, zurueckFn, zurueckText) {
+    var defText = istZentrale() ? "← Zurück zur Kanzlei-Zentrale" : "← Startseite";
     return el("header", { class: "kz-kopf" }, [
-      el("button", { class: "btn ghost kz-zurueck", type: "button", text: zurueckText || "← Startseite", onclick: zurueckFn || zurStart }),
+      el("button", { class: "btn ghost kz-zurueck", type: "button", text: zurueckText || defText, onclick: zurueckFn || zurStart }),
       el("h1", { class: "kz-titel", text: titel }),
       spracheSchalter()
     ]);
@@ -261,7 +265,7 @@
     { sel: ".kz-rang", titel: "1 · Deine Kanzlei & dein Avatar", text: "Wähle deinen Avatar und steige mit XP von Praktikant:in bis Partner:in auf. Alles bleibt lokal auf deinem Gerät gespeichert." },
     { sel: '[data-kz="duell"]', titel: "2 · Gerichtsverhandlung", text: "Tritt im Duell gegen 7 Rechts-Gegner an. Du hast 4 Herzen, die Gegenseite 5 – verhandelt wird bis zur Entscheidung." },
     { sel: '[data-kz="einspruch"]', titel: "3 · „Einspruch!“ – Akten-Prüfung", text: "Prüfe 6 Alltagsdokumente (AGB, Chat, Vertrag, Mahnung, Abo, Bescheid) und tippe die rechtswidrige Stelle direkt an." },
-    { sel: '[data-kz="blitz"]', titel: "4 · Blitz-Runde & Story-Musterfälle", text: "Entscheide 14 Mini-Fälle im Tempo mit Serien-Zähler oder löse 3 Story-Fälle mit Rollenwechsel und „Neuer Beweis!“." },
+    { sel: ".lw-zentrale", titel: "4 · Kanzlei-Zentrale", text: "In der Kanzlei-Zentrale findest du alle Sonder-Modi: Story-Musterfälle, Blitz-Runde Mix, alle 6 Einspruch!-Akten und die freie Gegnerwahl." },
     { sel: ".kz-kopf-werkzeuge", titel: "5 · Barrierefreiheit & Lehrerversion", text: "Hier stellst du Schriftgröße, Kontrast und den Ruhig-Modus ein – und Lehrkräfte öffnen direkt die Beamer- & Lösungsansicht." },
     { sel: ".g-grid", titel: "6 · Alle 7 Kanzlei-Dezernate", text: "Alle rund 235 Recht-Quest-Fälle bleiben frei wählbar – mit 1–3 Sternen pro Dezernat und direktem Verhandlungs-Button." }
   ];
@@ -320,7 +324,7 @@
       top.appendChild(tools);
     }
 
-    var box = el("section", { class: "kz-start", "aria-labelledby": "kz-start-h" });
+    var box = el("section", { class: "kz-start", "aria-label": "Kanzlei-Karriere" });
 
     /* Stufenaufstieg-Banner falls gerade erreicht */
     if (aufstiegHinweis) {
@@ -356,16 +360,7 @@
       box.appendChild(wahl);
     }
 
-    /* 4 neue Spielmodi */
-    box.appendChild(el("h2", { id: "kz-start-h", class: "kz-start-h", text: "Deine Kanzlei-Modi" }));
-    var einspruchFertig = Object.keys(s.einspruch || {}).length;
-    var musterFertig = Object.keys(s.muster || {}).length;
-    var grid = el("div", { class: "kz-modi" });
-    grid.appendChild(modusKarte("duell", "⚖️", "Gerichtsverhandlung", "7 Rechts-Gegner im Duell mit Herzen, Sieg- & Niederlage-Finale.", siege ? siege + " Siege" : "7 Gegner", function () { renderDuellWahl(); }));
-    grid.appendChild(modusKarte("einspruch", "✋", "„Einspruch!“ – Akten-Prüfung", "6 Alltagsdokumente: Tippe die rechtswidrige Stelle direkt an.", einspruchFertig + " / " + DOKS.length + " gelöst", function () { renderEinspruchWahl(); }));
-    grid.appendChild(modusKarte("blitz", "⚡", "Blitz-Runde", "14 Mini-Fälle mit Serien-Zähler: wirksam/unwirksam, zulässig/unzulässig.", s.blitzBest ? "Bestwert: " + s.blitzBest + "/14" : "14 Fälle", function () { blitzStart(); }));
-    grid.appendChild(modusKarte("muster", "🔎", "Story-Musterfälle", "3 Fälle in 3 Schritten mit Rollenwechsel und „Neuer Beweis!“.", musterFertig + " / " + MUSTER_LISTE.length + " gelöst", function () { renderMusterWahl(); }));
-    box.appendChild(grid);
+    /* Die 4 Sonder-Modi leben jetzt im Gebäude „Kanzlei-Zentrale“ auf der Stadt-Karte. */
 
     if (top && top.nextSibling) app.insertBefore(box, top.nextSibling);
     else app.insertBefore(box, app.firstChild);
@@ -487,7 +482,7 @@
     aktivModus = "duell";
     var f = duellFrage();
     if (!D.gemischtOpts) D.gemischtOpts = mischen(f.optionen);
-    app.appendChild(kopf(D.g.name + " · " + D.bereich, function () { if (!gebaeudeZurueck()) renderDuellWahl(); }, window.RQ_GEBAEUDE != null ? "← Zurück zum Gebäude" : "← Gegenseite wählen"));
+    app.appendChild(kopf(D.g.name + " · " + D.bereich, function () { if (istKapitelGebaeude() && gebaeudeZurueck()) return; renderDuellWahl(); }, istKapitelGebaeude() ? "← Zurück zum Gebäude" : "← Gegenseite wählen"));
     app.appendChild(duellLeiste());
     var karte = el("section", { class: "kz-karte" });
     var lageText = spFall(f.kennung, f.nr, f.nr === 1 ? "einleitung" : "zusatz", f.lage);
@@ -562,7 +557,7 @@
     var av = avatarVon(laden().avatar);
     var xp = sieg ? 35 : 10;
     plusXp(xp, function (s) { if (sieg) s.siege[D.g.id] = (s.siege[D.g.id] || 0) + 1; });
-    app.appendChild(kopf(D.g.name + " · " + D.bereich, function () { if (!gebaeudeZurueck()) renderDuellWahl(); }, window.RQ_GEBAEUDE != null ? "← Zurück zum Gebäude" : "← Gegenseite wählen"));
+    app.appendChild(kopf(D.g.name + " · " + D.bereich, function () { if (istKapitelGebaeude() && gebaeudeZurueck()) return; renderDuellWahl(); }, istKapitelGebaeude() ? "← Zurück zum Gebäude" : "← Gegenseite wählen"));
 
     var sterneZahl = sieg ? (D.spieler >= 4 ? 3 : D.spieler >= 2 ? 2 : 1) : 0;
     var buehne = el("section", { class: "kz-ende " + (sieg ? "sieg" : "niederlage"), "data-ergebnis": sieg ? "sieg" : "niederlage" });
@@ -611,15 +606,15 @@
       knoepfe = [
         naechste
           ? el("button", { class: "btn primary", type: "button", "data-sieg-haupt": "naechste", text: "Nächste Gegenseite", onclick: function () { duellStart(naechste.id); oben(); } })
-          : el("button", { class: "btn primary", type: "button", "data-sieg-haupt": "alle", text: "Alle Gegenseiten ansehen", onclick: function () { if (!gebaeudeZurueck()) renderDuellWahl(); oben(); } }),
-        el("button", { class: "btn ghost", type: "button", text: window.RQ_GEBAEUDE != null ? "Zurück zum Gebäude" : "Gegenseite wählen", onclick: function () { if (!gebaeudeZurueck()) renderDuellWahl(); oben(); } }),
-        el("button", { class: "btn ghost", type: "button", text: window.RQ_GEBAEUDE != null ? "Zurück zum Gebäude" : "Zur Startseite", onclick: zurStart })
+          : el("button", { class: "btn primary", type: "button", "data-sieg-haupt": "alle", text: "Alle Gegenseiten ansehen", onclick: function () { if (istKapitelGebaeude() && gebaeudeZurueck()) return; renderDuellWahl(); oben(); } }),
+        el("button", { class: "btn ghost", type: "button", text: istKapitelGebaeude() ? "Zurück zum Gebäude" : "Gegenseite wählen", onclick: function () { if (istKapitelGebaeude() && gebaeudeZurueck()) return; renderDuellWahl(); oben(); } }),
+        el("button", { class: "btn ghost", type: "button", text: istKapitelGebaeude() ? "Zurück zum Gebäude" : (istZentrale() ? "Zur Kanzlei-Zentrale" : "Zur Startseite"), onclick: zurStart })
       ];
     } else {
       knoepfe = [
         el("button", { class: "btn primary", type: "button", "data-niederlage-haupt": "nochmal", text: "Nochmal gegen " + D.g.name, onclick: function () { duellStart(D.g.id); oben(); } }),
-        el("button", { class: "btn ghost", type: "button", text: window.RQ_GEBAEUDE != null ? "Zurück zum Gebäude" : "Gegenseite wählen", onclick: function () { if (!gebaeudeZurueck()) renderDuellWahl(); oben(); } }),
-        el("button", { class: "btn ghost", type: "button", text: window.RQ_GEBAEUDE != null ? "Zurück zum Gebäude" : "Zur Startseite", onclick: zurStart })
+        el("button", { class: "btn ghost", type: "button", text: istKapitelGebaeude() ? "Zurück zum Gebäude" : "Gegenseite wählen", onclick: function () { if (istKapitelGebaeude() && gebaeudeZurueck()) return; renderDuellWahl(); oben(); } }),
+        el("button", { class: "btn ghost", type: "button", text: istKapitelGebaeude() ? "Zurück zum Gebäude" : (istZentrale() ? "Zur Kanzlei-Zentrale" : "Zur Startseite"), onclick: zurStart })
       ];
     }
     buehne.appendChild(el("div", { class: "kz-ende-knoepfe" }, knoepfe));
@@ -974,7 +969,7 @@
     ansichtStarten("kz-einspruch-view");
     aktivModus = "einspruch";
     var d = E.d;
-    app.appendChild(kopf("Einspruch! · " + d.titel, function () { if (!gebaeudeZurueck()) renderEinspruchWahl(); }, window.RQ_GEBAEUDE != null ? "← Zurück zum Gebäude" : "← Alle Dokumente"));
+    app.appendChild(kopf("Einspruch! · " + d.titel, function () { if (istKapitelGebaeude() && gebaeudeZurueck()) return; renderEinspruchWahl(); }, istKapitelGebaeude() ? "← Zurück zum Gebäude" : "← Alle Dokumente"));
     app.appendChild(rich(el("p", { class: "kz-auftrag" }), d.auftrag));
     var wrap = el("div", { class: "kz-einspruch-wrap" });
     var dok = el("section", { class: "kz-dokument " + d.art, "aria-label": d.titel });
@@ -1006,7 +1001,7 @@
     fb.appendChild(rich(el("p", { class: "kz-fb-kopf" }), d.ok));
     fb.appendChild(rich(el("p", { class: "kz-fb-text" }), d.erkl));
     var naechstes = E.idx + 1 < DOKS.length;
-    var ausGebaeude = window.RQ_GEBAEUDE != null;
+    var ausGebaeude = istKapitelGebaeude();
     var w = el("button", { class: "btn primary kz-weiter", type: "button", text: ausGebaeude ? "Zurück zum Gebäude" : (naechstes ? "Nächstes Dokument →" : "Zur Dokument-Übersicht"), onclick: function () {
       if (ausGebaeude) { gebaeudeZurueck(); }
       else if (naechstes) einspruchStart(E.idx + 1); else renderEinspruchWahl();
@@ -1117,7 +1112,7 @@
     aktivModus = "blitz";
     var f = BLITZ[BL.i];
     var paar = f.art === "w" ? ["Wirksam", "Unwirksam"] : ["Zulässig", "Unzulässig"];
-    app.appendChild(kopf(window.RQ_GEBAEUDE != null ? "Blitz-Check" : "Blitz-Runde", zurStart, window.RQ_GEBAEUDE != null ? "← Zurück zum Gebäude" : undefined));
+    app.appendChild(kopf(blitzKapitel != null ? "Blitz-Check" : "Blitz-Runde", zurStart, istKapitelGebaeude() ? "← Zurück zum Gebäude" : undefined));
     app.appendChild(el("div", { class: "kz-fortschritt" }, [
       el("span", { class: "kz-fort-text", text: (BL.i + 1) + " von " + BLITZ.length }),
       el("div", { class: "kz-rang-bar", "aria-hidden": "true" }, [el("span", { style: "width:" + Math.round(100 * BL.i / BLITZ.length) + "%" })]),
@@ -1186,14 +1181,14 @@
         localStorage.setItem("rq_gebaeude_blitz", JSON.stringify(merk));
       } catch (e) {}
     }
-    app.appendChild(kopf(window.RQ_GEBAEUDE != null ? "Blitz-Check" : "Blitz-Runde", zurStart, window.RQ_GEBAEUDE != null ? "← Zurück zum Gebäude" : undefined));
+    app.appendChild(kopf(blitzKapitel != null ? "Blitz-Check" : "Blitz-Runde", zurStart, istKapitelGebaeude() ? "← Zurück zum Gebäude" : undefined));
     app.appendChild(el("section", { class: "kz-ende sieg" }, [
       el("h2", { class: "kz-ende-titel", text: BL.treffer + " von " + BLITZ.length + " richtig!" }),
       el("p", { text: "Beste Serie: 🔥 " + BL.besteSerie + " Treffer in Folge." }),
       el("p", { class: "kz-xp-pille", text: "+" + xp + " XP" }),
       el("div", { class: "kz-ende-knoepfe" }, [
         el("button", { class: "btn primary", type: "button", text: blitzKapitel != null ? "Nochmal" : "Neue Blitz-Runde", onclick: function () { if (blitzKapitel != null) { BL = { i: 0, treffer: 0, serie: 0, besteSerie: 0, gewaehlt: null }; renderBlitz(); } else blitzStart(); oben(); } }),
-        el("button", { class: "btn ghost", type: "button", text: window.RQ_GEBAEUDE != null ? "Zurück zum Gebäude" : "Zur Startseite", onclick: zurStart })
+        el("button", { class: "btn ghost", type: "button", text: istKapitelGebaeude() ? "Zurück zum Gebäude" : (istZentrale() ? "Zur Kanzlei-Zentrale" : "Zur Startseite"), onclick: zurStart })
       ])
     ]));
   }
@@ -1536,7 +1531,7 @@
       el("div", { class: "kz-ende-knoepfe" }, [
         naechster ? el("button", { class: "btn primary", type: "button", text: "Nächster Story-Fall", onclick: function () { musterStart(MU.idx + 1); oben(); } }) : null,
         el("button", { class: "btn ghost", type: "button", text: "Nochmal spielen", onclick: function () { musterStart(MU.idx); oben(); } }),
-        el("button", { class: "btn ghost", type: "button", text: "Zur Startseite", onclick: zurStart })
+        el("button", { class: "btn ghost", type: "button", text: istZentrale() ? "Zur Kanzlei-Zentrale" : "Zur Startseite", onclick: zurStart })
       ])
     ]));
   }
@@ -1555,6 +1550,24 @@
   window.RQKanzlei = {
     nachStart: nachStart,
     zurStart: zurStart,
+    duellWahl: function () { renderDuellWahl(); oben(); },
+    einspruchWahl: function () { renderEinspruchWahl(); oben(); },
+    blitzMixStart: function () { blitzStart(); oben(); },
+    musterWahl: function () { renderMusterWahl(); oben(); },
+    siegeText: siegeText,
+    zentraleStand: function () {
+      var s = laden();
+      return {
+        musterDone: Object.keys(s.muster || {}).length,
+        musterTotal: MUSTER_LISTE.length,
+        blitzBest: s.blitzBest || 0,
+        blitzTotal: BLITZ_ALLE.length,
+        einspruchDone: Object.keys(s.einspruch || {}).length,
+        einspruchTotal: DOKS.length,
+        siege: gesamtSiege(s),
+        gegnerTotal: GEGNER.length
+      };
+    },
     einspruchStartId: function (id) {
       for (var i = 0; i < DOKS.length; i++) if (DOKS[i].id === id) { einspruchStart(i); oben(); return true; }
       return false;

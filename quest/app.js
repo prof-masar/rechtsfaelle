@@ -907,18 +907,25 @@
 
   function renderGesperrt(was, B) {
     q = null; run = null;
+    var ausGebaeude = window.RQ_GEBAEUDE != null && typeof window.RQLernwegGebaeudeZurueck === "function";
     bildschirm(renderAuswahl);
     clear(app);
     setAppView();
     app.appendChild(el("div", { class: "playhead" }, [
-      el("button", { class: "btn ghost", type: "button", text: B ? "← " + B.name : "← Alle Bereiche", onclick: function () { if (B) renderBereich(B); else renderAuswahl(); focusTop(); } })
+      el("button", { class: "btn ghost", type: "button", text: ausGebaeude ? "← Zurück zum Gebäude" : (B ? "← " + B.name : "← Alle Bereiche"), onclick: function () {
+        if (ausGebaeude && window.RQLernwegGebaeudeZurueck()) return;
+        if (B) renderBereich(B); else renderAuswahl(); focusTop();
+      } })
     ]));
     app.appendChild(el("section", { class: "rq-gesperrt-seite fade" }, [
       schlossSymbol("rq-schloss riesig"),
       el("h1", { text: "Gesperrt" }),
       el("p", { text: (was || "Das") + " ist in der Demo gesperrt. Gib den Klassencode deiner Lehrkraft ein, dann sind alle Fälle offen." }),
       el("a", { class: "rq-demo-btn", href: "freischalten.html", text: "Klassencode eingeben" }),
-      el("p", {}, [el("button", { class: "btn ghost", type: "button", text: "Zurück zur Übersicht", onclick: function () { renderAuswahl(); focusTop(); } })])
+      el("p", {}, [el("button", { class: "btn ghost", type: "button", text: ausGebaeude ? "Zurück zum Gebäude" : "Zurück zur Übersicht", onclick: function () {
+        if (ausGebaeude && window.RQLernwegGebaeudeZurueck()) return;
+        renderAuswahl(); focusTop();
+      } })])
     ]));
   }
 
