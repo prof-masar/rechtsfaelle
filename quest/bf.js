@@ -205,19 +205,17 @@
     var app = haupt();
     if (app && !app.hasAttribute("tabindex")) app.setAttribute("tabindex", "-1");
     sprunglink();
-    /* Startseite der Schüler-App: Knopf in die Werkzeugleiste; sonst in die Kopfzeile */
-    var tools = document.querySelector(".kz-kopf-werkzeuge");
-    var kopfzeile = document.querySelector("header.lv-kopf, header.lz-kopf");
-    var modusKopf = document.querySelector(".kz-kopf");
-    if (tools) {
-      if (!tools.querySelector(".bf-knopf")) tools.insertBefore(knopf(), tools.querySelector(".kz-lehrer-link"));
-    } else if (modusKopf) {
-      if (!modusKopf.querySelector(".bf-knopf")) modusKopf.appendChild(knopf());
-    } else if (kopfzeile) {
-      if (!kopfzeile.querySelector(".bf-knopf")) kopfzeile.appendChild(knopf());
-    } else if (document.querySelector("header.top")) {
-      var top = document.querySelector("header.top");
-      if (!top.querySelector(".bf-knopf")) top.appendChild(knopf());
+    /* Knopf rechts in die Kopfzeile, nicht in eine eigene Zeile */
+    var ziel = document.querySelector("header.lv-kopf .lv-kopf-in")
+      || document.querySelector("header.lk-kopf .lk-kopf-in")
+      || document.querySelector("header.bm-kopf")
+      || document.querySelector("header.top")
+      || document.querySelector(".kz-kopf")
+      || document.querySelector("header.lz-kopf");
+    if (ziel) {
+      var vorhanden = document.querySelector(".bf-knopf");
+      if (!vorhanden) ziel.appendChild(knopf());
+      else if (vorhanden.parentElement !== ziel) ziel.appendChild(vorhanden);
     }
     /* Alte „Aa · Ansicht“-Knöpfe aus der Kanzlei-Vorschau gibt es nicht mehr; falls doch, entfernen */
     document.querySelectorAll(".kz-bf-pille, .kz-bf-mini").forEach(function (b) { b.remove(); });

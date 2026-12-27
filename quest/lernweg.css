@@ -418,13 +418,17 @@ html.bf-gross .lw-raum-pill strong { font-size: .95rem; }
 .lw-szene-eigentum .lw-raum-sonder .lw-raum-pill { margin-left: -42px; margin-right: 42px; }
 .lw-szene-eigentum .lw-raum-duell { left: 80%; top: 62%; }
 .lw-szene-eigentum .lw-raum-duell .lw-raum-pill { margin-left: -16px; margin-right: 16px; }
-.lw-szene-verfahren .lw-raum-faelle { left: 20%; top: 54%; }
-.lw-szene-verfahren .lw-raum-sonder { left: 66%; top: 28%; }
-.lw-szene-verfahren .lw-raum-duell { left: 70%; top: 48%; }
-.lw-szene-arbeit .lw-raum-sonder { left: 72%; top: 20%; }
-.lw-szene-arbeit .lw-raum-duell { left: 75%; top: 62%; }
-.lw-szene-straf .lw-raum-faelle { left: 30%; top: 56%; }
-.lw-szene-straf .lw-raum-duell { left: 76%; top: 80%; }
+.lw-szene-verfahren .lw-raum-faelle { left: 22%; top: 58%; }
+.lw-szene-verfahren .lw-raum-sonder { left: 74%; top: 66%; }
+.lw-szene-verfahren .lw-raum-duell { left: 76%; top: 38%; }
+.lw-szene-verfahren .lw-raum-duell .lw-raum-pill { margin-left: -12px; margin-right: 12px; }
+.lw-szene-arbeit .lw-raum-faelle { left: 30%; top: 58%; }
+.lw-szene-arbeit .lw-raum-sonder { left: 48%; top: 32%; }
+.lw-szene-arbeit .lw-raum-duell { left: 74%; top: 54%; }
+.lw-szene-arbeit .lw-raum-duell .lw-raum-pill { margin-left: -10px; margin-right: 10px; }
+.lw-szene-straf .lw-raum-faelle { left: 28%; top: 52%; }
+.lw-szene-straf .lw-raum-duell { left: 84%; top: 30%; }
+.lw-szene-straf .lw-raum-duell .lw-raum-pill { margin-left: -28px; margin-right: 28px; }
 .lw-szene-internet .lw-raum-faelle { left: 26%; top: 48%; }
 .lw-szene-internet .lw-raum-duell { left: 78%; top: 64%; }
 .lw-szene-internet .lw-raum-duell .lw-raum-pill { margin-left: -10px; margin-right: 10px; }
@@ -502,3 +506,55 @@ html.bf-gross .lw-raum-pill strong { font-size: .95rem; }
 .lw-szene-zentrale .lw-raum-einspruch { left: 24%; top: 67%; }
 .lw-szene-zentrale .lw-raum-duell { left: 76%; top: 70%; }
 .lw-szene-zentrale .lw-raum-duell .lw-raum-pill { margin-left: -18px; margin-right: 18px; }
+
+
+/* Sanfte Lebendigkeit in allen Räumen, nur per CSS */
+.lw-raum::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 22px;
+  background: radial-gradient(ellipse at 72% 8%, rgba(255, 236, 190, .28), rgba(255, 236, 190, 0) 58%);
+  opacity: .55;
+}
+.lw-raum-med { position: relative; }
+.lw-raum-med::before,
+.lw-raum-med::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 2px solid rgba(196, 150, 72, .55);
+  pointer-events: none;
+  opacity: 0;
+}
+.lw-raum-pin { transition: transform .18s ease; }
+@media (prefers-reduced-motion: no-preference) {
+  .lw-raum::after { animation: lw-sonne 6.4s ease-in-out infinite; }
+  .lw-raum-med::before { animation: lw-ring 3.2s ease-in-out infinite; }
+  .lw-raum-med::after { animation: lw-ring 3.2s ease-in-out infinite 1.6s; }
+}
+@keyframes lw-sonne {
+  0%, 100% { opacity: .38; }
+  50% { opacity: .72; }
+}
+@keyframes lw-ring {
+  0% { transform: scale(.82); opacity: .0; }
+  35% { opacity: .55; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .lw-raum-pin:hover { transform: translate(-50%, calc(-50% - 3px)); }
+  .lw-raum-pin:hover .lw-raum-pill { box-shadow: 0 6px 14px rgba(160, 112, 42, .28); }
+}
+.lw-raum-pin:active { transform: translate(-50%, calc(-50% + 1px)) scale(.97); }
+@media (prefers-reduced-motion: reduce) {
+  .lw-raum::after,
+  .lw-raum-med,
+  .lw-raum-med::before,
+  .lw-raum-med::after,
+  .lw-raum-pin { animation: none !important; transition: none !important; }
+  .lw-raum-med::before,
+  .lw-raum-med::after { opacity: 0; }
+}

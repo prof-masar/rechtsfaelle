@@ -610,3 +610,38 @@ html.bf-kontrast .lv-kopf, html.bf-kontrast .lv-bereich, html.bf-kontrast .lv-th
   box-shadow: none;
 }
 html.bf-gross body.lv-seite { font-size: 1.12rem; }
+
+
+/* profmasar.at-Logo und Barrierefreiheit rechts in der Kopfzeile */
+.kopf-logo { display: block; height: 26px; width: 104px; flex: 0 0 auto; object-fit: contain; }
+.lv-marke, .lk-marke { align-items: center; }
+.lv-kopf-in, .lk-kopf-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+.lv-kopf-in > .lv-marke, .lk-kopf-in > .lk-marke { grid-column: 1; grid-row: 1; min-width: 0; }
+.lv-kopf-in > .lv-kopf-nav, .lk-kopf-in > .lk-nav { grid-column: 2; grid-row: 1; }
+.lv-kopf-in > .bf-knopf, .lk-kopf-in > .bf-knopf { grid-column: 3; grid-row: 1; justify-self: end; margin: 0; }
+.bm-kopf {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto auto;
+  align-items: center;
+}
+.bm-kopf > .bf-knopf { justify-self: end; margin: 0; }
+@media (max-width: 820px) {
+  .lv-kopf-in, .lk-kopf-in { grid-template-columns: minmax(0, 1fr) auto; }
+  .lv-kopf-in > .lv-kopf-nav, .lk-kopf-in > .lk-nav { grid-column: 1 / -1; grid-row: 2; }
+  .lv-kopf-in > .bf-knopf, .lk-kopf-in > .bf-knopf { grid-column: 2; grid-row: 1; }
+  .bm-kopf { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .bm-kopf > .kopf-logo { grid-column: 1; grid-row: 1; }
+  .bm-kopf > .lv-kopf-link { grid-column: 2; grid-row: 1; justify-self: start; }
+  .bm-kopf > .bf-knopf { grid-column: 3; grid-row: 1; }
+  .bm-kopf > .bm-ort { grid-column: 1 / -1; grid-row: 2; }
+  .bm-kopf > .bm-kopf-rechts { grid-column: 1 / -1; grid-row: 3; }
+}
+@media (max-width: 520px) {
+  .kopf-logo { height: 18px; width: 72px; }
+  .lv-marke-s, .lk-sub { font-size: .82rem; }
+}

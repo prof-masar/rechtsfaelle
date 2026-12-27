@@ -12,7 +12,30 @@
     if (usp.get("lw")) qParts.push("lw=" + encodeURIComponent(usp.get("lw")));
     if (usp.get("lt")) qParts.push("lt=" + encodeURIComponent(usp.get("lt")));
     if (qParts.length) questZiel = "index.html?" + qParts.join("&");
+    lernwegMerken(usp.get("lw"), usp.get("lt"));
   } catch (e) { }
+  function lernwegMerken(lw, lt) {
+    if (!lw && !lt) return;
+    var N = 7;
+    var order = [0, 1, 2, 3, 4, 5, 6];
+    var hidden = [];
+    var titel = "";
+    if (lw && lw !== "reset") {
+      var ids = String(lw).split("").map(function (c) { return parseInt(c, 10) - 1; }).filter(function (n) { return n >= 0 && n < N; });
+      var seen = {};
+      var neu = [];
+      ids.forEach(function (n) { if (!seen[n]) { seen[n] = true; neu.push(n); } });
+      if (neu.length) {
+        for (var i = 0; i < N; i++) if (!seen[i]) neu.push(i);
+        order = neu;
+        for (var k = 0; k < N; k++) if (!seen[k]) hidden.push(k);
+      } else if (!lt) {
+        return;
+      }
+    }
+    if (lt) titel = String(lt).slice(0, 60);
+    try { localStorage.setItem("rq_lernweg_v1", JSON.stringify({ order: order, hidden: hidden, titel: titel })); } catch (e) { }
+  }
   try { var hg = sessionStorage.getItem("rq_demo_hinweis"); if (hg) { sessionStorage.removeItem("rq_demo_hinweis"); hinweisGesperrt = hg + " ist gesperrt. "; } } catch (e) { }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function datum(ymd) { var t = String(ymd || "").split("-"); return t.length === 3 ? t[2] + "." + t[1] + "." + t[0] : ""; }

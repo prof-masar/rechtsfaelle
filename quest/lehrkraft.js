@@ -48,6 +48,7 @@
   var daten = null, meldung = null, laeuft = false, schulSchluessel = null, neuerCode = null, fort = {}, geladen = false;
   var kopiertMap = {};
   var lwOffen = {};
+  var lwGespeichert = {};
   var beamerKlasseId = null;
 
   function geraet() {
@@ -97,6 +98,14 @@
     var a = lwAktiv(s);
     return a.length === N && a.every(function (v, i) { return v === i; });
   }
+  function schuelerTestLink(k) {
+    var base = location.href.replace(/[^/]*([?#].*)?$/, "");
+    var lw = lwFuer(k.id);
+    var q = ["lw=" + lwAktiv(lw).map(function (i) { return String(i + 1); }).join("")];
+    if (k.name) q.push("lt=" + encodeURIComponent(String(k.name).slice(0, 60)));
+    return base + "index.html?" + q.join("&");
+  }
+
   function klassenLink(k) {
     var base = location.href.replace(/[^/]*([?#].*)?$/, "");
     var code = codeVon(k);
@@ -105,6 +114,8 @@
     if (code) q.push("code=" + encodeURIComponent(formatCode(code)));
     if (!lwIstStandard(lw)) {
       q.push("lw=" + lwAktiv(lw).map(function (i) { return String(i + 1); }).join(""));
+    } else {
+      q.push("lw=reset");
     }
     if (k.name) q.push("lt=" + encodeURIComponent(String(k.name).slice(0, 60)));
     return base + (code ? "freischalten.html" : "index.html") + (q.length ? "?" + q.join("&") : "");
@@ -269,11 +280,14 @@
         + "</div></div>";
     });
     return '<details class="lk-lw-box"' + (offen ? " open" : "") + ' data-lw-det="' + k.id + '">'
-      + '<summary><span>Lernweg für diese Klasse einstellen</span><span class="lk-lw-tag">' + (std ? "Standard (1–7)" : "Start: " + esc(GEBIETE[aktiv[0]]) + " · " + aktiv.length + "/7") + "</span></summary>"
+      + '<summary><span>Lernweg für diese Klasse einstellen</span><span class="lk-lw-status"><span class="lk-lw-tag">' + (std ? "Standard (1–7)" : "Start: " + esc(GEBIETE[aktiv[0]]) + " · " + aktiv.length + "/7") + '</span><span class="lk-lw-gespeichert" aria-live="polite">' + (lwGespeichert[k.id] ? "✓ Gespeichert · Link &amp; QR aktualisiert" : "") + "</span></span></summary>"
       + '<div class="lk-lw-inhalt">'
       + '<p class="lk-muted">Reihenfolge mit ↑/↓ oder Ziehen ändern, Kapitel mit dem Schalter ein- oder ausblenden. Link und QR-Code aktualisieren sich sofort.</p>'
       + '<div class="lk-lw-liste">' + zeilen + "</div>"
+      + '<div class="lk-lw-fuss">'
       + (!std ? '<button type="button" class="lk-btn hell klein" data-lw="reset">Standard-Lernweg wiederherstellen</button>' : "")
+      + '<a class="lk-btn hell klein" href="' + esc(schuelerTestLink(k)) + '" target="_blank" rel="noopener">Als Schüler testen</a>'
+      + "</div>"
       + "</div></details>";
   }
 
@@ -484,6 +498,7 @@
           var bewegt = s.order.splice(dragVon, 1)[0];
           s.order.splice(ziel, 0, bewegt);
           lwSpeichern(id, s);
+          lwGespeichert[id] = true;
           lwOffen[id] = true;
           dragVon = null;
           zeichnen();
@@ -510,6 +525,7 @@
             else if (lwAktiv(s).length > 1) s.hidden.push(g);
             lwSpeichern(id, s);
           }
+          lwGespeichert[id] = true;
           lwOffen[id] = true;
           zeichnen();
         };

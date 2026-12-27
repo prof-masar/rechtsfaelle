@@ -92,3 +92,24 @@ html.bf-kontrast .rq-sprache-btn{color:#000!important;background:#fff!important}
 html.bf-kontrast .rq-sprache-btn.aktiv{background:#0b3a8f!important;color:#fff!important}
 
 html.bf-kontrast .kz-duell{background:#fff!important;box-shadow:0 4px 14px rgba(0,0,0,.28)!important}
+
+
+/* Kopfzeile: Logo links, Barrierefreiheit rechts, keine eigene Zeile */
+.kopf-logo { display: block; height: 26px; width: 104px; flex: 0 0 auto; object-fit: contain; }
+header.top.g-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+}
+header.top.g-top > h1 { grid-column: 1; grid-row: 1; display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; min-width: 0; }
+header.top.g-top > .progress-chip { grid-column: 2; grid-row: 1; }
+header.top.g-top > .bf-knopf { grid-column: 3; grid-row: 1; justify-self: end; margin: 0; }
+header.top.g-top > .kz-kopf-werkzeuge { grid-column: 1 / -1; grid-row: 2; }
+@media (max-width: 700px) {
+  header.top.g-top > .progress-chip { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
+  header.top.g-top > .kz-kopf-werkzeuge { grid-row: 3; }
+  header.top.g-top > .bf-knopf { grid-column: 3; grid-row: 1; }
+}
+@media (max-width: 520px) {
+  .kopf-logo { height: 18px; width: 72px; }
+}

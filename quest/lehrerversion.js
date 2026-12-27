@@ -262,6 +262,7 @@
     kopfRechts.appendChild(el("a", { class: "lv-kopf-link", href: "loesungen.html?fall=" + encodeURIComponent(F.code), text: "Lösungen" }));
 
     var kopf = el("header", { class: "bm-kopf" }, [
+      el("img", { class: "kopf-logo", src: "profmasar_logo.svg", alt: "profmasar.at", width: "104", height: "26" }),
       el("a", { class: "lv-kopf-link", href: "lehrerversion.html", text: "← Themenauswahl" }),
       el("div", { class: "bm-ort" }, [
         el("span", { text: T.bereich.name + " · " + T.name }),

@@ -36,6 +36,11 @@
     var lw = p.get("lw");
     if (!lw && !p.get("lt")) return null;
     var s = standard();
+    if (lw === "reset") {
+      var ltReset = p.get("lt");
+      if (ltReset) s.titel = String(ltReset).slice(0, 60);
+      return s;
+    }
     if (lw) {
       var ids = lw.split("").map(function (c) { return parseInt(c, 10) - 1; }).filter(function (n) { return n >= 0 && n < N; });
       var seen = {};
@@ -52,13 +57,13 @@
     return s;
   }
   function speichern(s) {
-    try { sessionStorage.setItem(STORE, JSON.stringify(s)); } catch (e) {}
+    try { localStorage.setItem(STORE, JSON.stringify(s)); } catch (e) {}
   }
   function laden() {
     var u = ausUrl();
     if (u) { speichern(u); return u; }
     try {
-      var raw = sessionStorage.getItem(STORE);
+      var raw = localStorage.getItem(STORE);
       if (raw) {
         var s = JSON.parse(raw);
         if (gueltig(s)) {

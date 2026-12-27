@@ -724,7 +724,7 @@
     ordenItems.forEach(function (it) { if (itemState(it.id).done && it.belohnung && it.belohnung.abzeichen) ordenGot++; });
     ordenItems.forEach(function (it) { if (it.belohnung && it.belohnung.abzeichen) ordenMax++; });
     return el("header", { class: "top g-top" }, [
-      el("h1", {}, [el("span", { class: "logo", "aria-hidden": "true", text: "⚖️ " }), "Rechts-Quest"]),
+      el("h1", {}, [el("img", { class: "kopf-logo", src: "profmasar_logo.svg", alt: "profmasar.at", width: "104", height: "26" }), el("span", { class: "logo", "aria-hidden": "true", text: "⚖️ " }), "Rechts-Quest"]),
       el("button", { class: "progress-chip", type: "button",
         "aria-label": "Mein Fortschritt: " + xpNow + " Erfahrungspunkte, " + ordenGot + " von " + ordenMax + " Orden",
         onclick: function () { renderFortschritt(); focusTop(); } }, [
