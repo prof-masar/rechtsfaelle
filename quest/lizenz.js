@@ -101,13 +101,37 @@
     return { cid: p.cid, bis: p.cb, exp: p.exp, rol: p.rol === "lehrer" ? "lehrer" : "schueler", kl: Number.isInteger(p.kl) ? p.kl : 0, test: !!p.test,
       klasse: kl && kl.kl === p.kl ? kl : null };
   }
+  function lernwegLokalSetzen(lw, titel) {
+    var N = 7, order = [0, 1, 2, 3, 4, 5, 6], hidden = [];
+    if (typeof lw === "string" && lw) {
+      var seen = {}, neu = [];
+      lw.split("").forEach(function (c) {
+        var n = parseInt(c, 10) - 1;
+        if (n >= 0 && n < N && !seen[n]) { seen[n] = true; neu.push(n); }
+      });
+      if (neu.length) {
+        for (var i = 0; i < N; i++) if (!seen[i]) { neu.push(i); hidden.push(i); }
+        order = neu;
+      }
+    }
+    var altTitel = "";
+    try { var raw = JSON.parse(ls.get("rq_lernweg_v1") || "null"); if (raw && typeof raw.titel === "string") altTitel = raw.titel; } catch (e) { }
+    var neuTitel = typeof titel === "string" && titel ? titel.slice(0, 60) : altTitel;
+    ls.set("rq_lernweg_v1", JSON.stringify({ order: order, hidden: hidden, titel: neuTitel }));
+  }
   async function annehmen(token, klasse) {
     var p = await tokenLesen(token);
     if (!p) return false;
     ls.set(K_TOK, token); ls.set(K_CHK, String(Date.now()));
     if (klasse && Number.isInteger(p.kl)) {
-      ls.set(K_KL, JSON.stringify({ kl: p.kl, name: klasse.name || "", platz: klasse.platz || 0 }));
+      var lwVal = typeof klasse.lernweg === "string" && klasse.lernweg ? klasse.lernweg : null;
+      ls.set(K_KL, JSON.stringify({ kl: p.kl, name: klasse.name || "", platz: klasse.platz || 0, lernweg: lwVal }));
       if (typeof klasse.ks === "string") ls.set(K_KS, JSON.stringify({ kl: p.kl, ks: klasse.ks }));
+      var hatUrlLw = false;
+      try { hatUrlLw = new URLSearchParams(location.search).has("lw"); } catch (e) { }
+      if (!hatUrlLw && Object.prototype.hasOwnProperty.call(klasse, "lernweg")) {
+        lernwegLokalSetzen(lwVal, klasse.name || "");
+      }
     }
     zustand = ausToken(p);
     return true;
@@ -297,8 +321,29 @@
     gemeldet = f;
   }
 
+  async function lernwegLaden() {
+    if (!K.lizenzServer) return null;
+    if (!zustand) await laden();
+    if (!zustand || zustand.quelle === "lehrkraft" || zustand.rol === "lehrer" || !zustand.kl || !frei()) return null;
+    var t = ls.get(K_TOK);
+    if (!t) return null;
+    var j = await post("/api/klasse.php", { aktion: "lernweg", token: t, geraet: geraet() });
+    if (!j || !j.ok) return null;
+    var lwVal = typeof j.lernweg === "string" && j.lernweg ? j.lernweg : null;
+    try {
+      var kl = JSON.parse(ls.get(K_KL) || "null") || { kl: zustand.kl, name: j.klasse || "", platz: 0 };
+      if (kl.kl === zustand.kl) {
+        kl.lernweg = lwVal;
+        if (j.klasse) kl.name = j.klasse;
+        ls.set(K_KL, JSON.stringify(kl));
+        zustand.klasse = kl;
+      }
+    } catch (e) { }
+    return { ok: true, lernweg: lwVal, klasse: j.klasse || "", stand: j.stand || 0 };
+  }
+
   function istLehrkraft() { return !!(frei() && zustand && zustand.rol === "lehrer"); }
-  window.RQ_LIZENZ = { frei: frei, istLehrkraft: istLehrkraft, demoAktiv: demoAktiv, geraet: geraet, post: post, tokenLesen: tokenLesen, laden: laden, status: function () { return zustand; }, einloesen: einloesen, checkin: checkin,
+  window.RQ_LIZENZ = { frei: frei, istLehrkraft: istLehrkraft, demoAktiv: demoAktiv, geraet: geraet, post: post, tokenLesen: tokenLesen, laden: laden, lernwegLaden: lernwegLaden, status: function () { return zustand; }, einloesen: einloesen, checkin: checkin,
     abmelden: abmelden, kennzahlen: kennzahlen, fortschrittGeaendert: fortschrittGeaendert, fehlerText: fehlerText, norm: norm, aktiv: !!(K.lizenzServer && K.lizenzSchluessel) };
 
   // Start: Token lokal prüfen, Leiste zeigen, ab und zu Check-in, Fortschritt melden (nur mit Klasse)

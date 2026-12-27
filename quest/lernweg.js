@@ -92,7 +92,50 @@
     if (ziel !== jetzt) history.replaceState(null, "", ziel.replace(location.origin, ""));
   }
 
+  var hatUrlLw = false;
+  try { hatUrlLw = new URLSearchParams(location.search).has("lw"); } catch (e) {}
   var zustand = laden();
+
+  function ausServerWert(lw, titel) {
+    var s = standard();
+    if (typeof lw === "string" && lw) {
+      var seen = {}, order = [];
+      lw.split("").forEach(function (c) {
+        var n = parseInt(c, 10) - 1;
+        if (n >= 0 && n < N && !seen[n]) { seen[n] = true; order.push(n); }
+      });
+      if (order.length) {
+        for (var i = 0; i < N; i++) if (!seen[i]) { order.push(i); s.hidden.push(i); }
+        s.order = order;
+      }
+    }
+    if (typeof titel === "string" && titel) s.titel = titel.slice(0, 60);
+    return s;
+  }
+  function zustandGleich(a, b) {
+    if (!a || !b) return false;
+    if ((a.titel || "") !== (b.titel || "")) return false;
+    if (a.order.length !== b.order.length || a.hidden.length !== b.hidden.length) return false;
+    for (var i = 0; i < a.order.length; i++) if (a.order[i] !== b.order[i]) return false;
+    for (var j = 0; j < a.hidden.length; j++) if (a.hidden[j] !== b.hidden[j]) return false;
+    return true;
+  }
+  function syncVonServer() {
+    if (hatUrlLw) return;
+    var L = window.RQ_LIZENZ;
+    if (!L || typeof L.lernwegLaden !== "function") return;
+    L.lernwegLaden().then(function (res) {
+      if (!res || !res.ok) return;
+      var neu = ausServerWert(res.lernweg, res.klasse || zustand.titel || "");
+      var anders = !zustandGleich(zustand, neu);
+      zustand = neu;
+      speichern(neu);
+      if (anders && !document.querySelector(".lw-raum") && !document.querySelector(".lw-innen-view")) {
+        var alt = document.querySelector(".lw-block");
+        if (alt) { alt.remove(); baueLernweg(); }
+      }
+    }).catch(function () {});
+  }
 
   function fortschritt(idx) {
     var cards = document.querySelectorAll(".g-grid > .kz-dez-wrap .g-card, .g-grid > .g-card");
@@ -1148,6 +1191,7 @@
 
   function startBeobachten() {
     baueLernweg();
+    syncVonServer();
     var app = document.getElementById("app");
     if (!app || !window.MutationObserver) return;
     var mo = new MutationObserver(function () {
@@ -1163,9 +1207,11 @@
     });
     window.addEventListener("rq-lizenz-geaendert", function () {
       var alt = document.querySelector(".lw-block");
-      if (!alt || document.querySelector(".lw-raum")) return;
-      alt.remove();
-      baueLernweg();
+      if (alt && !document.querySelector(".lw-raum")) {
+        alt.remove();
+        baueLernweg();
+      }
+      syncVonServer();
     });
     window.addEventListener("resize", function () {
       var wrap = document.querySelector(".lw-pfad-wrap");

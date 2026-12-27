@@ -762,3 +762,5 @@ html.bf-gross body.lk-seite { font-size: 1.12rem; }
   .lk-nav { flex-wrap: nowrap; gap: 6px; width: 100%; }
   .lk-nav-link { min-height: 32px; padding: 4px 10px; font-size: .78rem; white-space: nowrap; }
 }
+
+.lk-lw-gespeichert.err { background: #fdecec; color: #8c2323; border-color: #e5b4b4; }

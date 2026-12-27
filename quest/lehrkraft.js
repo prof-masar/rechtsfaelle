@@ -48,7 +48,8 @@
   var daten = null, meldung = null, laeuft = false, schulSchluessel = null, neuerCode = null, fort = {}, geladen = false;
   var kopiertMap = {};
   var lwOffen = {};
-  var lwGespeichert = {};
+  var lwStatus = {};
+  var lwSeq = {};
   var beamerKlasseId = null;
 
   function geraet() {
@@ -97,6 +98,29 @@
   function lwIstStandard(s) {
     var a = lwAktiv(s);
     return a.length === N && a.every(function (v, i) { return v === i; });
+  }
+  function lwAusString(str) {
+    if (typeof str !== "string" || !str) return lwStandard();
+    var seen = {}, order = [], hidden = [];
+    str.split("").forEach(function (c) {
+      var n = parseInt(c, 10) - 1;
+      if (n >= 0 && n < N && !seen[n]) { seen[n] = true; order.push(n); }
+    });
+    if (!order.length) return lwStandard();
+    for (var i = 0; i < N; i++) if (!seen[i]) { order.push(i); hidden.push(i); }
+    return { order: order, hidden: hidden };
+  }
+  function lwZuString(s) {
+    if (lwIstStandard(s)) return null;
+    return lwAktiv(s).map(function (i) { return String(i + 1); }).join("");
+  }
+  function lwAusServerUebernehmen(klassen) {
+    if (!Array.isArray(klassen)) return;
+    klassen.forEach(function (k) {
+      if (k && k.id != null && lwStatus[k.id] !== "speichert" && Object.prototype.hasOwnProperty.call(k, "lernweg")) {
+        lwSpeichern(k.id, lwAusString(k.lernweg));
+      }
+    });
   }
   function schuelerTestLink(k) {
     var base = location.href.replace(/[^/]*([?#].*)?$/, "");
@@ -149,7 +173,7 @@
     if (j.ok) {
       if (j.token) ls.set(K_TOK, j.token);
       if (j.klasse && j.klasse.code) codeMerken(j.klasse.id, j.klasse.code);
-      if (j.lizenz) { daten = j; if (L && L.laden) await L.laden(); }
+      if (j.lizenz) { daten = j; lwAusServerUebernehmen(j.klassen); if (L && L.laden) await L.laden(); }
       return j;
     }
     if (["token_ungueltig", "abgelaufen", "inaktiv", "freigegeben", "zugang_gesperrt", "falsche_app"].indexOf(j.fehler) >= 0) {
@@ -280,9 +304,9 @@
         + "</div></div>";
     });
     return '<details class="lk-lw-box"' + (offen ? " open" : "") + ' data-lw-det="' + k.id + '">'
-      + '<summary><span>Lernweg für diese Klasse einstellen</span><span class="lk-lw-status"><span class="lk-lw-tag">' + (std ? "Standard (1–7)" : "Start: " + esc(GEBIETE[aktiv[0]]) + " · " + aktiv.length + "/7") + '</span><span class="lk-lw-gespeichert" aria-live="polite">' + (lwGespeichert[k.id] ? "✓ Gespeichert · Link &amp; QR aktualisiert" : "") + "</span></span></summary>"
+      + '<summary><span>Lernweg für diese Klasse einstellen</span><span class="lk-lw-status"><span class="lk-lw-tag">' + (std ? "Standard (1–7)" : "Start: " + esc(GEBIETE[aktiv[0]]) + " · " + aktiv.length + "/7") + '</span><span class="lk-lw-gespeichert' + (lwStatus[k.id] === "err" ? " err" : "") + '" aria-live="polite">' + (lwStatus[k.id] === "ok" ? "✓ Gespeichert · Für die Klasse aktiv" : lwStatus[k.id] === "speichert" ? "Speichert …" : lwStatus[k.id] === "err" ? "⚠ Nicht gespeichert – bitte erneut versuchen" : "") + "</span></span></summary>"
       + '<div class="lk-lw-inhalt">'
-      + '<p class="lk-muted">Reihenfolge mit ↑/↓ oder Ziehen ändern, Kapitel mit dem Schalter ein- oder ausblenden. Link und QR-Code aktualisieren sich sofort.</p>'
+      + '<p class="lk-muted">Reihenfolge mit ↑/↓ oder Ziehen ändern, Kapitel mit dem Schalter ein- oder ausblenden. Änderungen gelten automatisch für alle verbundenen Schüler-Geräte; Link und QR-Code aktualisieren sich ebenfalls.</p>'
       + '<div class="lk-lw-liste">' + zeilen + "</div>"
       + '<div class="lk-lw-fuss">'
       + (!std ? '<button type="button" class="lk-btn hell klein" data-lw="reset">Standard-Lernweg wiederherstellen</button>' : "")
@@ -443,6 +467,20 @@
     try { await fn(); } finally { laeuft = false; zeichnen(); }
   }
 
+  async function lwAufServerSpeichern(id, s) {
+    lwSpeichern(id, s);
+    lwOffen[id] = true;
+    lwStatus[id] = "speichert";
+    var seq = (lwSeq[id] || 0) + 1;
+    lwSeq[id] = seq;
+    zeichnen();
+    var j = await lehrer("klasse_lernweg", { id: id, lernweg: lwZuString(s) });
+    if (lwSeq[id] !== seq) return;
+    lwStatus[id] = j ? "ok" : "err";
+    if (j && j.klassen) lwAusServerUebernehmen(j.klassen);
+    zeichnen();
+  }
+
   function binden() {
     var lf = document.getElementById("lk-login");
     if (lf) lf.onsubmit = function (e) { e.preventDefault(); var wert = document.getElementById("lk-key").value; aktion(function () { return anmelden(wert); }); };
@@ -497,11 +535,8 @@
           var s = lwFuer(id);
           var bewegt = s.order.splice(dragVon, 1)[0];
           s.order.splice(ziel, 0, bewegt);
-          lwSpeichern(id, s);
-          lwGespeichert[id] = true;
-          lwOffen[id] = true;
           dragVon = null;
-          zeichnen();
+          lwAufServerSpeichern(id, s);
         });
       });
 
@@ -510,24 +545,20 @@
           var act = b.getAttribute("data-lw");
           var s = lwFuer(id);
           if (act === "reset") {
-            lwSpeichern(id, lwStandard());
+            s = lwStandard();
           } else if (act === "hoch" || act === "runter") {
             var pos = +b.getAttribute("data-pos");
             var ziel = act === "hoch" ? pos - 1 : pos + 1;
-            if (ziel >= 0 && ziel < s.order.length) {
-              var tmp = s.order[pos]; s.order[pos] = s.order[ziel]; s.order[ziel] = tmp;
-              lwSpeichern(id, s);
-            }
+            if (ziel < 0 || ziel >= s.order.length) return;
+            var tmp = s.order[pos]; s.order[pos] = s.order[ziel]; s.order[ziel] = tmp;
           } else if (act === "toggle") {
             var g = +b.getAttribute("data-g");
             var ix = s.hidden.indexOf(g);
             if (ix >= 0) s.hidden.splice(ix, 1);
             else if (lwAktiv(s).length > 1) s.hidden.push(g);
-            lwSpeichern(id, s);
+            else return;
           }
-          lwGespeichert[id] = true;
-          lwOffen[id] = true;
-          zeichnen();
+          lwAufServerSpeichern(id, s);
         };
       });
 
