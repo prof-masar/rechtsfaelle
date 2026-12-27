@@ -157,7 +157,7 @@
   }
   async function laden() {
     if (!ls.get(K_TOK)) { geladen = true; zeichnen(); return; }
-    await lehrer("liste");
+    await lehrer("uebersicht");
     await fortschrittAlle();
     geladen = true;
     zeichnen();
@@ -431,9 +431,9 @@
 
   function binden() {
     var lf = document.getElementById("lk-login");
-    if (lf) lf.onsubmit = function (e) { e.preventDefault(); aktion(function () { return anmelden(document.getElementById("lk-key").value); }); };
+    if (lf) lf.onsubmit = function (e) { e.preventDefault(); var wert = document.getElementById("lk-key").value; aktion(function () { return anmelden(wert); }); };
     var sf = document.getElementById("lk-schul");
-    if (sf) sf.onsubmit = function (e) { e.preventDefault(); aktion(function () { return zugangAnlegen(document.getElementById("lk-sname").value.trim()); }); };
+    if (sf) sf.onsubmit = function (e) { e.preventDefault(); var sname = document.getElementById("lk-sname").value.trim(); aktion(function () { return zugangAnlegen(sname); }); };
     var sa = document.getElementById("lk-sabbr");
     if (sa) sa.onclick = function () { schulSchluessel = null; meldung = null; zeichnen(); };
     var no = document.getElementById("lk-notiert");
