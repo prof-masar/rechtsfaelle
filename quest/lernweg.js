@@ -1134,8 +1134,10 @@
     });
     mo.observe(app, { childList: true, subtree: true });
     window.addEventListener("rq-sprache-geaendert", function () {
-      if (window.RQ_GEBAEUDE === "zentrale" && document.querySelector(".lw-innen-view")) zeichneZentrale();
-      else if (window.RQ_GEBAEUDE != null && document.querySelector(".lw-innen-view")) zeichneGebaeude(window.RQ_GEBAEUDE);
+      /* Nur das Zimmer neu zeichnen. Ein geoeffneter Fall traegt ebenfalls lw-innen-view. */
+      if (!document.querySelector(".lw-raum")) return;
+      if (window.RQ_GEBAEUDE === "zentrale") zeichneZentrale();
+      else if (window.RQ_GEBAEUDE != null) zeichneGebaeude(window.RQ_GEBAEUDE);
     });
     window.addEventListener("resize", function () {
       var wrap = document.querySelector(".lw-pfad-wrap");
