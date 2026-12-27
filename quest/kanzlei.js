@@ -125,7 +125,11 @@
     return s;
   }
   function oben() { try { app.focus({ preventScroll: true }); } catch (e) { } window.scrollTo(0, 0); }
+  function gebaeudeZurueck() {
+    return typeof window.RQLernwegGebaeudeZurueck === "function" && window.RQLernwegGebaeudeZurueck();
+  }
   function zurStart() {
+    if (gebaeudeZurueck()) return;
     if (typeof window.RQZurStartseite === "function") window.RQZurStartseite();
     else location.reload();
   }
@@ -483,7 +487,7 @@
     aktivModus = "duell";
     var f = duellFrage();
     if (!D.gemischtOpts) D.gemischtOpts = mischen(f.optionen);
-    app.appendChild(kopf(D.g.name + " · " + D.bereich, renderDuellWahl, "← Gegenseite wählen"));
+    app.appendChild(kopf(D.g.name + " · " + D.bereich, function () { if (!gebaeudeZurueck()) renderDuellWahl(); }, window.RQ_GEBAEUDE != null ? "← Zurück zum Gebäude" : "← Gegenseite wählen"));
     app.appendChild(duellLeiste());
     var karte = el("section", { class: "kz-karte" });
     var lageText = spFall(f.kennung, f.nr, f.nr === 1 ? "einleitung" : "zusatz", f.lage);
@@ -558,7 +562,7 @@
     var av = avatarVon(laden().avatar);
     var xp = sieg ? 35 : 10;
     plusXp(xp, function (s) { if (sieg) s.siege[D.g.id] = (s.siege[D.g.id] || 0) + 1; });
-    app.appendChild(kopf(D.g.name + " · " + D.bereich, renderDuellWahl, "← Gegenseite wählen"));
+    app.appendChild(kopf(D.g.name + " · " + D.bereich, function () { if (!gebaeudeZurueck()) renderDuellWahl(); }, window.RQ_GEBAEUDE != null ? "← Zurück zum Gebäude" : "← Gegenseite wählen"));
 
     var sterneZahl = sieg ? (D.spieler >= 4 ? 3 : D.spieler >= 2 ? 2 : 1) : 0;
     var buehne = el("section", { class: "kz-ende " + (sieg ? "sieg" : "niederlage"), "data-ergebnis": sieg ? "sieg" : "niederlage" });
@@ -607,15 +611,15 @@
       knoepfe = [
         naechste
           ? el("button", { class: "btn primary", type: "button", "data-sieg-haupt": "naechste", text: "Nächste Gegenseite", onclick: function () { duellStart(naechste.id); oben(); } })
-          : el("button", { class: "btn primary", type: "button", "data-sieg-haupt": "alle", text: "Alle Gegenseiten ansehen", onclick: function () { renderDuellWahl(); oben(); } }),
-        el("button", { class: "btn ghost", type: "button", text: "Gegenseite wählen", onclick: function () { renderDuellWahl(); oben(); } }),
-        el("button", { class: "btn ghost", type: "button", text: "Zur Startseite", onclick: zurStart })
+          : el("button", { class: "btn primary", type: "button", "data-sieg-haupt": "alle", text: "Alle Gegenseiten ansehen", onclick: function () { if (!gebaeudeZurueck()) renderDuellWahl(); oben(); } }),
+        el("button", { class: "btn ghost", type: "button", text: window.RQ_GEBAEUDE != null ? "Zurück zum Gebäude" : "Gegenseite wählen", onclick: function () { if (!gebaeudeZurueck()) renderDuellWahl(); oben(); } }),
+        el("button", { class: "btn ghost", type: "button", text: window.RQ_GEBAEUDE != null ? "Zurück zum Gebäude" : "Zur Startseite", onclick: zurStart })
       ];
     } else {
       knoepfe = [
         el("button", { class: "btn primary", type: "button", "data-niederlage-haupt": "nochmal", text: "Nochmal gegen " + D.g.name, onclick: function () { duellStart(D.g.id); oben(); } }),
-        el("button", { class: "btn ghost", type: "button", text: "Gegenseite wählen", onclick: function () { renderDuellWahl(); oben(); } }),
-        el("button", { class: "btn ghost", type: "button", text: "Zur Startseite", onclick: zurStart })
+        el("button", { class: "btn ghost", type: "button", text: window.RQ_GEBAEUDE != null ? "Zurück zum Gebäude" : "Gegenseite wählen", onclick: function () { if (!gebaeudeZurueck()) renderDuellWahl(); oben(); } }),
+        el("button", { class: "btn ghost", type: "button", text: window.RQ_GEBAEUDE != null ? "Zurück zum Gebäude" : "Zur Startseite", onclick: zurStart })
       ];
     }
     buehne.appendChild(el("div", { class: "kz-ende-knoepfe" }, knoepfe));
@@ -970,7 +974,7 @@
     ansichtStarten("kz-einspruch-view");
     aktivModus = "einspruch";
     var d = E.d;
-    app.appendChild(kopf("Einspruch! · " + d.titel, renderEinspruchWahl, "← Alle Dokumente"));
+    app.appendChild(kopf("Einspruch! · " + d.titel, function () { if (!gebaeudeZurueck()) renderEinspruchWahl(); }, window.RQ_GEBAEUDE != null ? "← Zurück zum Gebäude" : "← Alle Dokumente"));
     app.appendChild(rich(el("p", { class: "kz-auftrag" }), d.auftrag));
     var wrap = el("div", { class: "kz-einspruch-wrap" });
     var dok = el("section", { class: "kz-dokument " + d.art, "aria-label": d.titel });
@@ -1002,8 +1006,10 @@
     fb.appendChild(rich(el("p", { class: "kz-fb-kopf" }), d.ok));
     fb.appendChild(rich(el("p", { class: "kz-fb-text" }), d.erkl));
     var naechstes = E.idx + 1 < DOKS.length;
-    var w = el("button", { class: "btn primary kz-weiter", type: "button", text: naechstes ? "Nächstes Dokument →" : "Zur Dokument-Übersicht", onclick: function () {
-      if (naechstes) einspruchStart(E.idx + 1); else renderEinspruchWahl();
+    var ausGebaeude = window.RQ_GEBAEUDE != null;
+    var w = el("button", { class: "btn primary kz-weiter", type: "button", text: ausGebaeude ? "Zurück zum Gebäude" : (naechstes ? "Nächstes Dokument →" : "Zur Dokument-Übersicht"), onclick: function () {
+      if (ausGebaeude) { gebaeudeZurueck(); }
+      else if (naechstes) einspruchStart(E.idx + 1); else renderEinspruchWahl();
       oben();
     } });
     fb.appendChild(w);
@@ -1092,13 +1098,26 @@
       erkl: { einfach: "Wenn du etwas nicht bestellt hast, musst du nichts zahlen und die Ware auch nicht zurückschicken (§ 861 ABGB).", fach: "Die Zusendung unbestellter Sachen begründet nach § 861 ABGB (und den Verbraucherschutzregeln) weder eine Zahlungs- noch eine Rücksendepflicht." } }
   ];
   var BL = null;
-  function blitzStart() { BL = { i: 0, treffer: 0, serie: 0, besteSerie: 0, gewaehlt: null }; renderBlitz(); }
+  var BLITZ_ALLE = BLITZ;
+  var blitzKapitel = null;
+  function blitzStart() {
+    BLITZ = BLITZ_ALLE;
+    blitzKapitel = null;
+    BL = { i: 0, treffer: 0, serie: 0, besteSerie: 0, gewaehlt: null };
+    renderBlitz();
+  }
+  function blitzStartKapitel(indices, bereichIdx) {
+    BLITZ = indices.map(function (i) { return BLITZ_ALLE[i]; }).filter(Boolean);
+    blitzKapitel = bereichIdx;
+    BL = { i: 0, treffer: 0, serie: 0, besteSerie: 0, gewaehlt: null };
+    renderBlitz();
+  }
   function renderBlitz() {
     ansichtStarten("kz-blitz-view");
     aktivModus = "blitz";
     var f = BLITZ[BL.i];
     var paar = f.art === "w" ? ["Wirksam", "Unwirksam"] : ["Zulässig", "Unzulässig"];
-    app.appendChild(kopf("Blitz-Runde", zurStart));
+    app.appendChild(kopf(window.RQ_GEBAEUDE != null ? "Blitz-Check" : "Blitz-Runde", zurStart, window.RQ_GEBAEUDE != null ? "← Zurück zum Gebäude" : undefined));
     app.appendChild(el("div", { class: "kz-fortschritt" }, [
       el("span", { class: "kz-fort-text", text: (BL.i + 1) + " von " + BLITZ.length }),
       el("div", { class: "kz-rang-bar", "aria-hidden": "true" }, [el("span", { style: "width:" + Math.round(100 * BL.i / BLITZ.length) + "%" })]),
@@ -1160,14 +1179,21 @@
     aktivModus = "blitz-ende";
     var xp = BL.treffer * 3;
     plusXp(xp, function (s) { if (BL.besteSerie > (s.blitzSerie || 0)) s.blitzSerie = BL.besteSerie; });
-    app.appendChild(kopf("Blitz-Runde", zurStart));
+    if (blitzKapitel != null) {
+      try {
+        var merk = JSON.parse(localStorage.getItem("rq_gebaeude_blitz") || "{}") || {};
+        merk[String(blitzKapitel)] = true;
+        localStorage.setItem("rq_gebaeude_blitz", JSON.stringify(merk));
+      } catch (e) {}
+    }
+    app.appendChild(kopf(window.RQ_GEBAEUDE != null ? "Blitz-Check" : "Blitz-Runde", zurStart, window.RQ_GEBAEUDE != null ? "← Zurück zum Gebäude" : undefined));
     app.appendChild(el("section", { class: "kz-ende sieg" }, [
       el("h2", { class: "kz-ende-titel", text: BL.treffer + " von " + BLITZ.length + " richtig!" }),
       el("p", { text: "Beste Serie: 🔥 " + BL.besteSerie + " Treffer in Folge." }),
       el("p", { class: "kz-xp-pille", text: "+" + xp + " XP" }),
       el("div", { class: "kz-ende-knoepfe" }, [
-        el("button", { class: "btn primary", type: "button", text: "Neue Blitz-Runde", onclick: function () { blitzStart(); oben(); } }),
-        el("button", { class: "btn ghost", type: "button", text: "Zur Startseite", onclick: zurStart })
+        el("button", { class: "btn primary", type: "button", text: blitzKapitel != null ? "Nochmal" : "Neue Blitz-Runde", onclick: function () { if (blitzKapitel != null) { BL = { i: 0, treffer: 0, serie: 0, besteSerie: 0, gewaehlt: null }; renderBlitz(); } else blitzStart(); oben(); } }),
+        el("button", { class: "btn ghost", type: "button", text: window.RQ_GEBAEUDE != null ? "Zurück zum Gebäude" : "Zur Startseite", onclick: zurStart })
       ])
     ]));
   }
@@ -1526,6 +1552,33 @@
     else if (aktivModus === "muster-ende" && MU) renderMusterEnde();
   });
 
-  window.RQKanzlei = { nachStart: nachStart, zurStart: zurStart };
+  window.RQKanzlei = {
+    nachStart: nachStart,
+    zurStart: zurStart,
+    einspruchStartId: function (id) {
+      for (var i = 0; i < DOKS.length; i++) if (DOKS[i].id === id) { einspruchStart(i); oben(); return true; }
+      return false;
+    },
+    einspruchInfo: function (id) {
+      var s = laden();
+      for (var i = 0; i < DOKS.length; i++) if (DOKS[i].id === id) return { id: id, titel: DOKS[i].titel, kurz: DOKS[i].kurz, erledigt: !!(s.einspruch && s.einspruch[id]) };
+      return null;
+    },
+    blitzKapitel: function (indices, bereichIdx) { blitzStartKapitel(indices, bereichIdx); oben(); },
+    blitzKapitelErledigt: function (bereichIdx) {
+      try { var merk = JSON.parse(localStorage.getItem("rq_gebaeude_blitz") || "{}") || {}; return !!merk[String(bereichIdx)]; } catch (e) { return false; }
+    },
+    duellStartBereich: function (bereichIdx) {
+      for (var i = 0; i < GEGNER.length; i++) if (GEGNER[i].bereichIdx === bereichIdx) { duellStart(GEGNER[i].id); oben(); return; }
+    },
+    gegnerVonBereich: function (bereichIdx) {
+      var s = laden();
+      for (var i = 0; i < GEGNER.length; i++) if (GEGNER[i].bereichIdx === bereichIdx) {
+        var g = GEGNER[i];
+        return { id: g.id, name: g.name, svg: g.svg, siege: (s.siege && s.siege[g.id]) || 0 };
+      }
+      return null;
+    }
+  };
   if (app.querySelector("header.top.g-top") && app.querySelector(".g-grid") && !app.querySelector(".playhead")) nachStart();
 })();

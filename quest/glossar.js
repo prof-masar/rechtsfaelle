@@ -1035,7 +1035,7 @@ window.GLOSSAR = [
    "kundgemacht",
    "kundzumachen"
   ],
-  "erklaerung": "Kundmachung heißt: Ein Gesetz wird amtlich veröffentlicht, Bundesgesetze im Bundesgesetzblatt, Landesgesetze im Landesgesetzblatt. Erst dann gilt es."
+  "erklaerung": "Kundmachung heißt: Eine Rechtsvorschrift (z. B. ein Gesetz oder eine Verordnung) oder deren Aufhebung durch den VfGH wird amtlich veröffentlicht – etwa im Bundes- oder Landesgesetzblatt. Erst damit wird sie wirksam."
  },
  {
   "begriff": "Körperverletzung",

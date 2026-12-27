@@ -513,6 +513,7 @@
     return T ? (einThema(T) ? "← Bereich" : "← Thema") : "← Übersicht";
   }
   function zurueckZumOrt(fall) {
+    if (typeof window.RQLernwegGebaeudeZurueck === "function" && window.RQLernwegGebaeudeZurueck()) return;
     var T = ortVon[(fall || q).id];
     if (!T) renderAuswahl();
     else if (einThema(T)) renderBereich(T.bereich);
@@ -645,7 +646,7 @@
   function playHeader() {
     var step = run ? run.step : -1;
     var head = el("div", { class: "playhead" }, [
-      el("button", { class: "btn ghost", type: "button", text: openedFromFortschritt() ? "← Übersicht" : ortZurueckLabel(), onclick: function () {
+      el("button", { class: "btn ghost", type: "button", text: openedFromFortschritt() ? "← Übersicht" : (window.RQ_GEBAEUDE != null ? "← Zurück zum Gebäude" : ortZurueckLabel()), onclick: function () {
         if (openedFromFortschritt()) { renderFortschritt(); focusTop(); }
         else zurueckZumOrt();
       } }),
@@ -1439,7 +1440,7 @@
         }
       }
     }
-    var leftLabel = openedFromFortschritt() ? "← Übersicht" : (ort ? (einThema(ort) ? "Zum Bereich" : "Zum Thema") : "← Übersicht");
+    var leftLabel = openedFromFortschritt() ? "← Übersicht" : (window.RQ_GEBAEUDE != null ? "Zurück zum Gebäude" : (ort ? (einThema(ort) ? "Zum Bereich" : "Zum Thema") : "← Übersicht"));
     function goLeft() { goUebersicht(); }
     clear(app);
     setAppView("view-abschluss");
@@ -1503,6 +1504,13 @@
     else if (!q && ansicht.f) { ansicht.f.apply(null, ansicht.a); }
   }
   window.RQZurStartseite = function () { renderAuswahl(); focusTop(); };
+  window.RQQuest = {
+    bereiche: function () { return bereiche; },
+    openFall: function (fall) { openFall(fall); },
+    erledigt: function (fall) { return !!(fall && itemState(fall.id).done); },
+    gesperrt: function (fall) { return fallZu(fall); },
+    kurz: function (fall) { return isKurzfall(fall) && !fall.muster; }
+  };
   window.RQRich = { set: setRich, openPara: openPara, openGloss: openGloss };
   window.addEventListener("rq-sprache-geaendert", function () {
     if (q && run) {
