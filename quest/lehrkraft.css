@@ -239,15 +239,26 @@ body.lk-seite {
   color: var(--lk-muted);
 }
 .lk-balken {
+  display: block;
+  width: 100%;
   height: 8px;
+  border: 0;
   border-radius: 999px;
   background: #ece2d0;
   overflow: hidden;
   margin-top: 5px;
+  appearance: none;
+  -webkit-appearance: none;
 }
-.lk-balken > span {
-  display: block;
-  height: 100%;
+.lk-balken::-webkit-progress-bar {
+  background: #ece2d0;
+  border-radius: 999px;
+}
+.lk-balken::-webkit-progress-value {
+  background: var(--lk-akzent);
+  border-radius: 999px;
+}
+.lk-balken::-moz-progress-bar {
   background: var(--lk-akzent);
   border-radius: 999px;
 }

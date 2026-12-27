@@ -387,7 +387,7 @@
         + '<div class="lk-status-zeile"><span class="lk-punkt" aria-hidden="true"></span><h1>Lizenz aktiv' + (liz.name ? " · " + esc(liz.name) : "") + '</h1><span class="lk-badge">Alle 7 Rechtsgebiete offen</span></div>'
         + '<p class="lk-muted">Gültig bis ' + esc(datum(liz.gueltig_bis)) + ' · ' + klZahl + (klZahl === 1 ? " Klasse" : " Klassen") + (liz.max_klassen ? " (max. " + (liz.max_klassen | 0) + ")" : "") + "</p>"
         + '<div class="lk-plaetze"><div class="lk-plaetze-text"><span>Belegte Schüler-Plätze</span><span>' + belegt + " von " + maxP + "</span></div>"
-        + '<div class="lk-balken" aria-hidden="true"><span style="width:' + pct + '%"></span></div></div>'
+        + '<progress class="lk-balken" max="100" value="' + pct + '" aria-hidden="true"></progress></div>'
         + "</div>"
         + '<div class="lk-schnell">'
         + '<a class="lk-btn voll" href="lehrerversion.html">Lehrerversion öffnen (Beamer &amp; Lösungen)</a>'

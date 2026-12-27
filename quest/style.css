@@ -722,3 +722,13 @@ footer { margin-top: 24px; text-align: center; }
 }
 @media (prefers-reduced-motion: reduce) { .g-card, .g-fcard { transition: none; } .g-card:hover { transform: none; } }
 .g-top .progress-chip { width: auto; margin: 0; min-height: 44px; padding: 6px 16px; border-radius: 99px; border-color: transparent; font-weight: 600; font-size: .98rem; }
+
+.actions.step-actions.kurz-ende { display: flex; }
+.kurz-ende-nav {
+  display: flex;
+  flex: 1 1 auto;
+  gap: 10px;
+  width: 100%;
+}
+.kurz-ende-nav .btn { flex: 1 1 0; min-width: 0; min-height: 48px; }
+.sources.im-feedback { margin: 8px 0 0; }

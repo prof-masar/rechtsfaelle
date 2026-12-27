@@ -1126,7 +1126,8 @@
     var hintBox = el("div", { class: "hint", hidden: true });
     var options = el("div", { class: "options", role: "group", "aria-label": "Antworten" });
     var theoryWrap = el("div", { hidden: true });
-    var nextLabel = run.step + 1 < q.schritte.length ? "Weiter →" : ((isBaustein(q) || isKurzfall(q)) ? "Zum Abschluss →" : (isZivilfall(q) ? "Zum Ergebnis →" : "Zum Urteil →"));
+    var letzterKurz = isKurzfall(q) && !isBaustein(q) && run.step + 1 >= q.schritte.length;
+    var nextLabel = run.step + 1 < q.schritte.length ? "Weiter →" : (letzterKurz ? "Nächster Fall →" : ((isBaustein(q) || isKurzfall(q)) ? "Zum Abschluss →" : (isZivilfall(q) ? "Zum Ergebnis →" : "Zum Urteil →")));
     function snapshotOpenStep() {
       if (solved) return;
       saveStepProgress(run.step, Object.assign({ solved: false, tries: tries }, collectOptMeta()));
@@ -1141,7 +1142,8 @@
     function goNext() {
       run.step++;
       if (run.step < q.schritte.length) renderStep();
-      else if (isBaustein(q) || isKurzfall(q)) renderAbschluss();
+      else if (isBaustein(q)) renderAbschluss();
+      else if (isKurzfall(q)) { abschlussDirekt(); return; }
       else renderEndkarte();
       focusTop();
     }
@@ -1244,6 +1246,29 @@
       try { theoryWrap.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
     }
 
+    function zeigeKurzAbschluss() {
+      kurzfallAbschliessen();
+      var schon = feedback.textContent || "";
+      var qline = quellenNochNichtGezeigt(schon);
+      if (qline && !feedback.parentNode.querySelector(".sources.im-feedback")) {
+        var sp = setRich(el("p", { class: "sources im-feedback" }), qline, { nurParagraphen: true });
+        feedback.parentNode.insertBefore(sp, feedback.nextSibling);
+      }
+      var nextFall = naechsterOffenerFall();
+      var leftLabel = openedFromFortschritt() ? "← Übersicht" : (window.RQ_GEBAEUDE != null ? "Zurück zum Gebäude" : (ortVon[q.id] ? (einThema(ortVon[q.id]) ? "Zum Bereich" : "Zum Thema") : "← Übersicht"));
+      nextBtn.hidden = true;
+      nextFloat.hidden = true;
+      var alt = actions.querySelector(".kurz-ende-nav");
+      if (alt) alt.remove();
+      var nav = el("div", { class: "kurz-ende-nav" }, [
+        el("button", { class: nextFall ? "btn secondary" : "btn", type: "button", text: leftLabel, onclick: function () { goUebersicht(); } }),
+        nextFall ? el("button", { class: "btn", type: "button", text: "Nächster Fall →", onclick: function () { openFall(nextFall, run.from); focusTop(); } }) : null
+      ]);
+      actions.appendChild(nav);
+      actions.classList.add("is-active", "kurz-ende");
+      app.classList.add("has-step-actions");
+    }
+
     var opts = (s.optionen || []).slice();
     if (saved && saved.order && saved.order.length) {
       opts.sort(function (a, b) {
@@ -1280,7 +1305,8 @@
           feedback.className = "feedback ok";
           setRich(feedback, "✓ " + spText("opt_feedback", opt.feedback || "Richtig!", run.step, origIdx) + " (+" + gained + " XP)");
           if (hintBtn) hintBtn.hidden = true;
-          revealNext();
+          if (letzterKurz) zeigeKurzAbschluss();
+          else revealNext();
         } else {
           b.classList.add("wrong");
           b.disabled = true;
@@ -1316,7 +1342,8 @@
         setRich(feedback, "✓ " + ((rightOpt && rightOpt.feedback) || "Richtig!") + (shownGain != null ? " (+" + shownGain + " XP)" : ""));
         if (hintBtn) hintBtn.hidden = true;
         if (shownGain != null) { xpPill.textContent = "+" + shownGain + " XP"; xpPill.hidden = false; }
-        revealNext();
+        if (letzterKurz) zeigeKurzAbschluss();
+        else revealNext();
       }
     }
 
@@ -1421,6 +1448,58 @@
       ])
     ]));
     fitUrteil();
+  }
+
+
+  function kurzfallAbschliessen() {
+    if (!run || !q) return;
+    recordProgress(q, run.xp);
+    var ort = ortVon[q.id];
+    if (window.RQErfolge && !run.vorher && !run.gefeiert) {
+      run.gefeiert = true;
+      if (q.muster) RQErfolge.muster();
+      else if (ort && ort.alle.indexOf(q) >= 0 && ort.alle.every(function (f) { return itemState(f.id).done; })) RQErfolge.kapitel(ort.name);
+    }
+  }
+  function naechsterOffenerFall() {
+    var ort = ortVon[q.id], nextFall = null;
+    if (openedFromFortschritt() || !ort) {
+      nextFall = nextLangfall();
+    } else {
+      var tl = ort.alle, p = tl.indexOf(q);
+      for (var ni = 1; ni <= tl.length; ni++) {
+        var cand = tl[(p + ni) % tl.length];
+        if (cand !== q && !itemState(cand.id).done && !fallZu(cand)) { nextFall = cand; break; }
+      }
+      if (!nextFall) {
+        var reihe = ort.bereich.alle;
+        for (var nj = reihe.indexOf(tl[tl.length - 1]) + 1; nj > 0 && nj < reihe.length; nj++) {
+          if (reihe[nj] !== q && !itemState(reihe[nj].id).done && !fallZu(reihe[nj])) { nextFall = reihe[nj]; break; }
+        }
+      }
+    }
+    return nextFall;
+  }
+  function abschlussDirekt() {
+    kurzfallAbschliessen();
+    var nextFall = naechsterOffenerFall();
+    if (nextFall) openFall(nextFall, run.from);
+    else goUebersicht();
+  }
+  function quellenNochNichtGezeigt(feedbackText) {
+    var quellen = Array.isArray(q.quellen) ? q.quellen : [];
+    if (!quellen.length) return "";
+    var hay = String(feedbackText || "").toLowerCase();
+    var fehlend = quellen.filter(function (src) {
+      var marks = String(src).match(/(?:§+|Art\.?)\s*\d+[a-z]?/gi) || [];
+      if (!marks.length) return hay.indexOf(String(src).toLowerCase()) < 0;
+      return marks.every(function (m) {
+        var n = m.toLowerCase().replace(/\s+/g, " ");
+        return hay.indexOf(n) < 0 && hay.indexOf(n.replace("art.", "art")) < 0;
+      });
+    });
+    if (!fehlend.length) return "";
+    return "Quellen: " + fehlend.join("; ") + ".";
   }
 
   function renderAbschluss() {
