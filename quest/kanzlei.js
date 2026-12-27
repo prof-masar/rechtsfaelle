@@ -335,7 +335,7 @@
         "aria-label": "Dein Avatar: " + av.name + ". Antippen zum Wechseln.", onclick: function () { wahlOffen = !wahlOffen; zurStart(); } },
         [svgAus(av.svg, "kz-avatar"), el("span", { class: "kz-avatar-hint", text: "wechseln" })]),
       el("div", { class: "kz-rang-text" }, [
-        el("p", { class: "kz-rang-name" }, [el("b", { text: av.name }), " · ", el("span", { class: "kz-stufe-badge", text: st.name })]),
+        el("p", { class: "kz-rang-name" }, [el("b", { text: av.name }), el("span", { class: "kz-stufe-badge", text: st.name })]),
         el("div", { class: "kz-rang-bar", "aria-hidden": "true" }, [el("span", { style: "width:" + anteil + "%" })]),
         el("p", { class: "kz-rang-xp", text: s.xp + " XP" + (st.next ? " · noch " + (st.next.ab - s.xp) + " bis " + st.next.name : " · Höchster Rang erreicht") })
       ])
@@ -1047,8 +1047,8 @@
       frage: "Dieses Vorgehen des Vermieters ist", richtig: "nein",
       erkl: { einfach: "Ein Vermieter darf das Schloss niemals selbst austauschen (§ 339 ABGB). Er muss den Weg über das Gericht gehen.", fach: "Nach § 339 ABGB ist jede eigenmächtige Besitzstörung (verbotene Eigenmacht) untersagt. Eine Räumung darf nur gerichtlich durchgesetzt werden." } },
     { art: "w",
-      text: { einfach: "Auf einem Bescheid stehen fälschlich nur 3 Tage Beschwerdefrist. Mia R. schickt ihre Beschwerde nach drei Wochen ab.", fach: "Ein behördlicher Bescheid nennt in der Rechtsmittelbelehrung irrtümlich nur 3 Tage Beschwerdefrist. Mia R. bringt die Bescheidbeschwerde nach drei Wochen ein." },
-      frage: "Ihre Beschwerde ist fristgerecht und", richtig: "ja",
+      text: { einfach: "Auf einem Bescheid stehen fälschlich nur 10 Tage Beschwerdefrist. Mia R. schickt ihre Beschwerde nach drei Wochen ab.", fach: "Ein behördlicher Bescheid nennt in der Rechtsmittelbelehrung irrtümlich nur 10 Tage Beschwerdefrist. Mia R. bringt die Bescheidbeschwerde nach drei Wochen ein." },
+      frage: "Ihre Beschwerde ist", richtig: "ja",
       erkl: { einfach: "Für eine Beschwerde gegen einen Bescheid hast du vier Wochen Zeit (§ 7 VwGVG). Eine falsche Angabe verkürzt die Frist nicht.", fach: "Die gesetzliche Beschwerdefrist beträgt nach § 7 VwGVG vier Wochen; eine unrichtig zu kurze Rechtsmittelbelehrung verkürzt sie nicht." } },
     { art: "w",
       text: { einfach: "Tim B. macht seinen Ferialjob nur mündlich per Handschlag aus. Es gibt keinen schriftlichen Vertrag.", fach: "Tim B. schließt einen Arbeitsvertrag für seinen Ferialjob ausschließlich mündlich ab." },
