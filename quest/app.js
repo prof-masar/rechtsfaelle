@@ -1596,6 +1596,7 @@
     erledigt: function (fall) { return !!(fall && itemState(fall.id).done); },
     gesperrt: function (fall) { return fallZu(fall); },
     themaGesperrt: function (T) { return themaZu(T); },
+    bereichGesperrt: function (idx) { return bereichZu(bereiche[idx]); },
     kurz: function (fall) { return isKurzfall(fall) && !fall.muster; }
   };
   window.RQRich = { set: setRich, openPara: openPara, openGloss: openGloss };

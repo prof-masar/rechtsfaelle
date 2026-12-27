@@ -564,3 +564,7 @@ html.bf-gross .lw-raum-pill strong { font-size: .95rem; }
 .lw-thema-zu > summary { color: #5c564c; }
 .lw-thema-zu-marke { margin-left: 8px; font-size: .82rem; font-weight: 800; color: #6b6256; white-space: nowrap; }
 html.bf-kontrast .lw-akte-zu { opacity: 1; background: #fff; border-color: #000; }
+
+.lw-station-zu .lw-haus { filter: grayscale(.55); opacity: .62; }
+.lw-station-zu .lw-status { color: #6b6256; font-weight: 800; }
+.lw-ort-zu { cursor: pointer; }

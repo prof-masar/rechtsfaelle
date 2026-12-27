@@ -143,6 +143,21 @@
     svg.appendChild(svgEl("path", { d: d, class: "lw-pfad-mitte" }));
   }
 
+
+  function demoAn() {
+    var L = window.RQ_LIZENZ;
+    return !!(L && L.demoAktiv && !L.frei());
+  }
+  function bereichInDemoZu(idx) {
+    if (!demoAn()) return false;
+    if (window.RQQuest && typeof RQQuest.bereichGesperrt === "function") return !!RQQuest.bereichGesperrt(idx);
+    return idx > 0;
+  }
+  function zurCodeEingabe(name) {
+    try { sessionStorage.setItem("rq_demo_hinweis", name || "Das"); } catch (e) {}
+    location.href = "freischalten.html";
+  }
+
   function statusText(aktiv, pos, aktuell) {
     var f = fortschritt(aktiv);
     if (f.n > 0 && f.d >= f.n) return "Erledigt";
@@ -247,10 +262,12 @@
     var aktiv = aktivVon(s);
     var aktuell = 0;
     for (var i = 0; i < aktiv.length; i++) {
+      if (bereichInDemoZu(aktiv[i])) continue;
       var f0 = fortschritt(aktiv[i]);
       if (!(f0.n > 0 && f0.d >= f0.n)) { aktuell = i; break; }
       if (i === aktiv.length - 1) aktuell = -1;
     }
+    if (aktuell >= 0 && aktiv.length && bereichInDemoZu(aktiv[aktuell])) aktuell = -1;
 
     var block = document.createElement("section");
     block.className = "lw-block";
@@ -286,15 +303,18 @@
     liste.className = "lw-liste";
     aktiv.forEach(function (idx, pos) {
       var B = bereiche[idx] || { name: "Kapitel " + (idx + 1), zeile: "" };
-      var status = statusText(idx, pos, aktuell);
+      var zu = bereichInDemoZu(idx);
+      var status = zu ? "🔒 Gesperrt" : statusText(idx, pos, aktuell);
       var f = fortschritt(idx);
       var anteil = f.n ? Math.min(1, f.d / f.n) : 0;
       var li = document.createElement("li");
-      li.className = "lw-station " + (pos % 2 ? "rechts" : "links") + " lw-" + (status === "Erledigt" ? "fertig" : status === "Aktuell dran" ? "dran" : "offen");
+      li.className = "lw-station " + (pos % 2 ? "rechts" : "links") + " lw-" + (zu ? "zu" : status === "Erledigt" ? "fertig" : status === "Aktuell dran" ? "dran" : "offen") + (zu ? " lw-station-zu" : "");
       var btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "lw-ort";
-      btn.setAttribute("aria-label", "Etappe " + (pos + 1) + ": " + B.name + ", " + status + ". Auswahl öffnen.");
+      btn.className = "lw-ort" + (zu ? " lw-ort-zu" : "");
+      btn.setAttribute("aria-label", zu
+        ? ("Etappe " + (pos + 1) + ": " + B.name + ", gesperrt in der Demo – Klassencode eingeben")
+        : ("Etappe " + (pos + 1) + ": " + B.name + ", " + status + ". Auswahl öffnen."));
       var img = document.createElement("img");
       img.className = "lw-haus";
       img.src = "bilder/lernweg/" + (BILDER[idx] || "staat") + ".webp";
@@ -328,7 +348,10 @@
         pin.innerHTML = avatarMarkup();
         btn.appendChild(pin);
       }
-      btn.addEventListener("click", function () { betreteGebaeude(idx); });
+      btn.addEventListener("click", function () {
+        if (bereichInDemoZu(idx)) { zurCodeEingabe(B.name); return; }
+        betreteGebaeude(idx);
+      });
       li.appendChild(btn);
       liste.appendChild(li);
     });
@@ -1137,6 +1160,12 @@
       if (!document.querySelector(".lw-raum")) return;
       if (window.RQ_GEBAEUDE === "zentrale") zeichneZentrale();
       else if (window.RQ_GEBAEUDE != null) zeichneGebaeude(window.RQ_GEBAEUDE);
+    });
+    window.addEventListener("rq-lizenz-geaendert", function () {
+      var alt = document.querySelector(".lw-block");
+      if (!alt || document.querySelector(".lw-raum")) return;
+      alt.remove();
+      baueLernweg();
     });
     window.addEventListener("resize", function () {
       var wrap = document.querySelector(".lw-pfad-wrap");
