@@ -4,10 +4,6 @@
   "use strict";
   var KEY = "rq_sprache";
   var modus = "einfach";
-  try {
-    var saved = localStorage.getItem(KEY);
-    if (saved === "fach" || saved === "einfach") modus = saved;
-  } catch (e) {}
 
   /* Gezielte zweistufige Texte für klassische Fälle & Gerichtsverhandlung.
      Schlüssel: Kennung -> { einleitung, schritte: [ { zusatz, text, optionen: { origText: { text, feedback } } } ], abschluss } */
@@ -188,23 +184,7 @@
     window.setTimeout(function () { live.textContent = text; }, 40);
   }
 
-  function umschalter() {
-    var grp = document.createElement("div");
-    grp.className = "rq-sprache-gruppe";
-    grp.setAttribute("role", "group");
-    grp.setAttribute("aria-label", "Sprachstufe wählen");
-    [["einfach", "Einfache Sprache"], ["fach", "Fachsprache"]].forEach(function (pair) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "rq-sprache-btn" + (modus === pair[0] ? " aktiv" : "");
-      b.setAttribute("data-sprache", pair[0]);
-      b.setAttribute("aria-pressed", modus === pair[0] ? "true" : "false");
-      b.textContent = pair[1];
-      b.addEventListener("click", function () { set(pair[0]); });
-      grp.appendChild(b);
-    });
-    return grp;
-  }
+  function umschalter() { return null; }
 
   /* Allgemeine sanfte Glättung für Fälle ohne eigene Zweistufen-Fassung */
   function allgemein(text) {

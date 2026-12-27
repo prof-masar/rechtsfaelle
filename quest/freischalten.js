@@ -55,7 +55,7 @@
       h += '<section class="lz-karte"><h1>Klassencode eingeben</h1><p>Den Code bekommst du von deiner Lehrkraft. Er hat 8 Zeichen (Buchstaben und Ziffern).</p>'
         + formular("Klassencode oder Schlüssel") + "</section>"
         + '<section class="lz-karte"><h2>Ohne Code?</h2>' + (L.demoAktiv
-          ? '<p>' + hinweisGesperrt + 'Ohne Code kannst du die Demo spielen: die ersten 4 Themen sind offen. Mit dem Klassencode sind alle Fälle offen.</p><a class="lz-btn hell voll" href="' + esc(questZiel) + '">Demo spielen</a>'
+          ? '<p>' + hinweisGesperrt + 'Ohne Code kannst du die Demo spielen: Bereich 1 „Recht und Staat“ (4 Themen) ist sofort offen. Mit dem Klassencode sind alle 7 Bereiche offen.</p><a class="lz-btn hell voll" href="' + esc(questZiel) + '">Demo spielen</a>'
           : '<p>Die Recht Quest kannst du auch ohne Code spielen. Mit Code ist dein Gerät mit deiner Klasse verbunden.</p><a class="lz-btn hell voll" href="' + esc(questZiel) + '">Ohne Code weiterspielen</a>') + "</section>";
     }
     h += '<p class="lz-fuss">Gespeichert wird nur auf diesem Gerät: eine zufällige Geräte-Kennung und die Freischaltung. Keine Namen, kein Tracking. <a href="lehrkraft.html">Seite für Lehrkräfte</a></p>';

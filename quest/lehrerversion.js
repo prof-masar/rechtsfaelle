@@ -68,7 +68,136 @@
     slot.appendChild(SP.umschalter());
   }
 
+
+  var bmParaOffen = null;
+  function bmQuelleFuer(f, it) {
+    var key = window.RQParagraphen.key(it);
+    var qs = (f && f.quellen) || [];
+    for (var i = 0; i < qs.length; i++) {
+      var hits = D.zitate(qs[i]);
+      for (var j = 0; j < hits.length; j++) if (window.RQParagraphen.key(hits[j]) === key) return qs[i];
+    }
+    return null;
+  }
+  function bmParaKnopf(label, quelle, it) {
+    var b = el("button", { type: "button", class: "bm-para", text: label });
+    b.setAttribute("aria-haspopup", "dialog");
+    b.setAttribute("aria-label", label + ", Gesetzestext öffnen");
+    b.addEventListener("click", function (ev) { ev.stopPropagation(); oeffneBmPara(quelle, it, b); });
+    return b;
+  }
+  function bmRich(text, f) {
+    var p = el("p", { class: "bm-begruendung" });
+    text = String(text == null ? "" : text);
+    var hits = D.zitate(text);
+    var last = 0;
+    hits.forEach(function (it) {
+      if (it.start < last) return;
+      if (it.start > last) p.appendChild(document.createTextNode(text.slice(last, it.start)));
+      var quelle = bmQuelleFuer(f, it) || text;
+      var lab = text.slice(it.start, it.end);
+      if (!/^\s*(§|Art)/.test(lab)) lab = (it.typ === "§" ? "§ " : "Art ") + lab;
+      p.appendChild(bmParaKnopf(lab, quelle, it));
+      last = it.end;
+    });
+    if (last < text.length) p.appendChild(document.createTextNode(text.slice(last)));
+    return p;
+  }
+  function bmParagrafenZeile(f) {
+    var zeile = el("p", { class: "bm-para-zeile" });
+    zeile.appendChild(document.createTextNode("Paragrafen: "));
+    var gesehen = {}, first = true;
+    (f.quellen || []).forEach(function (q) {
+      D.zitate(q).forEach(function (it) {
+        var key = window.RQParagraphen.key(it);
+        if (gesehen[key]) return;
+        gesehen[key] = true;
+        if (!D.wortlaut(it)) return;
+        if (!first) zeile.appendChild(document.createTextNode(" · "));
+        first = false;
+        var lab = D.zitatText(q, it);
+        if (lab.indexOf(it.gesetz) < 0) lab += " " + it.gesetz;
+        zeile.appendChild(bmParaKnopf(lab, q, it));
+      });
+    });
+    return zeile;
+  }
+  function schliesseBmPara() {
+    if (!bmParaOffen) return;
+    var o = bmParaOffen; bmParaOffen = null;
+    document.removeEventListener("keydown", o.onKey, true);
+    if (o.root.parentNode) o.root.parentNode.removeChild(o.root);
+    if (o.opener && document.body.contains(o.opener)) try { o.opener.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function oeffneBmPara(quelle, it, opener) {
+    schliesseBmPara();
+    var d = D.wortlaut(it);
+    if (!d) return;
+    var auswahl = D.absatzAuswahl(quelle, window.RQParagraphen.key(it), d);
+    var close = el("button", { type: "button", class: "bm-para-zu", "aria-label": "Schließen", text: "×", onclick: schliesseBmPara });
+    var sheet = el("div", { class: "bm-para-sheet", role: "dialog", "aria-modal": "true", "aria-labelledby": "bm-para-t" });
+    var titel = (it.typ === "§" ? "§ " : "Art. ") + it.nr + " " + it.gesetz;
+    var head = el("div", { class: "bm-para-kopf" }, [
+      el("h2", { id: "bm-para-t", text: titel }),
+      close
+    ]);
+    sheet.appendChild(head);
+    sheet.appendChild(el("p", { class: "lv-para-name", text: D.gesetzName(it) }));
+    var inhalt = el("div", { class: "lv-para-inhalt" });
+    (d.a || []).forEach(function (a) {
+      if (auswahl.abs && !(a.n && auswahl.abs.indexOf(String(a.n)) >= 0)) return;
+      inhalt.appendChild(absatzInline(a));
+    });
+    var P = D.paraData();
+    if (d.l) {
+      inhalt.appendChild(el("p", { class: "lv-para-stand" }, [
+        "Stand: " + P.stand + " · ",
+        el("a", { href: d.l, target: "_blank", rel: "noopener noreferrer", text: d.q !== "EUR-Lex" ? "Im RIS ansehen" : "In EUR-Lex ansehen" })
+      ]));
+    }
+    sheet.appendChild(inhalt);
+    var root = el("div", { class: "bm-para-root" }, [
+      el("div", { class: "bm-para-hg", onclick: schliesseBmPara }),
+      sheet
+    ]);
+    function onKey(ev) {
+      if (ev.key === "Escape" || ev.key === "Esc") { ev.preventDefault(); ev.stopPropagation(); schliesseBmPara(); }
+      else if (ev.key === "Tab") {
+        var fcs = Array.prototype.slice.call(sheet.querySelectorAll("button, a[href], summary"));
+        if (!fcs.length) return;
+        var i = fcs.indexOf(document.activeElement);
+        ev.preventDefault();
+        fcs[(i + (ev.shiftKey ? fcs.length - 1 : 1)) % fcs.length].focus();
+      }
+    }
+    document.addEventListener("keydown", onKey, true);
+    document.body.appendChild(root);
+    bmParaOffen = { root: root, onKey: onKey, opener: opener };
+    try { close.focus({ preventScroll: true }); } catch (e) { close.focus(); }
+  }
+
   /* ---------- Gesetzestexte ---------- */
+
+  function absatzInline(a) {
+    var box = el("div", { class: "lv-para-abs" });
+    var bloecke = a.b || [];
+    if (!bloecke.length && a.n) {
+      box.appendChild(el("p", { class: "lv-para-p", text: "(" + a.n + ")" }));
+      return box;
+    }
+    bloecke.forEach(function (bl, i) {
+      var pre = i === 0 && a.n && !a.u ? "(" + a.n + ") " : "";
+      if (bl.length < 2) {
+        box.appendChild(el("p", { class: "lv-para-p", text: pre + bl[0] }));
+        return;
+      }
+      var lvl = Math.min(Number(bl[2]) || 1, 4);
+      if (pre) box.appendChild(el("p", { class: "lv-para-p", text: pre.trim() }));
+      box.appendChild(el("p", { class: "lv-para-li lv-lvl" + lvl }, [bl[0] ? el("span", { class: "lv-para-sym", text: bl[0] + " " }) : null, bl[1]]));
+    });
+    return box;
+  }
+
   function absatzKnoten(a) {
     var box = el("div", { class: "lv-para-abs" });
     if (a.n) box.appendChild(el("p", { class: "lv-para-nr", text: "(" + a.n + ")" }));
@@ -258,22 +387,34 @@
     leeren(app);
     var F = bm.F, f = F.daten, T = F.thema, S = f.schritte[bm.s], n = f.schritte.length;
     var kopfRechts = el("div", { class: "bm-kopf-rechts" });
-    if (SP && SP.umschalter) kopfRechts.appendChild(SP.umschalter());
-    kopfRechts.appendChild(el("a", { class: "lv-kopf-link", href: "loesungen.html?fall=" + encodeURIComponent(F.code), text: "Lösungen" }));
+    var klapp = el("button", { type: "button", class: "bm-klapp", "aria-label": "Leiste ausblenden", "aria-expanded": "true", text: "▲" });
+    klapp.addEventListener("click", function () { bm.leisteZu = true; bmZeichnen(); });
+    kopfRechts.appendChild(klapp);
 
-    var kopf = el("header", { class: "bm-kopf" }, [
+    var pos = F.code + " · Fall " + F.nr + "/" + T.faelle.length + (n > 1 ? " · Schritt " + (bm.s + 1) + "/" + n : "");
+    var kopf = el("header", { class: "bm-kopf bm-kopf-flach" }, [
       el("img", { class: "kopf-logo", src: "profmasar_logo.svg", alt: "profmasar.at", width: "104", height: "26" }),
-      el("a", { class: "lv-kopf-link", href: "lehrerversion.html", text: "← Themenauswahl" }),
-      el("div", { class: "bm-ort" }, [
-        el("span", { text: T.bereich.name + " · " + T.name }),
-        el("span", { class: "bm-pos", text: "Fall " + F.nr + " von " + T.faelle.length + (n > 1 ? " · Schritt " + (bm.s + 1) + "/" + n : "") })
-      ]),
+      el("a", { class: "lv-kopf-link", href: "lehrerversion.html", text: "← Themen" }),
+      el("span", { class: "bm-pos", text: pos }),
       kopfRechts
     ]);
+    if (bm.leisteZu) {
+      kopf.hidden = true;
+      var reiter = el("button", { type: "button", class: "bm-reiter", "aria-label": "Leiste einblenden", "aria-expanded": "false", text: "▼" });
+      reiter.addEventListener("click", function () { bm.leisteZu = false; bmZeichnen(); });
+      app.appendChild(reiter);
+    }
     app.appendChild(kopf);
+    function klappAnsEnde() {
+      var k = kopf.querySelector(".bm-klapp");
+      if (k && kopf.lastElementChild !== k) kopf.appendChild(k);
+    }
+    requestAnimationFrame(klappAnsEnde);
+    setTimeout(klappAnsEnde, 60);
+    setTimeout(klappAnsEnde, 250);
+    if (window.MutationObserver) new MutationObserver(klappAnsEnde).observe(kopf, { childList: true });
 
     var art = el("article", { class: "bm-fall" });
-    art.appendChild(el("p", { class: "bm-art", text: artText(F) + (n > 1 ? " · Schritt " + (bm.s + 1) + " von " + n : "") }));
     art.appendChild(el("h1", { class: "bm-titel", text: f.titel }));
 
     var bild = bm.s === 0 ? f.bild : (S.bild || "");
@@ -334,15 +475,14 @@
         var rText = spText(F.code, bm.s, "opt_text", r.text, richtigIdx);
         var rFb = spText(F.code, bm.s, "opt_feedback", r.feedback, richtigIdx);
         lsg.appendChild(el("p", { class: "bm-richtig", text: String.fromCharCode(65 + richtigIdx) + ": " + rText }));
-        if (rFb) lsg.appendChild(el("p", { class: "bm-begruendung", text: rFb }));
+        if (rFb) lsg.appendChild(bmRich(rFb, f));
       }
       if (S.theorie) {
         lsg.appendChild(el("h3", { text: "Erklärung" }));
-        lsg.appendChild(el("p", { class: "bm-begruendung", text: S.theorie }));
+        lsg.appendChild(bmRich(S.theorie, f));
       }
       if (f.quellen && f.quellen.length) {
-        lsg.appendChild(el("h3", { text: "Paragrafen" }));
-        lsg.appendChild(gesetzeListe(f));
+        lsg.appendChild(bmParagrafenZeile(f));
       }
       if (bm.s === n - 1) bmAbschluss(lsg, f);
       art.appendChild(lsg);
@@ -381,6 +521,7 @@
       var tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
       if (e.key === "Escape") {
+        if (document.querySelector(".bm-para-root")) return;
         location.href = "lehrerversion.html";
       } else if (e.key === "l" || e.key === "L" || (e.code === "Space" && tag !== "BUTTON" && tag !== "A" && tag !== "SUMMARY")) {
         e.preventDefault();
@@ -433,7 +574,7 @@
         if (S.theorie) st.appendChild(el("p", { class: "ls-text", text: S.theorie }));
         sec.appendChild(st);
       });
-      if (f.quellen && f.quellen.length) sec.appendChild(gesetzeListe(f));
+      if (f.quellen && f.quellen.length) sec.appendChild(bmParagrafenZeile(f));
       bmAbschluss(sec, f);
       app.appendChild(sec);
     });

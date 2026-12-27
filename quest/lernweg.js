@@ -297,6 +297,151 @@
     if (grid) grid.classList.add("lw-versteckt");
   }
 
+
+  var seitenAktiv = [];
+  var seitenAktuell = 0;
+
+  function xpText() {
+    var chip = document.querySelector(".progress-chip");
+    if (chip) return chip.textContent.replace(/\s+/g, " ").trim();
+    var xp = 0;
+    try { if (window.RQQuest && RQQuest.gesamtXp) xp = RQQuest.gesamtXp(); } catch (e) {}
+    return xp + " XP gesamt";
+  }
+
+  function rangText() {
+    var el = document.querySelector(".kz-rang-xp");
+    if (el) return el.textContent.trim();
+    var name = document.querySelector(".kz-stufe-badge");
+    return name ? name.textContent.trim() : "";
+  }
+
+  function zeigeEtappe(idx, pos) {
+    var panel = document.getElementById("lw-seite");
+    if (!panel) return;
+    var B = bereiche[idx] || { name: "Kapitel" };
+    var zu = bereichInDemoZu(idx);
+    var f = fortschrittGebaeude(idx);
+    var img = panel.querySelector(".lw-seite-bild");
+    if (img) img.src = "bilder/lernweg/" + (BILDER[idx] || "staat") + ".webp";
+    var et = panel.querySelector(".lw-seite-etappe");
+    if (et) et.textContent = "Etappe " + (pos + 1);
+    var h = panel.querySelector(".lw-seite-name");
+    if (h) h.textContent = B.name;
+    var pt = panel.querySelector(".lw-seite-prog");
+    if (pt) pt.textContent = f.d + " von " + f.n + " Aufgaben erledigt";
+    var bar = panel.querySelector(".lw-seite-bar");
+    if (bar) {
+      bar.setAttribute("aria-valuemax", String(f.n));
+      bar.setAttribute("aria-valuenow", String(f.d));
+      bar.setAttribute("aria-label", f.d + " von " + f.n + " Aufgaben erledigt");
+      var fill = bar.querySelector("span");
+      if (fill) fill.style.width = (f.n ? Math.round(100 * f.d / f.n) : 0) + "%";
+    }
+    var ul = panel.querySelector(".lw-seite-themen");
+    if (ul) {
+      while (ul.firstChild) ul.removeChild(ul.firstChild);
+      kapitelFaelle(idx).forEach(function (T) {
+        var li = document.createElement("li");
+        li.textContent = T.name;
+        ul.appendChild(li);
+      });
+    }
+    var hinweis = panel.querySelector(".lw-seite-zu");
+    var btn = panel.querySelector(".lw-seite-btn");
+    if (hinweis) hinweis.hidden = !zu;
+    if (btn) {
+      btn.textContent = zu ? "Klassencode eingeben" : "Gebäude betreten";
+      btn.onclick = function () {
+        if (zu) { zurCodeEingabe(B.name); return; }
+        betreteGebaeude(idx);
+      };
+    }
+  }
+
+  function baueSeitenpanel(aktiv, aktuell) {
+    seitenAktiv = aktiv.slice();
+    seitenAktuell = aktuell;
+    var aside = document.createElement("aside");
+    aside.className = "lw-seite";
+    aside.id = "lw-seite";
+    aside.setAttribute("aria-label", "Etappe und Fortschritt");
+
+    var karte = document.createElement("div");
+    karte.className = "lw-seite-karte";
+    var img = document.createElement("img");
+    img.className = "lw-seite-bild";
+    img.alt = "";
+    var et = document.createElement("p");
+    et.className = "lw-seite-etappe";
+    var h = document.createElement("h2");
+    h.className = "lw-seite-name";
+    var pt = document.createElement("p");
+    pt.className = "lw-seite-prog";
+    var bar = document.createElement("div");
+    bar.className = "lw-seite-bar lw-innen-bar";
+    bar.setAttribute("role", "progressbar");
+    bar.setAttribute("aria-valuemin", "0");
+    var fill = document.createElement("span");
+    bar.appendChild(fill);
+    var ul = document.createElement("ul");
+    ul.className = "lw-seite-themen";
+    var zu = document.createElement("p");
+    zu.className = "lw-seite-zu";
+    zu.textContent = "In der Demo gesperrt. Mit dem Klassencode deiner Lehrkraft ist dieses Gebäude offen.";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "lw-seite-btn";
+    karte.appendChild(img);
+    karte.appendChild(et);
+    karte.appendChild(h);
+    karte.appendChild(pt);
+    karte.appendChild(bar);
+    karte.appendChild(ul);
+    karte.appendChild(zu);
+    karte.appendChild(btn);
+    aside.appendChild(karte);
+
+    var stand = document.createElement("div");
+    stand.className = "lw-seite-stand";
+    var sh = document.createElement("h3");
+    sh.textContent = "Dein Lernstand";
+    var xp = document.createElement("p");
+    xp.className = "lw-seite-xp";
+    xp.textContent = xpText();
+    var rg = document.createElement("p");
+    rg.className = "lw-seite-rang";
+    rg.textContent = rangText();
+    stand.appendChild(sh);
+    stand.appendChild(xp);
+    if (rg.textContent) stand.appendChild(rg);
+    aside.appendChild(stand);
+
+    if (demoAn()) {
+      var demo = document.createElement("div");
+      demo.className = "lw-seite-demo";
+      var dh = document.createElement("h3");
+      dh.textContent = "Demo · Bereich 1 frei";
+      var dp = document.createElement("p");
+      dp.textContent = "Bereich 1 „Recht und Staat“ ist sofort offen. Die Bereiche 2–7 schaltest du mit dem Klassencode deiner Lehrkraft frei.";
+      var da = document.createElement("a");
+      da.className = "rq-demo-btn";
+      da.href = "freischalten.html";
+      da.textContent = "Klassencode eingeben";
+      demo.appendChild(dh);
+      demo.appendChild(dp);
+      demo.appendChild(da);
+      aside.appendChild(demo);
+    }
+
+    var startIdx = 0;
+    var startPos = 0;
+    if (aktuell >= 0 && aktiv[aktuell] != null) { startIdx = aktiv[aktuell]; startPos = aktuell; }
+    else if (aktiv.length) { startIdx = aktiv[0]; startPos = 0; }
+    window.setTimeout(function () { zeigeEtappe(startIdx, startPos); }, 0);
+    return aside;
+  }
+
   function baueLernweg() {
     var intro = document.querySelector(".g-intro");
     if (!intro || document.querySelector(".lw-block")) return;
@@ -395,12 +540,15 @@
         if (bereichInDemoZu(idx)) { zurCodeEingabe(B.name); return; }
         betreteGebaeude(idx);
       });
+      btn.addEventListener("mouseenter", function () { zeigeEtappe(idx, pos); });
+      btn.addEventListener("focus", function () { zeigeEtappe(idx, pos); });
       li.appendChild(btn);
       liste.appendChild(li);
     });
     wrap.appendChild(liste);
 
     block.appendChild(wrap);
+    block.appendChild(baueSeitenpanel(aktiv, aktuell));
 
     intro.parentNode.insertBefore(block, intro);
     requestAnimationFrame(function () { zeichnePfad(wrap); });
@@ -1004,6 +1152,93 @@
     sheet.appendChild(karte);
   }
 
+
+  function desktop960() {
+    try { return window.matchMedia("(min-width: 960px)").matches; } catch (e) { return false; }
+  }
+
+  function fokusZimmerMenu(art) {
+    var menu = document.getElementById("lw-zimmer-menu");
+    if (!menu) return false;
+    var ziel = menu;
+    if (art === "faelle") {
+      var offen = null;
+      Array.prototype.forEach.call(menu.querySelectorAll("details.lw-raum-thema"), function (d) {
+        if (!offen && !d.classList.contains("lw-thema-zu")) offen = d;
+      });
+      if (offen) offen.open = true;
+      ziel = menu.querySelector("#lw-zimmer-menu-h") || menu;
+    } else if (art === "modi") {
+      ziel = menu.querySelector(".lw-zimmer-modi") || menu;
+    } else if (art === "duell") {
+      ziel = menu.querySelector(".lw-zimmer-duell") || menu.querySelector(".lw-zimmer-modi") || menu;
+    }
+    menu.classList.add("lw-zimmer-menu-fokus");
+    try { ziel.scrollIntoView({ block: "nearest" }); } catch (e) {}
+    if (ziel.focus) try { ziel.focus({ preventScroll: true }); } catch (e2) {}
+    window.setTimeout(function () { menu.classList.remove("lw-zimmer-menu-fokus"); }, 1400);
+    return true;
+  }
+
+  function baueZimmerMenu(idx) {
+    var menu = document.createElement("section");
+    menu.className = "lw-zimmer-menu";
+    menu.id = "lw-zimmer-menu";
+    menu.setAttribute("aria-label", "Fälle und Übungen in diesem Gebäude");
+    var h = document.createElement("h2");
+    h.id = "lw-zimmer-menu-h";
+    h.tabIndex = -1;
+    h.textContent = "Fälle";
+    menu.appendChild(h);
+    fuelleFaelle(menu, idx);
+    var opened = false;
+    Array.prototype.forEach.call(menu.querySelectorAll("details.lw-raum-thema"), function (d) {
+      if (!opened && !d.classList.contains("lw-thema-zu")) { d.open = true; opened = true; }
+    });
+
+    var modi = document.createElement("div");
+    modi.className = "lw-zimmer-modi";
+    modi.tabIndex = -1;
+    var hat = false;
+    var sonder = (EINSPRUCH[idx] || []).slice();
+    var hatBlitz = !!BLITZ_KAP[idx];
+    if (sonder.length || hatBlitz) {
+      var sh = document.createElement("h3");
+      sh.textContent = sonder.length && hatBlitz ? "Einspruch! & Blitz-Check" : (sonder.length ? "Einspruch!" : "Blitz-Check");
+      modi.appendChild(sh);
+      fuelleSonder(modi, idx);
+      hat = true;
+    }
+    var geg = window.RQKanzlei && RQKanzlei.gegnerVonBereich(idx);
+    var dh = document.createElement("h3");
+    dh.textContent = "Gerichtsverhandlung";
+    modi.appendChild(dh);
+    var db = document.createElement("button");
+    db.type = "button";
+    db.className = "lw-akte sonder lw-zimmer-duell";
+    var dname = geg ? geg.name : "Gerichtsverhandlung";
+    var dstand = geg && geg.siege ? "Gewonnen" : "Noch offen";
+    db.setAttribute("aria-label", "Gerichtsverhandlung" + (geg ? " gegen " + geg.name : "") + ", " + dstand);
+    var dk = document.createElement("span");
+    dk.className = "lw-akte-k";
+    dk.textContent = "⚖️";
+    var dt = document.createElement("span");
+    dt.className = "lw-akte-t";
+    dt.textContent = geg ? "Gegen " + geg.name : "Verhandlung starten";
+    var ds = document.createElement("span");
+    ds.className = "lw-akte-s";
+    ds.textContent = dstand;
+    db.appendChild(dk); db.appendChild(dt); db.appendChild(ds);
+    db.addEventListener("click", function () {
+      merkeGebaeude(idx);
+      if (window.RQKanzlei) RQKanzlei.duellStartBereich(idx);
+    });
+    modi.appendChild(db);
+    hat = true;
+    if (hat) menu.appendChild(modi);
+    return menu;
+  }
+
   function zeichneGebaeude(idx) {
     var app = document.getElementById("app");
     if (!app) return;
@@ -1068,6 +1303,7 @@
       T.faelle.forEach(function (f) { fallN++; if (window.RQQuest && RQQuest.erledigt(f)) fallD++; });
     });
     raum.appendChild(raumPin("faelle", "Fälle", fallD + " von " + fallN, "Fälle, " + fallD + " von " + fallN + " erledigt", function () {
+      if (desktop960() && fokusZimmerMenu("faelle")) return;
       oeffneRaumSheet("Fälle", function (sheet) { fuelleFaelle(sheet, idx); });
     }));
 
@@ -1079,13 +1315,16 @@
         ? sonder.length + (sonder.length === 1 ? " Akte" : " Akten") + " · " + BLITZ_KAP[idx].length + (BLITZ_KAP[idx].length === 1 ? " Frage" : " Fragen")
         : BLITZ_KAP[idx].length + (BLITZ_KAP[idx].length === 1 ? " Frage" : " Fragen");
       raum.appendChild(raumPin("sonder", sonderLabel, sonderSub, sonderLabel + ", " + sonderSub, function () {
+        if (desktop960() && fokusZimmerMenu("modi")) return;
         oeffneRaumSheet(sonderLabel, function (sheet) { fuelleSonder(sheet, idx); });
       }));
     }
     var geg = window.RQKanzlei && RQKanzlei.gegnerVonBereich(idx);
     raum.appendChild(raumPin("duell", "Gerichtsverhandlung", geg ? geg.name : "", "Gerichtsverhandlung" + (geg ? " gegen " + geg.name : ""), function () {
+      if (desktop960() && fokusZimmerMenu("duell")) return;
       oeffneRaumSheet("Gerichtsverhandlung", function (sheet) { fuelleDuell(sheet, idx); });
     }));
+    app.appendChild(baueZimmerMenu(idx));
     app.appendChild(raum);
 
     var fuss = document.createElement("button");

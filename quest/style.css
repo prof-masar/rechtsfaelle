@@ -533,22 +533,43 @@ footer { margin-top: 24px; text-align: center; }
   }
   .step-copy { min-width: 0; }
   .step-copy .falltext { overflow-wrap: break-word; }
+  .app.view-step,
+  .app.view-ergebnis,
+  .app.view-urteil,
+  .app.view-abschluss { display: block; }
   .step-ask {
     position: static;
     max-width: none;
     width: 100%;
+    display: block;
+  }
+  .step-ask .step-frage { margin: 0 0 12px; }
+  .step-ask .options { margin: 0; max-width: none; }
+  .step-ask .step-side { min-width: 0; }
+  .step-ask .step-side .actions { margin-top: 10px; }
+  /* Erst nach Antwort oder Hinweis in 2 Spalten (50/50) teilen */
+  .step-ask:has(.feedback:not(:empty)),
+  .step-ask:has(.hint:not([hidden])),
+  .step-ask:has(.theory-wrap:not([hidden])) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-rows: auto 1fr;
     column-gap: 32px;
     align-items: start;
   }
-  .step-ask .step-frage { margin: 0 0 12px; grid-column: 1; grid-row: 1; }
-  .step-ask .options { margin: 0; grid-column: 1; grid-row: 2; max-width: 600px; }
-  /* Rückmeldung + Weiter rechts neben Frage und Antworten, oben bündig mit der Frage */
-  .step-ask .step-side { grid-column: 2; grid-row: 1 / span 2; min-width: 0; align-self: start; }
+  .step-ask:has(.feedback:not(:empty)) .step-frage,
+  .step-ask:has(.hint:not([hidden])) .step-frage,
+  .step-ask:has(.theory-wrap:not([hidden])) .step-frage { grid-column: 1; grid-row: 1; }
+  .step-ask:has(.feedback:not(:empty)) .options,
+  .step-ask:has(.hint:not([hidden])) .options,
+  .step-ask:has(.theory-wrap:not([hidden])) .options { grid-column: 1; grid-row: 2; max-width: 600px; }
+  .step-ask:has(.feedback:not(:empty)) .step-side,
+  .step-ask:has(.hint:not([hidden])) .step-side,
+  .step-ask:has(.theory-wrap:not([hidden])) .step-side { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
   .step-ask .step-side .feedback:not(:empty) { margin-top: 0; }
-  .step-ask .step-side .actions { margin-top: 4px; }
+  .step-ask:has(.feedback:not(:empty)) .step-side .actions,
+  .step-ask:has(.hint:not([hidden])) .step-side .actions,
+  .step-ask:has(.theory-wrap:not([hidden])) .step-side .actions { margin-top: 4px; }
   .app.view-step .dots { justify-content: flex-start; }
 }
 

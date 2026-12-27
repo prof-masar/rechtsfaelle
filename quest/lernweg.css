@@ -241,11 +241,12 @@ html.bf-kontrast .lw-nr { background: #000; box-shadow: 0 0 0 2px #000; }
   .lw-sheet-primary:hover { background: #255c60; }
 }
 @media (min-width: 800px) {
-  .lw-karte-land { padding: 52px 28px 36px; }
-  .lw-ort { min-height: 210px; grid-template-columns: 1fr 72px 1fr; }
-  .lw-haus { width: 190px; }
+  .lw-block { max-width: 640px; margin: 8px auto 18px; }
+  .lw-karte-land { max-width: 640px; margin-inline: auto; padding: 48px 24px 34px; }
+  .lw-ort { min-height: 204px; grid-template-columns: 1fr 72px 1fr; }
+  .lw-haus { width: 176px; }
   .lw-knoten, .lw-ring { width: 68px; height: 68px; }
-  .lw-schild { max-width: 240px; }
+  .lw-schild { max-width: 224px; }
   .lw-schild .lw-name { font-size: 1.05rem; }
   .lw-sheet-hg { align-items: center; }
   .lw-sheet { border-radius: 20px; }
@@ -433,24 +434,23 @@ html.bf-gross .lw-raum-pill strong { font-size: .95rem; }
 .lw-szene-internet .lw-raum-duell { left: 78%; top: 64%; }
 .lw-szene-internet .lw-raum-duell .lw-raum-pill { margin-left: -10px; margin-right: 10px; }
 @media (min-width: 800px) {
-  .lw-innen-view {
+  .lw-innen-view:has(.lw-raum) {
     display: grid;
     grid-template-columns: minmax(280px, 1fr) auto;
     align-content: start;
     column-gap: 28px;
   }
-  .lw-innen-view > .lw-innen-zurueck:not(.unten),
-  .lw-innen-view > .lw-innen-kopf,
-  .lw-innen-view > .lw-innen-sprache,
-  .lw-innen-view > .lw-innen-zurueck.unten { grid-column: 1; }
-  .lw-innen-view > .lw-innen-zurueck { justify-self: start; align-self: start; width: max-content; }
-  .lw-innen-view > .lw-raum {
+  .lw-innen-view:has(.lw-raum) > .lw-innen-zurueck:not(.unten),
+  .lw-innen-view:has(.lw-raum) > .lw-innen-kopf,
+  .lw-innen-view:has(.lw-raum) > .lw-innen-sprache { grid-column: 1; }
+  .lw-innen-view:has(.lw-raum) > .lw-innen-zurueck { justify-self: start; align-self: start; width: max-content; }
+  .lw-innen-view:has(.lw-raum) > .lw-raum {
     grid-column: 2;
     grid-row: 1 / span 4;
     width: min(44vw, 472px);
     margin: 4px 0 0;
   }
-  .lw-innen-view > .lw-innen-zurueck.unten { margin-top: 14px; }
+  .lw-innen-view:has(.lw-raum) > .lw-innen-zurueck.unten { display: none; }
 }
 
 
@@ -518,3 +518,87 @@ html.bf-kontrast .lw-akte-zu { opacity: 1; background: #fff; border-color: #000;
 .lw-muster-block { margin-top: 14px; padding-top: 10px; border-top: 1px solid rgba(154, 108, 42, .22); }
 .lw-muster-h { margin: 0 0 8px; font-size: .95rem; color: #6b4a16; }
 .lw-akte.muster .lw-akte-u { display: block; font-weight: 500; font-size: .78rem; color: #5c5348; margin-top: 2px; }
+
+/* Desktop-Upgrade ab 960 px. Unter 960 px bleibt alles wie bisher. */
+.lw-zimmer-menu,
+.lw-seite { display: none; }
+
+@media (min-width: 960px) {
+  .app.view-wide:has(.lw-block) { max-width: 1240px; }
+
+  .lw-block {
+    max-width: 1180px;
+    margin: 8px auto 18px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.72fr) minmax(280px, 0.95fr);
+    column-gap: 22px;
+    align-items: start;
+  }
+  .lw-block > .lw-kopf,
+  .lw-block > .lw-klasse { grid-column: 1; }
+  .lw-block > .lw-karte-land {
+    grid-column: 1;
+    max-width: 760px;
+    width: 100%;
+    margin-inline: 0;
+    justify-self: center;
+  }
+  .lw-karte-land .lw-ort {
+    grid-template-columns: minmax(0, 250px) 72px minmax(0, 250px);
+    justify-content: center;
+  }
+
+  .lw-seite {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    position: sticky;
+    top: 16px;
+  }
+  .lw-seite-karte,
+  .lw-seite-stand,
+  .lw-seite-demo {
+    background: #fffdf8;
+    border: 1px solid #e4d3b0;
+    border-radius: 18px;
+    padding: 14px 16px 16px;
+    box-shadow: 0 8px 20px rgba(70, 84, 48, .08);
+  }
+  .lw-seite-bild { width: 112px; height: auto; display: block; margin: 0 auto 6px; }
+  .lw-seite-etappe { margin: 0; color: #5c5346; font-weight: 800; font-size: .86rem; }
+  .lw-seite-name { margin: 2px 0 6px; font-size: 1.28rem; line-height: 1.2; }
+  .lw-seite-prog { margin: 0 0 6px; font-weight: 700; color: #3d4c3a; }
+  .lw-seite-themen { margin: 10px 0 12px; padding-left: 18px; }
+  .lw-seite-themen li { margin: 2px 0; }
+  .lw-seite-zu { margin: 0 0 10px; color: #5a4630; }
+  .lw-seite-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 8px 16px; border: 0; border-radius: 12px;
+    background: #2f6f73; color: #fff; font: 750 1rem/1.2 inherit; cursor: pointer;
+  }
+  .lw-seite-btn:focus-visible { outline: 3px solid #1d5f63; outline-offset: 2px; }
+  .lw-seite-stand h3, .lw-seite-demo h3 { margin: 0 0 6px; font-size: 1rem; }
+  .lw-seite-xp, .lw-seite-rang, .lw-seite-demo p { margin: 0 0 6px; }
+  .lw-seite-demo { background: #f3f0ff; border-color: #d9d0f7; }
+  .lw-seite-demo h3 { color: #3b2c8f; }
+  .app:has(.lw-seite) > .rq-demo-box { display: none; }
+
+  .lw-zimmer-menu {
+    display: block;
+    grid-column: 1;
+    margin-top: 12px;
+    background: #fffdf8;
+    border: 1px solid #e4d3b0;
+    border-radius: 16px;
+    padding: 12px 12px 14px;
+  }
+  .lw-zimmer-menu h2 { margin: 0 0 8px; font-size: 1.08rem; }
+  .lw-zimmer-menu h3 { margin: 12px 0 6px; font-size: .95rem; color: #4d463c; }
+  .lw-zimmer-menu-fokus { outline: 3px solid #2f6f73; outline-offset: 3px; }
+  .lw-innen-view:has(.lw-raum) > .lw-innen-zurueck:not(.unten) { grid-row: 1; }
+  .lw-innen-view:has(.lw-raum) > .lw-innen-kopf { grid-row: 2; }
+  .lw-innen-view:has(.lw-raum) > .lw-zimmer-menu { grid-row: 3; }
+  .lw-innen-view:has(.lw-raum) > .lw-raum { grid-row: 1 / span 8; align-self: start; }
+}

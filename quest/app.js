@@ -43,7 +43,7 @@
   function setAppView() {
     stopFloatWatch();
     closeGloss(true);
-    app.classList.remove("view-urteil", "view-ergebnis", "view-step", "has-step-actions", "view-abschluss", "view-wide", "view-thema");
+    app.classList.remove("view-urteil", "view-ergebnis", "view-step", "has-step-actions", "view-abschluss", "view-wide", "view-thema", "lw-innen-view");
     for (var i = 0; i < arguments.length; i++) {
       if (arguments[i]) app.classList.add(arguments[i]);
     }
@@ -216,7 +216,9 @@
     marks.forEach(function (mk) {
       if (mk.start < last) return;
       if (mk.start > last) node.appendChild(document.createTextNode(text.slice(last, mk.start)));
-      node.appendChild(mk.para ? paraButton(text.slice(mk.start, mk.end), mk.para) : glossButton(mk.word, mk.gloss));
+      var lab = text.slice(mk.start, mk.end);
+      if (mk.para && !/^\s*(§|Art)/.test(lab)) lab = (mk.para.typ === "§" ? "§ " : "Art ") + lab;
+      node.appendChild(mk.para ? paraButton(lab, mk.para) : glossButton(mk.word, mk.gloss));
       last = mk.end;
     });
     if (last < text.length) node.appendChild(document.createTextNode(text.slice(last)));
@@ -404,10 +406,16 @@
     saveProgress(s);
   }
   function itemState(id) { return loadProgress().items[id] || {}; }
+  function kanzleiXp() {
+    try {
+      var r = JSON.parse(localStorage.getItem("rq_kanzlei_v1") || "null");
+      return (r && typeof r.xp === "number" && r.xp > 0) ? Math.floor(r.xp) : 0;
+    } catch (e) { return 0; }
+  }
   function totalXp() {
     var s = loadProgress(), sum = 0;
     Object.keys(s.items).forEach(function (id) { sum += Math.max(Number(s.items[id].bestXp) || 0, Number(s.items[id].teilXp) || 0); });
-    return sum;
+    return sum + kanzleiXp();
   }
   function levelInfo(xp) {
     var level = Math.floor(xp / XP_PER_LEVEL) + 1;
@@ -662,10 +670,9 @@
     q.schritte.forEach(function (_, i) {
       dots.appendChild(el("span", { class: "dot" + (step > i || step >= q.schritte.length ? " ok" : step === i ? " now" : "") }));
     });
-    var spr = (window.RQSprache && typeof window.RQSprache.umschalter === "function") ? el("div", { class: "rq-play-sprache" }, [window.RQSprache.umschalter()]) : null;
-    if (view === "urteil" || view === "ergebnis") return spr ? [head, spr] : [head];
-    if (isSingleStep()) return spr ? [head, spr, el("h2", { text: q.titel })] : [head, el("h2", { text: q.titel })];
-    return spr ? [head, spr, el("h2", { text: q.titel }), dots] : [head, el("h2", { text: q.titel }), dots];
+    if (view === "urteil" || view === "ergebnis") return [head];
+    if (isSingleStep()) return [head, el("h2", { text: q.titel })];
+    return [head, el("h2", { text: q.titel }), dots];
   }
 
   function isSingleStep() {
@@ -784,8 +791,8 @@
       el("p", { class: "muted", text: total + " Fälle aus dem Recht-Unterricht, nach Bereichen und Themen geordnet." })
     ]));
     if (demoAn()) app.appendChild(el("section", { class: "rq-demo-box", "aria-labelledby": "rq-demo-h" }, [
-      el("h2", { id: "rq-demo-h", text: "Demo" }),
-      el("p", { text: "Gib den Klassencode deiner Lehrkraft ein. Ohne Code kannst du gleich die ersten 4 Themen üben: " + demoThemen.map(function (T) { return T.name; }).join(", ") + "." }),
+      el("h2", { id: "rq-demo-h", text: "Demo · Bereich 1 frei" }),
+      el("p", { text: "Bereich 1 „Recht und Staat“ (4 Themen: " + demoThemen.map(function (T) { return T.name; }).join(", ") + ") ist sofort offen. Die Bereiche 2–7 schaltest du mit dem Klassencode deiner Lehrkraft frei." }),
       el("a", { class: "rq-demo-btn", href: "freischalten.html", text: "Klassencode eingeben" })
     ]));
     var grid = el("div", { class: "g-grid" });
@@ -1125,7 +1132,7 @@
     var feedback = el("div", { class: "feedback", role: "status", "aria-live": "polite" });
     var hintBox = el("div", { class: "hint", hidden: true });
     var options = el("div", { class: "options", role: "group", "aria-label": "Antworten" });
-    var theoryWrap = el("div", { hidden: true });
+    var theoryWrap = el("div", { class: "theory-wrap", hidden: true });
     var letzterKurz = isKurzfall(q) && !isBaustein(q) && run.step + 1 >= q.schritte.length;
     var nextLabel = run.step + 1 < q.schritte.length ? "Weiter →" : (letzterKurz ? "Nächster Fall →" : ((isBaustein(q) || isKurzfall(q)) ? "Zum Abschluss →" : (isZivilfall(q) ? "Zum Ergebnis →" : "Zum Urteil →")));
     function snapshotOpenStep() {
@@ -1597,8 +1604,13 @@
     gesperrt: function (fall) { return fallZu(fall); },
     themaGesperrt: function (T) { return themaZu(T); },
     bereichGesperrt: function (idx) { return bereichZu(bereiche[idx]); },
-    kurz: function (fall) { return isKurzfall(fall) && !fall.muster; }
+    kurz: function (fall) { return isKurzfall(fall) && !fall.muster; },
+    gesamtXp: totalXp
   };
+  window.addEventListener("rq-xp-geaendert", function () {
+    var cnt = document.getElementById("xpcount");
+    if (cnt) cnt.textContent = headerXpLabel();
+  });
   window.RQRich = { set: setRich, openPara: openPara, openGloss: openGloss };
   window.addEventListener("rq-sprache-geaendert", function () {
     if (q && run) {

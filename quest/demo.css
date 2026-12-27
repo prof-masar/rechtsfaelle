@@ -1,5 +1,5 @@
 /* Demo ohne Code (Vorschau 16.12.2026): gesperrte Bereiche, Themen und Fälle bleiben sichtbar, mit Schloss. Ein Klick führt zur Code-Eingabe. */
-.rq-demo-box{background:#f3f0ff;border:2px solid #d9d0f7;border-radius:14px;padding:14px 16px;margin:0 0 18px}
+.rq-demo-box{background:#f3f0ff;border:2px solid #d9d0f7;border-radius:14px;padding:14px 16px;margin:0 auto 18px;max-width:640px}
 .rq-demo-box h2{margin:0 0 4px;font-size:1.15rem;color:#3b2c8f}
 .rq-demo-box p{margin:0 0 10px}
 .rq-demo-btn{display:inline-block;background:#5b45c4;color:#fff;font-weight:700;text-decoration:none;border-radius:12px;padding:10px 16px}

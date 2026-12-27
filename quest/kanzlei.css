@@ -327,10 +327,11 @@ html.kz-ruhig .kz-hb-splitter, html.kz-ruhig .kz-kreis-sterne {
 .kz-bf-opt { background: #f4f2ec; color: var(--ink); border: 2px solid var(--line); border-radius: 10px; padding: 7px 12px; font-weight: 600; }
 .kz-bf-opt.aktiv { background: #eef1fb; border-color: var(--accent); color: var(--accent); }
 
-.kz-tour-wrap { position: fixed; left: 12px; right: 12px; bottom: 14px; z-index: 910; display: flex; justify-content: center; pointer-events: none; }
+.kz-tour-wrap { position: fixed; inset: 0; z-index: 910; pointer-events: none; }
 .kz-tour-box {
-  pointer-events: auto; background: var(--card); color: var(--ink); border: 2.5px solid var(--ok);
-  border-radius: 16px; max-width: 520px; width: 100%; padding: 14px 16px; box-shadow: 0 12px 34px rgba(0,0,0,.22);
+  position: fixed; pointer-events: auto; background: var(--card); color: var(--ink); border: 2.5px solid var(--ok);
+  border-radius: 16px; max-width: min(440px, calc(100vw - 24px)); width: min(440px, calc(100vw - 24px)); padding: 14px 16px;
+  box-shadow: 0 12px 34px rgba(0,0,0,.22);
 }
 .kz-tour-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
 .kz-tour-nr { font-size: .86rem; font-weight: 700; color: var(--ok); }

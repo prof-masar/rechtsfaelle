@@ -66,18 +66,37 @@
   }
   function speichern(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { } }
 
+  function faelleXp() {
+    try {
+      var r = JSON.parse(localStorage.getItem("rechtsquest_v1") || "null");
+      if (!r || !r.items) return 0;
+      var sum = 0;
+      Object.keys(r.items).forEach(function (id) {
+        var it = r.items[id] || {};
+        sum += Math.max(Number(it.bestXp) || 0, Number(it.teilXp) || 0);
+      });
+      return sum;
+    } catch (e) { return 0; }
+  }
+  function gesamtXp(s) {
+    if (window.RQQuest && typeof window.RQQuest.gesamtXp === "function") return window.RQQuest.gesamtXp();
+    var k = s ? s.xp : laden().xp;
+    return faelleXp() + (typeof k === "number" && k > 0 ? Math.floor(k) : 0);
+  }
   var aufstiegHinweis = null;
   function plusXp(n, extraFn) {
     var s = laden();
-    var vorher = stufeFuer(s.xp).nr;
+    var vorher = stufeFuer(gesamtXp(s)).nr;
     s.xp += n;
     if (extraFn) extraFn(s);
-    var nachher = stufeFuer(s.xp);
+    speichern(s);
+    var nachher = stufeFuer(gesamtXp(s));
     if (nachher.nr > vorher) {
       s.letzteStufe = nachher.nr;
       aufstiegHinweis = "Aufstieg in der Kanzlei! Du bist jetzt " + nachher.name + ".";
+      speichern(s);
     }
-    speichern(s);
+    try { window.dispatchEvent(new Event("rq-xp-geaendert")); } catch (e) { }
     return s;
   }
   function gesamtSiege(s) {
@@ -112,9 +131,6 @@
     node.textContent = s;
     return node;
   }
-  function spracheSchalter() {
-    return (window.RQSprache && typeof window.RQSprache.umschalter === "function") ? window.RQSprache.umschalter() : null;
-  }
   function svgAus(markup, cls) {
     var w = document.createElement("div");
     w.innerHTML = markup;
@@ -145,7 +161,6 @@
     return el("header", { class: "kz-kopf" }, [
       el("button", { class: "btn ghost kz-zurueck", type: "button", text: zurueckText || defText, onclick: zurueckFn || zurStart }),
       el("h1", { class: "kz-titel", text: titel }),
-      spracheSchalter()
     ]);
   }
   function fuss() {
@@ -272,32 +287,63 @@
 
   /* ---------------- „So geht’s“-Tour ---------------- */
   var TOUR_SCHRITTE = [
-    { sel: ".kz-rang", titel: "1 · Deine Kanzlei & dein Avatar", text: "Wähle deinen Avatar und steige mit XP von Praktikant:in bis Partner:in auf. Alles bleibt lokal auf deinem Gerät gespeichert." },
-    { sel: '[data-kz="duell"]', titel: "2 · Gerichtsverhandlung", text: "Tritt im Duell gegen 7 Rechts-Gegner an. Du hast 4 Herzen, die Gegenseite 5 Energiepunkte – verhandelt wird bis zur Entscheidung." },
-    { sel: '[data-kz="einspruch"]', titel: "3 · „Einspruch!“ – Akten-Prüfung", text: "Prüfe 6 Alltagsdokumente (AGB, Chat, Vertrag, Mahnung, Abo, Bescheid) und tippe die rechtswidrige Stelle direkt an." },
-    { sel: ".lw-station", titel: "4 · Sonder-Modi in den Gebäuden", text: "Story-Musterfälle stehen im Fälle-Blatt des passenden Gebäudes. Einspruch!, Blitz-Check und Gerichtsverhandlung öffnest du über die Pins im jeweiligen Gebäude." },
-    { sel: ".kz-kopf-werkzeuge", titel: "5 · Barrierefreiheit & Lehrerversion", text: "Hier stellst du Schriftgröße, Kontrast und den Ruhig-Modus ein – und Lehrkräfte öffnen direkt die Beamer- & Lösungsansicht." },
-    { sel: ".g-grid", titel: "6 · Alle 7 Kanzlei-Dezernate", text: "Alle rund 235 Recht-Quest-Fälle bleiben frei wählbar – mit 1–3 Sternen pro Dezernat und direktem Verhandlungs-Button." }
+    { sel: ".lw-kopf", titel: "1 · Stadt des Rechts", text: "Wähle eines der 7 Rechtsgebiete-Gebäude aus – oder starte mit den Kapiteln, die deine Lehrkraft freigegeben hat." },
+    { sel: ".lw-station", titel: "2 · Im Gebäude: 3 Wege", text: "In jedem Gebäude warten Fälle, Einspruch! & Blitz-Check sowie die Gerichtsverhandlung im Duell." },
+    { sel: ".kz-rang", titel: "3 · XP, Ränge & Orden", text: "Mit jedem gelösten Fall, Check und Duell sammelst du XP für deinen Avatar, steigst im Rang auf und schaltest Orden frei." }
   ];
   function starteTour() {
     var i = 0;
     var alt = document.getElementById("kz-tour-overlay");
     if (alt) alt.remove();
+    var aktuellZiel = null;
     function markeWeg() {
       Array.prototype.forEach.call(document.querySelectorAll(".kz-tour-ziel"), function (n) { n.classList.remove("kz-tour-ziel"); });
+      aktuellZiel = null;
     }
     var ov = el("div", { class: "kz-tour-wrap", id: "kz-tour-overlay", role: "dialog", "aria-modal": "true", "aria-labelledby": "kz-tour-h" });
     var box = el("div", { class: "kz-tour-box" });
     ov.appendChild(box);
     document.body.appendChild(ov);
 
+    function positioniere() {
+      if (!box.isConnected) return;
+      var pad = 12, gap = 12;
+      var vw = window.innerWidth, vh = window.innerHeight;
+      var bw = Math.min(440, vw - pad * 2);
+      box.style.width = bw + "px";
+      var bh = box.offsetHeight || 180;
+      if (!aktuellZiel || !aktuellZiel.isConnected) {
+        box.style.left = Math.max(pad, Math.round((vw - bw) / 2)) + "px";
+        box.style.top = Math.max(pad, Math.min(vh - bh - pad, Math.round((vh - bh) / 2))) + "px";
+        return;
+      }
+      var r = aktuellZiel.getBoundingClientRect();
+      var cx = r.left + r.width / 2;
+      var left = Math.round(cx - bw / 2);
+      left = Math.max(pad, Math.min(vw - bw - pad, left));
+      var topBelow = Math.round(r.bottom + gap);
+      var topAbove = Math.round(r.top - bh - gap);
+      var top;
+      if (topBelow + bh <= vh - pad) top = topBelow;
+      else if (topAbove >= pad) top = topAbove;
+      else top = Math.max(pad, Math.min(vh - bh - pad, vh - bh - pad));
+      box.style.left = left + "px";
+      box.style.top = top + "px";
+    }
+    function onKey(e) { if (e.key === "Escape") beenden(); }
+    window.addEventListener("resize", positioniere);
+    window.addEventListener("scroll", positioniere, true);
+    document.addEventListener("keydown", onKey);
+
     function zeichne() {
       markeWeg();
       var st = TOUR_SCHRITTE[i];
       var ziel = document.querySelector(st.sel);
       if (ziel) {
+        aktuellZiel = ziel;
         ziel.classList.add("kz-tour-ziel");
-        try { ziel.scrollIntoView({ behavior: ladeBf().ruhig ? "auto" : "smooth", block: "center" }); } catch (e) { }
+        var ruhig = ladeBf().ruhig || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+        try { ziel.scrollIntoView({ behavior: ruhig ? "auto" : "smooth", block: "center" }); } catch (e) { }
       }
       while (box.firstChild) box.removeChild(box.firstChild);
       box.appendChild(el("div", { class: "kz-tour-top" }, [
@@ -312,8 +358,17 @@
           ? el("button", { class: "btn primary", type: "button", text: "Weiter →", onclick: function () { i++; zeichne(); } })
           : el("button", { class: "btn primary", type: "button", text: "Verstanden!", onclick: beenden })
       ]));
+      positioniere();
+      setTimeout(positioniere, 120);
+      setTimeout(positioniere, 360);
     }
-    function beenden() { markeWeg(); ov.remove(); }
+    function beenden() {
+      markeWeg();
+      window.removeEventListener("resize", positioniere);
+      window.removeEventListener("scroll", positioniere, true);
+      document.removeEventListener("keydown", onKey);
+      ov.remove();
+    }
     zeichne();
   }
 
@@ -321,13 +376,12 @@
   var wahlOffen = false;
   function nachStart() {
     if (app.querySelector(".kz-start")) return;
-    var s = laden(), av = avatarVon(s.avatar), st = stufeFuer(s.xp);
+    var s = laden(), xp = gesamtXp(s), av = avatarVon(s.avatar), st = stufeFuer(xp);
 
     /* Kopfzeile erweitern: So geht's, Barrierefreiheit, Lehrkraft/Beamer */
     var top = app.querySelector("header.top");
     if (top && !top.querySelector(".kz-kopf-werkzeuge")) {
       var tools = el("div", { class: "kz-kopf-werkzeuge" }, [
-        spracheSchalter(),
         el("button", { class: "kz-tour-pille", type: "button", text: "So geht’s", onclick: starteTour }),
         el("a", { class: "kz-lehrer-link", href: "lehrerversion.html", text: "Lehrkraft / Beamer" })
       ]);
@@ -346,7 +400,7 @@
     }
 
     /* Kanzlei-Karriere-Karte */
-    var anteil = st.next ? Math.min(100, Math.round(100 * (s.xp - st.ab) / (st.next.ab - st.ab))) : 100;
+    var anteil = st.next ? Math.min(100, Math.round(100 * (xp - st.ab) / (st.next.ab - st.ab))) : 100;
     var siege = gesamtSiege(s);
     var karte = el("div", { class: "kz-rang" }, [
       el("button", { class: "kz-avatar-knopf", type: "button", "aria-expanded": wahlOffen ? "true" : "false", "aria-controls": "kz-avatarwahl",
@@ -355,7 +409,7 @@
       el("div", { class: "kz-rang-text" }, [
         el("p", { class: "kz-rang-name" }, [el("b", { text: av.name }), el("span", { class: "kz-stufe-badge", text: st.name })]),
         el("div", { class: "kz-rang-bar", "aria-hidden": "true" }, [el("span", { style: "width:" + anteil + "%" })]),
-        el("p", { class: "kz-rang-xp", text: s.xp + " XP" + (st.next ? " · noch " + (st.next.ab - s.xp) + " bis " + st.next.name : " · Höchster Rang erreicht") })
+        el("p", { class: "kz-rang-xp", text: xp + " XP" + (st.next ? " · noch " + (st.next.ab - xp) + " bis " + st.next.name : " · Höchster Rang erreicht") })
       ])
     ]);
     box.appendChild(karte);

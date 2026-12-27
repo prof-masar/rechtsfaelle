@@ -127,3 +127,5 @@ html.bf-ruhig .rq-sprache-puls { animation: none; background-color: #fff3c4; }
 
 .lw-innen-kopf { position: relative; }
 .lw-innen-kopf > .bf-knopf { position: absolute; right: 8px; top: 8px; z-index: 2; }
+header.lz-kopf > .bf-knopf { color: #fff; background: rgba(255,255,255,.12); border: 1.5px solid rgba(255,255,255,.35); margin-left: auto; }
+header.lz-kopf > .bf-knopf:hover { background: rgba(255,255,255,.22); }

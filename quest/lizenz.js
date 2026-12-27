@@ -302,7 +302,7 @@
     else if (zustand && !zustand.abgelaufen && zustand.klasse) { txt.textContent = "Klasse „" + zustand.klasse.name + "“ verbunden"; a.textContent = "ändern"; }
     else if (zustand && !zustand.abgelaufen) { txt.textContent = "Freigeschaltet"; a.textContent = "Details"; }
     else if (zustand && zustand.abgelaufen) { txt.textContent = "Deine Freischaltung ist abgelaufen"; a.textContent = "Code eingeben"; }
-    else if (demoAktiv) { txt.textContent = "Demo · nur die ersten 4 Themen"; a.textContent = "Klassencode eingeben"; }
+    else if (demoAktiv) { txt.textContent = "Demo · Bereich 1 (Recht und Staat) frei"; a.textContent = "Klassencode eingeben"; }
     else { txt.textContent = "Von deiner Lehrkraft?"; a.textContent = "Klassencode eingeben"; }
     el.appendChild(txt); el.appendChild(a);
   }
