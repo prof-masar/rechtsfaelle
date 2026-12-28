@@ -671,8 +671,12 @@
       dots.appendChild(el("span", { class: "dot" + (step > i || step >= q.schritte.length ? " ok" : step === i ? " now" : "") }));
     });
     if (view === "urteil" || view === "ergebnis") return [head];
-    if (isSingleStep()) return [head, el("h2", { text: q.titel })];
-    return [head, el("h2", { text: q.titel }), dots];
+    var sn = (window.RQSchuelerName && q) ? window.RQSchuelerName(q) : "";
+    var teile = [head];
+    if (sn) teile.push(el("p", { class: "rq-schueler-nr", text: sn }));
+    teile.push(el("h2", { text: q.titel }));
+    if (!isSingleStep()) teile.push(dots);
+    return teile;
   }
 
   function isSingleStep() {

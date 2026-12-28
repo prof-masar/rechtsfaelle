@@ -1,0 +1,210 @@
+/* Recht Quest – Beamer-Live-Abstimmung (Vorschau). Kein Tracking. */
+
+/* Kopfzeile: Umschalter */
+.bl-kopf { display: flex; align-items: center; gap: 6px; margin-left: auto; flex: 0 0 auto; }
+header.bm-kopf.bm-kopf-flach > .bl-kopf + .bm-kopf-rechts { margin-left: 0; }
+.bl-gruppe { display: inline-flex; border: 1px solid #cfd6e0; border-radius: 999px; background: #f4f6f9; padding: 2px; gap: 2px; }
+.bl-seg { border: 0; background: transparent; color: #3b4556; font: inherit; font-size: .8rem; font-weight: 750; padding: 3px 8px; min-height: 32px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+.bl-seg.aktiv { background: #1d5f63; color: #fff; }
+.bl-seg:focus-visible, .bl-mini:focus-visible, .bl-test-btn:focus-visible, .ha-opt:focus-visible { outline: 3px solid #1d5f63; outline-offset: 2px; }
+
+/* Statuszeile unter dem Titel */
+.bl-status { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: .92rem; color: #3b4556; flex-wrap: wrap; }
+.bl-status-punkt { width: 10px; height: 10px; border-radius: 50%; background: #d23b3b; box-shadow: 0 0 0 3px rgba(210,59,59,.18); }
+.bl-status strong { color: #141a22; }
+.bl-status strong.voll { color: #1f6b36; }
+.bl-fortschritt { display: inline-block; width: 120px; height: 8px; border-radius: 999px; background: #e6e1d4; overflow: hidden; }
+.bl-fortschritt-fuell { display: block; height: 100%; background: #1d5f63; transition: width .25s ease; }
+.bl-bereit { color: #1f6b36; font-weight: 750; }
+
+/* Live-Layout: Bühne rechts neben Angabe und Antworten */
+body.bl-live .bm-fall { display: grid; grid-template-columns: minmax(0, 1fr) 340px; column-gap: 18px; align-items: start; }
+body.bl-live .bm-titel, body.bl-live .bl-status { grid-column: 1 / -1; }
+body.bl-live .bm-inhalt { grid-column: 1; }
+body.bl-live .bm-optionen { grid-column: 1; }
+body.bl-live .bl-buehne { grid-column: 2; grid-row: 3 / 5; align-self: stretch; }
+body.bl-live .bm-titel + .bm-inhalt ~ .bl-buehne { grid-row: 2 / 4; }
+body.bl-live .bm-aktion, body.bl-live .bm-loesung { grid-column: 1 / -1; }
+body.bl-live .bm-zaehler { display: none !important; }
+
+.bl-buehne { position: relative; border-radius: 16px; border: 1px solid #e3d6b8; background: linear-gradient(180deg, #fffaf0, #f8f1e1); padding: 10px 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; overflow: hidden; min-height: 0; }
+.bl-buehne-kicker { margin: 0; font-size: .74rem; font-weight: 850; letter-spacing: .06em; text-transform: uppercase; color: #8a6414; }
+.bl-spruch { margin: 2px 0 0; font-size: .92rem; line-height: 1.3; color: #3e321e; font-style: italic; }
+.bl-quote { margin: 2px 0 0; font-weight: 850; font-size: 1rem; color: #3b4556; }
+.bl-quote.gut { color: #1f6b36; }
+.bl-quote.schwach { color: #a3262e; }
+
+/* Klassen-Gegner */
+.bl-gegner { display: grid; grid-template-columns: 118px 1fr; grid-template-rows: auto auto; align-items: center; text-align: left; column-gap: 10px; }
+.bl-figur { position: relative; grid-row: 1 / 3; display: flex; align-items: center; justify-content: center; }
+.bl-figur-bild svg { width: 112px; height: 112px; display: block; }
+.bl-gegner-info { min-width: 0; }
+.bl-gegner-name { margin: 0 0 2px; font-size: 1.2rem; font-weight: 900; color: #141a22; }
+.bl-energie { display: flex; flex-direction: column; gap: 3px; }
+.bl-para-reihe { letter-spacing: 2px; line-height: 1.1; white-space: nowrap; }
+.bl-para-pkt { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 1.55rem; color: #1e3a6e; transition: color .4s ease, opacity .4s ease; }
+.bl-para-pkt.leer { color: rgba(30, 58, 110, .2); }
+.bl-para-pkt.weg { animation: bl-weg .6s ease both; animation-delay: .8s; }
+.bl-energie-balken { display: block; height: 9px; border-radius: 999px; background: #e4dccb; overflow: hidden; }
+.bl-energie-fuell { display: block; height: 100%; background: linear-gradient(90deg, #3b5bb5, #6b86d6); transition: width .9s ease .8s; }
+.bl-gegner .bl-mini { position: absolute; top: 6px; right: 8px; }
+.bl-mini { border: 1px solid #d5dbe3; background: #fff; color: #3f4858; border-radius: 999px; font: inherit; font-size: .74rem; font-weight: 700; padding: 2px 8px; min-height: 26px; cursor: pointer; }
+.bl-gegner .bl-quote { grid-column: 1 / -1; text-align: center; }
+.bl-schild { position: absolute; right: -4px; top: 4px; font-size: 2rem; animation: bl-schild .7s ease both; }
+.bl-figur.zuck { animation: bl-zuck .5s ease; }
+.bl-gegner.abgewehrt .bl-figur-bild { animation: bl-abwehr .7s ease; }
+.bl-schuss { position: absolute; left: -10px; font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 1.6rem; color: #1e3a6e; animation: bl-flug .7s ease-in both; pointer-events: none; }
+@keyframes bl-flug { 0% { transform: translate(-40px, 30px) scale(.6); opacity: 0; } 20% { opacity: 1; } 100% { transform: translate(70px, 0) scale(1.1); opacity: 0; } }
+@keyframes bl-zuck { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-7px) rotate(-4deg); } 40% { transform: translateX(6px) rotate(3deg); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
+@keyframes bl-abwehr { 0%,100% { transform: scale(1); } 40% { transform: scale(1.08); } 70% { transform: scale(.98); } }
+@keyframes bl-schild { 0% { transform: scale(.2); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes bl-weg { to { color: rgba(30, 58, 110, .2); } }
+
+/* Waage */
+.bl-waage-koepfe { display: flex; justify-content: space-between; width: 100%; padding: 0 6px; }
+.bl-seite { font-weight: 900; font-size: 1rem; padding: 1px 10px; border-radius: 999px; }
+.bl-seite.klasse { color: #1f6b36; background: #e3f3e7; }
+.bl-seite.gegen { color: #a3262e; background: #fbe4e6; }
+.bl-waage.zur-klasse .bl-seite.klasse { box-shadow: 0 0 0 3px rgba(47,134,74,.35), 0 0 18px rgba(47,134,74,.45); }
+.bl-waage.zur-gegenseite .bl-seite.gegen { box-shadow: 0 0 0 3px rgba(163,38,46,.3), 0 0 18px rgba(163,38,46,.4); }
+.bl-waage-bild svg { width: 100%; max-width: 300px; height: auto; max-height: 230px; display: block; }
+.bl-balken-g { transform-origin: 160px 48px; transform-box: view-box; transition: transform 1.4s cubic-bezier(.3, 1.3, .5, 1); }
+.bl-schale-l { transform-origin: 52px 50px; transform-box: view-box; transition: transform 1.4s cubic-bezier(.3, 1.3, .5, 1); }
+.bl-schale-r { transform-origin: 268px 50px; transform-box: view-box; transition: transform 1.4s cubic-bezier(.3, 1.3, .5, 1); }
+
+/* Balken-Modus Bühne */
+.bl-gross-zahl { margin: 4px 0 0; font-size: 2.6rem; font-weight: 900; color: #1d5f63; line-height: 1; }
+.bl-gross-zahl.gut { color: #1f6b36; }
+.bl-gross-zahl.schwach { color: #a3262e; }
+
+/* Ergebnis in den Antwortzeilen */
+body.bl-live .bm-opt.bl-mit-erg { grid-template-columns: 40px minmax(0, 1fr) 190px; }
+.bl-erg { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; }
+.bl-erg-spur { display: block; height: 14px; border-radius: 999px; background: #e9e3d5; overflow: hidden; }
+.bl-erg-fuell { display: block; height: 100%; border-radius: 999px; background: #8a94a8; transition: width .9s ease; }
+.bm-opt.richtig .bl-erg-fuell { background: #2f864a; }
+.bl-erg-zahl { font-weight: 850; font-size: .95rem; white-space: nowrap; color: #2a3140; min-width: 62px; text-align: right; }
+
+/* Testleiste (nur Vorschau) */
+.bl-test { position: fixed; right: 10px; bottom: 8px; z-index: 30; display: flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 999px; background: rgba(255,255,255,.94); border: 1px dashed #b9a77f; font-size: .76rem; box-shadow: 0 4px 12px rgba(0,0,0,.08); }
+.bl-test-label { color: #6b5a36; font-weight: 800; }
+.bl-test-btn { border: 1px solid #cfc3a4; background: #fffaf0; color: #3e321e; border-radius: 999px; font: inherit; font-weight: 700; padding: 2px 9px; min-height: 28px; cursor: pointer; }
+
+/* Handy-Vorschau-Overlay */
+.bl-handy-root { position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; }
+.bl-handy-hg { position: absolute; inset: 0; background: rgba(20, 26, 34, .55); }
+.bl-handy { position: relative; width: 390px; max-width: calc(100vw - 20px); max-height: calc(100vh - 20px); background: #1c1f26; border-radius: 34px; padding: 10px 10px 12px; display: flex; flex-direction: column; box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+.bl-handy-kopf { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #fff; font-size: .86rem; padding: 2px 6px 8px; }
+.bl-handy-zu { width: 36px; height: 36px; border-radius: 50%; border: 0; background: #343a46; color: #fff; font-size: 1.3rem; cursor: pointer; }
+.bl-handy-schirm { background: #f7f4ec; border-radius: 24px; overflow: auto; max-height: calc(100vh - 130px); }
+.bl-handy-fuss { margin: 8px 6px 0; color: #dfe3ea; font-size: .82rem; text-align: center; }
+.bl-handy-fuss a { color: #ffd978; font-weight: 700; }
+
+/* Schüler-Handy-Ansicht */
+body.ha-seite { background: #f7f4ec; }
+.ha-wrap { max-width: 520px; margin: 0 auto; padding: 16px 16px 24px; font-family: inherit; color: #1c2230; }
+.ha-wrap.im-rahmen { padding: 14px 14px 18px; }
+.ha-kicker { margin: 0 0 4px; font-size: .82rem; font-weight: 800; color: #1d5f63; text-transform: uppercase; letter-spacing: .04em; }
+.ha-titel { margin: 0 0 8px; font-size: 1.35rem; line-height: 1.2; }
+.ha-text { margin: 0 0 8px; font-size: 1rem; line-height: 1.45; }
+.ha-frage { margin: 10px 0 12px; padding: 10px 12px; border-left: 5px solid #c9a24a; background: #fbf3df; border-radius: 10px; font-weight: 850; font-size: 1.1rem; }
+.ha-optionen { display: grid; gap: 10px; }
+.ha-opt { display: grid; grid-template-columns: 48px 1fr; align-items: center; gap: 12px; width: 100%; text-align: left; min-height: 68px; padding: 10px 14px; border-radius: 16px; border: 2px solid #e0d5bf; background: #fff; font: inherit; font-size: 1.05rem; line-height: 1.35; color: #1c2230; cursor: pointer; }
+.ha-buchstabe { width: 46px; height: 46px; border-radius: 13px; background: #ede3cf; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1.3rem; }
+.ha-opt.gewaehlt { border-color: #1d5f63; background: #e8f3f3; }
+.ha-opt.gewaehlt .ha-buchstabe { background: #1d5f63; color: #fff; }
+.ha-meldung { margin: 14px 0 6px; padding: 10px 12px; border-radius: 12px; background: #eef1f5; font-weight: 700; line-height: 1.35; }
+.ha-meldung.ok { background: #e3f3e7; color: #1f6b36; }
+.ha-fuss { margin: 6px 0 0; font-size: .86rem; color: #4f5666; }
+
+@media (max-width: 900px) {
+  body.bl-live .bm-fall { display: block; }
+  body.bl-live .bl-buehne { margin-top: 10px; }
+  .bl-kopf { flex-wrap: wrap; margin-left: 0; }
+  .bl-test { left: 6px; right: 6px; flex-wrap: wrap; justify-content: center; border-radius: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bl-para-pkt, .bl-energie-fuell, .bl-erg-fuell, .bl-fortschritt-fuell, .bl-balken-g, .bl-schale-l, .bl-schale-r { transition: none !important; }
+  .bl-schuss, .bl-schild { display: none !important; }
+  .bl-figur.zuck, .bl-gegner.abgewehrt .bl-figur-bild, .bl-para-pkt.weg { animation: none !important; }
+}
+header.bm-kopf > .rq-vollbild { flex: 0 0 auto; }
+header.bm-kopf > .bf-knopf, header.bm-kopf > .bm-klapp { flex: 0 0 auto; }
+
+/* Kompakt auf Beamer-Höhen bis 920 px */
+@media (min-width: 960px) and (max-height: 920px) {
+  body.bl-live .bm-nav, body.bl-live .bm-tasten { display: none; }
+  body.bl-live .bm-loesung { display: grid; grid-template-columns: minmax(0, 1fr) 300px; column-gap: 18px; align-items: start; padding: 6px 14px 8px; }
+  body.bl-live .bm-loesung > .bm-aktion { grid-column: 1 / -1; }
+  body.bl-live .bm-loesung > .bm-para-zeile { grid-column: 2; grid-row: 2 / 6; margin: 0; padding-left: 14px; border-left: 1px solid #cfe6d5; }
+  body.bl-live .bm-loesung > p:not(.bm-para-zeile) { grid-column: 1; }
+  body.bl-live .bm-loesung .bm-para { min-height: 32px; }
+  body.bl-live .bm-richtig { margin: 4px 0 2px; }
+  body.bl-live footer.bf-fuss { padding: 4px 16px 6px; }
+}
+.bl-erg-spur { min-width: 70px; }
+.bl-seg { padding-left: 7px; padding-right: 7px; }
+.bl-kopf { gap: 5px; }
+@media (min-width: 960px) and (max-height: 840px) {
+  body.bl-live footer.bf-fuss { display: none; }
+  body.bl-live .bm-wrap { padding-bottom: 2px; }
+  body.bl-live .bm-fall { padding-bottom: 8px; }
+  body.bl-live .bm-loesung { margin-top: 6px; }
+  body.bl-live .bm-optionen { margin-top: 0; }
+  body.bl-live .bm-inhalt.mit-bild { margin-bottom: 0; }
+}
+.bl-test { bottom: 4px; }
+body.bl-live { margin-bottom: 0; }
+body.ha-seite .rq-lz-leiste { display: none !important; }
+.bl-handy-kopf strong { white-space: nowrap; }
+@media (max-width: 900px) {
+  header.bm-kopf.bm-kopf-flach { flex-wrap: wrap; height: auto; }
+  .bl-kopf { flex-wrap: wrap; order: 5; width: 100%; margin-left: 0; }
+  .bl-gruppe { flex-wrap: wrap; }
+}
+@media (min-width: 960px) and (min-height: 921px) {
+  body.bl-live .bm-loesung { display: grid; grid-template-columns: minmax(0, 1fr) 340px; column-gap: 22px; align-items: start; }
+  body.bl-live .bm-loesung > .bm-aktion { grid-column: 1 / -1; }
+  body.bl-live .bm-loesung > .bm-para-zeile { grid-column: 2; grid-row: 2 / 6; margin: 0; padding-left: 16px; border-left: 1px solid #cfe6d5; }
+  body.bl-live .bm-loesung > p:not(.bm-para-zeile) { grid-column: 1; }
+}
+@media (min-width: 960px) {
+  body.bl-live .bm-nav, body.bl-live .bm-tasten { display: none; }
+}
+@media (min-width: 960px) and (min-height: 921px) {
+  body.bl-live .bm-loesung .bm-para { min-height: 34px; }
+  body.bl-live footer.bf-fuss { padding-top: 4px; padding-bottom: 6px; }
+}
+
+/* Echte Live-Runde: Raum-Code und QR */
+.bl-raum { background: #fff4d6; border: 1px solid #e0c27a; border-radius: 999px; padding: 1px 10px; font-size: .92rem; }
+.bl-raum strong { letter-spacing: .12em; font-size: 1.05rem; color: #141a22; }
+.bl-qr-knopf { border: 1px solid #1d5f63; background: #fff; color: #1d5f63; border-radius: 999px; font: inherit; font-size: .84rem; font-weight: 800; padding: 1px 10px; min-height: 28px; cursor: pointer; }
+.bl-klasse-hinweis { font-size: .84rem; color: #4f5666; }
+.bl-qr-root { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; }
+.bl-qr { position: relative; background: #fff; border-radius: 22px; padding: 26px 30px 22px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,.35); max-width: calc(100vw - 24px); }
+.bl-qr .bl-handy-zu { position: absolute; top: 10px; right: 10px; }
+.bl-qr-titel { margin: 0 0 10px; font-size: 1.3rem; font-weight: 850; }
+.bl-qr-bild svg { width: min(52vh, 380px); height: auto; display: block; margin: 0 auto; }
+.bl-qr-code { margin: 10px 0 2px; font-size: 1.3rem; }
+.bl-qr-code strong { letter-spacing: .16em; font-size: 1.8rem; }
+.bl-qr-url { margin: 0; color: #4f5666; font-size: .9rem; word-break: break-all; }
+.ha-meldung.fehler { background: #fbe4e6; color: #a3262e; }
+
+/* Schüler: Banner und Overlay */
+.ha-banner { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 70; display: flex; align-items: center; gap: 6px; background: #fff; border: 2px solid #d23b3b; border-radius: 999px; padding: 4px 6px 4px 4px; box-shadow: 0 8px 24px rgba(0,0,0,.18); max-width: calc(100vw - 16px); }
+.ha-banner-btn { display: inline-flex; align-items: center; gap: 8px; border: 0; background: transparent; font: inherit; font-weight: 850; font-size: 1rem; color: #1c2230; padding: 8px 10px; cursor: pointer; white-space: nowrap; }
+.ha-banner-punkt { width: 12px; height: 12px; border-radius: 50%; background: #d23b3b; box-shadow: 0 0 0 4px rgba(210,59,59,.18); }
+.ha-banner-zu { width: 34px; height: 34px; border-radius: 50%; border: 0; background: #f1f2f4; font-size: 1.1rem; cursor: pointer; }
+.ha-overlay-root { position: fixed; inset: 0; z-index: 85; display: flex; align-items: center; justify-content: center; padding: 10px; }
+.ha-overlay { position: relative; background: #f7f4ec; border-radius: 20px; width: min(520px, 100%); max-height: calc(100vh - 20px); overflow: auto; box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+.ha-overlay-zu { position: absolute; top: 8px; right: 8px; z-index: 2; }
+
+/* 1920×1080: nach dem Auflösen ohne Scrollen */
+@media (min-width: 960px) and (min-height: 921px) {
+  body.bl-live .bm-loesung { padding-top: 8px; padding-bottom: 8px; }
+  body.bl-live .bm-begruendung { line-height: 1.36; }
+  body.bl-live footer.bf-fuss { display: none; }
+  body.bl-live .bm-wrap { padding-bottom: 4px; }
+}

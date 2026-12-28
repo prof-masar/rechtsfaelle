@@ -602,3 +602,150 @@ html.bf-kontrast .lw-akte-zu { opacity: 1; background: #fff; border-color: #000;
   .lw-innen-view:has(.lw-raum) > .lw-zimmer-menu { grid-row: 3; }
   .lw-innen-view:has(.lw-raum) > .lw-raum { grid-row: 1 / span 8; align-self: start; }
 }
+
+/* Schrumpfender Aktenstapel je Themengruppe */
+.lw-stapel { margin: 0 0 14px; }
+.lw-stapel-thema { margin: 0 0 6px; font-size: .95rem; font-weight: 850; color: #4a3f2c; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.lw-stapel-koerper { position: relative; margin: 0 10px 12px 0; }
+.lw-stapel-koerper::before, .lw-stapel-koerper::after { content: ""; position: absolute; left: 0; right: 0; height: 100%; border-radius: 14px; background: #f3e7cf; border: 1px solid #dcc9a3; z-index: 0; display: none; }
+.lw-stapel-koerper.kanten-1::before, .lw-stapel-koerper.kanten-2::before { display: block; top: 5px; left: 5px; right: -5px; }
+.lw-stapel-koerper.kanten-2::after { display: block; top: 10px; left: 10px; right: -10px; background: #efe0c2; }
+.lw-stapel-oben { position: relative; z-index: 1; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 12px; align-items: center; padding: 12px 14px; border-radius: 14px; background: #fffaf0; border: 1.5px solid #d9c49a; box-shadow: 0 4px 12px rgba(90, 64, 20, .08); }
+.lw-stapel-titel { display: flex; flex-direction: column; min-width: 0; }
+.lw-stapel-kicker { font-size: .76rem; font-weight: 850; letter-spacing: .04em; text-transform: uppercase; color: #8a6414; }
+.lw-stapel-oeffnen { border: 0; border-radius: 999px; background: #1d5f63; color: #fff; font: inherit; font-weight: 800; padding: 8px 14px; min-height: 40px; cursor: pointer; white-space: nowrap; }
+.lw-stapel-oeffnen:focus-visible, .lw-stapel-alle > summary:focus-visible { outline: 3px solid #1d5f63; outline-offset: 2px; }
+.lw-stapel-zahl { grid-column: 2 / -1; font-size: .82rem; font-weight: 750; color: #6b6256; }
+.lw-stapel-koerper.fertig { margin-right: 0; }
+.lw-stapel-fertig { margin: 0; padding: 12px 14px; border-radius: 14px; background: #e5f0e4; border: 1.5px solid #9cc7a3; color: #215e30; font-weight: 850; }
+.lw-stapel-alle { margin-top: 2px; }
+.lw-stapel-alle > summary { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-size: .86rem; font-weight: 750; color: #5c5348; padding: 4px 2px; list-style: none; }
+.lw-stapel-alle > summary::-webkit-details-marker { display: none; }
+.lw-stapel-alle > summary::after { content: "▾"; }
+.lw-stapel-alle[open] > summary::after { content: "▴"; }
+.lw-stapel-alle .lw-akte { margin-top: 6px; width: 100%; }
+html.bf-kontrast .lw-stapel-oben { background: #fff; border-color: #000; }
+
+/* Bereich 1: illustriertes Rechtsgebiet mit Kurzfällen / Großen Fällen */
+.lw-abschnitt { margin: 4px 0 10px; font-size: 1.08rem; font-weight: 850; color: #2f4a3a; }
+.lw-abschnitt:focus { outline: none; }
+.lw-abschnitt-gross { margin-top: 22px; padding-top: 14px; border-top: 2px dashed #d9c49a; color: #5a2a3a; }
+.lw-stapel-gross .lw-stapel-koerper { margin-right: 16px; margin-bottom: 18px; }
+.lw-stapel-gross .lw-stapel-koerper::before, .lw-stapel-gross .lw-stapel-koerper::after { border-radius: 16px; background: #e9dcc0; border: 1.5px solid #b89a5e; }
+.lw-stapel-gross .lw-stapel-koerper.kanten-1::before, .lw-stapel-gross .lw-stapel-koerper.kanten-2::before { top: 7px; left: 7px; right: -7px; }
+.lw-stapel-gross .lw-stapel-koerper.kanten-2::after { top: 14px; left: 14px; right: -14px; background: #e2d1ae; }
+.lw-stapel-gross .lw-stapel-oben {
+  padding: 16px 16px 16px 18px; border-radius: 16px;
+  background: linear-gradient(135deg, #fffaf0 0%, #fbf1dc 100%);
+  border: 2px solid #b8902f;
+  border-left: 10px solid #6e2438;
+  box-shadow: 0 8px 18px rgba(90, 40, 30, .14);
+}
+.lw-gross-marke { align-self: flex-start; display: inline-block; margin: 0 0 4px; padding: 2px 9px; border-radius: 999px; background: #6e2438; color: #fff6e0; font-size: .72rem; font-weight: 850; letter-spacing: .05em; text-transform: uppercase; }
+.lw-stapel-gross .lw-stapel-kicker { color: #6e2438; }
+.lw-stapel-gross .lw-akte-t { font-size: 1.05rem; }
+.lw-akte-k-gross { background: #6e2438 !important; color: #fff6e0; }
+.lw-hervor { animation: lw-hervor 1.8s ease-out; border-radius: 16px; }
+@keyframes lw-hervor { 0% { box-shadow: 0 0 0 0 rgba(184, 144, 47, 0); } 15% { box-shadow: 0 0 0 5px rgba(184, 144, 47, .55); } 100% { box-shadow: 0 0 0 5px rgba(184, 144, 47, 0); } }
+.lw-abschnitt.lw-hervor { box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .lw-hervor { animation: none; outline: 3px solid #b8902f; outline-offset: 3px; } }
+html.bf-kontrast .lw-stapel-gross .lw-stapel-oben { background: #fff; border-color: #000; }
+html.bf-kontrast .lw-gross-marke, html.bf-kontrast .lw-akte-k-gross { background: #000 !important; color: #fff; }
+
+
+.lw-raum-gross .lw-raum-med { background: radial-gradient(circle at 35% 30%, #fff4d6, #d9ad4a 70%); box-shadow: 0 0 0 3px #6e2438, 0 6px 10px rgba(40,28,12,.28); }
+
+/* Reiter Kurzfälle | Große Fälle */
+.lw-reiter {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+  padding: 4px; margin: 0 0 12px; border-radius: 14px;
+  background: #f2e8d4; border: 1px solid #dfd0b0;
+}
+.lw-reiter-btn {
+  min-height: 44px; padding: 8px 10px; border: 0; border-radius: 10px;
+  background: transparent; color: #544939; font: inherit; font-weight: 800; font-size: .92rem;
+  cursor: pointer; transition: background .15s ease, color .15s ease, box-shadow .15s ease;
+}
+.lw-reiter-btn.aktiv {
+  background: #fffdf8; color: #1d5f63;
+  box-shadow: 0 2px 8px rgba(70, 52, 28, .12), inset 0 0 0 1.5px #1d5f63;
+}
+.lw-reiter-btn-gross.aktiv {
+  color: #6e2438;
+  box-shadow: 0 2px 8px rgba(90, 40, 30, .14), inset 0 0 0 1.5px #6e2438;
+}
+.lw-reiter-btn:focus-visible { outline: 3px solid #1d5f63; outline-offset: 2px; }
+.lw-reiter-panel[hidden] { display: none; }
+.lw-gross-intro { margin: 2px 0 10px; font-size: .88rem; font-weight: 750; color: #6e2438; }
+
+/* Orden- / Siegel-Leiste für gelöste Große Fälle */
+.lw-siegel-leiste {
+  grid-column: 1 / -1;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
+  margin-top: 4px; padding-top: 10px;
+  border-top: 1px solid rgba(90, 110, 70, .2);
+}
+.lw-siegel-kopf { display: flex; align-items: center; gap: 8px; }
+.lw-siegel-lbl { font-size: .84rem; font-weight: 850; color: #4a3d24; letter-spacing: .01em; }
+.lw-siegel-cnt {
+  font-size: .78rem; font-weight: 850; padding: 2px 8px; border-radius: 999px;
+  background: rgba(255, 250, 238, .85); color: #6e2438; border: 1px solid #d4b872;
+}
+.lw-siegel-reihe { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.lw-siegel {
+  width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%;
+  background: transparent; cursor: pointer; display: grid; place-items: center;
+  transition: transform .15s ease;
+}
+.lw-siegel.aktiv { filter: drop-shadow(0 3px 6px rgba(168, 116, 20, .35)); }
+.lw-siegel:focus-visible { outline: 3px solid #6e2438; outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .lw-siegel:hover { transform: scale(1.08); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lw-reiter-btn, .lw-siegel { transition: none; }
+}
+html.bf-kontrast .lw-reiter { background: #fff; border: 2px solid #000; }
+html.bf-kontrast .lw-reiter-btn.aktiv { background: #000; color: #fff; box-shadow: none; }
+html.bf-kontrast .lw-siegel-cnt { background: #fff; color: #000; border: 1.5px solid #000; }
+
+/* Hotspot-Positionen für alle 7 illustrierten Rechtsgebiete (keine Überlappung, sicher im Bild) */
+.lw-szene-staat .lw-raum-faelle { left: 30%; top: 62%; }
+.lw-szene-staat .lw-raum-gross { left: 76%; top: 40%; }
+.lw-szene-staat .lw-raum-duell { left: 74%; top: 80%; }
+.lw-szene-staat .lw-raum-duell .lw-raum-pill { margin-left: -14px; margin-right: 14px; }
+
+.lw-szene-familie .lw-raum-faelle { left: 28%; top: 62%; }
+.lw-szene-familie .lw-raum-sonder { left: 74%; top: 24%; }
+.lw-szene-familie .lw-raum-gross { left: 74%; top: 52%; }
+.lw-szene-familie .lw-raum-duell { left: 72%; top: 80%; }
+.lw-szene-familie .lw-raum-duell .lw-raum-pill { margin-left: -14px; margin-right: 14px; }
+
+.lw-szene-eigentum .lw-raum-faelle { left: 28%; top: 66%; }
+.lw-szene-eigentum .lw-raum-sonder { left: 72%; top: 24%; }
+.lw-szene-eigentum .lw-raum-sonder .lw-raum-pill { margin-left: -16px; margin-right: 16px; }
+.lw-szene-eigentum .lw-raum-gross { left: 74%; top: 52%; }
+.lw-szene-eigentum .lw-raum-duell { left: 72%; top: 80%; }
+.lw-szene-eigentum .lw-raum-duell .lw-raum-pill { margin-left: -14px; margin-right: 14px; }
+
+.lw-szene-verfahren .lw-raum-faelle { left: 28%; top: 56%; }
+.lw-szene-verfahren .lw-raum-sonder { left: 72%; top: 34%; }
+.lw-szene-verfahren .lw-raum-sonder .lw-raum-pill { margin-left: -16px; margin-right: 16px; }
+.lw-szene-verfahren .lw-raum-duell { left: 72%; top: 76%; }
+.lw-szene-verfahren .lw-raum-duell .lw-raum-pill { margin-left: -14px; margin-right: 14px; }
+
+.lw-szene-arbeit .lw-raum-faelle { left: 28%; top: 64%; }
+.lw-szene-arbeit .lw-raum-sonder { left: 72%; top: 24%; }
+.lw-szene-arbeit .lw-raum-sonder .lw-raum-pill { margin-left: -16px; margin-right: 16px; }
+.lw-szene-arbeit .lw-raum-gross { left: 74%; top: 52%; }
+.lw-szene-arbeit .lw-raum-duell { left: 72%; top: 80%; }
+.lw-szene-arbeit .lw-raum-duell .lw-raum-pill { margin-left: -14px; margin-right: 14px; }
+
+.lw-szene-straf .lw-raum-faelle { left: 28%; top: 62%; }
+.lw-szene-straf .lw-raum-gross { left: 74%; top: 44%; }
+.lw-szene-straf .lw-raum-duell { left: 72%; top: 80%; }
+.lw-szene-straf .lw-raum-duell .lw-raum-pill { margin-left: -14px; margin-right: 14px; }
+
+.lw-szene-internet .lw-raum-faelle { left: 30%; top: 62%; }
+.lw-szene-internet .lw-raum-duell { left: 72%; top: 76%; }
+.lw-szene-internet .lw-raum-duell .lw-raum-pill { margin-left: -14px; margin-right: 14px; }

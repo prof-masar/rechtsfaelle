@@ -136,7 +136,7 @@
     zustand = ausToken(p);
     return true;
   }
-  function vergessen() { [K_TOK, K_CHK, K_KS, K_FORT, K_KL].forEach(ls.del); zustand = null; }
+  function vergessen() { [K_TOK, K_CHK, K_KS, K_FORT, K_KL, P_ + "klassencode"].forEach(ls.del); zustand = null; }
   async function laden() {
     var lt = ls.get(K_LTOK), lehrerAbg = null;
     if (lt) {
@@ -228,6 +228,7 @@
   /** Klassencode (8 Zeichen) oder Schlüssel (16 Zeichen) einlösen. Antwort { ok, text }. */
   async function einloesen(eingabe) {
     var s = norm(eingabe);
+    var warKlasse = s.length === 8;
     if (!s) return { ok: false, text: "Bitte den Klassencode (8 Zeichen) oder den Schlüssel (16 Zeichen) eingeben." };
     var altTok = ls.get(K_TOK), alt = zustand;
     if (alt && alt.kl) await fortRueckzug();
@@ -240,6 +241,7 @@
     }
     if (j.ok && await annehmen(j.token, j.klasse || null)) {
       if (!j.klasse) { ls.del(K_KL); ls.del(K_KS); zustand.klasse = null; }
+      if (j.klasse && warKlasse) ls.set(P_ + "klassencode", s); else if (!j.klasse) ls.del(P_ + "klassencode");   // nur lokal, für die Live-Abstimmung am Beamer
       if (altTok && alt && alt.cid !== zustand.cid) post("/api/release.php", { token: altTok, geraet: geraet() });
       fortschrittGeaendert(true);
       return { ok: true, text: j.klasse ? "Verbunden mit der Klasse „" + (j.klasse.name || "") + "“." : "Die Recht Quest ist auf diesem Gerät freigeschaltet." };

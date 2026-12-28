@@ -764,3 +764,4 @@ footer { margin-top: 24px; text-align: center; }
   .rq-sprache-puls { animation: none; background-color: #fff3c4; }
 }
 html.bf-ruhig .rq-sprache-puls { animation: none; background-color: #fff3c4; }
+.rq-schueler-nr { margin: 10px 0 -4px; font-size: .82rem; font-weight: 850; letter-spacing: .04em; text-transform: uppercase; color: #8a6414; }

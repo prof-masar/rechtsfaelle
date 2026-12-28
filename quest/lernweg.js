@@ -979,92 +979,308 @@
     return mF ? "F" + mF[1] : (fall.muster ? "M" : "Fall");
   }
 
-  function fuelleFaelle(sheet, idx) {
+  /* Alle 7 Bereiche: freundliche Schüler-Nummern (Kurzfall 1–X, Großer Fall 1–Y, Musterfall). Interne Kennungen bleiben unverändert. */
+  function istMuster(fall) { return !!(fall && fall.muster); }
+  function istGross(fall) { return !!fall && !istMuster(fall) && !(window.RQQuest && RQQuest.kurz && RQQuest.kurz(fall)); }
+  function bereichNummern(idx) {
+    var kurz = [], gross = [], muster = [];
     kapitelFaelle(idx).forEach(function (T) {
-      var det = document.createElement("details");
-      det.className = "lw-raum-thema";
-      var themaZu = !!(window.RQQuest && RQQuest.themaGesperrt && T.thema && RQQuest.themaGesperrt(T.thema));
-      if (!themaZu && window.RQQuest && RQQuest.gesperrt && T.faelle.length) {
-        themaZu = T.faelle.every(function (f) { return RQQuest.gesperrt(f); });
-      }
-      if (themaZu) det.classList.add("lw-thema-zu");
-      var sum = document.createElement("summary");
-      sum.textContent = T.name + " · " + T.faelle.length + " Fälle";
-      if (themaZu) {
-        var zm = document.createElement("span");
-        zm.className = "lw-thema-zu-marke";
-        zm.textContent = "🔒 Gesperrt";
-        sum.appendChild(zm);
-      }
-      det.appendChild(sum);
-      T.faelle.forEach(function (fall) {
-        var done = window.RQQuest && RQQuest.erledigt(fall);
-        var zu = !!(window.RQQuest && RQQuest.gesperrt && RQQuest.gesperrt(fall));
-        var b = document.createElement("button");
-        b.type = "button";
-        b.className = "lw-akte" + (done ? " erledigt" : "") + (zu ? " lw-akte-zu" : "");
-        var kenn = kennungVon(fall);
-        var stand = done ? "Erledigt" : (zu ? "Gesperrt" : "Offen");
-        b.setAttribute("aria-label", kenn + " " + fall.titel + ", " + stand);
-        var k = document.createElement("span");
-        k.className = "lw-akte-k";
-        k.textContent = kenn;
-        var t = document.createElement("span");
-        t.className = "lw-akte-t";
-        t.textContent = fall.titel;
-        var st = document.createElement("span");
-        st.className = "lw-akte-s";
-        st.textContent = zu && !done ? "🔒 Gesperrt" : stand;
-        b.appendChild(k); b.appendChild(t); b.appendChild(st);
-        b.addEventListener("click", function () {
-          schliesseRaumSheet();
-          merkeGebaeude(idx);
-          if (window.RQQuest) RQQuest.openFall(fall);
-        });
-        det.appendChild(b);
+      T.faelle.forEach(function (f) {
+        if (istMuster(f)) muster.push(f);
+        else if (istGross(f)) gross.push(f);
+        else kurz.push(f);
       });
-      sheet.appendChild(det);
     });
-    var musterIds = MUSTER[idx] || [];
-    if (musterIds.length) {
-      var box = document.createElement("section");
-      box.className = "lw-muster-block";
-      var mh = document.createElement("h3");
-      mh.className = "lw-muster-h";
-      mh.textContent = musterIds.length === 1 ? "Story-Musterfall" : "Story-Musterfälle";
-      box.appendChild(mh);
-      musterIds.forEach(function (id) {
-        var info = window.RQKanzlei && RQKanzlei.musterInfo ? RQKanzlei.musterInfo(id) : null;
-        if (!info) return;
-        var zu = bereichInDemoZu(idx);
-        var b = document.createElement("button");
-        b.type = "button";
-        b.className = "lw-akte muster" + (info.erledigt ? " erledigt" : "") + (zu ? " lw-akte-zu" : "");
-        var stand = info.erledigt ? "Erledigt" : (zu ? "Gesperrt" : "Offen");
-        b.setAttribute("aria-label", "Story-Musterfall: " + info.titel + ", " + info.kurz + ", " + (zu && !info.erledigt ? "gesperrt in der Demo – Klassencode eingeben" : stand));
-        var k = document.createElement("span");
-        k.className = "lw-akte-k";
-        k.textContent = "★";
-        var tx = document.createElement("span");
-        tx.className = "lw-akte-t";
-        tx.textContent = info.titel;
-        var sub = document.createElement("span");
-        sub.className = "lw-akte-u";
-        sub.textContent = info.kurz;
-        tx.appendChild(sub);
-        var st = document.createElement("span");
-        st.className = "lw-akte-s";
-        st.textContent = zu && !info.erledigt ? "🔒 Gesperrt" : stand;
-        b.appendChild(k); b.appendChild(tx); b.appendChild(st);
-        b.addEventListener("click", function () {
-          if (bereichInDemoZu(idx)) { zurCodeEingabe((bereiche[idx] && bereiche[idx].name) || "Das"); return; }
-          schliesseRaumSheet();
-          merkeGebaeude(idx);
-          if (window.RQKanzlei && RQKanzlei.musterStartId) RQKanzlei.musterStartId(id);
-        });
-        box.appendChild(b);
+    return { kurz: kurz, gross: gross, muster: muster };
+  }
+  function schuelerNr(fall, idx) {
+    if (typeof idx !== "number" || !fall) return null;
+    var N = bereichNummern(idx);
+    var i = N.kurz.indexOf(fall);
+    if (i >= 0) return { art: "kurz", gross: false, muster: false, nr: i + 1, badge: String(i + 1), name: "Kurzfall " + (i + 1) };
+    var j = N.gross.indexOf(fall);
+    if (j >= 0) return { art: "gross", gross: true, muster: false, nr: j + 1, badge: "G" + (j + 1), name: "Großer Fall " + (j + 1) };
+    var m = N.muster.indexOf(fall);
+    if (m >= 0) return { art: "muster", gross: false, muster: true, nr: m + 1, badge: "★", name: N.muster.length > 1 ? "Musterfall " + (m + 1) : "Musterfall" };
+    return null;
+  }
+  window.RQSchuelerName = function (fall) {
+    try {
+      if (!fall || !window.RQQuest) return "";
+      var bs = RQQuest.bereiche();
+      for (var bi = 0; bi < bs.length; bi++) {
+        if (bs[bi] && bs[bi].alle && bs[bi].alle.indexOf(fall) >= 0) {
+          var s = schuelerNr(fall, bi);
+          return s ? s.name : "";
+        }
+      }
+      return "";
+    } catch (e) { return ""; }
+  };
+
+  function aktenKnopf(fall, idx, zusatz) {
+    var done = window.RQQuest && RQQuest.erledigt(fall);
+    var zu = !!(window.RQQuest && RQQuest.gesperrt && RQQuest.gesperrt(fall));
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "lw-akte" + (done ? " erledigt" : "") + (zu ? " lw-akte-zu" : "") + (zusatz ? " " + zusatz : "");
+    var sn = schuelerNr(fall, idx);
+    var kenn = sn ? sn.badge : kennungVon(fall);
+    var vor = sn ? sn.name : kenn;
+    var stand = done ? "Erledigt" : (zu ? "Gesperrt" : "Offen");
+    b.setAttribute("aria-label", vor + " " + fall.titel + ", " + stand);
+    var k = document.createElement("span");
+    k.className = "lw-akte-k" + (sn && sn.gross ? " lw-akte-k-gross" : "");
+    k.textContent = kenn;
+    var t = document.createElement("span");
+    t.className = "lw-akte-t";
+    t.textContent = fall.titel;
+    var st = document.createElement("span");
+    st.className = "lw-akte-s";
+    st.textContent = zu && !done ? "🔒 Gesperrt" : stand;
+    b.appendChild(k); b.appendChild(t); b.appendChild(st);
+    b.addEventListener("click", function () {
+      schliesseRaumSheet();
+      merkeGebaeude(idx);
+      if (window.RQQuest) RQQuest.openFall(fall);
+    });
+    return b;
+  }
+
+  /* Schrumpfender Aktenstapel je Themengruppe: nur die oberste offene Akte liegt oben. */
+  function baueStapel(sheet, idx, T, liste, opt) {
+    opt = opt || {};
+    var themaZu = !!(window.RQQuest && RQQuest.themaGesperrt && T.thema && RQQuest.themaGesperrt(T.thema));
+    if (!themaZu && window.RQQuest && RQQuest.gesperrt && liste.length) {
+      themaZu = liste.every(function (f) { return RQQuest.gesperrt(f); });
+    }
+    var stapel = document.createElement("section");
+    stapel.className = "lw-stapel" + (themaZu ? " lw-thema-zu" : "") + (opt.gross ? " lw-stapel-gross" : "");
+    var kopf = document.createElement("h3");
+    kopf.className = "lw-stapel-thema";
+    kopf.textContent = T.name || "";
+    if (themaZu) {
+      var zm = document.createElement("span");
+      zm.className = "lw-thema-zu-marke";
+      zm.textContent = "🔒 Gesperrt";
+      kopf.appendChild(zm);
+    }
+    if (T.name) stapel.appendChild(kopf);
+
+    var offen = liste.filter(function (f) { return !(window.RQQuest && RQQuest.erledigt(f)); });
+    var n = offen.length, gesamt = liste.length;
+    var koerper = document.createElement("div");
+    var kanten = n >= 3 ? 2 : (n === 2 ? 1 : 0);
+    koerper.className = "lw-stapel-koerper kanten-" + kanten;
+    if (n > 0) {
+      var oben = offen[0];
+      var snO = schuelerNr(oben, idx);
+      var karte = document.createElement("div");
+      karte.className = "lw-stapel-oben";
+      var kz = document.createElement("span");
+      kz.className = "lw-akte-k" + (opt.gross ? " lw-akte-k-gross" : "");
+      kz.textContent = snO ? snO.badge : kennungVon(oben);
+      var tx = document.createElement("span");
+      tx.className = "lw-stapel-titel";
+      var kt = document.createElement("span");
+      kt.className = "lw-stapel-kicker";
+      kt.textContent = snO
+        ? snO.name + (opt.gross && oben.schritte ? " · " + oben.schritte.length + " Schritte" : "")
+        : "Akte " + kennungVon(oben);
+      var tt = document.createElement("span");
+      tt.className = "lw-akte-t";
+      tt.textContent = oben.titel;
+      tx.appendChild(kt); tx.appendChild(tt);
+      var oeffnen = document.createElement("button");
+      oeffnen.type = "button";
+      oeffnen.className = "lw-stapel-oeffnen";
+      oeffnen.textContent = "Öffnen →";
+      var zu = !!(window.RQQuest && RQQuest.gesperrt && RQQuest.gesperrt(oben));
+      oeffnen.setAttribute("aria-label", (snO ? snO.name : "Akte " + kennungVon(oben)) + " " + oben.titel + " öffnen" + (zu ? " (gesperrt)" : ""));
+      oeffnen.addEventListener("click", function () {
+        schliesseRaumSheet();
+        merkeGebaeude(idx);
+        if (window.RQQuest) RQQuest.openFall(oben);
       });
-      sheet.appendChild(box);
+      karte.appendChild(kz); karte.appendChild(tx); karte.appendChild(oeffnen);
+      var zahl = document.createElement("span");
+      zahl.className = "lw-stapel-zahl";
+      zahl.textContent = opt.gross
+        ? (n === 1 ? "Noch 1 großer Fall" : "Noch " + n + " große Fälle")
+        : (n === 1 ? "Noch 1 Akte" : "Noch " + n + " Akten");
+      karte.appendChild(zahl);
+      koerper.appendChild(karte);
+    } else {
+      koerper.classList.add("fertig");
+      var fertig = document.createElement("p");
+      fertig.className = "lw-stapel-fertig";
+      fertig.textContent = opt.gross
+        ? (gesamt === 1 ? "Der große Fall ist erledigt ✓" : "Alle " + gesamt + " großen Fälle erledigt ✓")
+        : "Alle " + gesamt + (gesamt === 1 ? " Akte" : " Akten") + " erledigt ✓";
+      koerper.appendChild(fertig);
+    }
+    stapel.appendChild(koerper);
+
+    var alle = document.createElement("details");
+    alle.className = "lw-stapel-alle";
+    var sum = document.createElement("summary");
+    sum.textContent = opt.gross
+      ? (gesamt === 1 ? "Den großen Fall anzeigen" : "Alle " + gesamt + " großen Fälle anzeigen")
+      : "Alle " + gesamt + (gesamt === 1 ? " Akte" : " Akten") + " anzeigen";
+    alle.appendChild(sum);
+    liste.forEach(function (fall) { alle.appendChild(aktenKnopf(fall, idx)); });
+    stapel.appendChild(alle);
+    sheet.appendChild(stapel);
+  }
+
+  function abschnittKopf(sheet, text, id, zusatz) {
+    var h = document.createElement("h3");
+    h.className = "lw-abschnitt" + (zusatz ? " " + zusatz : "");
+    if (id) h.id = id;
+    h.tabIndex = -1;
+    h.textContent = text;
+    sheet.appendChild(h);
+    return h;
+  }
+
+  function baueMusterBlock(sheet, idx, gliedMuster) {
+    var musterIds = MUSTER[idx] || [];
+    var gesamt = (gliedMuster ? gliedMuster.length : 0) + musterIds.length;
+    if (!gesamt) return;
+    var box = document.createElement("section");
+    box.className = "lw-muster-block";
+    var mh = document.createElement("h3");
+    mh.className = "lw-muster-h";
+    mh.textContent = gesamt === 1 ? "Musterfall" : "Musterfälle";
+    box.appendChild(mh);
+    (gliedMuster || []).forEach(function (fall) {
+      box.appendChild(aktenKnopf(fall, idx, "muster"));
+    });
+    musterIds.forEach(function (id) {
+      var info = window.RQKanzlei && RQKanzlei.musterInfo ? RQKanzlei.musterInfo(id) : null;
+      if (!info) return;
+      var zu = bereichInDemoZu(idx);
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "lw-akte muster" + (info.erledigt ? " erledigt" : "") + (zu ? " lw-akte-zu" : "");
+      var stand = info.erledigt ? "Erledigt" : (zu ? "Gesperrt" : "Offen");
+      b.setAttribute("aria-label", "Musterfall: " + info.titel + ", " + info.kurz + ", " + (zu && !info.erledigt ? "gesperrt in der Demo – Klassencode eingeben" : stand));
+      var k = document.createElement("span");
+      k.className = "lw-akte-k";
+      k.textContent = "★";
+      var tx = document.createElement("span");
+      tx.className = "lw-akte-t";
+      tx.textContent = info.titel;
+      var sub = document.createElement("span");
+      sub.className = "lw-akte-u";
+      sub.textContent = info.kurz;
+      tx.appendChild(sub);
+      var st = document.createElement("span");
+      st.className = "lw-akte-s";
+      st.textContent = zu && !info.erledigt ? "🔒 Gesperrt" : stand;
+      b.appendChild(k); b.appendChild(tx); b.appendChild(st);
+      b.addEventListener("click", function () {
+        if (bereichInDemoZu(idx)) { zurCodeEingabe((bereiche[idx] && bereiche[idx].name) || "Das"); return; }
+        schliesseRaumSheet();
+        merkeGebaeude(idx);
+        if (window.RQKanzlei && RQKanzlei.musterStartId) RQKanzlei.musterStartId(id);
+      });
+      box.appendChild(b);
+    });
+    sheet.appendChild(box);
+  }
+
+  function fuelleFaelle(sheet, idx, startTab) {
+    var N = bereichNummern(idx);
+    var kD = N.kurz.filter(function (f) { return window.RQQuest && RQQuest.erledigt(f); }).length;
+    var gD = N.gross.filter(function (f) { return window.RQQuest && RQQuest.erledigt(f); }).length;
+
+    if (N.gross.length > 0) {
+      var uid = "lw-tab-" + idx + "-" + Math.floor(Math.random() * 1e6);
+      var reiter = document.createElement("div");
+      reiter.className = "lw-reiter";
+      reiter.setAttribute("role", "tablist");
+      reiter.setAttribute("aria-label", "Fallart wählen");
+
+      var btnKurz = document.createElement("button");
+      btnKurz.type = "button";
+      btnKurz.className = "lw-reiter-btn";
+      btnKurz.id = uid + "-kurz-btn";
+      btnKurz.setAttribute("role", "tab");
+      btnKurz.setAttribute("data-tab", "kurz");
+      btnKurz.setAttribute("aria-controls", uid + "-kurz-panel");
+      btnKurz.textContent = "Kurzfälle (" + N.kurz.length + ")";
+
+      var btnGross = document.createElement("button");
+      btnGross.type = "button";
+      btnGross.className = "lw-reiter-btn lw-reiter-btn-gross";
+      btnGross.id = uid + "-gross-btn";
+      btnGross.setAttribute("role", "tab");
+      btnGross.setAttribute("data-tab", "gross");
+      btnGross.setAttribute("aria-controls", uid + "-gross-panel");
+      btnGross.textContent = "Große Fälle (" + N.gross.length + ")";
+
+      reiter.appendChild(btnKurz);
+      reiter.appendChild(btnGross);
+      sheet.appendChild(reiter);
+
+      var pKurz = document.createElement("div");
+      pKurz.className = "lw-reiter-panel";
+      pKurz.id = uid + "-kurz-panel";
+      pKurz.setAttribute("role", "tabpanel");
+      pKurz.setAttribute("data-panel", "kurz");
+      pKurz.setAttribute("aria-labelledby", btnKurz.id);
+      kapitelFaelle(idx).forEach(function (T) {
+        var liste = T.faelle.filter(function (f) { return !istGross(f) && !istMuster(f); });
+        if (liste.length) baueStapel(pKurz, idx, T, liste, {});
+      });
+      baueMusterBlock(pKurz, idx, N.muster);
+      sheet.appendChild(pKurz);
+
+      var pGross = document.createElement("div");
+      pGross.className = "lw-reiter-panel lw-reiter-panel-gross";
+      pGross.id = uid + "-gross-panel";
+      pGross.setAttribute("role", "tabpanel");
+      pGross.setAttribute("data-panel", "gross");
+      pGross.setAttribute("aria-labelledby", btnGross.id);
+      var gInfo = document.createElement("p");
+      gInfo.className = "lw-gross-intro";
+      gInfo.textContent = gD + " von " + N.gross.length + " großen Fällen gemeistert";
+      pGross.appendChild(gInfo);
+      baueStapel(pGross, idx, { name: "", thema: null }, N.gross, { gross: true });
+      sheet.appendChild(pGross);
+
+      function waehleTab(tab, mitFokus) {
+        var istG = tab === "gross";
+        btnKurz.setAttribute("aria-selected", istG ? "false" : "true");
+        btnGross.setAttribute("aria-selected", istG ? "true" : "false");
+        btnKurz.classList.toggle("aktiv", !istG);
+        btnGross.classList.toggle("aktiv", istG);
+        pKurz.hidden = istG;
+        pGross.hidden = !istG;
+        if (mitFokus) {
+          var aktivBtn = istG ? btnGross : btnKurz;
+          try { aktivBtn.focus({ preventScroll: true }); } catch (e) {}
+        }
+      }
+      btnKurz.addEventListener("click", function () { waehleTab("kurz", false); });
+      btnGross.addEventListener("click", function () { waehleTab("gross", false); });
+      reiter.addEventListener("keydown", function (ev) {
+        if (ev.key === "ArrowRight" || ev.key === "ArrowLeft") {
+          ev.preventDefault();
+          var naechst = btnKurz.getAttribute("aria-selected") === "true" ? "gross" : "kurz";
+          waehleTab(naechst, true);
+        }
+      });
+      sheet._waehleTab = waehleTab;
+      waehleTab(startTab === "gross" ? "gross" : "kurz", false);
+    } else {
+      abschnittKopf(sheet, "Kurzfälle · " + kD + " von " + N.kurz.length, "lw-abschnitt-kurz");
+      kapitelFaelle(idx).forEach(function (T) {
+        var liste = T.faelle.filter(function (f) { return !istGross(f) && !istMuster(f); });
+        if (liste.length) baueStapel(sheet, idx, T, liste, {});
+      });
+      baueMusterBlock(sheet, idx, N.muster);
     }
   }
 
@@ -1157,25 +1373,107 @@
     try { return window.matchMedia("(min-width: 960px)").matches; } catch (e) { return false; }
   }
 
+  var GEBIET_ALT = [
+    "Rechtsgebiet Recht und Staat: Parlamentsgebäude, europäische und internationale Institutionen, Justitia-Säule und Gericht",
+    "Rechtsgebiet Person, Familie, Erbe: Wiener Altbau-Wohnviertel mit Standesamt, sonnigem Innenhof, Parkweg und Familienhaus",
+    "Rechtsgebiet Eigentum und Verträge: sonnige Wiener Einkaufs- und Handwerksgasse mit Eckgeschäft, Marktstand und Kanzlei",
+    "Rechtsgebiet Verfahren und Schulden: ruhiger österreichischer Bezirksgerichts- und Rathausplatz mit Steintreppen und Brunnen",
+    "Rechtsgebiet Arbeit und Soziales: freundliches Wiener Arbeits- und Dienstleistungsviertel mit Werkstatt, begrüntem Bürogebäude und Café-Terrasse",
+    "Rechtsgebiet Strafrecht: heller österreichischer Justizplatz mit Landesgericht, Kastanienbäumen, Justitia-Waage und freundlichem Wachzimmer",
+    "Rechtsgebiet Recht im Internet: modernes Wiener Campus- und Medienviertel mit Glas-Pavillon, begrünter Dachterrasse und Fußgängerbrücke"
+  ];
+
+  function siegelSvg(done) {
+    if (done) {
+      return '<svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true" focusable="false">' +
+        '<defs><linearGradient id="rqsg" x1="0" y1="0" x2="1" y2="1">' +
+        '<stop offset="0%" stop-color="#fff0a6"/><stop offset="50%" stop-color="#e3b13c"/><stop offset="100%" stop-color="#a87414"/>' +
+        '</linearGradient></defs>' +
+        '<circle cx="18" cy="18" r="16" fill="url(#rqsg)" stroke="#7a4f06" stroke-width="1.6"/>' +
+        '<circle cx="18" cy="18" r="12.5" fill="none" stroke="#fff7cf" stroke-width="1.1" stroke-dasharray="2 1.5"/>' +
+        '<path d="M18 9.5v13.5M12.5 13h11M12.5 13l-2.6 5.2a3.1 3.1 0 0 0 5.2 0L12.5 13Zm11 0-2.6 5.2a3.1 3.1 0 0 0 5.2 0L23.5 13ZM14.5 23h7" fill="none" stroke="#5c3600" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '</svg>';
+    }
+    return '<svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true" focusable="false">' +
+      '<circle cx="18" cy="18" r="15" fill="rgba(255,250,238,.65)" stroke="#b8a582" stroke-width="1.5" stroke-dasharray="3 2.5"/>' +
+      '<path d="M18 10.5v12M13 13.5h10M13 13.5l-2.2 4.4a2.6 2.6 0 0 0 4.4 0L13 13.5Zm10 0-2.2 4.4a2.6 2.6 0 0 0 4.4 0L23 13.5ZM15 22.5h6" fill="none" stroke="#a69577" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '</svg>';
+  }
+
+  function baueSiegelLeiste(idx, grossListe) {
+    if (!grossListe || !grossListe.length) return null;
+    var doneN = grossListe.filter(function (f) { return window.RQQuest && RQQuest.erledigt(f); }).length;
+    var wrap = document.createElement("div");
+    wrap.className = "lw-siegel-leiste";
+    wrap.setAttribute("aria-label", "Siegel der Großen Fälle: " + doneN + " von " + grossListe.length + " gemeistert");
+
+    var lbl = document.createElement("span");
+    lbl.className = "lw-siegel-lbl";
+    lbl.textContent = "Siegel der Großen Fälle";
+    var cnt = document.createElement("span");
+    cnt.className = "lw-siegel-cnt";
+    cnt.textContent = doneN + "/" + grossListe.length;
+
+    var kopf = document.createElement("div");
+    kopf.className = "lw-siegel-kopf";
+    kopf.appendChild(lbl);
+    kopf.appendChild(cnt);
+    wrap.appendChild(kopf);
+
+    var reihe = document.createElement("div");
+    reihe.className = "lw-siegel-reihe";
+    grossListe.forEach(function (f, j) {
+      var done = !!(window.RQQuest && RQQuest.erledigt(f));
+      var tip = "Großer Fall " + (j + 1) + ": " + f.titel + (done ? " – gemeistert" : " – noch offen");
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "lw-siegel" + (done ? " aktiv" : "");
+      btn.title = tip;
+      btn.setAttribute("aria-label", tip);
+      btn.innerHTML = siegelSvg(done);
+      btn.addEventListener("click", function () {
+        if (desktop960() && fokusZimmerMenu("gross")) return;
+        oeffneRaumSheet("Große Fälle", function (sheet) { fuelleFaelle(sheet, idx, "gross"); });
+      });
+      reihe.appendChild(btn);
+    });
+    wrap.appendChild(reihe);
+    return wrap;
+  }
+
   function fokusZimmerMenu(art) {
     var menu = document.getElementById("lw-zimmer-menu");
     if (!menu) return false;
     var ziel = menu;
-    if (art === "faelle") {
-      var offen = null;
-      Array.prototype.forEach.call(menu.querySelectorAll("details.lw-raum-thema"), function (d) {
-        if (!offen && !d.classList.contains("lw-thema-zu")) offen = d;
-      });
-      if (offen) offen.open = true;
-      ziel = menu.querySelector("#lw-zimmer-menu-h") || menu;
+    if (art === "kurz" || art === "gross") {
+      if (typeof menu._waehleTab === "function") {
+        menu._waehleTab(art, false);
+        ziel = menu.querySelector('.lw-reiter-btn[data-tab="' + art + '"]') || menu;
+        var panel = menu.querySelector('.lw-reiter-panel[data-panel="' + art + '"]');
+        if (panel) {
+          panel.classList.remove("lw-hervor");
+          void panel.offsetWidth;
+          panel.classList.add("lw-hervor");
+          window.setTimeout(function () { panel.classList.remove("lw-hervor"); }, 1800);
+        }
+      } else {
+        ziel = menu.querySelector(".lw-abschnitt") || menu;
+        ziel.classList.add("lw-hervor");
+        window.setTimeout(function () { ziel.classList.remove("lw-hervor"); }, 1800);
+      }
+    } else if (art === "faelle") {
+      if (typeof menu._waehleTab === "function") menu._waehleTab("kurz", false);
+      ziel = menu.querySelector(".lw-reiter") || menu.querySelector(".lw-abschnitt") || menu;
     } else if (art === "modi") {
       ziel = menu.querySelector(".lw-zimmer-modi") || menu;
     } else if (art === "duell") {
       ziel = menu.querySelector(".lw-zimmer-duell") || menu.querySelector(".lw-zimmer-modi") || menu;
     }
     menu.classList.add("lw-zimmer-menu-fokus");
-    try { ziel.scrollIntoView({ block: "nearest" }); } catch (e) {}
-    if (ziel.focus) try { ziel.focus({ preventScroll: true }); } catch (e2) {}
+    try { ziel.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {
+      try { ziel.scrollIntoView({ block: "nearest" }); } catch (e2) {}
+    }
+    if (ziel.focus) try { ziel.focus({ preventScroll: true }); } catch (e3) {}
     window.setTimeout(function () { menu.classList.remove("lw-zimmer-menu-fokus"); }, 1400);
     return true;
   }
@@ -1184,22 +1482,12 @@
     var menu = document.createElement("section");
     menu.className = "lw-zimmer-menu";
     menu.id = "lw-zimmer-menu";
-    menu.setAttribute("aria-label", "Fälle und Übungen in diesem Gebäude");
-    var h = document.createElement("h2");
-    h.id = "lw-zimmer-menu-h";
-    h.tabIndex = -1;
-    h.textContent = "Fälle";
-    menu.appendChild(h);
-    fuelleFaelle(menu, idx);
-    var opened = false;
-    Array.prototype.forEach.call(menu.querySelectorAll("details.lw-raum-thema"), function (d) {
-      if (!opened && !d.classList.contains("lw-thema-zu")) { d.open = true; opened = true; }
-    });
+    menu.setAttribute("aria-label", "Fälle und Übungen in diesem Rechtsgebiet");
+    fuelleFaelle(menu, idx, "kurz");
 
     var modi = document.createElement("div");
     modi.className = "lw-zimmer-modi";
     modi.tabIndex = -1;
-    var hat = false;
     var sonder = (EINSPRUCH[idx] || []).slice();
     var hatBlitz = !!BLITZ_KAP[idx];
     if (sonder.length || hatBlitz) {
@@ -1207,7 +1495,6 @@
       sh.textContent = sonder.length && hatBlitz ? "Einspruch! & Blitz-Check" : (sonder.length ? "Einspruch!" : "Blitz-Check");
       modi.appendChild(sh);
       fuelleSonder(modi, idx);
-      hat = true;
     }
     var geg = window.RQKanzlei && RQKanzlei.gegnerVonBereich(idx);
     var dh = document.createElement("h3");
@@ -1216,7 +1503,6 @@
     var db = document.createElement("button");
     db.type = "button";
     db.className = "lw-akte sonder lw-zimmer-duell";
-    var dname = geg ? geg.name : "Gerichtsverhandlung";
     var dstand = geg && geg.siege ? "Gewonnen" : "Noch offen";
     db.setAttribute("aria-label", "Gerichtsverhandlung" + (geg ? " gegen " + geg.name : "") + ", " + dstand);
     var dk = document.createElement("span");
@@ -1234,8 +1520,7 @@
       if (window.RQKanzlei) RQKanzlei.duellStartBereich(idx);
     });
     modi.appendChild(db);
-    hat = true;
-    if (hat) menu.appendChild(modi);
+    menu.appendChild(modi);
     return menu;
   }
 
@@ -1245,6 +1530,7 @@
     merkeGebaeude(idx);
     var B = bereiche[idx] || { name: "Kapitel" };
     var etappe = etappeVon(idx);
+    var N = bereichNummern(idx);
     app.className = "app view-wide lw-innen-view";
     while (app.firstChild) app.removeChild(app.firstChild);
 
@@ -1288,24 +1574,30 @@
     txt.appendChild(bar);
     kopf.appendChild(img);
     kopf.appendChild(txt);
+    var siegel = baueSiegelLeiste(idx, N.gross);
+    if (siegel) kopf.appendChild(siegel);
     app.appendChild(kopf);
 
     var raum = document.createElement("div");
     raum.className = "lw-raum lw-szene-" + (RAEUME[idx] || "staat");
     var szene = document.createElement("img");
     szene.className = "lw-raum-bild";
-    szene.src = "bilder/raeume/" + (RAEUME[idx] || "staat") + ".webp";
-    szene.alt = "Innenraum: " + B.name;
+    szene.src = "bilder/raeume/" + (RAEUME[idx] || "staat") + "_gebiet.webp";
+    szene.alt = GEBIET_ALT[idx] || ("Rechtsgebiet " + B.name);
     raum.appendChild(szene);
 
-    var fallN = 0, fallD = 0;
-    kapitelFaelle(idx).forEach(function (T) {
-      T.faelle.forEach(function (f) { fallN++; if (window.RQQuest && RQQuest.erledigt(f)) fallD++; });
-    });
-    raum.appendChild(raumPin("faelle", "Fälle", fallD + " von " + fallN, "Fälle, " + fallD + " von " + fallN + " erledigt", function () {
-      if (desktop960() && fokusZimmerMenu("faelle")) return;
-      oeffneRaumSheet("Fälle", function (sheet) { fuelleFaelle(sheet, idx); });
+    var kD = N.kurz.filter(function (x) { return window.RQQuest && RQQuest.erledigt(x); }).length;
+    var gD = N.gross.filter(function (x) { return window.RQQuest && RQQuest.erledigt(x); }).length;
+    raum.appendChild(raumPin("faelle", "Kurzfälle", kD + " von " + N.kurz.length, "Kurzfälle, " + kD + " von " + N.kurz.length + " erledigt", function () {
+      if (desktop960() && fokusZimmerMenu("kurz")) return;
+      oeffneRaumSheet("Fälle", function (sheet) { fuelleFaelle(sheet, idx, "kurz"); });
     }));
+    if (N.gross.length > 0) {
+      raum.appendChild(raumPin("gross", "Große Fälle", gD + " von " + N.gross.length, "Große Fälle, " + gD + " von " + N.gross.length + " erledigt", function () {
+        if (desktop960() && fokusZimmerMenu("gross")) return;
+        oeffneRaumSheet("Fälle", function (sheet) { fuelleFaelle(sheet, idx, "gross"); });
+      }));
+    }
 
     var sonder = (EINSPRUCH[idx] || []).slice();
     var hatBlitz = !!BLITZ_KAP[idx];
