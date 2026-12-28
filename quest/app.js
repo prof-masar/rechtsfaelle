@@ -589,6 +589,15 @@
     "recht-fall14-eu": {
       start: { src: "bilder/fall14_szene.jpg", alt: "Ein junger Mann mit Rucksack und Koffer telefoniert lächelnd an einem Hafen in den Niederlanden. Im Hintergrund sind Giebelhäuser, eine Brücke und Kräne, daneben eine Bar und die Europafahne." }
     },
+    "recht-fall15-ratenkauf": {
+      start: { src: "bilder/fall15_szene.jpg", alt: "Nico sitzt abends am Küchentisch vor einem neuen Handy und einem ungeöffneten Brief ohne Schrift und wirkt besorgt." }
+    },
+    "recht-fall16-foto": {
+      start: { src: "bilder/fall16_szene.jpg", alt: "Mara sitzt allein auf ihrem Bett und schaut betroffen auf ihr Handy; der Bildschirm zeigt nur farbige Flächen." }
+    },
+    "recht-fall17-vorsorge": {
+      start: { src: "bilder/fall17_szene.jpg", alt: "Großvater Josef sitzt im Lehnstuhl, seine Tochter und sein Sohn sitzen bei ihm und schauen gemeinsam in eine Mappe ohne Schrift." }
+    },
     "recht-baustein-21-unterbringung": {
       start: { src: "bilder/baustein21_streifen.jpg", alt: "Die Richterin steht hinter der Richterbank. Links und rechts sitzen Beisitzer, an der Wand ein Kreuz und der österreichische Adler.", cls: "quest-img quest-img-strip" }
     }

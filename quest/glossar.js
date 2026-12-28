@@ -69,6 +69,14 @@ window.GLOSSAR = [
   "erklaerung": "Das Arbeitslosenversicherungsgesetz (AlVG) regelt das Arbeitslosengeld. Es bestimmt, wer die Leistung bekommt und welche Versicherungszeiten vorher nötig sind."
  },
  {
+  "begriff": "Angehörigenvollmacht",
+  "varianten": [
+   "Angehörigenvertretung",
+   "Vertretungsbefugnis nächster Angehöriger"
+  ],
+  "erklaerung": "Angehörigenvollmacht ist ein älterer Ausdruck für die Vertretung durch nächste Angehörige. Das Gesetz nannte sie Angehörigenvertretung. Seit dem 2. Erwachsenenschutz-Gesetz, in Kraft seit 1. Juli 2018, heißt sie gesetzliche Erwachsenenvertretung."
+ },
+ {
   "begriff": "AngG",
   "varianten": [],
   "erklaerung": "Das Angestelltengesetz (AngG) gilt für Angestellte. Es enthält eigene Regeln zu Kündigung, Entlassung und Fristen."
@@ -153,6 +161,15 @@ window.GLOSSAR = [
    "aufsichtspflichtigen"
   ],
   "erklaerung": "Wer für kleine Kinder oder schutzbedürftige Menschen verantwortlich ist, muss aufpassen, dass sie niemanden verletzen oder beschädigen."
+ },
+ {
+  "begriff": "Aufteilung",
+  "varianten": [
+   "Aufteilung nach der Scheidung",
+   "gerichtliche Aufteilung",
+   "aufgeteilt"
+  ],
+  "erklaerung": "Nach einer Scheidung werden das eheliche Gebrauchsvermögen und die ehelichen Ersparnisse aufgeteilt (§ 81 Ehegesetz [EheG]). Geerbtes, Geschenktes und in die Ehe Eingebrachtes wird grundsätzlich nicht aufgeteilt (§ 82 EheG). Der Anspruch erlischt, wenn er nicht binnen einem Jahr nach der rechtskräftigen Scheidung anerkannt oder gerichtlich geltend gemacht wird (§ 95 EheG)."
  },
  {
   "begriff": "Ausbildungsverhältnis",
@@ -270,6 +287,15 @@ window.GLOSSAR = [
   "erklaerung": "Besitzstörung liegt vor, wenn jemand den ruhigen Besitz einer Sache stört, z. B. auf einem fremden Stellplatz parkt. Dagegen kann man schnell eine eigene Klage erheben."
  },
  {
+  "begriff": "Betretungs- und Annäherungsverbot",
+  "varianten": [
+   "Betretungsverbot",
+   "Annäherungsverbot",
+   "Betretungs- und Annäherungsverbots"
+  ],
+  "erklaerung": "Mit einem Betretungs- und Annäherungsverbot untersagt die Polizei einer gefährlichen Person, die Wohnung einer gefährdeten Person und einen Bereich von 100 Metern zu betreten und sich ihr zu nähern (§ 38a Sicherheitspolizeigesetz [SPG]). Es endet grundsätzlich nach zwei Wochen. Wird rechtzeitig eine einstweilige Verfügung beantragt, kann es bis zur gerichtlichen Entscheidung gelten, längstens vier Wochen (§ 38a Abs 10 SPG)."
+ },
+ {
   "begriff": "Betriebskosten",
   "varianten": [],
   "erklaerung": "Betriebskosten sind laufende Kosten eines Hauses, z. B. Müllabfuhr oder Reinigung. Große Reparaturen am Gebäude muss die Mietpartei meist nicht als Betriebskosten zahlen."
@@ -325,6 +351,14 @@ window.GLOSSAR = [
   "begriff": "Bürgschaft",
   "varianten": [],
   "erklaerung": "Mit einer Bürgschaft verspricht man, fremde Schulden zu zahlen, wenn die andere Person nicht zahlt. Das muss meist schriftlich sein und kann die volle Summe treffen."
+ },
+ {
+  "begriff": "Cybermobbing",
+  "varianten": [
+   "Cyber-Mobbing",
+   "fortdauernde Belästigung"
+  ],
+  "erklaerung": "Cybermobbing ist die fortdauernde Belästigung im Wege einer Telekommunikation oder eines Computersystems, die geeignet ist, die Lebensführung einer Person unzumutbar zu beeinträchtigen (§ 107c Strafgesetzbuch [StGB])."
  },
  {
   "begriff": "Darlehen",
@@ -414,6 +448,20 @@ window.GLOSSAR = [
   "erklaerung": "Das Ehegesetz (EheG) regelt, wie man heiratet, wann eine Ehe verboten ist und wie man sich scheiden lässt. Heiraten darf, wer 18 ist und die Entscheidung verstehen kann."
  },
  {
+  "begriff": "eheliche Ersparnisse",
+  "varianten": [
+   "ehelichen Ersparnisse"
+  ],
+  "erklaerung": "Eheliche Ersparnisse sind Wertanlagen, die die Ehegatten während aufrechter Ehe angesammelt haben und die üblicherweise für eine Verwertung bestimmt sind, zum Beispiel ein Sparkonto (§ 81 Abs 3 Ehegesetz [EheG])."
+ },
+ {
+  "begriff": "eheliches Gebrauchsvermögen",
+  "varianten": [
+   "ehelichen Gebrauchsvermögens"
+  ],
+  "erklaerung": "Eheliches Gebrauchsvermögen sind die Sachen, die während der Ehe beiden Ehegatten zum Gebrauch gedient haben, zum Beispiel Hausrat und Ehewohnung (§ 81 Abs 2 Ehegesetz [EheG])."
+ },
+ {
   "begriff": "Eigenmacht",
   "varianten": [
    "eigenmächtig",
@@ -451,12 +499,20 @@ window.GLOSSAR = [
  {
   "begriff": "eingetragene Partnerschaft",
   "varianten": [],
-  "erklaerung": "Die eingetragene Partnerschaft war die frühere Rechtsform für gleichgeschlechtliche Paare. Heute können auch zwei Frauen oder zwei Männer einander heiraten."
+  "erklaerung": "Die eingetragene Partnerschaft ist eine Rechtsform für zwei Personen, auch für gleichgeschlechtliche Paare. Es gibt sie weiterhin: Sie wird vor dem Standesamt begründet. Seit der Öffnung der Ehe können auch zwei Frauen oder zwei Männer einander heiraten."
  },
  {
   "begriff": "Einspruch",
   "varianten": [],
   "erklaerung": "Mit einem Einspruch wehrt man sich gegen bestimmte Entscheidungen einer Behörde, vor allem gegen eine Strafverfügung. Dann wird der Fall noch einmal geprüft."
+ },
+ {
+  "begriff": "einstweilige Verfügung",
+  "varianten": [
+   "einstweiligen Verfügung",
+   "einstweilige Verfügungen"
+  ],
+  "erklaerung": "Eine einstweilige Verfügung ist eine schnelle gerichtliche Anordnung zum Schutz, bevor oder während ein Verfahren läuft. Zum Schutz vor Gewalt kann das Bezirksgericht damit zum Beispiel das Verlassen der Wohnung oder ein Kontaktverbot anordnen (§§ 382b, 382c Exekutionsordnung [EO])."
  },
  {
   "begriff": "Einverleibung",
@@ -543,7 +599,7 @@ window.GLOSSAR = [
  {
   "begriff": "EPG",
   "varianten": [],
-  "erklaerung": "Das Eingetragene Partnerschaft-Gesetz (EPG) war das Gesetz über die eingetragene Partnerschaft gleichgeschlechtlicher Paare. Seit der Öffnung der Ehe können auch zwei Frauen oder zwei Männer heiraten."
+  "erklaerung": "Das Eingetragene Partnerschaft-Gesetz (EPG) regelt die eingetragene Partnerschaft, die es weiterhin gibt. Seit der Öffnung der Ehe können auch zwei Frauen oder zwei Männer heiraten."
  },
  {
   "begriff": "Erbantrittserklärung",
@@ -597,6 +653,14 @@ window.GLOSSAR = [
    "Europäischen Gerichtshof für Menschenrechte"
   ],
   "erklaerung": "Dieser Gerichtshof in Straßburg prüft, ob die Konvention zum Schutze der Menschenrechte und Grundfreiheiten (Europäische Menschenrechtskonvention, EMRK) verletzt wurde. Man kann ihn erst anrufen, wenn der Weg durch die österreichischen Gerichte ausgeschöpft ist."
+ },
+ {
+  "begriff": "Europarat",
+  "varianten": [
+   "Europarats",
+   "Europarates"
+  ],
+  "erklaerung": "Der Europarat ist eine internationale Organisation mit Sitz in Straßburg. Er ist nicht die Europäische Union. Er hat die Europäische Menschenrechtskonvention geschaffen. Über Beschwerden entscheidet der Europäische Gerichtshof für Menschenrechte (Art 19 EMRK)."
  },
  {
   "begriff": "Exekution",
@@ -717,6 +781,15 @@ window.GLOSSAR = [
   "erklaerung": "Die Generalversammlung ist die Versammlung aller UN-Mitgliedstaaten. Ihre Beschlüsse sind in der Regel nur Empfehlungen und wirken nicht wie ein Gesetz."
  },
  {
+  "begriff": "gerichtliche Erwachsenenvertretung",
+  "varianten": [
+   "gerichtliche Erwachsenenvertreterin",
+   "gerichtlicher Erwachsenenvertreter",
+   "gerichtlichen Erwachsenenvertretung"
+  ],
+  "erklaerung": "Bei der gerichtlichen Erwachsenenvertretung bestellt das Gericht einen Vertreter, wenn keine Vorsorgevollmacht, keine gewählte und keine gesetzliche Erwachsenenvertretung in Betracht kommt (§ 271 Allgemeines bürgerliches Gesetzbuch [ABGB]). Seit dem 2. Erwachsenenschutz-Gesetz (in Kraft seit 1. Juli 2018) heißt die frühere Sachwalterschaft so."
+ },
+ {
   "begriff": "Gerichtsstand",
   "varianten": [],
   "erklaerung": "Der Gerichtsstand ist der Ort, an dem man klagen darf oder muss. Bei Verbraucherverträgen darf ein Unternehmen diesen Ort nicht einfach einseitig festlegen."
@@ -744,6 +817,24 @@ window.GLOSSAR = [
    "geschäftsunfähig"
   ],
   "erklaerung": "Geschäftsfähigkeit ist die rechtliche Fähigkeit, selbst wirksame Verträge abzuschließen. Sie steigt in Österreich mit dem Alter (7, 14 und 18 Jahre)."
+ },
+ {
+  "begriff": "gesetzliche Erwachsenenvertretung",
+  "varianten": [
+   "gesetzliche Erwachsenenvertreterin",
+   "gesetzlicher Erwachsenenvertreter",
+   "gesetzlichen Erwachsenenvertretung"
+  ],
+  "erklaerung": "Bei der gesetzlichen Erwachsenenvertretung vertreten nächste Angehörige eine erwachsene Person, die ihre Angelegenheiten nicht mehr selbst besorgen kann, keinen Vertreter hat und keinen mehr wählen kann. Sie entsteht mit der Eintragung im Vertretungsverzeichnis und endet nach drei Jahren, wenn sie nicht erneut eingetragen wird (§ 268, § 245 Abs 2, § 246 Abs 1 Z 5 Allgemeines bürgerliches Gesetzbuch [ABGB]). Früher hieß sie Angehörigenvertretung; im Lehrplan von 2015 steht dafür „Angehörigenvollmacht“."
+ },
+ {
+  "begriff": "gewählte Erwachsenenvertretung",
+  "varianten": [
+   "gewählte Erwachsenenvertreterin",
+   "gewählten Erwachsenenvertretung",
+   "gewählter Erwachsenenvertreter"
+  ],
+  "erklaerung": "Die gewählte Erwachsenenvertretung ist eine der vier Säulen des Erwachsenenschutzes. Wer seine Angelegenheiten nicht mehr selbst besorgen kann und keine Vorsorgevollmacht mehr errichten kann, aber noch in Grundzügen versteht, was eine Vertretung bedeutet, kann eine nahe stehende Person selbst auswählen. Die Vereinbarung wird vor Notar, Rechtsanwalt oder Erwachsenenschutzverein geschlossen und eingetragen (§§ 264 bis 267 Allgemeines bürgerliches Gesetzbuch [ABGB])."
  },
  {
   "begriff": "Gewerbe",
@@ -1014,6 +1105,13 @@ window.GLOSSAR = [
   "erklaerung": "Das Kontaktrecht ist das Recht, einander zu sehen, für Kind und den nicht betreuenden Elternteil. Bloßer Streit der Eltern erlaubt keine Verweigerung."
  },
  {
+  "begriff": "Krankengeschichte",
+  "varianten": [
+   "Krankengeschichten"
+  ],
+  "erklaerung": "Die Krankengeschichte ist die Dokumentation im Krankenhaus über Erkrankung, Verlauf und Behandlung. Patientinnen und Patienten dürfen Einsicht nehmen und Kopien bekommen (§ 10 Abs 1 Z 4a Krankenanstalten- und Kuranstaltengesetz [KAKuG])."
+ },
+ {
   "begriff": "Krisenpflegefamilie",
   "varianten": [],
   "erklaerung": "Eine Krisenpflegefamilie nimmt ein Kind vorübergehend auf, wenn es zu Hause nicht sicher bleiben kann. Die Jugendhilfe bringt das Kind dorthin, um es sofort zu schützen."
@@ -1068,12 +1166,27 @@ window.GLOSSAR = [
   "erklaerung": "Das Landesgericht entscheidet bei größeren Zivil- und schwereren Strafsachen zuerst. Außerdem prüft es bestimmte Urteile der Bezirksgerichte in der nächsten Stufe."
  },
  {
+  "begriff": "Landwirtschaftskammer",
+  "varianten": [
+   "Landwirtschaftskammern"
+  ],
+  "erklaerung": "Die Landwirtschaftskammer ist die gesetzliche Interessenvertretung der Land- und Forstwirtschaft. Sie gehört auf Arbeitgeberseite zu den Sozialpartnern."
+ },
+ {
   "begriff": "Lebensgefährte",
   "varianten": [
    "Lebensgefährten",
    "Lebensgefährtin"
   ],
   "erklaerung": "Lebensgefährte ist, wer fest zusammenlebt, ohne verheiratet zu sein. Daran knüpfen einzelne Rechte, z. B. beim Mietvertrag, aber kein Erbrecht wie bei Ehegatten."
+ },
+ {
+  "begriff": "Lebensgemeinschaft",
+  "varianten": [
+   "Lebensgemeinschaften",
+   "nichteheliche Lebensgemeinschaft"
+  ],
+  "erklaerung": "Eine Lebensgemeinschaft ist das Zusammenleben als Paar ohne Ehe und ohne eingetragene Partnerschaft. Nach einer Trennung gibt es keinen Unterhalt wie nach einer Scheidung und keine gerichtliche Aufteilung nach dem Ehegesetz. Es bleibt dabei, wem etwas gehört."
  },
  {
   "begriff": "Lehrling",
@@ -1114,6 +1227,13 @@ window.GLOSSAR = [
    "gemahnt"
   ],
   "erklaerung": "Eine Mahnung ist die Erinnerung, eine offene und fällige Rechnung zu bezahlen."
+ },
+ {
+  "begriff": "Mahnverfahren",
+  "varianten": [
+   "Mahnverfahrens"
+  ],
+  "erklaerung": "Im Mahnverfahren erlässt das Gericht bei Geldforderungen bis 75 000 € einen Zahlungsbefehl, ohne vorher zu verhandeln (§ 244 Abs 1 Zivilprozessordnung [ZPO]). Dagegen kann man binnen vier Wochen Einspruch erheben (§ 248 Abs 2 ZPO)."
  },
  {
   "begriff": "Makler",
@@ -1272,6 +1392,33 @@ window.GLOSSAR = [
   "erklaerung": "Obsorge ist die Verantwortung für ein Kind: Pflege, Erziehung, Vertretung und Vermögen. Wer sie hat, richtet sich nach den Eltern, einer Vereinbarung oder dem Gericht."
  },
  {
+  "begriff": "ÖGB",
+  "varianten": [
+   "Österreichischer Gewerkschaftsbund",
+   "Österreichischen Gewerkschaftsbund",
+   "Gewerkschaft",
+   "Gewerkschaften"
+  ],
+  "erklaerung": "Der Österreichische Gewerkschaftsbund (ÖGB) ist die freiwillige Interessenvertretung der Arbeitnehmerinnen und Arbeitnehmer. Gewerkschaften können Kollektivverträge abschließen (§ 4 Abs 2 Arbeitsverfassungsgesetz [ArbVG])."
+ },
+ {
+  "begriff": "Patchworkfamilie",
+  "varianten": [
+   "Patchworkfamilien",
+   "Stiefelternteil"
+  ],
+  "erklaerung": "In einer Patchworkfamilie leben Kinder mit einem Elternteil und dessen neuer Partnerin oder neuem Partner. Der Stiefelternteil im gemeinsamen Haushalt darf den Elternteil in Angelegenheiten des täglichen Lebens vertreten, soweit es die Umstände erfordern (§ 139 Abs 2 Allgemeines bürgerliches Gesetzbuch [ABGB]; bei Ehe auch § 90 Abs 3 ABGB). Für wichtige Dinge wie Reisepass oder Operation reicht das nicht."
+ },
+ {
+  "begriff": "Patientenanwaltschaft",
+  "varianten": [
+   "Patientenvertretung",
+   "Patientenvertretungen",
+   "Patientensprecher"
+  ],
+  "erklaerung": "Die Patientenanwaltschaft ist eine unabhängige Patientenvertretung des Landes. Sie prüft Beschwerden und nimmt auf Wunsch die Interessen von Patientinnen und Patienten wahr (§ 11e Krankenanstalten- und Kuranstaltengesetz [KAKuG])."
+ },
+ {
   "begriff": "Patientenverfügung",
   "varianten": [],
   "erklaerung": "Eine Patientenverfügung legt fest, welche Behandlungen man später ablehnt, wenn man sich nicht mehr äußern kann. Verbindlich nur in bestimmter Form und bei Erneuerung."
@@ -1285,6 +1432,13 @@ window.GLOSSAR = [
   "begriff": "PersFrG",
   "varianten": [],
   "erklaerung": "Das Bundesverfassungsgesetz über den Schutz der persönlichen Freiheit (PersFrG) schützt vor willkürlicher Festnahme und Anhaltung. Ohne richterlichen Befehl ist eine Festnahme nur in genannten Fällen und nur begrenzt erlaubt."
+ },
+ {
+  "begriff": "Personenstandsbehörde",
+  "varianten": [
+   "Standesamt"
+  ],
+  "erklaerung": "Die Personenstandsbehörde ist das Standesamt. Vor ihr werden Ehen geschlossen und eingetragene Partnerschaften begründet. Beide Personen müssen persönlich und gleichzeitig anwesend sein (§ 6 Eingetragene Partnerschaft-Gesetz [EPG])."
  },
  {
   "begriff": "Pfandrecht",
@@ -1366,6 +1520,15 @@ window.GLOSSAR = [
   "erklaerung": "Die Quote ist in der Insolvenz der Anteil, den Gläubiger auf ihre Forderungen bekommen. Für bestimmte Sanierungen gibt es gesetzliche Mindestquoten."
  },
  {
+  "begriff": "Recht am eigenen Bild",
+  "varianten": [
+   "Bildnisschutz",
+   "Bildnis",
+   "Bildnisse"
+  ],
+  "erklaerung": "Das Recht am eigenen Bild schützt davor, dass ein Bildnis einer Person öffentlich zugänglich gemacht wird, wenn dadurch ihre berechtigten Interessen verletzt werden (§ 78 Urheberrechtsgesetz [UrhG])."
+ },
+ {
   "begriff": "Rechtskraft",
   "varianten": [
    "rechtskräftiges"
@@ -1437,6 +1600,14 @@ window.GLOSSAR = [
   "erklaerung": "Sachbeschädigung ist das absichtliche Zerstören, Beschädigen oder Unbrauchbarmachen einer fremden Sache. Das ist strafbar und kann zusätzlich Schadenersatz auslösen."
  },
  {
+  "begriff": "Sachwalterschaft",
+  "varianten": [
+   "Sachwalter",
+   "Sachwalterin"
+  ],
+  "erklaerung": "Sachwalterschaft ist der alte Begriff für die Vertretung, die das Gericht für eine erwachsene Person bestellt hat. Seit dem 2. Erwachsenenschutz-Gesetz, in Kraft seit 1. Juli 2018, heißt sie gerichtliche Erwachsenenvertretung. Sie ist eine der vier Säulen: Vorsorgevollmacht, gewählte, gesetzliche und gerichtliche Erwachsenenvertretung."
+ },
+ {
   "begriff": "Sanierungsplan",
   "varianten": [],
   "erklaerung": "Der Sanierungsplan schlägt vor, das Unternehmen zu retten und den Gläubigern einen Anteil zu zahlen. Dafür braucht es eine gesetzliche Mindestquote und die Annahme."
@@ -1461,6 +1632,14 @@ window.GLOSSAR = [
   "erklaerung": "Schadenersatz heißt, einen Schaden ersetzt zu bekommen. Dafür muss jemand etwas Unerlaubtes und Vorwerfbares getan haben, oder es gilt eine besondere Haftungsregel."
  },
  {
+  "begriff": "Schuldenregulierungsverfahren",
+  "varianten": [
+   "Schuldenregulierung",
+   "Privatkonkurs"
+  ],
+  "erklaerung": "Das Schuldenregulierungsverfahren ist das Insolvenzverfahren für Menschen, die kein Unternehmen betreiben. Zuständig ist das Bezirksgericht (§ 182 Abs 1 Insolvenzordnung [IO]). Unter Bedingungen kann am Ende eine Restschuldbefreiung stehen."
+ },
+ {
   "begriff": "Sicherheitsrat",
   "varianten": [
    "Sicherheitsrats"
@@ -1475,6 +1654,14 @@ window.GLOSSAR = [
    "sittenwidrigen"
   ],
   "erklaerung": "Sittenwidrig ist eine Vereinbarung, die grob gegen das allgemeine Rechts- und Anstandsgefühl verstößt. Solche Verträge oder Klauseln sind nichtig."
+ },
+ {
+  "begriff": "Sozialpartnerschaft",
+  "varianten": [
+   "Sozialpartner",
+   "Sozialpartnern"
+  ],
+  "erklaerung": "Sozialpartnerschaft bedeutet, dass die Interessenvertretungen von Arbeitnehmern und Arbeitgebern zusammenarbeiten und Konflikte durch Verhandeln lösen, zum Beispiel bei Kollektivverträgen. Dazu gehören der Österreichische Gewerkschaftsbund, die Arbeiterkammer, die Wirtschaftskammer und die Landwirtschaftskammer."
  },
  {
   "begriff": "Sozialversicherung",

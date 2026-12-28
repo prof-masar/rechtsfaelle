@@ -63,7 +63,8 @@ window.RQ_GLIEDERUNG = {
       "2.11",
       "2.12",
       "2.13",
-      "2.14"
+      "2.14",
+      "2.19"
      ]
     }
    ]
@@ -93,11 +94,13 @@ window.RQ_GLIEDERUNG = {
      "sub": "Erwachsenenvertretung, Vollmacht, Patientenverfügung",
      "bild": "bilder/kapitel_03.webp",
      "faelle": [
+      "F17",
       "3.1",
       "3.2",
       "3.6",
       "3.7",
-      "3.10"
+      "3.10",
+      "3.13"
      ]
     },
     {
@@ -113,7 +116,8 @@ window.RQ_GLIEDERUNG = {
       "4.13",
       "4.14",
       "4.15",
-      "4.22"
+      "4.22",
+      "4.27"
      ]
     },
     {
@@ -125,7 +129,8 @@ window.RQ_GLIEDERUNG = {
       "4.4",
       "4.7",
       "4.18",
-      "4.21"
+      "4.21",
+      "4.28"
      ]
     },
     {
@@ -142,7 +147,10 @@ window.RQ_GLIEDERUNG = {
       "4.17",
       "4.19",
       "4.20",
-      "4.23"
+      "4.23",
+      "4.24",
+      "4.25",
+      "4.26"
      ]
     },
     {
@@ -317,6 +325,7 @@ window.RQ_GLIEDERUNG = {
      "sub": "Zahlungsbefehl, Pfändung, Existenzminimum",
      "bild": "bilder/kapitel_12.webp",
      "faelle": [
+      "F15",
       "9.4",
       "9.5",
       "9.9",
@@ -386,7 +395,8 @@ window.RQ_GLIEDERUNG = {
       "11.11",
       "12.9",
       "13.11",
-      "13.12"
+      "13.12",
+      "11.20"
      ]
     },
     {
@@ -445,7 +455,8 @@ window.RQ_GLIEDERUNG = {
       "13.5",
       "13.9",
       "13.10",
-      "13.14"
+      "13.14",
+      "13.15"
      ]
     }
    ]
@@ -516,6 +527,7 @@ window.RQ_GLIEDERUNG = {
      "sub": "Datenschutz, Urheberrecht, Impressum",
      "bild": "bilder/kapitel_14.webp",
      "faelle": [
+      "F16",
       "14.1",
       "14.2",
       "14.3",
