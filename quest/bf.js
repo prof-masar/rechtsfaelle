@@ -157,7 +157,7 @@
   document.addEventListener("keydown", function (ev) {
     if (ev.key !== "Escape") return;
     var d = document.getElementById("bf-dlg");
-    if (d && !d.hidden) { ev.preventDefault(); dialogSchliessen(); return; }
+    if (d && !d.hidden) { ev.preventDefault(); ev.stopPropagation(); dialogSchliessen(); return; }
     var tour = document.getElementById("kz-tour-overlay");
     if (tour) {
       ev.preventDefault();
@@ -181,7 +181,11 @@
     return b;
   }
   function sprunglink() {
-    if (document.querySelector(".bf-skip")) return;
+    var vorhanden = document.querySelector(".bf-skip");
+    if (vorhanden) {
+      if (document.body.firstElementChild !== vorhanden) document.body.insertBefore(vorhanden, document.body.firstChild);
+      return;
+    }
     var m = haupt(); if (!m) return;
     if (!m.id) m.id = "bf-inhalt";
     var a = document.createElement("a");
@@ -201,6 +205,10 @@
     var a1 = document.createElement("a"); a1.href = "barrierefreiheit.html"; a1.textContent = "Barrierefreiheit";
     var a2 = document.createElement("a"); a2.href = "mailto:kontakt@profmasar.at?subject=" + encodeURIComponent("Barrierefreiheit Recht Quest"); a2.textContent = "Barriere melden: kontakt@profmasar.at";
     n.appendChild(a1); n.appendChild(document.createTextNode(" · ")); n.appendChild(a2);
+    var a3 = document.createElement("a"); a3.href = "datenschutz.html"; a3.textContent = "Datenschutz";
+    var a4 = document.createElement("a"); a4.href = "impressum.html"; a4.textContent = "Impressum";
+    n.appendChild(document.createTextNode(" · ")); n.appendChild(a3);
+    n.appendChild(document.createTextNode(" · ")); n.appendChild(a4);
     f.appendChild(n);
   }
   function verbessern() {

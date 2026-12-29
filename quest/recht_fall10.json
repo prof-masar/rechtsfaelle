@@ -7,7 +7,7 @@
   "text_pro_schritt": true,
   "quelle_justizia": "Akte 05 „Schwarz und 50 Stunden“",
   "vorab_hinweis": "Fiktiver Lernfall. Personen und Geschehen sind erfunden. Es gilt österreichisches Recht.",
-  "einleitung": "Samira ist 19 und arbeitet seit 8 Monaten in einem Café, fünf Tage pro Woche und oft 50 Stunden. Den Lohn bekommt sie bar. Einen Dienstzettel hat sie nie bekommen, zur Sozialversicherung ist sie nicht angemeldet. „Wir sind wie eine Familie“, sagt der Chef.",
+  "einleitung": "Samira arbeitet seit 8 Monaten in einem Café, fünf Tage pro Woche und oft 50 Stunden. Den Lohn bekommt sie bar. Einen Dienstzettel hat sie nie bekommen, zur Sozialversicherung ist sie nicht angemeldet. „Wir sind wie eine Familie“, sagt der Chef.",
   "figur": {
     "name": "Justizia",
     "rolle": "Rechtsberatung",
@@ -122,7 +122,7 @@
         {
           "text": "Das gehört in der Gastronomie einfach dazu.",
           "richtig": false,
-          "feedback": "Nein. Auch in der Gastronomie gilt das Arbeitszeitgesetz. Überstunden sind keine Gratisarbeit."
+          "feedback": "Nein. Auch in der Gastronomie gilt das Arbeitszeitgesetz. Überstunden müssen bezahlt oder mit Zeitausgleich abgegolten werden."
         },
         {
           "text": "Jede Minute über 40 Stunden ist verboten.",
@@ -202,7 +202,7 @@
           "feedback": "Nein. Ein Austritt ist, wenn die Arbeitnehmerin selbst sofort geht. Hier will der Chef sie loswerden."
         }
       ],
-      "theorie": "Kündigung: Das Arbeitsverhältnis endet nach einer Frist, ein Grund ist meist nicht nötig. Entlassung: sofortiges Ende durch den Arbeitgeber, nur aus wichtigem Grund. Austritt: sofortiges Ende durch die Arbeitnehmerin, nur aus wichtigem Grund. Wer ohne Grund sofort hinausgeworfen wird, bekommt Kündigungsentschädigung: als Arbeiterin oder Arbeiter nach § 1162b Allgemeines bürgerliches Gesetzbuch (ABGB), als Angestellte oder Angestellter nach § 29 Angestelltengesetz (AngG). Kostenlose Hilfe gibt es bei der Arbeiterkammer.",
+      "theorie": "Kündigung: Das Arbeitsverhältnis endet nach einer Frist, ein Grund ist meist nicht nötig. Entlassung: sofortiges Ende durch den Arbeitgeber, nur aus wichtigem Grund. Austritt: sofortiges Ende durch die Arbeitnehmerin, nur aus wichtigem Grund. Wer ohne Grund sofort hinausgeworfen wird, bekommt Kündigungsentschädigung: als Arbeiterin oder Arbeiter nach § 1162b Allgemeines bürgerliches Gesetzbuch (ABGB), als Angestellte oder Angestellter nach § 29 Angestelltengesetz (AngG). Hilfe ohne Kosten gibt es bei der Arbeiterkammer.",
       "wiederholung": {
         "frage": "Was unterscheidet Kündigung und Entlassung?",
         "optionen": [

@@ -164,8 +164,9 @@ footer { margin-top: 24px; text-align: center; }
   .app.view-step.has-step-actions {
     padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
   }
+  /* Hinweisleiste bleibt im Seitenfluss unter den Antworten, damit sie beim Start keine Antwortknoepfe verdeckt. */
   .app.view-step .actions.step-actions.is-active {
-    position: fixed;
+    position: static;
     left: 0;
     right: 0;
     bottom: 0;

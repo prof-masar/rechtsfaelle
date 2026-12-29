@@ -521,6 +521,8 @@
       var tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
       if (e.key === "Escape") {
+        var bfd = document.getElementById("bf-dlg");
+        if (bfd && !bfd.hidden) return;
         if (document.querySelector(".bm-para-root")) return;
         location.href = "lehrerversion.html";
       } else if (e.key === "l" || e.key === "L" || (e.code === "Space" && tag !== "BUTTON" && tag !== "A" && tag !== "SUMMARY")) {

@@ -195,7 +195,8 @@ body.lv-seite {
   margin-bottom: 18px;
   scroll-margin-top: 76px;
 }
-.lv-bereich.rq-gesperrt { opacity: .82; }
+/* Gesperrte Bereiche: kein Abdunkeln per opacity (Kontrast bleibt mindestens 4,5:1); Schloss und Hinweis zeigen die Sperre. */
+.lv-bereich.rq-gesperrt { opacity: 1; background: #f7f4ec; border-style: dashed; }
 .lv-bereich-kopf {
   display: flex;
   align-items: center;

@@ -29,6 +29,13 @@ window.GLOSSAR = [
   "erklaerung": "Adoption heißt, ein Kind rechtlich als eigenes Kind anzunehmen. Das passiert nicht schon durch Zusammenleben, sondern nur, wenn es amtlich ausgesprochen wird."
  },
  {
+  "begriff": "ÄrzteG",
+  "varianten": [
+   "AerzteG"
+  ],
+  "erklaerung": "Das Ärztegesetz (ÄrzteG) enthält die Berufspflichten von Ärztinnen und Ärzten. Dazu gehört vor allem, über Patientinnen und Patienten zu schweigen."
+ },
+ {
   "begriff": "AEUV",
   "varianten": [],
   "erklaerung": "Der Vertrag über die Arbeitsweise der Europäischen Union (AEUV) ist ein wichtiger EU-Vertrag. Er regelt unter anderem den Binnenmarkt und das Recht, in einem anderen EU-Land zu arbeiten oder ein Unternehmen zu führen."
@@ -191,14 +198,14 @@ window.GLOSSAR = [
   "erklaerung": "Jede Person darf von einem Unternehmen erfahren, ob und welche Daten über sie gespeichert sind, wofür sie verwendet werden und an wen sie weitergegeben werden (Art 15 Datenschutz-Grundverordnung [DSGVO])."
  },
  {
-  "begriff": "AußStrG",
-  "varianten": [],
-  "erklaerung": "Das Außerstreitgesetz (AußStrG) gilt für viele Verfahren ohne klassischen Prozess mit Klage und Urteil. Dazu gehören z. B. Sorgerecht, Erbschaft oder bestimmte Unterhaltssachen."
- },
- {
   "begriff": "Austausch",
   "varianten": [],
   "erklaerung": "Austausch heißt im Gewährleistungsrecht, dass eine mangelhafte Sache durch eine neue, einwandfreie Sache ersetzt wird."
+ },
+ {
+  "begriff": "AußStrG",
+  "varianten": [],
+  "erklaerung": "Das Außerstreitgesetz (AußStrG) gilt für viele Verfahren ohne klassischen Prozess mit Klage und Urteil. Dazu gehören z. B. Sorgerecht, Erbschaft oder bestimmte Unterhaltssachen."
  },
  {
   "begriff": "AVG",
@@ -340,17 +347,17 @@ window.GLOSSAR = [
   "erklaerung": "Das Bundespflegegeldgesetz (BPGG) regelt das Pflegegeld. Die Höhe richtet sich nach dem monatlichen Pflegebedarf, eingeteilt in Stufen."
  },
  {
+  "begriff": "Bürgschaft",
+  "varianten": [],
+  "erklaerung": "Mit einer Bürgschaft verspricht man, fremde Schulden zu zahlen, wenn die andere Person nicht zahlt. Das muss meist schriftlich sein und kann die volle Summe treffen."
+ },
+ {
   "begriff": "Bundesgesetzblatt",
   "varianten": [
    "BGBl",
    "BGBl."
   ],
   "erklaerung": "Das Bundesgesetzblatt ist das amtliche Blatt, in dem Bundesgesetze veröffentlicht werden. Erst dadurch werden sie verbindlich."
- },
- {
-  "begriff": "Bürgschaft",
-  "varianten": [],
-  "erklaerung": "Mit einer Bürgschaft verspricht man, fremde Schulden zu zahlen, wenn die andere Person nicht zahlt. Das muss meist schriftlich sein und kann die volle Summe treffen."
  },
  {
   "begriff": "Cybermobbing",
@@ -607,6 +614,13 @@ window.GLOSSAR = [
   "erklaerung": "Mit der Erbantrittserklärung sagt man dem Gericht, dass man die Erbschaft annimmt. Bei bedingter Annahme haftet man in der Regel nur mit dem Nachlass, nicht privat."
  },
  {
+  "begriff": "Erbrecht",
+  "varianten": [
+   "erbrechtlich"
+  ],
+  "erklaerung": "Das Erbrecht regelt, was mit dem Vermögen und den Schulden einer Person nach ihrem Tod passiert. Es bestimmt, wer erbt, zum Beispiel Kinder, Ehepartnerin oder Ehepartner, und welche Rolle ein Testament spielt."
+ },
+ {
   "begriff": "Erbunwürdigkeit",
   "varianten": [
    "erbunwürdig"
@@ -646,6 +660,13 @@ window.GLOSSAR = [
   "begriff": "EU-Verordnung",
   "varianten": [],
   "erklaerung": "Eine EU-Verordnung gilt in allen EU-Ländern direkt, ohne österreichisches Umsetzungsgesetz. Das ist etwas anderes als eine Verordnung der österreichischen Regierung."
+ },
+ {
+  "begriff": "Europäische Union",
+  "varianten": [
+   "EU"
+  ],
+  "erklaerung": "Die Europäische Union (EU) ist ein Zusammenschluss von Staaten in Europa, darunter Österreich. Sie hat eigene Organe und einen eigenen Gerichtshof. Sie ist nicht dasselbe wie der Europarat."
  },
  {
   "begriff": "Europäischer Gerichtshof für Menschenrechte",
@@ -837,6 +858,13 @@ window.GLOSSAR = [
   "erklaerung": "Die gewählte Erwachsenenvertretung ist eine der vier Säulen des Erwachsenenschutzes. Wer seine Angelegenheiten nicht mehr selbst besorgen kann und keine Vorsorgevollmacht mehr errichten kann, aber noch in Grundzügen versteht, was eine Vertretung bedeutet, kann eine nahe stehende Person selbst auswählen. Die Vereinbarung wird vor Notar, Rechtsanwalt oder Erwachsenenschutzverein geschlossen und eingetragen (§§ 264 bis 267 Allgemeines bürgerliches Gesetzbuch [ABGB])."
  },
  {
+  "begriff": "Gewährleistung",
+  "varianten": [
+   "Gewähr"
+  ],
+  "erklaerung": "Gewährleistung heißt: Die verkaufende Person haftet dafür, dass die Ware bei Übergabe in Ordnung ist. Möglich sind Reparatur, Austausch, weniger zahlen oder Rücktritt."
+ },
+ {
   "begriff": "Gewerbe",
   "varianten": [
    "Gewerbes",
@@ -845,21 +873,9 @@ window.GLOSSAR = [
   "erklaerung": "Ein Gewerbe ist eine selbständige Tätigkeit auf Dauer und Verdienst, die der Gewerbeordnung unterliegt. Viele freie Gewerbe muss man anmelden, bevor man sie ausüben darf."
  },
  {
-  "begriff": "Gewährleistung",
-  "varianten": [
-   "Gewähr"
-  ],
-  "erklaerung": "Gewährleistung heißt: Die verkaufende Person haftet dafür, dass die Ware bei Übergabe in Ordnung ist. Möglich sind Reparatur, Austausch, weniger zahlen oder Rücktritt."
- },
- {
   "begriff": "GKG",
   "varianten": [],
   "erklaerung": "Das Gerichtskommissärsgesetz (GKG) regelt, dass Notarinnen und Notare im Auftrag des Gerichts als Gerichtskommissäre arbeiten, vor allem im Verlassenschaftsverfahren. Stirbt jemand, erledigt daher meist eine Notarin oder ein Notar die Schritte bis zur Einantwortung."
- },
- {
-  "begriff": "GlBG",
-  "varianten": [],
-  "erklaerung": "Das Gleichbehandlungsgesetz (GlBG) schützt vor Diskriminierung, z. B. wegen Geschlecht, Herkunft oder Religion. Der Schutz gilt in der Arbeitswelt und in manchen Alltagssituationen."
  },
  {
   "begriff": "Gläubiger",
@@ -867,6 +883,11 @@ window.GLOSSAR = [
    "Gläubigern"
   ],
   "erklaerung": "Gläubigerin oder Gläubiger ist, wer von einer anderen Person etwas verlangen kann, z. B. Geld. In der Insolvenz bekommen sie oft nur einen Teil ihrer Forderung."
+ },
+ {
+  "begriff": "GlBG",
+  "varianten": [],
+  "erklaerung": "Das Gleichbehandlungsgesetz (GlBG) schützt vor Diskriminierung, z. B. wegen Geschlecht, Herkunft oder Religion. Der Schutz gilt in der Arbeitswelt und in manchen Alltagssituationen."
  },
  {
   "begriff": "GmbH",
@@ -1093,6 +1114,11 @@ window.GLOSSAR = [
   "erklaerung": "Eine Klausel ist eine einzelne Bestimmung in einem Vertrag oder in Allgemeinen Geschäftsbedingungen (AGB)."
  },
  {
+  "begriff": "Körperverletzung",
+  "varianten": [],
+  "erklaerung": "Körperverletzung ist das Verletzen einer anderen Person, vorsätzlich oder wo vorgesehen auch fahrlässig. Wer wirksam zustimmt, z. B. zum Tattoo, ist oft nicht strafbar."
+ },
+ {
   "begriff": "Kollektivvertrag",
   "varianten": [
    "Kollektivverträge"
@@ -1127,20 +1153,6 @@ window.GLOSSAR = [
   "erklaerung": "Das Bundesverfassungsgesetz über Kooperation und Solidarität bei der Entsendung von Einheiten und Einzelpersonen in das Ausland (KSE-BVG) ist ein Verfassungsgesetz über Einsätze im Ausland, z. B. Friedensmissionen. Dafür braucht es meist das Einvernehmen von Regierung und Hauptausschuss."
  },
  {
-  "begriff": "Kundmachung",
-  "varianten": [
-   "Kundmachungstages",
-   "kundgemacht",
-   "kundzumachen"
-  ],
-  "erklaerung": "Kundmachung heißt: Eine Rechtsvorschrift (z. B. ein Gesetz oder eine Verordnung) oder deren Aufhebung durch den VfGH wird amtlich veröffentlicht – etwa im Bundes- oder Landesgesetzblatt. Erst damit wird sie wirksam."
- },
- {
-  "begriff": "Körperverletzung",
-  "varianten": [],
-  "erklaerung": "Körperverletzung ist das Verletzen einer anderen Person, vorsätzlich oder wo vorgesehen auch fahrlässig. Wer wirksam zustimmt, z. B. zum Tattoo, ist oft nicht strafbar."
- },
- {
   "begriff": "Kündigung",
   "varianten": [
    "kündigen",
@@ -1159,6 +1171,15 @@ window.GLOSSAR = [
   "begriff": "Kündigungsschutz",
   "varianten": [],
   "erklaerung": "Kündigungsschutz heißt: In bestimmten Lagen gilt eine Kündigung nicht oder nur mit Zustimmung von Gericht oder Behörde. Wichtig ist der Schutz in der Schwangerschaft."
+ },
+ {
+  "begriff": "Kundmachung",
+  "varianten": [
+   "Kundmachungstages",
+   "kundgemacht",
+   "kundzumachen"
+  ],
+  "erklaerung": "Kundmachung heißt: Eine Rechtsvorschrift (z. B. ein Gesetz oder eine Verordnung) oder deren Aufhebung durch den VfGH wird amtlich veröffentlicht – etwa im Bundes- oder Landesgesetzblatt. Erst damit wird sie wirksam."
  },
  {
   "begriff": "Landesgericht",
@@ -1210,6 +1231,14 @@ window.GLOSSAR = [
   "begriff": "List",
   "varianten": [],
   "erklaerung": "List bedeutet hier eine bewusste Täuschung, durch die jemand zu einem Vertrag gebracht wird. Wer so in den Vertrag gelockt wurde, ist in der Regel nicht daran gebunden."
+ },
+ {
+  "begriff": "Löschung",
+  "varianten": [
+   "löschen",
+   "gelöscht"
+  ],
+  "erklaerung": "Löschung heißt, dass etwas entfernt wird, zum Beispiel ein Eintrag im Grundbuch oder gespeicherte persönliche Daten. Im Datenschutz kann man verlangen, dass eigene Daten gelöscht werden."
  },
  {
   "begriff": "Mahnspesen",
@@ -1355,6 +1384,15 @@ window.GLOSSAR = [
   "erklaerung": "Niederlassungsfreiheit heißt: EU-Bürger dürfen sich in einem anderen EU-Land selbständig niederlassen. Sie dürfen dort nicht schlechter behandelt werden als Einheimische."
  },
  {
+  "begriff": "Notar/Notarin",
+  "varianten": [
+   "Notar",
+   "Notarin",
+   "Notariat"
+  ],
+  "erklaerung": "Ein Notar oder eine Notarin ist eine Juristin oder ein Jurist mit staatlichem Amt. Notarinnen und Notare beurkunden zum Beispiel Verträge, Testamente und Vollmachten und helfen im Verlassenschaftsverfahren als Gerichtskommissärin oder Gerichtskommissär."
+ },
+ {
   "begriff": "Notstand",
   "varianten": [],
   "erklaerung": "Notstand heißt: Man verletzt etwas, um aus unmittelbarer Gefahr ein wichtigeres Gut zu retten, z. B. eine fremde Hütte. Unter Bedingungen ist das nicht strafbar."
@@ -1441,6 +1479,22 @@ window.GLOSSAR = [
   "erklaerung": "Die Personenstandsbehörde ist das Standesamt. Vor ihr werden Ehen geschlossen und eingetragene Partnerschaften begründet. Beide Personen müssen persönlich und gleichzeitig anwesend sein (§ 6 Eingetragene Partnerschaft-Gesetz [EPG])."
  },
  {
+  "begriff": "pfändbar",
+  "varianten": [
+   "pfändbare",
+   "pfändbaren"
+  ],
+  "erklaerung": "Pfändbar ist, was bei einer Pfändung genommen werden darf, z. B. ein Teil des Gehalts. Manche Sachen und Einkünfte nimmt das Gesetz davon aus."
+ },
+ {
+  "begriff": "Pfändung",
+  "varianten": [
+   "pfänden",
+   "gepfändet"
+  ],
+  "erklaerung": "Pfändung heißt: Das Gericht greift auf Vermögen zu, etwa auf Gehalt oder Sachen. Bestimmte Dinge und ein Teil des Einkommens dürfen nicht gepfändet werden."
+ },
+ {
   "begriff": "Pfandrecht",
   "varianten": [
    "Pfand"
@@ -1474,20 +1528,17 @@ window.GLOSSAR = [
   "erklaerung": "Der Pflichtteil ist der gesetzliche Mindestanteil am Nachlass für enge Angehörige, z. B. Kinder und Ehepartner. Ein Testament kann ihn grundsätzlich nicht streichen."
  },
  {
-  "begriff": "pfändbar",
+  "begriff": "Plattform",
   "varianten": [
-   "pfändbare",
-   "pfändbaren"
+   "Online-Plattform",
+   "Plattformen"
   ],
-  "erklaerung": "Pfändbar ist, was bei einer Pfändung genommen werden darf, z. B. ein Teil des Gehalts. Manche Sachen und Einkünfte nimmt das Gesetz davon aus."
+  "erklaerung": "Eine Plattform ist eine Website oder App, auf der Menschen Inhalte teilen, kaufen, verkaufen oder miteinander schreiben, zum Beispiel soziale Netzwerke oder Online-Marktplätze."
  },
  {
-  "begriff": "Pfändung",
-  "varianten": [
-   "pfänden",
-   "gepfändet"
-  ],
-  "erklaerung": "Pfändung heißt: Das Gericht greift auf Vermögen zu, etwa auf Gehalt oder Sachen. Bestimmte Dinge und ein Teil des Einkommens dürfen nicht gepfändet werden."
+  "begriff": "Prämienarbeit",
+  "varianten": [],
+  "erklaerung": "Bei Prämienarbeit hängt die Bezahlung vom Tempo oder Ergebnis ab, etwa pro Stück. Jugendliche unter 16 und Lehrlinge dürfen das nicht machen, außer in Heimarbeit."
  },
  {
   "begriff": "Preisminderung",
@@ -1510,14 +1561,16 @@ window.GLOSSAR = [
   "erklaerung": "Im Job können beide in der Probezeit leichter lösen. Im Strafrecht kann eine noch nicht angetretene Strafe bei neuer Verurteilung in dieser Zeit vollstreckt werden."
  },
  {
-  "begriff": "Prämienarbeit",
-  "varianten": [],
-  "erklaerung": "Bei Prämienarbeit hängt die Bezahlung vom Tempo oder Ergebnis ab, etwa pro Stück. Jugendliche unter 16 und Lehrlinge dürfen das nicht machen, außer in Heimarbeit."
- },
- {
   "begriff": "Quote",
   "varianten": [],
   "erklaerung": "Die Quote ist in der Insolvenz der Anteil, den Gläubiger auf ihre Forderungen bekommen. Für bestimmte Sanierungen gibt es gesetzliche Mindestquoten."
+ },
+ {
+  "begriff": "Räumungsklage",
+  "varianten": [
+   "Räumung"
+  ],
+  "erklaerung": "Mit einer Räumungsklage verlangt ein Vermieter über das Gericht, dass eine Wohnung geräumt und zurückgegeben wird."
  },
  {
   "begriff": "Recht am eigenen Bild",
@@ -1529,16 +1582,16 @@ window.GLOSSAR = [
   "erklaerung": "Das Recht am eigenen Bild schützt davor, dass ein Bildnis einer Person öffentlich zugänglich gemacht wird, wenn dadurch ihre berechtigten Interessen verletzt werden (§ 78 Urheberrechtsgesetz [UrhG])."
  },
  {
+  "begriff": "rechtskräftig",
+  "varianten": [],
+  "erklaerung": "Rechtskräftig ist eine Entscheidung, wenn man dagegen nicht mehr auf dem normalen Weg vorgehen kann. Ein solches Urteil kann als Grundlage für eine Pfändung dienen."
+ },
+ {
   "begriff": "Rechtskraft",
   "varianten": [
    "rechtskräftiges"
   ],
   "erklaerung": "Rechtskraft bedeutet, dass ein Urteil oder Bescheid nicht mehr mit einem ordentlichen Rechtsmittel bekämpft werden kann und endgültig gilt."
- },
- {
-  "begriff": "rechtskräftig",
-  "varianten": [],
-  "erklaerung": "Rechtskräftig ist eine Entscheidung, wenn man dagegen nicht mehr auf dem normalen Weg vorgehen kann. Ein solches Urteil kann als Grundlage für eine Pfändung dienen."
  },
  {
   "begriff": "Rechtsmittel",
@@ -1577,13 +1630,6 @@ window.GLOSSAR = [
   "erklaerung": "Eine EU-Richtlinie verpflichtet die Staaten zu einem Ziel, lässt ihnen aber Spielraum bei der Umsetzung. In Österreich gilt sie meist erst nach einem nationalen Gesetz."
  },
  {
-  "begriff": "Räumungsklage",
-  "varianten": [
-   "Räumung"
-  ],
-  "erklaerung": "Mit einer Räumungsklage verlangt ein Vermieter über das Gericht, dass eine Wohnung geräumt und zurückgegeben wird."
- },
- {
   "begriff": "Rücktritt",
   "varianten": [
    "Rücktrittsrecht",
@@ -1608,6 +1654,11 @@ window.GLOSSAR = [
   "erklaerung": "Sachwalterschaft ist der alte Begriff für die Vertretung, die das Gericht für eine erwachsene Person bestellt hat. Seit dem 2. Erwachsenenschutz-Gesetz, in Kraft seit 1. Juli 2018, heißt sie gerichtliche Erwachsenenvertretung. Sie ist eine der vier Säulen: Vorsorgevollmacht, gewählte, gesetzliche und gerichtliche Erwachsenenvertretung."
  },
  {
+  "begriff": "Säumnisbeschwerde",
+  "varianten": [],
+  "erklaerung": "Mit der Säumnisbeschwerde wendet man sich an das Verwaltungsgericht, weil eine Behörde in der Frist nicht entscheidet. Es geht gegen das Ausbleiben einer Entscheidung."
+ },
+ {
   "begriff": "Sanierungsplan",
   "varianten": [],
   "erklaerung": "Der Sanierungsplan schlägt vor, das Unternehmen zu retten und den Gläubigern einen Anteil zu zahlen. Dafür braucht es eine gesetzliche Mindestquote und die Annahme."
@@ -1630,6 +1681,14 @@ window.GLOSSAR = [
    "Schadenersatzansprüche"
   ],
   "erklaerung": "Schadenersatz heißt, einen Schaden ersetzt zu bekommen. Dafür muss jemand etwas Unerlaubtes und Vorwerfbares getan haben, oder es gilt eine besondere Haftungsregel."
+ },
+ {
+  "begriff": "Scheidung",
+  "varianten": [
+   "geschieden",
+   "scheiden"
+  ],
+  "erklaerung": "Bei einer Scheidung wird eine Ehe durch das Gericht aufgelöst. Danach sind die beiden kein Ehepaar mehr. Fragen wie Aufteilung von Vermögen und Wohnung werden dabei oft mitgeregelt."
  },
  {
   "begriff": "Schuldenregulierungsverfahren",
@@ -1730,11 +1789,6 @@ window.GLOSSAR = [
   "erklaerung": "Die Straßenverkehrsordnung (StVO) enthält die Verkehrsregeln. Dazu gehört z. B. die Pflicht, den Gehsteig vor dem Haus bei Glätte zu streuen."
  },
  {
-  "begriff": "Säumnisbeschwerde",
-  "varianten": [],
-  "erklaerung": "Mit der Säumnisbeschwerde wendet man sich an das Verwaltungsgericht, weil eine Behörde in der Frist nicht entscheidet. Es geht gegen das Ausbleiben einer Entscheidung."
- },
- {
   "begriff": "Tagessatz",
   "varianten": [
    "Tagessätzen"
@@ -1762,6 +1816,19 @@ window.GLOSSAR = [
   "begriff": "UbG",
   "varianten": [],
   "erklaerung": "Das Unterbringungsgesetz (UbG) regelt die Unterbringung gegen den Willen in der Psychiatrie. Das ist nur unter engen Voraussetzungen erlaubt und muss dem Gericht gemeldet werden."
+ },
+ {
+  "begriff": "Übergabe",
+  "varianten": [
+   "übergeben",
+   "übergibt"
+  ],
+  "erklaerung": "Übergabe bedeutet, dass eine Sache tatsächlich an die neue Besitzerin oder den neuen Besitzer ausgehändigt wird. Bei beweglichen Sachen geht erst dadurch das Eigentum über."
+ },
+ {
+  "begriff": "Überstunden",
+  "varianten": [],
+  "erklaerung": "Überstunden liegen über der Normalarbeitszeit. Sie sind extra mit Geld oder Freizeit abzugelten; eine Pauschale gilt nur, wenn das erlaubt vereinbart ist."
  },
  {
   "begriff": "UN",
@@ -1867,6 +1934,15 @@ window.GLOSSAR = [
   "erklaerung": "Vaterschaft ordnet ein Kind rechtlich einem Vater zu. Sie entsteht nicht durch eine private Nachricht, sondern durch gesetzliche Vermutung, Anerkennung oder ein Gericht."
  },
  {
+  "begriff": "Veräußerer",
+  "varianten": [
+   "Veräußerin",
+   "veräußern",
+   "veräußert"
+  ],
+  "erklaerung": "Veräußerer ist die Person, die eine Sache an jemand anderen weitergibt – meist die Verkäuferin oder der Verkäufer."
+ },
+ {
   "begriff": "Verbesserung",
   "varianten": [],
   "erklaerung": "Verbesserung heißt im Gewährleistungsrecht, dass eine mangelhafte Sache repariert oder nachgebessert wird."
@@ -1930,6 +2006,11 @@ window.GLOSSAR = [
   "erklaerung": "Eine Verordnung ist eine allgemein geltende Regel der Regierung oder einer Behörde, kein Gesetz. Sie muss sich ans Gesetz halten und gilt, bis sie aufgehoben wird."
  },
  {
+  "begriff": "Versäumungsurteil",
+  "varianten": [],
+  "erklaerung": "Ein Versäumungsurteil ergeht, wenn eine Seite etwas Wichtiges versäumt, z. B. die Klageantwort. Das Gericht kann den Anspruch dann ohne Verhandlung zusprechen."
+ },
+ {
   "begriff": "Verschwiegenheit",
   "varianten": [],
   "erklaerung": "Ärztliche Verschwiegenheit verpflichtet, über Patienten zu schweigen. Angehörige bekommen nicht schon deshalb Auskunft, weil sie verwandt sind oder zahlen."
@@ -1940,9 +2021,12 @@ window.GLOSSAR = [
   "erklaerung": "Das Versammlungsgesetz (VersG) regelt Versammlungen und Demonstrationen. Eine behördliche Genehmigung ist meist nicht nötig, die Demo muss der Behörde aber rechtzeitig angezeigt werden."
  },
  {
-  "begriff": "Versäumungsurteil",
-  "varianten": [],
-  "erklaerung": "Ein Versäumungsurteil ergeht, wenn eine Seite etwas Wichtiges versäumt, z. B. die Klageantwort. Das Gericht kann den Anspruch dann ohne Verhandlung zusprechen."
+  "begriff": "Vertretungsverzeichnis",
+  "varianten": [
+   "Österreichisches Zentrales Vertretungsverzeichnis",
+   "ÖZVV"
+  ],
+  "erklaerung": "Das Österreichische Zentrale Vertretungsverzeichnis (ÖZVV) ist ein Register bei den Notariaten. Dort werden Vorsorgevollmachten, gewählte und gesetzliche Erwachsenenvertretungen eingetragen."
  },
  {
   "begriff": "Verwaltungsgericht",
@@ -1968,15 +2052,6 @@ window.GLOSSAR = [
    "Verzugszins"
   ],
   "erklaerung": "Verzugszinsen sind Zinsen, die man zahlen muss, wenn man eine fällige Geldschuld zu spät bezahlt."
- },
- {
-  "begriff": "Veräußerer",
-  "varianten": [
-   "Veräußerin",
-   "veräußern",
-   "veräußert"
-  ],
-  "erklaerung": "Veräußerer ist die Person, die eine Sache an jemand anderen weitergibt – meist die Verkäuferin oder der Verkäufer."
  },
  {
   "begriff": "Veto",
@@ -2157,25 +2232,5 @@ window.GLOSSAR = [
    "Zwangsvollstreckungen"
   ],
   "erklaerung": "Zwangsvollstreckung (Exekution) ist die gerichtliche Durchsetzung einer offenen Forderung, zum Beispiel durch Lohn- oder Sachpfändung."
- },
- {
-  "begriff": "ÄrzteG",
-  "varianten": [
-   "AerzteG"
-  ],
-  "erklaerung": "Das Ärztegesetz (ÄrzteG) enthält die Berufspflichten von Ärztinnen und Ärzten. Dazu gehört vor allem, über Patientinnen und Patienten zu schweigen."
- },
- {
-  "begriff": "Übergabe",
-  "varianten": [
-   "übergeben",
-   "übergibt"
-  ],
-  "erklaerung": "Übergabe bedeutet, dass eine Sache tatsächlich an die neue Besitzerin oder den neuen Besitzer ausgehändigt wird. Bei beweglichen Sachen geht erst dadurch das Eigentum über."
- },
- {
-  "begriff": "Überstunden",
-  "varianten": [],
-  "erklaerung": "Überstunden liegen über der Normalarbeitszeit. Sie sind extra mit Geld oder Freizeit abzugelten; eine Pauschale gilt nur, wenn das erlaubt vereinbart ist."
  }
 ];

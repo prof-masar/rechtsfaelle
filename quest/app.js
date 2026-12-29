@@ -1127,7 +1127,7 @@
       var vImg = sceneImage("verfahren") || sceneImage("verhandlung");
       if (vImg) visual.appendChild(vImg);
     }
-    if (run.step === 0 && isKurzfall(q) && !hatEigeneBilder(q)) {
+    if (run.step === 0 && !hatEigeneBilder(q)) {
       var startImg = sceneImage("start");
       if (startImg) visual.appendChild(startImg);
     }

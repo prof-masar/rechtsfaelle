@@ -8,7 +8,7 @@ window.FALL14 = {
  "text_pro_schritt": true,
  "quelle_justizia": "Akte 09 „Brüssel ist näher als du denkst“",
  "vorab_hinweis": "Fiktiver Lernfall. Personen und Geschehen sind erfunden. Es gilt österreichisches Recht.",
- "einleitung": "Jonas ist 19 und hat gerade maturiert. Er will drei Monate in einer Bar in Rotterdam in den Niederlanden arbeiten. Seine Tante sagt: „Dafür brauchst du ein Visum. Und überhaupt entscheidet die EU eh alles.“",
+ "einleitung": "Jonas hat gerade maturiert. Er will drei Monate in einer Bar in Rotterdam in den Niederlanden arbeiten. Seine Tante sagt: „Dafür brauchst du ein Visum. Und überhaupt entscheidet die EU eh alles.“",
  "figur": {
   "name": "Justizia",
   "rolle": "Rechtsberatung",
