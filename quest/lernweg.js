@@ -951,26 +951,118 @@
     zu.focus();
   }
 
-  function raumPin(art, label, sub, aria, fn) {
+  /* Szenen-Stationen: echte Symbole, Nummer, Status (✓ / Schloss), Start-/Weiter-Hinweis. */
+  var PIN_ICON = {
+    faelle: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3.5h8.2L19 8.3V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z" fill="#fffdf6" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3.8V8.5h4.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.2 12h7.6M8.2 15.2h7.6M8.2 18h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    gross: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5V18A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18Z" fill="#fff6df" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9.6v6.2M8.6 11h6.8M8.6 11l-1.5 2.8a1.8 1.8 0 0 0 3 0L8.6 11Zm6.8 0-1.5 2.8a1.8 1.8 0 0 0 3 0L15.4 11ZM10 15.8h4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    sonder: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.2 2.8 5.6 13.2h5.3l-1.1 8 7.8-10.8h-5.4l1-7.6Z" fill="#fff3c4" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>',
+    duell: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12.9 4.2 4.6 4.6-2 2-4.6-4.6 2-2Z" fill="#f3dcc0" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m10.2 7.2 4.4 4.4-6.9 6.9a1.5 1.5 0 0 1-2.1-2.1l6.9-6.9" fill="#c8956a" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M13.5 19.8h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
+  };
+  var PIN_HAKEN = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.4 8.4 3 3 6.2-6.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var PIN_SCHLOSS = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="#fff" stroke-width="1.8"/><rect x="3.2" y="7" width="9.6" height="6.6" rx="1.4" fill="#fff"/></svg>';
+
+  /* Bildpunkte je Szene in Prozent (Mitte des runden Symbols), Reihenfolge = Stationsnummer. */
+  var PIN_POS = {
+    staat:     { faelle: [20, 84], gross: [83, 66], duell: [33, 41] },
+    familie:   { faelle: [30, 86], gross: [84, 50], sonder: [60, 64], duell: [30, 46] },
+    eigentum:  { faelle: [22, 60], gross: [50, 84], sonder: [70, 24], duell: [66, 50] },
+    verfahren: { faelle: [30, 86], gross: [80, 84], sonder: [74, 50], duell: [33, 41] },
+    arbeit:    { faelle: [20, 84], gross: [23, 52], sonder: [80, 40], duell: [66, 76] },
+    straf:     { faelle: [22, 84], gross: [84, 72], duell: [30, 41] },
+    internet:  { faelle: [64, 86], gross: [80, 62], duell: [27, 52] }
+  };
+
+  function raumPin(art, label, sub, aria, fn, meta) {
+    meta = meta || {};
     var b = document.createElement("button");
     b.type = "button";
-    b.className = "lw-raum-pin lw-raum-" + art;
-    b.setAttribute("aria-label", aria);
+    b.className = "lw-raum-pin lw-raum-" + art + (meta.done ? " lw-pin-fertig" : "") + (meta.zu ? " lw-pin-zu" : "");
+    b.setAttribute("data-art", art);
+    b.setAttribute("aria-label", aria + (meta.done ? ", abgeschlossen" : "") + (meta.zu ? ", gesperrt" : ""));
     var med = document.createElement("span");
     med.className = "lw-raum-med";
     med.setAttribute("aria-hidden", "true");
+    med.innerHTML = PIN_ICON[art] || PIN_ICON.faelle;
+    var nr = document.createElement("span");
+    nr.className = "lw-pin-nr";
+    nr.setAttribute("aria-hidden", "true");
+    med.appendChild(nr);
+    if (meta.done || meta.zu) {
+      var badge = document.createElement("span");
+      badge.className = "lw-pin-status " + (meta.done ? "ok" : "zu");
+      badge.setAttribute("aria-hidden", "true");
+      badge.innerHTML = meta.done ? PIN_HAKEN : PIN_SCHLOSS;
+      med.appendChild(badge);
+    }
     var pill = document.createElement("span");
     pill.className = "lw-raum-pill";
     var st = document.createElement("strong");
     st.textContent = label;
     var su = document.createElement("span");
-    su.textContent = sub;
+    su.textContent = meta.done ? "✓ " + sub : sub;
     pill.appendChild(st);
     pill.appendChild(su);
     b.appendChild(med);
     b.appendChild(pill);
     b.addEventListener("click", fn);
     return b;
+  }
+
+  function stationenOrdnen(raum, idx) {
+    var szene = RAEUME[idx] || "staat";
+    var pos = PIN_POS[szene] || {};
+    var pins = Array.prototype.slice.call(raum.querySelectorAll(".lw-raum-pin"));
+    var pts = [];
+    pins.forEach(function (pin, i) {
+      var art = pin.getAttribute("data-art");
+      var xy = pos[art];
+      if (xy) { pin.style.left = xy[0] + "%"; pin.style.top = xy[1] + "%"; }
+      var nrEl = pin.querySelector(".lw-pin-nr");
+      if (nrEl) nrEl.textContent = String(i + 1);
+      pin.setAttribute("aria-label", "Station " + (i + 1) + ": " + pin.getAttribute("aria-label"));
+      pts.push(xy || [parseFloat(pin.style.left) || 50, parseFloat(pin.style.top) || 50]);
+    });
+    if (pts.length > 1) {
+      var NS = "http://www.w3.org/2000/svg";
+      var svg = document.createElementNS(NS, "svg");
+      svg.setAttribute("class", "lw-pfad-szene");
+      svg.setAttribute("viewBox", "0 0 100 100");
+      svg.setAttribute("preserveAspectRatio", "none");
+      svg.setAttribute("aria-hidden", "true");
+      svg.setAttribute("focusable", "false");
+      var d = "M" + pts[0][0] + " " + pts[0][1];
+      for (var k = 1; k < pts.length; k++) {
+        var a = pts[k - 1], c = pts[k];
+        var mx = (a[0] + c[0]) / 2, my = (a[1] + c[1]) / 2;
+        var dx = c[0] - a[0], dy = c[1] - a[1];
+        var len = Math.sqrt(dx * dx + dy * dy) || 1;
+        var biege = Math.min(6, len * 0.18) * (k % 2 ? 1 : -1);
+        var cx = mx - dy / len * biege, cy = my + dx / len * biege;
+        d += " Q" + cx.toFixed(2) + " " + cy.toFixed(2) + " " + c[0] + " " + c[1];
+      }
+      ["lw-pfad-kontur", "lw-pfad-linie"].forEach(function (cls) {
+        var path = document.createElementNS(NS, "path");
+        path.setAttribute("d", d);
+        path.setAttribute("class", cls);
+        path.setAttribute("vector-effect", "non-scaling-stroke");
+        svg.appendChild(path);
+      });
+      raum.insertBefore(svg, pins[0]);
+    }
+    var naechste = null;
+    for (var j = 0; j < pins.length; j++) {
+      if (!pins[j].classList.contains("lw-pin-fertig") && !pins[j].classList.contains("lw-pin-zu")) { naechste = pins[j]; break; }
+    }
+    if (naechste) {
+      naechste.classList.add("lw-pin-dran");
+      var chip = document.createElement("span");
+      chip.className = "lw-pin-impuls";
+      chip.setAttribute("aria-hidden", "true");
+      var irgend = pins.some(function (x) { return x.classList.contains("lw-pin-fertig"); });
+      chip.textContent = irgend ? "Weiter" : "Start";
+      naechste.appendChild(chip);
+      naechste.setAttribute("aria-label", naechste.getAttribute("aria-label") + (irgend ? ", hier weitermachen" : ", hier starten"));
+    }
   }
 
   function kennungVon(fall) {
@@ -1588,15 +1680,17 @@
 
     var kD = N.kurz.filter(function (x) { return window.RQQuest && RQQuest.erledigt(x); }).length;
     var gD = N.gross.filter(function (x) { return window.RQQuest && RQQuest.erledigt(x); }).length;
+    var kurzFertig = N.kurz.length > 0 && kD >= N.kurz.length;
+    var grossFertig = N.gross.length > 0 && gD >= N.gross.length;
     raum.appendChild(raumPin("faelle", "Kurzfälle", kD + " von " + N.kurz.length, "Kurzfälle, " + kD + " von " + N.kurz.length + " erledigt", function () {
       if (desktop960() && fokusZimmerMenu("kurz")) return;
       oeffneRaumSheet("Fälle", function (sheet) { fuelleFaelle(sheet, idx, "kurz"); });
-    }));
+    } , { done: kurzFertig }));
     if (N.gross.length > 0) {
       raum.appendChild(raumPin("gross", "Große Fälle", gD + " von " + N.gross.length, "Große Fälle, " + gD + " von " + N.gross.length + " erledigt", function () {
         if (desktop960() && fokusZimmerMenu("gross")) return;
         oeffneRaumSheet("Fälle", function (sheet) { fuelleFaelle(sheet, idx, "gross"); });
-      }));
+      } , { done: grossFertig }));
     }
 
     var sonder = (EINSPRUCH[idx] || []).slice();
@@ -1606,16 +1700,18 @@
       var sonderSub = sonder.length
         ? sonder.length + (sonder.length === 1 ? " Akte" : " Akten") + " · " + BLITZ_KAP[idx].length + (BLITZ_KAP[idx].length === 1 ? " Frage" : " Fragen")
         : BLITZ_KAP[idx].length + (BLITZ_KAP[idx].length === 1 ? " Frage" : " Fragen");
+      var sonderFertig = sonder.every(function (id) { var inf = window.RQKanzlei && RQKanzlei.einspruchInfo(id); return !!(inf && inf.erledigt); }) && (!hatBlitz || !!(window.RQKanzlei && RQKanzlei.blitzKapitelErledigt(idx)));
       raum.appendChild(raumPin("sonder", sonderLabel, sonderSub, sonderLabel + ", " + sonderSub, function () {
         if (desktop960() && fokusZimmerMenu("modi")) return;
         oeffneRaumSheet(sonderLabel, function (sheet) { fuelleSonder(sheet, idx); });
-      }));
+      } , { done: sonderFertig }));
     }
     var geg = window.RQKanzlei && RQKanzlei.gegnerVonBereich(idx);
     raum.appendChild(raumPin("duell", "Gerichtsverhandlung", geg ? geg.name : "", "Gerichtsverhandlung" + (geg ? " gegen " + geg.name : ""), function () {
       if (desktop960() && fokusZimmerMenu("duell")) return;
       oeffneRaumSheet("Gerichtsverhandlung", function (sheet) { fuelleDuell(sheet, idx); });
-    }));
+    } , { done: !!(geg && geg.siege) }));
+    stationenOrdnen(raum, idx);
     app.appendChild(baueZimmerMenu(idx));
     app.appendChild(raum);
 

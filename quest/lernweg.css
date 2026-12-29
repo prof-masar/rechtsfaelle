@@ -749,3 +749,78 @@ html.bf-kontrast .lw-siegel-cnt { background: #fff; color: #000; border: 1.5px s
 .lw-szene-internet .lw-raum-faelle { left: 30%; top: 62%; }
 .lw-szene-internet .lw-raum-duell { left: 72%; top: 76%; }
 .lw-szene-internet .lw-raum-duell .lw-raum-pill { margin-left: -14px; margin-right: 14px; }
+
+/* Szenen-Stationen: Symbol-Pins, Nummern, Status, Pfad, Start-/Weiter-Fokus */
+.lw-raum-pin {
+  transform: translate(-50%, -23px);
+  gap: 5px;
+  max-width: 46%;
+  z-index: 2;
+}
+.lw-raum-med {
+  width: 46px; height: 46px;
+  display: grid; place-items: center;
+  color: #1f3f55;
+  background: radial-gradient(circle at 35% 28%, #ffffff, #f3e6c8 78%);
+  border: 3px solid #fffdf8;
+  box-shadow: 0 0 0 2.5px #3d4f63, 0 5px 12px rgba(20, 16, 8, .38);
+}
+.lw-raum-med svg { width: 26px; height: 26px; display: block; }
+.lw-raum-gross .lw-raum-med { color: #5a2233; background: radial-gradient(circle at 35% 28%, #fffdf4, #f1dca6 78%); box-shadow: 0 0 0 2.5px #6e2438, 0 5px 12px rgba(20, 16, 8, .38); }
+.lw-raum-sonder .lw-raum-med { color: #6a4a08; }
+.lw-raum-duell .lw-raum-med { color: #3b2a1c; }
+.lw-raum-med::before, .lw-raum-med::after { display: none; }
+.lw-pin-nr {
+  position: absolute; left: -7px; top: -7px;
+  min-width: 20px; height: 20px; padding: 0 4px; border-radius: 999px;
+  display: grid; place-items: center;
+  background: #1f3f55; color: #fff; border: 2px solid #fffdf8;
+  font-size: .72rem; font-weight: 900; line-height: 1;
+  box-shadow: 0 2px 4px rgba(0,0,0,.25);
+}
+.lw-pin-status {
+  position: absolute; right: -7px; bottom: -5px;
+  width: 21px; height: 21px; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 2px solid #fffdf8;
+  box-shadow: 0 2px 4px rgba(0,0,0,.25);
+}
+.lw-pin-status svg { width: 13px; height: 13px; }
+.lw-pin-status.ok { background: #1f7a3a; }
+.lw-pin-status.zu { background: #4b4f58; }
+.lw-pin-fertig .lw-raum-med { background: #e3f2e4; }
+.lw-pin-impuls {
+  position: absolute; top: -15px; left: calc(50% + 14px);
+  padding: 2px 8px; border-radius: 999px;
+  background: #8a5a00; color: #fff; border: 2px solid #fffdf8;
+  font-size: .7rem; font-weight: 900; letter-spacing: .02em; white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0,0,0,.28);
+  z-index: 3;
+}
+.lw-raum-pill { border: 1.5px solid rgba(61, 79, 99, .35); }
+.lw-raum-pin:focus-visible { outline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) {
+  .lw-raum-pin:hover { transform: translate(-50%, -26px); }
+}
+.lw-raum-pin:active { transform: translate(-50%, -22px) scale(.97); }
+
+.lw-pfad-szene { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; overflow: visible; }
+.lw-pfad-kontur { fill: none; stroke: rgba(28, 24, 16, .55); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 2 11; }
+.lw-pfad-linie { fill: none; stroke: #fff8e6; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 2 11; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lw-raum-med { animation: none; }
+  .lw-pin-dran .lw-raum-med { animation: lw-pin-atmen 2.7s ease-in-out infinite; }
+}
+@keyframes lw-pin-atmen {
+  0%, 100% { box-shadow: 0 0 0 2.5px #b8860b, 0 0 0 5px rgba(240, 196, 84, .35), 0 5px 12px rgba(20, 16, 8, .38); }
+  50% { box-shadow: 0 0 0 3px #d4a017, 0 0 0 12px rgba(240, 196, 84, .55), 0 5px 12px rgba(20, 16, 8, .30); }
+}
+.lw-pin-dran .lw-raum-med { box-shadow: 0 0 0 3px #b8860b, 0 0 0 7px rgba(240, 196, 84, .45), 0 5px 12px rgba(20, 16, 8, .38); }
+@media (prefers-reduced-motion: reduce) {
+  .lw-pin-dran .lw-raum-med { animation: none !important; }
+}
+html.bf-ruhig .lw-pin-dran .lw-raum-med { animation: none !important; }
+html.bf-kontrast .lw-raum-med { background: #fff; color: #000; border-color: #000; box-shadow: 0 0 0 3px #000; }
+html.bf-kontrast .lw-pin-nr { background: #000; color: #fff; border-color: #fff; }
+html.bf-gross .lw-raum-pill strong { font-size: .95rem; }
