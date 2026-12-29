@@ -904,3 +904,52 @@ html.bf-ruhig .fallkopf-fuellung { transition: none !important; animation: none 
   line-height: 1.35;
 }
 main .abschluss-hauptnormen a.norm-direkt { display: inline; min-height: 0; color: var(--accent); text-decoration: underline dotted; }
+
+/* Ein gemeinsamer Abschluss für große Fälle und Musterfälle */
+.abschluss-merksaetze { margin: 0; padding-left: 1.25rem; text-align: left; }
+.abschluss-merksaetze > li { margin: 0 0 12px; padding-left: 3px; }
+.abschluss-merksaetze > li:last-child { margin-bottom: 0; }
+.abschluss-quellen {
+  margin: 0 0 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  text-align: left;
+}
+.abschluss-quellen > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px !important;
+  padding: 8px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  list-style: none;
+  color: var(--ink);
+  font-size: .95rem;
+  font-weight: 600;
+}
+.abschluss-quellen > summary::-webkit-details-marker { display: none; }
+.abschluss-quellen > summary::after { content: "▾"; font-size: 1rem; }
+.abschluss-quellen[open] > summary::after { content: "▴"; }
+.abschluss-quellen > summary:focus-visible {
+  outline: 3px solid #1d5f63;
+  outline-offset: 2px;
+}
+.abschluss-quellen-inhalt { padding: 0 14px 14px; overflow-wrap: anywhere; }
+.abschluss-quellen-inhalt .abschluss-hauptnormen { margin-top: 0; }
+.abschluss-quellen-inhalt .abschluss-rechtsstand { margin-top: 10px; }
+main .abschluss-quellen-inhalt a.norm-direkt,
+main .abschluss-ergebnis a.norm-direkt {
+  display: inline;
+  min-height: 0;
+  color: var(--accent);
+  text-decoration: underline dotted;
+}
+.finish .abschluss-ergaenzung { justify-content: stretch; margin: 0 0 14px; }
+html.bf-kontrast .abschluss-quellen { border-color: #000; }
+@media (prefers-reduced-motion: reduce) {
+  .abschluss-quellen { transition: none; animation: none; }
+}
+html.bf-ruhig .abschluss-quellen { transition: none; animation: none; }

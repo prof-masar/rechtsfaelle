@@ -690,7 +690,7 @@
     ]);
     var view = run && run.view;
     var endLabel = isZivilfall(q) ? "Ergebnis" : "Urteil";
-    var label = view === "abschluss" ? "Abschluss" : view === "reflexion" ? "Reflexion" : view === "urteil" || view === "ergebnis" || step >= q.schritte.length ? endLabel : step < 0 ? "Start" : "Schritt " + (step + 1) + " von " + q.schritte.length;
+    var label = view === "abschluss" ? "Fall geschafft" : view === "reflexion" ? "Reflexion" : view === "urteil" || view === "ergebnis" || step >= q.schritte.length ? endLabel : step < 0 ? "Start" : "Schritt " + (step + 1) + " von " + q.schritte.length;
     var anzahl = q.schritte.length;
     var imSchritt = view === "step" && step >= 0 && step < anzahl;
     var wert = imSchritt ? step + 1 : (view === "step" && step < 0 ? 0 : anzahl);
@@ -1132,6 +1132,26 @@
     run.doneSteps[idx] = Object.assign({}, run.doneSteps[idx] || {}, patch);
   }
 
+  var xpAnsageLive = el("div", { id: "xp-ansage", class: "sr-only", role: "status", "aria-live": "polite", "aria-atomic": "true" });
+  document.body.appendChild(xpAnsageLive);
+  var xpAnsageTimer = 0;
+
+  function xpAnsage(pill, gewonnen, ansagen) {
+    xpAnsageLive.textContent = "";
+    clearTimeout(xpAnsageTimer);
+    var text = Number(gewonnen) === 1 ? "1 Erfahrungspunkt erhalten" : gewonnen + " Erfahrungspunkte erhalten";
+    pill.textContent = "+" + gewonnen + " XP";
+    pill.setAttribute("aria-label", text);
+    pill.hidden = false;
+    if (ansagen) {
+      xpAnsageTimer = setTimeout(function () { xpAnsageLive.textContent = text; }, 150);
+    }
+  }
+
+  function ohneXpZusatz(text) {
+    return String(text).replace(/\s*\(\s*\+\s*\d+\s*XP\s*\)/gi, "").trim();
+  }
+
   function renderStep() {
     var s = q.schritte[run.step];
     var saved = stepState(run.step);
@@ -1179,7 +1199,7 @@
     var options = el("div", { class: "options", role: "group", "aria-label": "Antworten" });
     var theoryWrap = el("div", { class: "theory-wrap", hidden: true });
     var letzterKurz = isKurzfall(q) && !isBaustein(q) && run.step + 1 >= q.schritte.length;
-    var nextLabel = run.step + 1 < q.schritte.length ? "Weiter →" : (letzterKurz ? "Nächster Fall →" : ((isBaustein(q) || isKurzfall(q)) ? "Zum Abschluss →" : (isZivilfall(q) ? "Zum Ergebnis →" : "Zum Urteil →")));
+    var nextLabel = run.step + 1 < q.schritte.length ? "Weiter →" : (letzterKurz ? "Nächster Fall →" : "Zum Abschluss →");
     function snapshotOpenStep() {
       if (solved) return;
       saveStepProgress(run.step, Object.assign({ solved: false, tries: tries }, collectOptMeta()));
@@ -1208,7 +1228,7 @@
     }
     var nextBtn = el("button", { class: "btn", type: "button", hidden: true, text: nextLabel, onclick: proceedNext });
     var nextFloat = el("button", { class: "btn next-float", type: "button", hidden: true, text: "Weiter →", "aria-label": nextLabel, onclick: proceedNext });
-    var xpPill = el("span", { class: "xppill", "aria-hidden": "true", hidden: true });
+    var xpPill = el("span", { class: "xppill", role: "img", hidden: true });
     var hintBtn = s.hinweis ? el("button", { class: "btn secondary", type: "button", text: "💡 Hinweis",
       onclick: function () { hintBox.textContent = "💡 " + s.hinweis; hintBox.hidden = false; hintBtn.hidden = true; } }) : null;
     var actions = el("div", { class: "actions step-actions" + (hintBtn ? " is-active" : "") }, [hintBtn || el("span"), el("span", { class: "nextwrap" }, [xpPill, nextBtn])]);
@@ -1299,6 +1319,13 @@
     }
 
     function zeigeKurzAbschluss() {
+      if (q.muster && ABSCHLUSS_MERKSAETZE[q.id]) {
+        kurzfallAbschliessen();
+        run.step = q.schritte.length;
+        renderAbschluss();
+        focusTop();
+        return;
+      }
       kurzfallAbschliessen();
       var schon = feedback.textContent || "";
       var qline = quellenNochNichtGezeigt(schon);
@@ -1354,14 +1381,13 @@
           saveStepProgress(run.step, Object.assign({ solved: true, tries: tries, gained: gained, rightText: opt.text }, collectOptMeta()));
           b.classList.add("right");
           b.insertBefore(el("span", { class: "mark", "aria-hidden": "true", text: "✓" }), b.firstChild);
-          xpPill.textContent = "+" + gained + " XP";
-          xpPill.hidden = false;
+          xpAnsage(xpPill, gained, true);
           var cnt = document.getElementById("xpcount");
           if (cnt) cnt.textContent = headerXpLabel();
           if (window.RQErfolge) RQErfolge.antwort(true, tries === 1);
           setMainDisabled(true);
           feedback.className = "feedback ok";
-          setRich(feedback, "✓ " + spText("opt_feedback", opt.feedback || "Richtig!", run.step, origIdx) + " (+" + gained + " XP)");
+          setRich(feedback, "✓ " + ohneXpZusatz(spText("opt_feedback", opt.feedback || "Richtig!", run.step, origIdx)));
           if (hintBtn) hintBtn.hidden = true;
           if (letzterKurz) zeigeKurzAbschluss();
           else revealNext();
@@ -1371,7 +1397,7 @@
           if (window.RQErfolge) RQErfolge.antwort(false);
           b.insertBefore(el("span", { class: "mark", "aria-hidden": "true", text: "↺" }), b.firstChild);
           feedback.className = "feedback warn";
-          setRich(feedback, "↺ " + spText("opt_feedback", opt.feedback || "Noch nicht ganz.", run.step, origIdx) + " Versuch es nochmal (dann gibt es die halben XP).");
+          setRich(feedback, "↺ " + ohneXpZusatz(spText("opt_feedback", opt.feedback || "Noch nicht ganz.", run.step, origIdx)) + " Versuch es nochmal (dann gibt es die halben XP).");
           saveStepProgress(run.step, Object.assign({ solved: false, tries: tries }, collectOptMeta()));
           if (!reviewDone || !s.wiederholung) showTheoryThenReview();
         }
@@ -1397,9 +1423,9 @@
         (s.optionen || []).forEach(function (o) { if (o.richtig) rightOpt = o; });
         feedback.className = "feedback ok";
         var shownGain = saved.gained;
-        setRich(feedback, "✓ " + ((rightOpt && rightOpt.feedback) || "Richtig!") + (shownGain != null ? " (+" + shownGain + " XP)" : ""));
+        setRich(feedback, "✓ " + ohneXpZusatz((rightOpt && rightOpt.feedback) || "Richtig!"));
         if (hintBtn) hintBtn.hidden = true;
-        if (shownGain != null) { xpPill.textContent = "+" + shownGain + " XP"; xpPill.hidden = false; }
+        if (shownGain != null) { xpAnsage(xpPill, shownGain, false); }
         if (letzterKurz) zeigeKurzAbschluss();
         else revealNext();
       }
@@ -1421,103 +1447,116 @@
     app.appendChild(nextFloat);
   }
 
-  function fitUrteil() {
-    var strip = app.querySelector(".quest-img-strip");
-    var panel = app.querySelector(".panel.urteil");
-    var rv = app.querySelector(".rechtsvergleich");
-    var heights = [119, 100, 84, 68, 52];
-    var i;
-    if (strip) {
-      for (i = 0; i < heights.length && overflowPx() > 1; i++) {
-        strip.style.maxHeight = heights[i] + "px";
-        strip.style.aspectRatio = "3 / 1";
-      }
-    }
-    var fonts = ["0.98rem", "0.95rem", "0.92rem"];
-    for (i = 0; i < fonts.length && overflowPx() > 1; i++) {
-      if (panel) panel.style.fontSize = fonts[i];
-    }
-    if (rv && overflowPx() > 1 && rv.tagName !== "DETAILS") {
-      var raw = rv.textContent;
-      var details = el("details", { class: "rechtsvergleich" }, [
-        el("summary", { text: "Hinweis zum Rechtsvergleich" }),
-        el("p", { style: "margin:8px 0 0", text: raw })
-      ]);
-      rv.parentNode.replaceChild(details, rv);
-    }
-  }
+  var ABSCHLUSS_MERKSAETZE = {
+    "recht-fall1-getraenk": [
+      "Herr Kasimir R. ist schuldig des Mordes nach § 75 Strafgesetzbuch (StGB). Fiktiv: 15 Jahre Freiheitsstrafe (Strafrahmen: 10 bis 20 Jahre oder lebenslang).",
+      "Video und Zeugen zeigen: Er griff gezielt an und wollte töten. Das ist Vorsatz (§ 5 Abs 1 Strafgesetzbuch [StGB]), keine Fahrlässigkeit. Seine heftige Wut war nicht allgemein begreiflich, denn dreimal das falsche Getränk bringt einen rechtstreuen Durchschnittsmenschen nicht in einen solchen Ausnahmezustand.",
+      "Deshalb war es kein Totschlag (§ 76 Strafgesetzbuch [StGB]), sondern Mord (§ 75 StGB). In Deutschland wäre das nach § 211 Strafgesetzbuch [StGB] (niedriger Beweggrund) zu prüfen – hier gilt österreichisches Recht."
+    ],
+    "recht-fall2-fahrrad": [
+      "Bastian W. ist schuldig des Diebstahls nach § 127 Strafgesetzbuch (StGB). Fiktiv: Geldstrafe von 60 Tagessätzen (Strafrahmen: bis 6 Monate Freiheitsstrafe oder Geldstrafe bis 360 Tagessätze).",
+      "Verloren ist nur, was niemand mehr in seiner Gewalt hat. Frau Ilvy H. hatte das Rad nur kurz abgestellt und damit noch Gewahrsam. Bastian hatte gesehen, wie sie es hinlegte.",
+      "Er nahm das Rad weg und behielt es, um sich zu bereichern: Das ist Diebstahl, keine Fundunterschlagung. Der Wert liegt unter 5.000 Euro, daher ist es kein schwerer Diebstahl."
+    ],
+    "recht-fall3-onlineshop": [
+      "Ole B. wird vom Vorwurf des Betrugs freigesprochen und erhält keine Strafe.",
+      "Ole hatte die Ware bestellt und bezahlt und wollte liefern. Er täuschte Mira nicht über Tatsachen und hatte nicht den Vorsatz, sich unrechtmäßig zu bereichern.",
+      "Nicht jede ausgebliebene Lieferung ist Betrug: Dafür braucht es eine vorsätzliche Täuschung. Die verspätete Lieferung betrifft den Kaufvertrag und damit das Zivilrecht."
+    ],
+    "recht-fall4-auto": [
+      "Cornelius P. ist schuldig der schweren Sachbeschädigung nach § 126 Abs 1 Z 7 Strafgesetzbuch (StGB). Fiktiv: 4 Monate Freiheitsstrafe, bedingt nachgesehen mit 3 Jahren Probezeit (§ 43 Strafgesetzbuch [StGB]; Strafrahmen bis 2 Jahre).",
+      "Er hat das Auto der Nachbarin vorsätzlich zerkratzt. Der Schaden beträgt 6.300 Euro: Über 5.000 Euro ist es schwere Sachbeschädigung (§ 126 Abs 1 Z 7 Strafgesetzbuch [StGB]).",
+      "Rache ist nie eine Rechtfertigung."
+    ],
+    "recht-fall5-kontaktrecht": [
+      "Einigung, vom Gericht als Niederschrift aufgenommen (§ 109 Abs 1 Außerstreitgesetz [AußStrG]): Joris ist jeden zweiten Sonntag ganztags und jeden Mittwoch nach der Schule beim Vater.",
+      "Joris und beide Eltern haben ein Recht auf regelmäßige Kontakte (§ 187 Abs 1 Allgemeines bürgerliches Gesetzbuch [ABGB]). Leitend ist das Kindeswohl (§ 138 Allgemeines bürgerliches Gesetzbuch [ABGB]); die Wünsche des 14-jährigen Joris sind besonders zu berücksichtigen.",
+      "Beide Eltern müssen alles unterlassen, was das Verhältnis von Joris zum anderen Elternteil beeinträchtigt (§ 159 Allgemeines bürgerliches Gesetzbuch [ABGB])."
+    ],
+    "recht-fall6-volljaehrig": [
+      "Jeder Mensch ist ab der Geburt rechtsfähig, ab 18 voll geschäftsfähig (§ 16, § 21 Abs 2 Allgemeines bürgerliches Gesetzbuch [ABGB]). Smilla kann daher ab 18 Verträge allein schließen.",
+      "Ohne Zustimmung der Eltern ist Mias Ratenkauf schwebend unwirksam (§ 170 Abs 1, § 865 Abs 4 Allgemeines bürgerliches Gesetzbuch [ABGB]). Bens Eis ist gültig gekauft, denn kleine Alltagsgeschäfte werden mit dem Bezahlen wirksam (§ 170 Abs 3 Allgemeines bürgerliches Gesetzbuch [ABGB]).",
+      "In der Rechtsordnung geht die höhere Stufe vor."
+    ],
+    "recht-fall7-verfassung": [
+      "Österreich ist eine demokratische Republik, das Recht geht vom Volk aus (Art 1 Bundes-Verfassungsgesetz [B-VG]). Das Volk wählt den Nationalrat; der Nationalrat beschließt mit dem Bundesrat die Gesetze.",
+      "Ein Gesetz gilt erst nach der Beurkundung durch den Bundespräsidenten und der Kundmachung im Bundesgesetzblatt (Art 47 bis 49 Bundes-Verfassungsgesetz [B-VG]).",
+      "Der Verfassungsgerichtshof wacht über die Verfassung und kann verfassungswidrige Gesetze aufheben (Art 140 Bundes-Verfassungsgesetz [B-VG])."
+    ],
+    "recht-fall8-onlinekauf": [
+      "Der Kaufvertrag kam mit dem Klick und der Annahme zustande (§ 861 Allgemeines bürgerliches Gesetzbuch [ABGB]). Nach dem Verbrauchergewährleistungsgesetz (VGG) muss der Shop Max den Lautsprecher reparieren oder austauschen.",
+      "Der Mangel zeigt sich im ersten Jahr, daher wird vermutet, dass er schon bei der Übergabe da war (§ 11 Verbrauchergewährleistungsgesetz [VGG]). Es gibt 14 Tage Rücktritt ohne Grund und zwei Jahre Gewährleistung bei Mängeln.",
+      "Gewährleistung leistet der Verkäufer; gegenüber Verbrauchern ist sie zwingend (§ 3, § 12 Verbrauchergewährleistungsgesetz [VGG]). Der Ausschluss in den AGB gilt daher nicht."
+    ],
+    "recht-fall9-kaution": [
+      "Herr G. ist Eigentümer, Leyla war berechtigte Mieterin (§ 354, § 1090 Allgemeines bürgerliches Gesetzbuch [ABGB]). Die Wohnung ist ein geschützter Bereich: Ohne wichtigen Grund durfte er sie nicht betreten, und er hätte seinen Besuch grundsätzlich ankündigen müssen (§ 8 Abs 2 Mietrechtsgesetz [MRG]).",
+      "Herr G. muss Leyla die Kaution von drei Monatsmieten unverzüglich samt Zinsen zurückzahlen (§ 16b Abs 2 Mietrechtsgesetz [MRG]).",
+      "Für normale Abnützung haftet Leyla nicht, daher darf er dafür nichts abziehen (§ 1111 Allgemeines bürgerliches Gesetzbuch [ABGB])."
+    ],
+    "recht-fall10-arbeit": [
+      "Samira hat einen gültigen Arbeitsvertrag: Er ist formfrei, ein fehlender Dienstzettel ändert daran nichts (§ 1151 Allgemeines bürgerliches Gesetzbuch [ABGB], § 2 Abs 1 Arbeitsvertragsrechts-Anpassungsgesetz [AVRAG]). Ihr stehen Anmeldung, Überstundenzuschläge, Entgeltfortzahlung und Kündigungsentschädigung zu; das sind Rechte, keine Geschenke.",
+      "Überstunden über 40 Wochenstunden sind mit 50 Prozent Zuschlag abzugelten (§ 3, § 10 Arbeitszeitgesetz [AZG]). Der Urlaub beträgt fünf Wochen pro Jahr (§ 2 Urlaubsgesetz [UrlG]).",
+      "Eine Entlassung ohne wichtigen Grund führt zu einer Kündigungsentschädigung (§ 1162b Allgemeines bürgerliches Gesetzbuch [ABGB]; für Angestellte § 29 Angestelltengesetz [AngG])."
+    ],
+    "recht-fall11-moped": [
+      "Zivilrecht: Felix hat den Schaden fahrlässig verursacht und muss ihn ersetzen; zuerst zahlt seine Haftpflichtversicherung (§ 1295 Allgemeines bürgerliches Gesetzbuch [ABGB], § 26 KHVG).",
+      "Strafrecht: Felix ist nicht strafbar, denn fahrlässige Sachbeschädigung ist nicht strafbar (§ 7 Abs 1, § 125 Strafgesetzbuch [StGB]). Ein kleiner Unfall kann strafrechtlich relevant sein, wenn er vorsätzlich verursacht wurde oder jemand verletzt ist.",
+      "Verwaltungsrecht (Straßenverkehrsordnung [StVO], Führerschein): Für das Fahren mit 0,3 Promille bekommt Felix eine Verwaltungsstrafe, weil er die Grenze von 0,1 Promille überschritten hat (§ 18 Abs 5, § 37 Abs 1 FSG). Da er angehalten und die Polizei verständigt hat, gibt es keine Strafe wegen Fahrerflucht."
+    ],
+    "recht-fall12-gewerbe": [
+      "Mirella startet als Einzelunternehmerin und meldet Nagelstudio und Handel an; dafür reicht die Anmeldung freier Gewerbe (§ 5, § 339 GewO). Später prüft sie eine KG oder GmbH.",
+      "Eine GmbH scheitert am Start am Mindeststammkapital von 10.000 Euro (§ 6 Gesetz über Gesellschaften mit beschränkter Haftung [GmbHG]). Kläre zuerst das Gewerbe und wähle dann die Rechtsform: Klein anfangen ist kein Makel, aber du musst die Haftung kennen.",
+      "Im Online-Shop gelten die Impressumspflicht und die Verbraucherrechte (§ 5 E-Commerce-Gesetz [ECG], § 11 Fern- und Auswärtsgeschäfte-Gesetz [FAGG])."
+    ],
+    "recht-fall13-erbe": [
+      "Das getippte Testament ohne Zeugen ist ungültig. Ohne gültiges Testament gilt die gesetzliche Erbfolge: Ehepartnerin und Kinder erben, für Petra tritt Sophie ein (§§ 732, 733, 744 Abs 1 Allgemeines bürgerliches Gesetzbuch [ABGB]). Ehepartner und Kinder sind durch Erbquote und Pflichtteil geschützt.",
+      "Hilde, Werner und Sophie erben je ein Drittel; Hilde darf im Haus wohnen bleiben. Gartenarbeit begründet weder ein Erbrecht noch ein Pflegevermächtnis (§ 677 Allgemeines bürgerliches Gesetzbuch [ABGB]).",
+      "Die minderjährige Sophie wird von der Person mit der Obsorge vertreten; wichtige Schritte brauchen die Genehmigung des Gerichts (§ 158 Abs 1, § 167 Abs 3 Allgemeines bürgerliches Gesetzbuch [ABGB])."
+    ],
+    "recht-fall14-eu": [
+      "Als Unionsbürger hat Jonas Arbeitnehmerfreizügigkeit: Er darf ohne Visum und ohne Arbeitserlaubnis in den Niederlanden arbeiten (Art 45 Vertrag über die Arbeitsweise der Europäischen Union [AEUV]).",
+      "Arbeitet er in den Niederlanden, ist er in der Regel dort sozialversichert (VO (EG) 883/2004).",
+      "EU-Recht und österreichisches Recht greifen ineinander. Die EU handelt nur in übertragenen Bereichen, dort hat ihr Recht aber Vorrang (Art 5 EUV, Costa/ENEL)."
+    ],
+    "recht-fall15-ratenkauf": [
+      "Eine Mahnung ist kein Exekutionstitel und erlaubt allein keine Pfändung (§ 1 Exekutionsordnung [EO]). Gegen den Zahlungsbefehl kann binnen vier Wochen Einspruch erhoben werden (§ 248 Abs 2 Zivilprozessordnung [ZPO]); nach Einspruch und Urteil hat der Händler einen Exekutionstitel.",
+      "Bei der Gehaltspfändung bleibt Nico das Existenzminimum (§ 291a Exekutionsordnung [EO]).",
+      "Ist Nico zahlungsunfähig, kann er beim Bezirksgericht ein Schuldenregulierungsverfahren beantragen, weil er kein Unternehmen betreibt (§ 182 Abs 1 Insolvenzordnung [IO])."
+    ],
+    "recht-fall16-foto": [
+      "Mara kann verlangen, dass das peinliche Foto nicht weiter verbreitet wird, und die Löschung verlangen: Ein Bildnis darf nicht öffentlich zugänglich gemacht werden, wenn berechtigte Interessen verletzt werden (§ 78 Abs 1 Urheberrechtsgesetz [UrhG]).",
+      "Die wochenlange Belästigung über Telekommunikation oder ein Computersystem kann strafbares Cybermobbing sein (§ 107c Abs 1 Strafgesetzbuch [StGB]).",
+      "Mara hat ein Auskunftsrecht über ihre gespeicherten Daten (Art 15 Datenschutz-Grundverordnung [DSGVO])."
+    ],
+    "recht-fall17-vorsorge": [
+      "Zuerst gilt eine wirksame Vorsorgevollmacht; sie ist wirksam, wenn der Vorsorgefall eingetragen ist (§ 245 Abs 1, § 260 Allgemeines bürgerliches Gesetzbuch [ABGB]).",
+      "Danach kommt die gewählte Erwachsenenvertretung infrage, wenn die Person die Bedeutung der Vertretung noch in Grundzügen versteht (§ 264 Allgemeines bürgerliches Gesetzbuch [ABGB]). Sonst können nächste Angehörige gesetzlich vertreten (§ 268 Allgemeines bürgerliches Gesetzbuch [ABGB]); erst wenn das nicht geht, bestellt das Gericht (§ 271 ABGB).",
+      "Die Patientenverfügung regelt, welche medizinischen Behandlungen abgelehnt werden, nicht die Vertretung (§ 2 Abs 1 Patientenverfügungs-Gesetz [PatVG])."
+    ],
+    "rq-M1": [
+      "Sich anders zu entscheiden ist kein wichtiger Grund für den Rücktritt. Marko trifft kein Verschulden.",
+      "Nach § 46 Allgemeines bürgerliches Gesetzbuch (ABGB) hat nur der nicht schuldige Teil Anspruch auf Ersatz des wirklichen Schadens, nicht Sandra."
+    ],
+    "rq-M2": [
+      "Tritt ein Mangel wieder auf, obwohl der Unternehmer versucht hat, ihn zu beheben, kann der Verbraucher den Preis mindern oder den Vertrag auflösen (§ 12 Abs 4 Z 5 Verbrauchergewährleistungsgesetz [VGG]).",
+      "Der Bildschirmausfall ist nicht nur geringfügig (§ 12 Abs 5 VGG)."
+    ],
+    "rq-M3": [
+      "Das Zeugnis bestätigt Dauer und Art der Tätigkeit (§ 1163 Abs 1 Allgemeines bürgerliches Gesetzbuch [ABGB]).",
+      "Anmerkungen, die die neue Stellensuche erschweren, sind im Zeugnis unzulässig (§ 1163 Abs 1 Allgemeines bürgerliches Gesetzbuch [ABGB])."
+    ]
+  };
 
   function renderEndkarte() {
-    if (isZivilfall(q)) renderErgebnis();
-    else renderUrteil();
-  }
-
-  function renderUrteil() {
-    var u = q.urteil || {};
-    var reasons = el("ul", { class: "begruendung" });
-    (u.begruendung || []).forEach(function (t) { reasons.appendChild(el("li", { text: t })); });
-
-    clear(app);
-    setAppView("view-urteil");
     run.step = q.schritte.length;
-    if (run && q) recordProgress(q, run.xp);
-    run.view = "urteil";
-    playHeader().forEach(function (n) { app.appendChild(n); });
-
-    var rvBox = null;
-    if (q.hinweis_rechtsvergleich && String(q.hinweis_rechtsvergleich).trim()) {
-      rvBox = el("div", { class: "rechtsvergleich", role: "note" }, [
-        el("p", { style: "margin:0", text: q.hinweis_rechtsvergleich })
-      ]);
-    }
-
-    app.appendChild(el("section", { class: "fade", "aria-labelledby": "urt-h" }, [
-      el("h2", { id: "urt-h", text: "Urteil" }),
-      el("div", { class: "panel urteil" }, [
-        u.spruch ? el("p", { class: "spruch", text: u.spruch }) : null,
-        u.strafe ? el("p", { class: "strafe", text: u.strafe }) : null,
-        reasons
-      ]),
-      rvBox,
-      el("div", { class: "actions end-actions" }, (function () {
-        var buttons = [];
-        var b21 = bausteinForFall(q);
-        if (b21) {
-          buttons.push(el("button", { class: "btn secondary block", type: "button", text: "Was wäre, wenn …?", onclick: function () { openFall(b21, run.from); } }));
-        }
-        buttons.push(el("button", { class: "btn block", type: "button", text: "Weiter zum Abschluss →", onclick: function () { renderAbschluss(); focusTop(); } }));
-        return buttons;
-      })())
-    ]));
-    fitUrteil();
+    renderAbschluss();
   }
 
-  function renderErgebnis() {
-    var e = q.ergebnis || {};
-    var reasons = el("ul", { class: "begruendung" });
-    (e.begruendung || []).forEach(function (t) { reasons.appendChild(el("li", { text: t })); });
-
-    clear(app);
-    setAppView("view-urteil", "view-ergebnis");
-    run.step = q.schritte.length;
-    if (run && q) recordProgress(q, run.xp);
-    run.view = "ergebnis";
-    playHeader().forEach(function (n) { app.appendChild(n); });
-
-    var titel = "Ergebnis" + (e.art ? ": " + e.art : "");
-    app.appendChild(el("section", { class: "fade", "aria-labelledby": "erg-h" }, [
-      el("h2", { id: "erg-h", class: "ergebnis-titel", text: titel }),
-      el("div", { class: "panel urteil" }, [
-        e.inhalt ? el("p", { class: "ergebnis-inhalt", text: e.inhalt }) : null,
-        reasons
-      ]),
-      el("div", { class: "actions" }, [
-        el("button", { class: "btn block", type: "button", text: "Weiter zum Abschluss →", onclick: function () { renderAbschluss(); focusTop(); } })
-      ])
-    ]));
-    fitUrteil();
+  function merksatzKnoten(text) {
+    var node = setRich(el("li", {}), text);
+    if (q.id === "recht-fall17-vorsorge") direkteNormlinks(node);
+    return node;
   }
-
 
   function kurzfallAbschliessen() {
     if (!run || !q) return;
@@ -1571,8 +1610,7 @@
   }
 
   /* Für Hauptnormen ohne hinterlegten Wortlaut direkt auf den RIS verweisen. */
-  function hauptnormenAbschluss(klasse) {
-    var node = setRich(el("p", { class: klasse }), "Hauptnormen: " + q.hauptnormen.join(", "), { nurParagraphen: true });
+  function direkteNormlinks(node) {
     if (q.id !== "recht-fall17-vorsorge") return node;
     var ris = "https://www.ris.bka.gv.at/";
     var links = [
@@ -1597,6 +1635,14 @@
       }
     });
     return node;
+  }
+
+  function hauptnormenAbschluss(klasse) {
+    return direkteNormlinks(setRich(el("p", { class: klasse }), "Hauptnormen: " + q.hauptnormen.join(", "), { nurParagraphen: true }));
+  }
+
+  function quellenKnoten(text) {
+    return direkteNormlinks(setRich(el("p", { class: "sources", style: "margin:0" }), text, { nurParagraphen: true }));
   }
 
   function renderAbschluss() {
@@ -1625,6 +1671,17 @@
     }
     var leftLabel = openedFromFortschritt() ? "← Übersicht" : (window.RQ_GEBAEUDE != null ? "Zurück zum Gebäude" : (ort ? (einThema(ort) ? "Zum Bereich" : "Zum Thema") : "← Übersicht"));
     function goLeft() { goUebersicht(); }
+    var zusammengefasst = Object.prototype.hasOwnProperty.call(ABSCHLUSS_MERKSAETZE, q.id);
+    var alleQuellen = [];
+    if (Array.isArray(q.hauptnormen) && q.hauptnormen.length) alleQuellen.push(hauptnormenAbschluss("sources abschluss-hauptnormen"));
+    if (q.rechtsstand) {
+      if (quellen) alleQuellen.push(quellenKnoten(quellen));
+      alleQuellen.push(el("p", { class: "abschluss-rechtsstand", text: stand }));
+    } else if (quellen || stand) {
+      alleQuellen.push(quellenKnoten((quellen + stand).trim()));
+    }
+    var ergaenzung = !isBaustein(q) && !isKurzfall(q) ? bausteinForFall(q) : null;
+
     clear(app);
     setAppView("view-abschluss");
     run.view = "abschluss";
@@ -1635,14 +1692,18 @@
       badge ? el("div", { class: "reveal", "aria-hidden": "true", text: badge.emoji }) : null,
       badge ? el("p", {}, [el("strong", { text: "Abzeichen: " + badge.name })]) : null,
       el("div", { class: "xpgain", text: "+" + run.xp + " XP" }),
-      el("div", { class: "panel" }, [
-        setRich(el("p"), spText("abschluss", q.abschluss, 0)),
-        Array.isArray(q.hauptnormen) && q.hauptnormen.length ? hauptnormenAbschluss("sources abschluss-hauptnormen") : null,
-        q.rechtsstand
-          ? (quellen ? setRich(el("p", { class: "sources", style: "margin:0" }), quellen, { nurParagraphen: true }) : null)
-          : ((quellen || stand) ? setRich(el("p", { class: "sources", style: "margin:0" }), (quellen + stand).trim(), { nurParagraphen: true }) : null),
-        q.rechtsstand ? el("p", { class: "abschluss-rechtsstand", text: stand }) : null
+      zusammengefasst ? el("div", { class: "panel abschluss-ergebnis" }, [
+        el("ul", { class: "abschluss-merksaetze" }, ABSCHLUSS_MERKSAETZE[q.id].map(merksatzKnoten))
+      ]) : el("div", { class: "panel" }, [
+        setRich(el("p"), spText("abschluss", q.abschluss, 0))
       ]),
+      alleQuellen.length ? el("details", { class: "abschluss-quellen" }, [
+        el("summary", { text: "Quellen" }),
+        el("div", { class: "abschluss-quellen-inhalt" }, alleQuellen)
+      ]) : null,
+      ergaenzung ? el("div", { class: "actions abschluss-ergaenzung" }, [
+        el("button", { class: "btn secondary block", type: "button", text: "Was wäre, wenn …?", onclick: function () { openFall(ergaenzung, run.from); } })
+      ]) : null,
       hasRefl ? el("p", { class: "finish-refl" }, [
         el("button", { class: "btn ghost", type: "button", text: "Zur Reflexion", onclick: function () { renderReflexion(); focusTop(); } })
       ]) : null
