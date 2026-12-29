@@ -660,13 +660,29 @@
     return "⭐ " + totalXp() + " XP gesamt";
   }
 
+  var letzterFallkopf = null;
+  var fallkopfTimer = 0;
+  var fallkopfLive = el("div", { id: "fallkopf-live", class: "sr-only", role: "status", "aria-live": "polite", "aria-atomic": "true" });
+  document.body.appendChild(fallkopfLive);
+
+  function fallkopfAnsage(text) {
+    clearTimeout(fallkopfTimer);
+    fallkopfLive.textContent = "";
+    fallkopfTimer = setTimeout(function () { fallkopfLive.textContent = text; }, 120);
+  }
+
   function playHeader() {
     var step = run ? run.step : -1;
-    var head = el("div", { class: "playhead" }, [
-      el("button", { class: "btn ghost", type: "button", text: openedFromFortschritt() ? "← Übersicht" : (window.RQ_GEBAEUDE != null ? "← Zurück zum Gebäude" : ortZurueckLabel()), onclick: function () {
-        if (openedFromFortschritt()) { renderFortschritt(); focusTop(); }
-        else zurueckZumOrt();
-      } }),
+    var ausGebaeude = window.RQ_GEBAEUDE != null;
+    var ausFortschritt = openedFromFortschritt();
+    var head = el("div", { class: "playhead fallkopf" }, [
+      el("button", { class: "btn ghost", type: "button",
+        "aria-label": !ausFortschritt && ausGebaeude ? "Zurück zum Gebäude" : null,
+        text: ausFortschritt ? "← Übersicht" : (ausGebaeude ? "← Zurück" : ortZurueckLabel()),
+        onclick: function () {
+          if (openedFromFortschritt()) { renderFortschritt(); focusTop(); }
+          else zurueckZumOrt();
+        } }),
       el("span", { class: "headright" }, [
         el("span", { class: "xpcount", id: "xpcount", "aria-label": "XP gesamt", text: headerXpLabel() }),
         el("span", { class: "tag recht", text: q.fach })
@@ -674,17 +690,56 @@
     ]);
     var view = run && run.view;
     var endLabel = isZivilfall(q) ? "Ergebnis" : "Urteil";
-    var label = view === "abschluss" || view === "reflexion" ? "Abschluss" : view === "urteil" || view === "ergebnis" || step >= q.schritte.length ? endLabel : step < 0 ? "Start" : "Schritt " + (step + 1) + " von " + q.schritte.length;
-    var dots = el("div", { class: "dots", role: "img", "aria-label": label });
-    q.schritte.forEach(function (_, i) {
-      dots.appendChild(el("span", { class: "dot" + (step > i || step >= q.schritte.length ? " ok" : step === i ? " now" : "") }));
-    });
+    var label = view === "abschluss" ? "Abschluss" : view === "reflexion" ? "Reflexion" : view === "urteil" || view === "ergebnis" || step >= q.schritte.length ? endLabel : step < 0 ? "Start" : "Schritt " + (step + 1) + " von " + q.schritte.length;
+    var anzahl = q.schritte.length;
+    var imSchritt = view === "step" && step >= 0 && step < anzahl;
+    var wert = imSchritt ? step + 1 : (view === "step" && step < 0 ? 0 : anzahl);
+    var prozent = anzahl ? wert * 100 / anzahl : 0;
+    var vorher = letzterFallkopf;
+    var gleicherFall = !!(vorher && vorher.run === run);
+    var geaendert = !gleicherFall || vorher.step !== step || vorher.view !== view;
+    letzterFallkopf = { run: run, step: step, view: view, prozent: prozent };
+    if (geaendert) {
+      var ansage = label;
+      if (imSchritt && q.schritte[step].abschnitt) ansage += ". " + q.schritte[step].abschnitt;
+      if (!gleicherFall) ansage = q.titel + ". " + ansage;
+      fallkopfAnsage(ansage);
+    }
+
     if (view === "urteil" || view === "ergebnis") return [head];
-    var sn = (window.RQSchuelerName && q) ? window.RQSchuelerName(q) : "";
+
     var teile = [head];
-    if (sn) teile.push(el("p", { class: "rq-schueler-nr", text: sn }));
-    teile.push(el("h2", { text: q.titel }));
-    if (!isSingleStep()) teile.push(dots);
+    if (isSingleStep()) {
+      teile.push(el("div", { class: "fallkopf-titel fallkopf-titel-einzeln" }, [el("h2", { text: q.titel })]));
+      return teile;
+    }
+
+    var fuellung = el("span", { class: "fallkopf-fuellung", style: "width:" + prozent + "%" });
+    var leiste = el("div", {
+      class: "fallkopf-fortschritt",
+      role: "progressbar",
+      "aria-label": "Fortschritt im Fall",
+      "aria-valuemin": "0",
+      "aria-valuemax": String(anzahl),
+      "aria-valuenow": String(wert),
+      "aria-valuetext": label
+    }, [fuellung]);
+    teile.push(el("div", { class: "fallkopf-titel" }, [
+      el("h2", { text: q.titel }),
+      el("span", { class: "fallkopf-zahl", "aria-hidden": "true", text: wert + "/" + anzahl })
+    ]));
+    teile.push(leiste);
+
+    var ruhig = document.documentElement.classList.contains("bf-ruhig") ||
+      (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    if (gleicherFall && vorher.prozent !== prozent && !ruhig) {
+      fuellung.style.width = vorher.prozent + "%";
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          fuellung.style.width = prozent + "%";
+        });
+      });
+    }
     return teile;
   }
 
@@ -1089,34 +1144,11 @@
     playHeader().forEach(function (n) { app.appendChild(n); });
     if (s.abschnitt) app.appendChild(el("p", { class: "abschnitt", text: s.abschnitt }));
     if (run.step === 0) {
-      if (isKurzfall(q) && !q.muster) {
-        app.appendChild(el("p", { class: "muted small", text: q.fach + " · " + q.klasse }));
-      }
-      if (q.rechtsstand || (Array.isArray(q.hauptnormen) && q.hauptnormen.length)) {
-        app.appendChild(el("p", { class: "muted small rechtsstand" }, [
-          q.rechtsstand ? "Rechtsstand: " + q.rechtsstand : null,
-          q.rechtsstand && q.hauptnormen && q.hauptnormen.length ? " · " : null,
-          q.hauptnormen && q.hauptnormen.length ? setRich(el("span"), "Hauptnormen: " + q.hauptnormen.join(", "), { nurParagraphen: true }) : null
-        ]));
-      }
       if (isKurzfall(q) && q.vorab_hinweis && q.vorab_hinweis !== STANDARD_HINWEIS) {
         app.appendChild(el("div", { class: "notice", role: "note" }, [
           el("p", { style: "margin:0", text: q.vorab_hinweis })
         ]));
       }
-    }
-    if (!isSingleStep()) {
-      var navKids = [];
-      if (run.step > 0) {
-        navKids.push(el("button", {
-          class: "btn-back", type: "button",
-          "aria-label": "Zurück zum vorigen Schritt",
-          text: "← Zurück",
-          onclick: function () { goPrevStep(); }
-        }));
-      }
-      navKids.push(el("p", { class: "muted small step-count", text: "Schritt " + (run.step + 1) + " von " + q.schritte.length }));
-      app.appendChild(el("div", { class: "step-nav" }, navKids));
     }
     var visual = el("div", { class: "step-visual" });
     if (hatEigeneBilder(q)) {
@@ -1274,6 +1306,12 @@
         var sp = setRich(el("p", { class: "sources im-feedback" }), qline, { nurParagraphen: true });
         feedback.parentNode.insertBefore(sp, feedback.nextSibling);
       }
+      if (Array.isArray(q.hauptnormen) && q.hauptnormen.length) {
+        actions.parentNode.insertBefore(hauptnormenAbschluss("sources abschluss-hauptnormen"), actions);
+      }
+      if (q.rechtsstand) {
+        actions.parentNode.insertBefore(el("p", { class: "abschluss-rechtsstand", text: "Rechtsstand: " + q.rechtsstand }), actions);
+      }
       var nextFall = naechsterOffenerFall();
       var leftLabel = openedFromFortschritt() ? "← Übersicht" : (window.RQ_GEBAEUDE != null ? "Zurück zum Gebäude" : (ortVon[q.id] ? (einThema(ortVon[q.id]) ? "Zum Bereich" : "Zum Thema") : "← Übersicht"));
       nextBtn.hidden = true;
@@ -1370,6 +1408,16 @@
     ask.appendChild(options);
     /* Rückmeldung, Theorie und Weiter in eigener Spalte (am Laptop rechts neben den Antworten, am Handy wie bisher darunter). */
     ask.appendChild(el("div", { class: "step-side" }, [hintBox, feedback, theoryWrap, actions]));
+    if (run.step > 0) {
+      app.appendChild(el("div", { class: "fallkopf-voriger" }, [
+        el("button", {
+          class: "btn-back", type: "button",
+          "aria-label": "Zurück zum vorigen Schritt",
+          text: "← Voriger Schritt",
+          onclick: function () { goPrevStep(); }
+        })
+      ]));
+    }
     app.appendChild(nextFloat);
   }
 
@@ -1522,10 +1570,39 @@
     return "Quellen: " + fehlend.join("; ") + ".";
   }
 
+  /* Für Hauptnormen ohne hinterlegten Wortlaut direkt auf den RIS verweisen. */
+  function hauptnormenAbschluss(klasse) {
+    var node = setRich(el("p", { class: klasse }), "Hauptnormen: " + q.hauptnormen.join(", "), { nurParagraphen: true });
+    if (q.id !== "recht-fall17-vorsorge") return node;
+    var ris = "https://www.ris.bka.gv.at/";
+    var links = [
+      { re: /§[\s\u00a0]*260(?=[\s\u00a0]*Allgemeines)/, url: ris + "NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001622&Paragraf=260" },
+      { re: /§[\s\u00a0]*264(?=[\s\u00a0]*ABGB)/, url: ris + "NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001622&Paragraf=264" },
+      { re: /§[\s\u00a0]*271(?=[\s\u00a0]*ABGB)/, url: ris + "NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001622&Paragraf=271" },
+      { re: /§[\s\u00a0]*2[\s\u00a0]*Abs[\s\u00a0]*1(?=[\s\u00a0]*Patienten)/, url: ris + "Dokument.wxe?Abfrage=Bundesnormen&Dokumentnummer=NOR40211860" }
+    ];
+    Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+      if (n.nodeType !== 3) return;
+      var text = n.nodeValue, frag = document.createDocumentFragment(), pos = 0;
+      links.forEach(function (l) {
+        var m = l.re.exec(text);
+        if (!m || m.index < pos) return;
+        frag.appendChild(document.createTextNode(text.slice(pos, m.index)));
+        frag.appendChild(el("a", { class: "norm-direkt", href: l.url, target: "_blank", rel: "noopener noreferrer", "aria-label": m[0] + ", im RIS ansehen", text: m[0] }));
+        pos = m.index + m[0].length;
+      });
+      if (pos) {
+        frag.appendChild(document.createTextNode(text.slice(pos)));
+        node.replaceChild(frag, n);
+      }
+    });
+    return node;
+  }
+
   function renderAbschluss() {
     var badge = q.belohnung && q.belohnung.abzeichen;
     var quellen = Array.isArray(q.quellen) && q.quellen.length ? "Quellen: " + q.quellen.join("; ") + "." : "";
-    var stand = q.rechtsstand ? " Rechtsstand: " + q.rechtsstand + "." : (q.stand ? " Stand: " + formatDate(q.stand) + "." : "");
+    var stand = q.rechtsstand ? "Rechtsstand: " + q.rechtsstand : (q.stand ? " Stand: " + formatDate(q.stand) + "." : "");
     var hasRefl = q.reflexion && q.reflexion.optional;
 
     if (run && q) recordProgress(q, run.xp);
@@ -1560,7 +1637,11 @@
       el("div", { class: "xpgain", text: "+" + run.xp + " XP" }),
       el("div", { class: "panel" }, [
         setRich(el("p"), spText("abschluss", q.abschluss, 0)),
-        (quellen || stand) ? setRich(el("p", { class: "sources", style: "margin:0" }), (quellen + stand).trim(), { nurParagraphen: true }) : null
+        Array.isArray(q.hauptnormen) && q.hauptnormen.length ? hauptnormenAbschluss("sources abschluss-hauptnormen") : null,
+        q.rechtsstand
+          ? (quellen ? setRich(el("p", { class: "sources", style: "margin:0" }), quellen, { nurParagraphen: true }) : null)
+          : ((quellen || stand) ? setRich(el("p", { class: "sources", style: "margin:0" }), (quellen + stand).trim(), { nurParagraphen: true }) : null),
+        q.rechtsstand ? el("p", { class: "abschluss-rechtsstand", text: stand }) : null
       ]),
       hasRefl ? el("p", { class: "finish-refl" }, [
         el("button", { class: "btn ghost", type: "button", text: "Zur Reflexion", onclick: function () { renderReflexion(); focusTop(); } })

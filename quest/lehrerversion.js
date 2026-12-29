@@ -333,7 +333,7 @@
           T.faelle.forEach(function (F) {
             liste.appendChild(el("a", { class: "lv-fall-link", href: "beamer.html?fall=" + encodeURIComponent(F.code) }, [
               el("span", { class: "lv-fall-code", text: F.code }),
-              el("span", { text: F.daten.titel })
+              (F.daten.rechtsstand ? el("span", {}, [F.daten.titel, el("small", { class: "lv-rechtsstand", text: "Rechtsstand: " + F.daten.rechtsstand })]) : el("span", { text: F.daten.titel }))
             ]));
           });
           det.appendChild(liste);
@@ -511,6 +511,9 @@
       if (f.ergebnis.art) box.appendChild(el("p", { class: "bm-richtig", text: f.ergebnis.art }));
       if (f.ergebnis.inhalt) box.appendChild(el("p", { class: "bm-begruendung", text: f.ergebnis.inhalt }));
       (f.ergebnis.begruendung || []).forEach(function (b) { box.appendChild(el("p", { class: "bm-begruendung", text: b })); });
+    }
+    if (f.rechtsstand) {
+      box.appendChild(el("p", { class: "lv-rechtsstand", text: "Rechtsstand: " + f.rechtsstand }));
     }
   }
 

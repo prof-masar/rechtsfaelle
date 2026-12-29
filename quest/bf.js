@@ -202,13 +202,11 @@
     }
     if (f.querySelector(".bf-rlinks")) return;
     var n = document.createElement("nav"); n.className = "bf-rlinks"; n.setAttribute("aria-label", "Barrierefreiheit und Rechtliches");
-    var a1 = document.createElement("a"); a1.href = "barrierefreiheit.html"; a1.textContent = "Barrierefreiheit";
-    var a2 = document.createElement("a"); a2.href = "mailto:kontakt@profmasar.at?subject=" + encodeURIComponent("Barrierefreiheit Recht Quest"); a2.textContent = "Barriere melden: kontakt@profmasar.at";
-    n.appendChild(a1); n.appendChild(document.createTextNode(" · ")); n.appendChild(a2);
-    var a3 = document.createElement("a"); a3.href = "datenschutz.html"; a3.textContent = "Datenschutz";
-    var a4 = document.createElement("a"); a4.href = "impressum.html"; a4.textContent = "Impressum";
-    n.appendChild(document.createTextNode(" · ")); n.appendChild(a3);
-    n.appendChild(document.createTextNode(" · ")); n.appendChild(a4);
+    [["barrierefreiheit.html", "Barrierefreiheit"], ["datenschutz.html", "Datenschutz"], ["impressum.html", "Impressum"]].forEach(function (link, i) {
+      if (i) n.appendChild(document.createTextNode(" · "));
+      var a = document.createElement("a"); a.href = link[0]; a.textContent = link[1];
+      n.appendChild(a);
+    });
     f.appendChild(n);
   }
   function verbessern() {
@@ -222,7 +220,8 @@
       || document.querySelector("header.top")
       || document.querySelector(".kz-kopf")
       || document.querySelector("header.lz-kopf")
-      || document.querySelector(".lw-innen-kopf");
+      || document.querySelector(".lw-innen-kopf")
+      || document.querySelector(".playhead.fallkopf");
     if (ziel) {
       var vorhanden = document.querySelector(".bf-knopf");
       if (!vorhanden) ziel.appendChild(knopf());

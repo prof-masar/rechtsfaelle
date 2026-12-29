@@ -788,3 +788,7 @@ body.bm .bm-nav { margin-top: 8px; }
 .bm-para-sheet .lv-para-stand a { color: #3b5bb5; font-weight: 700; }
 body.ls .bm-para-sheet, body.lv-seite:not(.bm) .bm-para-sheet { font-size: 1.05rem; }
 body.ls .bm-para-kopf h2, body.lv-seite:not(.bm) .bm-para-kopf h2 { font-size: 1.25rem; }
+
+.lv-rechtsstand { display: block; margin: 2px 0 0; font-size: .78rem; line-height: 1.4; font-weight: 400; color: #4f5666; }
+p.lv-rechtsstand { margin-top: 10px; }
+html.bf-kontrast .lv-rechtsstand { color: #262626; }
